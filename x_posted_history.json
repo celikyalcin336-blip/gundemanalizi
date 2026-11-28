@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "istanbul-bilim-zirvesi-sonrasinda-cocuk-beslenmesinin-toplumsal-ve-ekonomik-boyu",
-    "title": "İstanbul Bilim Zirvesi Sonrasında Çocuk Beslenmesinin Toplumsal Ve Ekonomik Boyutu Değerlendirildi",
-    "summary": "Sabri Ülker Vakfı ile The Nutrition Society ortaklığında düzenlenen İstanbul Bilim Zirvesi sonrasında değerlendirmelerde bulunan Murat Ülker, çocuk beslenmesinin bütçelerde sadece bir gider kalemi olarak",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794755293.5480092
-  },
-  {
     "slug": "emre-belozoglu-yonetimindeki-fenerbahce-milli-arada-kocaelispor-mesaisine-odakla",
     "title": "Emre Belözoğlu Yönetimindeki Fenerbahçe Milli Arada Kocaelispor Mesaisine Odaklandı",
     "summary": "Milli ara öncesinde Arca Çorum FK deplasmanından net bir galibiyetle dönen Fenerbahçe, yeni teknik direktörüyle yakaladığı ivmeyi sürdürmeyi hedefliyor.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795906485.9437299
+  },
+  {
+    "slug": "samsung-telefonlar-icin-yeni-akilli-sarj-hatirlatici-ozelligi-yolda",
+    "title": "Samsung telefonlar için yeni akıllı şarj hatırlatıcı özelliği yolda",
+    "summary": "Samsung, kullanıcıların şarj alışkanlıklarını analiz ederek uyarı veren yeni bir özelliği OneUI 9.5 kodlarında test ediyor.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795909206.7777834
   }
 ]
