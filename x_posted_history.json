@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "akciger-kanserinde-onleyici-mucadele-ve-sigara-birakma-hizmetlerinde-rekor-basvu",
-    "title": "Akciğer Kanserinde Önleyici Mücadele ve Sigara Bırakma Hizmetlerinde Rekor Başvuru",
-    "summary": "Sağlık Bakanlığı, tütün ve tütün ürünlerinin akciğer kanseri vakalarının büyük çoğunluğuna neden olduğunu belirterek uzman uyarılarını paylaştı.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794747120.2597022
-  },
-  {
     "slug": "abd-cip-kisitlamalarini-asma-iddialari-golgesinde-megaspeed-sirketinden-casusluk",
     "title": "ABD Çip Kısıtlamalarını Aşma İddiaları Gölgesinde Megaspeed Şirketinden Casusluk Açıklaması",
     "summary": "Singapur merkezli Megaspeed firması, Nvidia çiplerini ABD ihracat kısıtlamalarını ihlal ederek Çin'e aktardığı ve eski yöneticisinin ajanlık faaliyetlerinde bulunduğu iddialarına ilişkin resmi savunma yaptı.",
@@ -3885,5 +3876,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795898312.089869
+  },
+  {
+    "slug": "gaziantep-futbol-kulubu-sahasinda-amed-sportif-faaliyetlere-maglup-oldu",
+    "title": "Gaziantep Futbol Kulübü sahasında Amed Sportif Faaliyetler'e mağlup oldu",
+    "summary": "Trendyol Süper Lig'in 13. haftasında Gaziantep Futbol Kulübü, sahasında karşılaştığı Amed Sportif Faaliyetler'e 2-1 mağlup oldu. Amed SF bu sonuçla puanını 26'ya yükseltirken, ev sahibi ekip üst üste 8.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795901043.0101914
   }
 ]
