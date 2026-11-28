@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "merkez-bankasi-enflasyon-tahminlerini-yukseltirken-kuresel-piyasalar-ve-fon-odem",
-    "title": "Merkez Bankası Enflasyon Tahminlerini Yükseltirken Küresel Piyasalar ve Fon Ödemeleri Öne Çıktı",
-    "summary": "Türkiye Cumhuriyet Merkez Bankası orta vadeli enflasyon hedeflerini yukarı yönlü revize ederken, ABD'de beklentileri aşan tüketici fiyatları küresel faiz beklentilerini şekillendirdi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794738933.1754267
-  },
-  {
     "slug": "xbox-store-platformunda-gta-6-icin-beliren-yuksek-fiyatli-on-siparis-secenegi-ka",
     "title": "Xbox Store Platformunda GTA 6 İçin Beliren Yüksek Fiyatlı Ön Sipariş Seçeneği Kaldırıldı",
     "summary": "Küresel ölçekte beklenen yapımlardan GTA 6 için Xbox Store dijital mağazasında ismi açıklanmayan yüksek tutarlı bir paket listelendi.",
@@ -3885,5 +3876,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795890147.1494536
+  },
+  {
+    "slug": "catl-firmasindan-yeni-nesil-hizli-batarya-degisim-teknolojisi",
+    "title": "CATL firmasından yeni nesil hızlı batarya değişim teknolojisi",
+    "summary": "Dünyanın en büyük elektrikli araç bataryası üreticisi Catl, Huawei Qiankun Ekosistem Konferansı'nda yeni 30# Chocolate Battery paketini tanıttı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795892869.025566
   }
 ]
