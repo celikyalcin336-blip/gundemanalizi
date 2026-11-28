@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "abd-cip-kisitlamalarini-asma-iddialari-golgesinde-megaspeed-sirketinden-casusluk",
-    "title": "ABD Çip Kısıtlamalarını Aşma İddiaları Gölgesinde Megaspeed Şirketinden Casusluk Açıklaması",
-    "summary": "Singapur merkezli Megaspeed firması, Nvidia çiplerini ABD ihracat kısıtlamalarını ihlal ederek Çin'e aktardığı ve eski yöneticisinin ajanlık faaliyetlerinde bulunduğu iddialarına ilişkin resmi savunma yaptı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794749842.399782
-  },
-  {
     "slug": "bursa-karacabeydeki-trafik-kazasinda-universite-ogrencisi-hayatini-kaybetti-soru",
     "title": "Bursa Karacabey'deki Trafik Kazasında Üniversite Öğrencisi Hayatını Kaybetti Soruşturma Başlatıldı",
     "summary": "Bursa'nın Karacabey ilçesinde hafif ticari aracın TIR ile çarpışması sonucu meydana gelen kazada üniversite öğrencisi Sudenaz Yiğit yaşamını yitirdi.",
@@ -3885,5 +3876,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795901043.0101914
+  },
+  {
+    "slug": "prof-dr-sibel-kadayifcilar-sari-nokta-hastaliginda-erken-muayene-uyarisi-yapti",
+    "title": "Prof. Dr. Sibel Kadayıfçılar sarı nokta hastalığında erken muayene uyarısı yaptı",
+    "summary": "Türk Oftalmoloji Derneği Tıbbi Retina Birimi Başkanı Prof. Dr. Sibel Kadayıfçılar, sarı nokta hastalığının 50 yaşından sonra merkezi görme kaybına yol açabildiğini belirtti.",
+    "category": "Sağlık",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795903764.3250358
   }
 ]
