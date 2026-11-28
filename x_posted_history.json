@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "honda-satis-sonrasi-hizmetlerde-dijitallesme-adimiyla-kullanicilara-servis-kolay",
-    "title": "Honda Satış Sonrası Hizmetlerde Dijitalleşme Adımıyla Kullanıcılara Servis Kolaylığı Sunuyor",
-    "summary": "Honda, Honda Yanımda mobil uygulaması aracılığıyla kullanıcılarına özel servis kampanyaları ve dijital satış sonrası hizmetler sunmaya başladı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794744397.44757
-  },
-  {
     "slug": "akciger-kanserinde-onleyici-mucadele-ve-sigara-birakma-hizmetlerinde-rekor-basvu",
     "title": "Akciğer Kanserinde Önleyici Mücadele ve Sigara Bırakma Hizmetlerinde Rekor Başvuru",
     "summary": "Sağlık Bakanlığı, tütün ve tütün ürünlerinin akciğer kanseri vakalarının büyük çoğunluğuna neden olduğunu belirterek uzman uyarılarını paylaştı.",
@@ -3885,5 +3876,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795895590.9552464
+  },
+  {
+    "slug": "arnavutlukta-bagimsizlik-yil-donumu-kutlamalari-polisle-protestocularin",
+    "title": "Arnavutluk'ta bağımsızlık yıl dönümü kutlamaları polisle protestocuların çatışmasına sahne oldu",
+    "summary": "Arnavutluk'un başkenti Tiran'da düzenlenen bağımsızlık yıl dönümü gösterilerinde polisle protestocular arasında çatışma çıktı. Sağlık Bakanlığı, olaylarda sekiz kişinin yaralandığını açıkladı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795898312.089869
   }
 ]
