@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "yuksekogretimde-uc-yillik-lisans-egitimi-donemi-icin-mufredat-sadelestirme-adimi",
-    "title": "Yükseköğretimde Üç Yıllık Lisans Eğitimi Dönemi İçin Müfredat Sadeleştirme Adımı",
-    "summary": "Yükseköğretim Kurulu, bazı lisans bölümlerinde eğitim süresini dörtten üç yıla düşürmeye yönelik teknik çalışma yürütüyor.",
-    "category": "Eğitim",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794736210.2074506
-  },
-  {
     "slug": "merkez-bankasi-enflasyon-tahminlerini-yukseltirken-kuresel-piyasalar-ve-fon-odem",
     "title": "Merkez Bankası Enflasyon Tahminlerini Yükseltirken Küresel Piyasalar ve Fon Ödemeleri Öne Çıktı",
     "summary": "Türkiye Cumhuriyet Merkez Bankası orta vadeli enflasyon hedeflerini yukarı yönlü revize ederken, ABD'de beklentileri aşan tüketici fiyatları küresel faiz beklentilerini şekillendirdi.",
@@ -3885,5 +3876,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795887425.251547
+  },
+  {
+    "slug": "iran-ile-abd-arasindaki-dolayli-muzakerelerin-hizi-azaldi",
+    "title": "İran ile ABD arasındaki dolaylı müzakerelerin hızı azaldı",
+    "summary": "İran'ın Pakistan Büyükelçisi Mukaddem, ABD ile Katar ve Pakistan aracılığıyla yürütülen dolaylı mesaj alışverişinin yavaşladığını açıkladı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795890147.1494536
   }
 ]
