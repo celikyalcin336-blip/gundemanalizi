@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "bursa-karacabeydeki-trafik-kazasinda-universite-ogrencisi-hayatini-kaybetti-soru",
-    "title": "Bursa Karacabey'deki Trafik Kazasında Üniversite Öğrencisi Hayatını Kaybetti Soruşturma Başlatıldı",
-    "summary": "Bursa'nın Karacabey ilçesinde hafif ticari aracın TIR ile çarpışması sonucu meydana gelen kazada üniversite öğrencisi Sudenaz Yiğit yaşamını yitirdi.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794752571.4792213
-  },
-  {
     "slug": "istanbul-bilim-zirvesi-sonrasinda-cocuk-beslenmesinin-toplumsal-ve-ekonomik-boyu",
     "title": "İstanbul Bilim Zirvesi Sonrasında Çocuk Beslenmesinin Toplumsal Ve Ekonomik Boyutu Değerlendirildi",
     "summary": "Sabri Ülker Vakfı ile The Nutrition Society ortaklığında düzenlenen İstanbul Bilim Zirvesi sonrasında değerlendirmelerde bulunan Murat Ülker, çocuk beslenmesinin bütçelerde sadece bir gider kalemi olarak",
@@ -3885,5 +3876,21 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795903764.3250358
+  },
+  {
+    "slug": "brentford-deplasmanda-manchester-unitedi-dort-golle-maglup-etti",
+    "title": "Brentford deplasmanda Manchester United'ı dört golle mağlup etti",
+    "status": "skipped",
+    "reason": "Sıradan spor haberi filtrelendi (Sadece derbi ve milli maçlar paylaşılır).",
+    "ts": 1795906465.6607914
+  },
+  {
+    "slug": "kozlu-limani-aciklarinda-dalis-yapan-balikcilar-mavi-yengec-goruntuledi",
+    "title": "Kozlu Limanı açıklarında dalış yapan balıkçılar mavi yengeç görüntüledi",
+    "summary": "Kozlu Limanı'ndan denize açılan balıkçılar, dalış sırasında karşılaştıkları mavi yengeci kayda aldıktan sonra suya geri bıraktı. Balıkçılar türün Karadeniz'de son yıllarda görülmeye başlandığını belirtti.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795906485.9437299
   }
 ]
