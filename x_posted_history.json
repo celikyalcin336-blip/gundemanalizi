@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "vilniusta-tarihi-kiliseden-calinan-isa-heykelinin-tahrip-edilmesi-tepki-cekti",
-    "title": "Vilnius'ta Tarihi Kiliseden Çalınan İsa Heykelinin Tahrip Edilmesi Tepki Çekti",
-    "summary": "Litvanya'nın başkenti Vilnius'ta 15. yüzyıldan kalma tarihi kiliseden çıkarılan altın kaplama İsa heykeli sokak ortasında parçalandı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794793430.313476
-  },
-  {
     "slug": "bursa-osmangazi-mahallesinde-alkollu-surucu-dehseti",
     "title": "Bursa Osmangazi Mahallesinde Alkollü Sürücü Dehşeti",
     "summary": "Bursa merkez Osmangazi ilçesinde yaya geçidinden geçen kişilere çarpan sürücünün ehliyetsiz ve alkollü olduğu tespit edildi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795944625.2154746
+  },
+  {
+    "slug": "tapuda-guvenli-odeme-sistemi-nakit-tasima-risklerini-ortadan-kaldirmayi",
+    "title": "Tapuda güvenli ödeme sistemi nakit taşıma risklerini ortadan kaldırmayı hedefliyor",
+    "summary": "Taşınmaz alım satımlarında mülkiyet devri ile satış bedelinin ödenmesini eş zamanlı kılan Güvenli Ödeme Sistemi devreye giriyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795947346.9319224
   }
 ]
