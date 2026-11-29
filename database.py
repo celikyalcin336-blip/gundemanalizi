@@ -787,11 +787,11 @@ def cleanup_old_visitor_logs(days: int = 30) -> int:
         with get_connection() as conn:
             if conn.is_pg:
                 cur = conn.execute(
-                    "DELETE FROM visitor_logs WHERE created_at < NOW() - (? * INTERVAL '1 day')", (days,)
+                    "DELETE FROM visitor_logs WHERE created_at < NOW() - (? * INTERVAL '1 day') AND COALESCE(referrer, '') != 'Google'", (days,)
                 )
             else:
                 cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d %H:%M:%S")
-                cur = conn.execute("DELETE FROM visitor_logs WHERE created_at < ?", (cutoff,))
+                cur = conn.execute("DELETE FROM visitor_logs WHERE created_at < ? AND COALESCE(referrer, '') != 'Google'", (cutoff,))
             return cur.rowcount or 0
     except Exception as e:
         print(f"Ziyaretçi log bakım istisnası: {e}")

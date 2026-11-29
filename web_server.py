@@ -2420,7 +2420,7 @@ async def article_detail(request: Request, slug: str):
     _is_scaled_batch = False
     if (
         category != "Analiz"
-        and _created_day <= "2026-11-18"
+        and "2026-10-27" <= _created_day <= "2026-11-02"
         and 'class="ga-multi"' not in (raw_content or "")
         and _art_src_raw not in ("Gündem Analizi", "Gündem Analizi Özel", "Özel")
     ):
@@ -2528,6 +2528,21 @@ async def article_detail(request: Request, slug: str):
     import urllib.parse as _up_art
     visible_wc = content_quality.visible_word_count(raw_content)
     category_url_encoded = _up_art.quote(category or "Gündem")
+    video_content_url = ""
+    try:
+        _vid_m = re.search(
+            r'<source[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']|<video[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']',
+            raw_content or "",
+            re.I,
+        )
+        if _vid_m:
+            _vsrc = (_vid_m.group(1) or _vid_m.group(2) or "").strip()
+            if _vsrc.startswith("/"):
+                video_content_url = f"https://xn--gndemanalizi-dlb.com.tr{_vsrc}"
+            elif _vsrc.startswith("http://") or _vsrc.startswith("https://"):
+                video_content_url = _vsrc
+    except Exception:
+        video_content_url = ""
     resp = templates.TemplateResponse(
         request=request,
         name="article.html",
@@ -2549,6 +2564,7 @@ async def article_detail(request: Request, slug: str):
             "reading_time_min": reading_time_min,
             "word_count": visible_wc,
             "category_url_encoded": category_url_encoded,
+            "video_content_url": video_content_url,
             "ad_settings": ({**ad_settings, "ads_enabled": False} if (is_thin_article or is_ads_restricted) else ad_settings),
             "market_rates": get_market_rates()["rates"],
             "weather_data": get_live_weather(),
@@ -3221,7 +3237,7 @@ def _indexable_articles() -> list:
             c_day = (d.get("created_at") or "")[:10]
             if cat_norm != "Analiz":
                 if (
-                    c_day <= "2026-11-18"
+                    "2026-10-27" <= c_day <= "2026-11-02"
                     and slug_val not in google_slugs
                     and 'class="ga-multi"' not in raw_c
                     and src_val not in ("Gündem Analizi", "Gündem Analizi Özel", "Özel")

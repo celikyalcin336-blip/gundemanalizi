@@ -70,7 +70,7 @@ _BRAND_SAFETY_SUBS = [
     (re.compile(r"\breflekim\b", re.I), "refleks"),
     (re.compile(r"F\.\s*Bahçe\s+Tarfin(?:'|&#39;|’)in\s+konuğu\s+Valencia!?", re.I), "Fenerbahçe Beko'nun Konuğu Valencia"),
     (re.compile(r"\bF\.\s*Bahçe\s+Tarfin\b", re.I), "Fenerbahçe Beko"),
-    (re.compile(r"BİM[’'ʻ`]?E\s+KUMTEL\s+CAM\s+ANKASTRE\s+SET\s+GELİYOR!?\s*\(BİM\s+1-7\s+KASIM\)", re.I), "Perakende Zincirlerinde Kasım Dönemi Ankastre ve Beyaz Eşya Kampanyaları"),
+    (re.compile(r"BİM[’'ʻ`]?E\s+KUMTEL\s+CAM\s+ANKASTRE\s+SET\s+GELİYOR!?\s*\(BİM\s+1-7\s+KASIM\)", re.I), "BİM 1-7 Kasım Aktüel Ürünler Kataloğu: Kumtel Cam Ankastre Set"),
     (re.compile(r"Afyonkarahisar\s+Katliamında\s+Kan\s+Donduran\s+İtiraf:\s+Planlı\s+Cinayetlerin", re.I), "Afyonkarahisar'daki Adli Soruşturmada Çarpıcı İtiraf: Planlı Olayların"),
     (re.compile(r"\bKan\s+Donduran\b", re.I), "Çarpıcı"),
     # Çift kelime ("Adli Vaka Vakası", "Asayiş Olayı Olayı") üretmemesi için önce birleşik tamlamalar eşleşir;

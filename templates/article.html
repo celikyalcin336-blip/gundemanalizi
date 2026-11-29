@@ -128,7 +128,19 @@
               "item": "https://xn--gndemanalizi-dlb.com.tr/haber/{{ article.slug }}"
             }
           ]
-        }
+        }{% if video_content_url %},
+        {
+          "@type": "VideoObject",
+          "name": {{ article.title | tojson }},
+          "description": {{ article.summary | tojson }},
+          "thumbnailUrl": [
+            {% if article.image_path %}"https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}"{% else %}"https://xn--gndemanalizi-dlb.com.tr/assets/logo.png"{% endif %}
+          ],
+          "uploadDate": "{{ (article.created_at or '')[:10] }}T{{ (article.created_at or '')[11:19] if (article.created_at or '')|length >= 19 else '00:00:00' }}+03:00",
+          "contentUrl": {{ video_content_url | tojson }},
+          "embedUrl": "https://xn--gndemanalizi-dlb.com.tr/haber/{{ article.slug }}",
+          "inLanguage": "tr-TR"
+        }{% endif %}
       ]
     }
     </script>
