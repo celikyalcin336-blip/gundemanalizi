@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "amerikan-hava-trafik-sisteminde-yasanan-aksamalarin-giderilme-sureci",
-    "title": "Amerikan Hava Trafik Sisteminde Yaşanan Aksamaların Giderilme Süreci",
-    "summary": "ABD Ulaştırma Bakanı Sean Duffy, ülkedeki hava trafiğinin pazartesi gününe kadar büyük ölçüde normale dönmesini beklediklerini açıkladı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794779818.0188317
-  },
-  {
     "slug": "bursa-inegol-kirsalinda-cikan-yangina-cok-kurumlu-mudahale",
     "title": "Bursa İnegöl Kırsalında Çıkan Yangına Çok Kurumlu Müdahale",
     "summary": "Bursa İnegöl'ün Turgutalp Köy Mahallesi'nde akşam saatlerinde çıkan yangın beş evi etkilerken, can kaybı yaşanmadı. Farklı kurumlara ait çok sayıda ekip ve iş makinesi alevlerin söndürülmesi için bölgede görev yaptı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795931000.436441
+  },
+  {
+    "slug": "galatasaray-cagdas-faktoring-kadinlar-derbisinde-fenerbahce-tarfini-maglup-etti",
+    "title": "Galatasaray Çağdaş Faktoring Kadınlar derbisinde Fenerbahçe Tarfin'i mağlup etti",
+    "summary": "Halkbank Kadınlar Basketbol Süper Ligi'nin 9. haftasında oynanan derbide Galatasaray Çağdaş Faktoring, Fenerbahçe Tarfin'i 73-69 yendi. Bu sonuçla sarı-kırmızılı ekip ligdeki namağlup liderliğini sürdürdü.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795933721.197993
   }
 ]
