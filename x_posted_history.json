@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "applein-katlanabilir-telefon-serisinde-ikinci-nesil-mesaisi-basladi",
-    "title": "Apple'ın Katlanabilir Telefon Serisinde İkinci Nesil Mesaisi Başladı",
-    "summary": "İlk katlanabilir modelinde yüksek fiyatına rağmen biyometrik kilit olarak Touch ID tercih eden Apple, seri üretiminin ikinci halkasında Face ID teknolojisine geçiş yapmaya hazırlanıyor.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794839745.1176038
-  },
-  {
     "slug": "erzurumlu-hastaya-anne-ve-babasinin-fedakarligi-sifa-oldu",
     "title": "Erzurumlu hastaya anne ve babasının fedakarlığı şifa oldu",
     "summary": "Erzurum'da yaşayan Ömer Demircan, beyin kanaması sonrası yatağa bağımlı kaldıktan sonra annesinin evdeki fizik tedavi desteğiyle yeniden yürümeye başladı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795990938.7033489
+  },
+  {
+    "slug": "volkswagen-avrupa-pazari-icin-ozel-manuel-vitesli-golf-gti-1976-modelini-tanitti",
+    "title": "Volkswagen Avrupa pazarı için özel manuel vitesli golf gti 1976 modelini tanıttı",
+    "summary": "Volkswagen, Essen Motor Show'da tanıttığı sınırlı üretim Golf GTI 1976 modeli ile 6 ileri manuel şanzımanı ürün gamına geri getiriyor.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795993659.6687183
   }
 ]
