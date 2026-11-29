@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "borsa-istanbul-sirketlerinde-ucuncu-ceyrek-bilanco-dinamikleri",
-    "title": "Borsa İstanbul Şirketlerinde Üçüncü Çeyrek Bilanço Dinamikleri",
-    "summary": "Borsa İstanbul'da açıklanan üçüncü çeyrek bilanço sonuçları şirket faaliyetlerinde toparlanma sinyalleri verirken henüz kârlılığa tam anlamıyla yansımadığını ortaya koydu.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794768915.6429727
-  },
-  {
     "slug": "cinli-havacilik-sirketi-comac-elektrikli-yolcu-ucagi-ce-25a-ile-ilk-murettebatli",
     "title": "Çinli Havacılık Şirketi COMAC Elektrikli Yolcu Uçağı CE-25A İle İlk Mürettebatlı Uçuşunu Tamamladı",
     "summary": "Çin Devlet Havacılık Şirketi COMAC tarafından geliştirilen 19 koltuklu elektrikli yolcu uçağı CE-25A, ilk insanlı uçuş testini başarıyla gerçekleştirdi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795920117.5527055
+  },
+  {
+    "slug": "imf-turkiye-degerlendirmesinde-para-politikasinda-sikilik-ve-mali-ayarlama",
+    "title": "IMF Türkiye değerlendirmesinde para politikasında sıkılık ve mali ayarlama vurgusu yaptı",
+    "summary": "Uluslararası Para Fonu, Türkiye'nin Orta Doğu'daki çatışma kaynaklı dış ticaret şoku ve Eylül ayındaki yatırım fonu stresine rağmen finansal istikrarını koruduğunu açıkladı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795922838.091364
   }
 ]
