@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "togg-kasim-ayi-finansman-ve-kredi-kampanyalari-duyuruldu",
-    "title": "Togg Kasım Ayı Finansman ve Kredi Kampanyaları Duyuruldu",
-    "summary": "Yerli otomobil üreticisi Togg, T10X ve T10F modelleri için Kasım ayı boyunca geçerli finansman ve kredi kampanyalarını devreye soktu.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794826125.07545
-  },
-  {
     "slug": "merkez-bankasi-orta-vadeli-program-isiginda-yeni-tahminini-acikladi",
     "title": "Merkez Bankası Orta Vadeli Program Işığında Yeni Tahminini Açıkladı",
     "summary": "Türkiye Cumhuriyet Merkez Bankası, yılın son Enflasyon Raporu kapsamında 2027 yıl sonu tahminini güncelledi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795977318.8414032
+  },
+  {
+    "slug": "fenerbahce-trendyol-super-ligde-erzurumspor-fk-karsisinda-galibiyete-ulasti",
+    "title": "Fenerbahçe Trendyol Süper Lig'de Erzurumspor FK karşısında galibiyete ulaştı",
+    "summary": "Fenerbahçe, Trendyol Süper Lig'in 13. haftasında konuk ettiği Erzurumspor FK'yi 3 golle mağlup etti. Sarı-lacivertli takımın galibiyetinde Oğuz Aydın, Milan Skriniar ve Mason Greenwood skor katkısı sağladı.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795980040.4366312
   }
 ]
