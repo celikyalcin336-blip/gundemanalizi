@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "ispanyada-derinlesen-konut-krizi-4-milyon-calisani-sokaga-doktu",
-    "title": "İspanya'da Derinleşen Konut Krizi 4 Milyon Çalışanı Sokağa Döktü",
-    "summary": "İspanya'da artan kiralar ve yükselen gayrimenkul fiyatlarına tepki gösteren milyonlarca çalışan, işçi sendikaları öncülüğünde 14 yıl aradan sonra ilk genel greve gitti.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794809780.0819354
-  },
-  {
     "slug": "qwen4-max-yapay-zeka-modelinin-maliyet-avantaji-sektorde-yanki-uyandirdi",
     "title": "Qwen4 Max Yapay Zeka Modelinin Maliyet Avantajı Sektörde Yankı Uyandırdı",
     "summary": "Qwen4-Max yapay zeka modeli, Token Plan önizlemesinin ardından genel kullanıma sunuldu ve önceki sürüme kıyasla dikkat çekici maliyet düşüşleri sağladı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795960960.2047682
+  },
+  {
+    "slug": "johan-elmander-besiktas-derbisi-oncesi-galatasaray-degerlendirmesinde-bulundu",
+    "title": "Johan Elmander Beşiktaş derbisi öncesi Galatasaray değerlendirmesinde bulundu",
+    "summary": "Galatasaray'ın eski futbolcusu Johan Elmander, Beşiktaş derbisi öncesinde HT Spor Muhabiri Çağatay Çelik'e açıklamalarda bulundu.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795963692.444536
   }
 ]
