@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "merkez-bankasi-orta-vadeli-program-isiginda-yeni-tahminini-acikladi",
-    "title": "Merkez Bankası Orta Vadeli Program Işığında Yeni Tahminini Açıkladı",
-    "summary": "Türkiye Cumhuriyet Merkez Bankası, yılın son Enflasyon Raporu kapsamında 2027 yıl sonu tahminini güncelledi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794828849.2355072
-  },
-  {
     "slug": "bahcesehir-koleji-avrupa-sahnesinde-liderligini-roma-deplasmaninda-korumayi-hede",
     "title": "Bahçeşehir Koleji Avrupa Sahnesinde Liderliğini Roma Deplasmanında Korumayı Hedefliyor",
     "summary": "Bahçeşehir Koleji, Eurocup D Grubu sekizinci hafta mücadelesinde İtalya temsilcisi Roma Basketbol ile deplasmanda karşı karşıya gelecek.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795980040.4366312
+  },
+  {
+    "slug": "avrupa-birliginin-hibrit-otomobil-ihracatina-getirdigi-kota-karari",
+    "title": "Avrupa Birliği'nin hibrit otomobil ihracatına getirdiği kota kararı",
+    "summary": "Avrupa Birliği, geçici koruma önlemi kapsamında Türkiye'nin ürettiği hibrit otomobillere kota uygulaması başlattı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795982762.250594
   }
 ]
