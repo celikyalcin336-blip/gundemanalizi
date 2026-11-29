@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "fransa-genelinde-hayat-pahaliligi-ve-guvenlik-yasasina-karsi-kitlesel-gosteriler",
-    "title": "Fransa Genelinde Hayat Pahalılığı ve Güvenlik Yasasına Karşı Kitlesel Gösteriler Düzenlendi",
-    "summary": "Fransa'da sendikalar ile Sarı Yelekliler'in çağrısıyla sokağa inen on binlerce gösterici, hayat pahalılığı ve güvenlik güçlerine meşru müdafaa zırhı getiren yasa tasarısını protesto etti.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794801611.392375
-  },
-  {
     "slug": "gokova-korfezinde-meydana-gelen-sismik-hareketlilik",
     "title": "Gökova Körfezi'nde Meydana Gelen Sismik Hareketlilik",
     "summary": "Afet ve Acil Durum Yönetimi Başkanlığı verilerine göre Gökova Körfezi açıklarında hafif şiddetli bir sarsıntı kaydedildi. Bölgedeki sismik hareketlilik ilgili birimler tarafından anlık olarak izlendi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795952788.618104
+  },
+  {
+    "slug": "kahramanmarasta-tescilli-maras-18-cevizi-15-ulkeye-ihrac-ediliyor",
+    "title": "Kahramanmaraş'ta tescilli Maraş-18 cevizi 15 ülkeye ihraç ediliyor",
+    "summary": "Kahramanmaraş'ta geliştirilen tescilli Maraş-18 ceviz çeşidi, kentteki ceviz üretiminin büyük kısmını oluştururken 25 ülkede yetiştirilip 15 ülkeye ihraç ediliyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795955509.5498786
   }
 ]
