@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "google-yapay-zeka-asistani-gemini-belge-duzenleme-ozelligine-kavustu",
-    "title": "Google Yapay Zeka Asistanı Gemini Belge Düzenleme Özelliğine Kavuştu",
-    "summary": "Google, Gemini yapay zeka aracına sohbet penceresinden çıkmadan doğrudan belge ve tablo oluşturma yeteneği ekledi.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794785261.6440694
-  },
-  {
     "slug": "mini-ingiltere-fabrikalarinda-tedarik-krizinden-dolayi-benzinli-model-uretimini-",
     "title": "MINI İngiltere Fabrikalarında Tedarik Krizinden Dolayı Benzinli Model Üretimini Durdurdu",
     "summary": "BMW bünyesinde faaliyet gösteren otomotiv markası MINI, Ukrayna kaynaklı kablo donanımı sıkıntısı nedeniyle İngiltere'deki montaj tesislerinde üretime iki hafta ara verme kararı aldı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795936442.3375452
+  },
+  {
+    "slug": "gelir-idaresi-baskanligi-farkli-kadrolar-icin-138-personel-alacak",
+    "title": "Gelir İdaresi Başkanlığı farklı kadrolar için 138 personel alacak",
+    "summary": "Gelir İdaresi Başkanlığı, farklı illerde görevlendirmek üzere toplam 138 sözleşmeli personel alımı yapacağını duyurdu.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795939175.8939471
   }
 ]
