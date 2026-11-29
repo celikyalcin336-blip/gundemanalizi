@@ -344,6 +344,15 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\btbmm\s+genel\s+kurulu\b", re.I), "TBMM Genel Kurulu"),
     (re.compile(r"\bbakanlar\s+kurulu\b", re.I), "Bakanlar Kurulu"),
     (re.compile(r"\bmilli\s+güvenlik\s+kurulu\b", re.I), "Milli Güvenlik Kurulu"),
+    (re.compile(r"\bgolf\s+gti\b", re.I), "Golf GTI"),
+    (re.compile(r"\bserbest\s+ticaret\s+anlaşması\b", re.I), "Serbest Ticaret Anlaşması"),
+    (re.compile(r"\bkuzeydoğu\s+anadolu\b", re.I), "Kuzeydoğu Anadolu"),
+    (re.compile(r"\bgüneydoğu\s+anadolu\b", re.I), "Güneydoğu Anadolu"),
+    (re.compile(r"\bdoğu\s+anadolu\b", re.I), "Doğu Anadolu"),
+    (re.compile(r"\b[İi]ç\s+anadolu\b", re.I), "İç Anadolu"),
+    (re.compile(r"\borta\s+doğu\b", re.I), "Orta Doğu"),
+    (re.compile(r"\bavrupa\s+birliği\b", re.I), "Avrupa Birliği"),
+    (re.compile(r"\bbirleşmiş\s+milletler\b", re.I), "Birleşmiş Milletler"),
 ]
 
 

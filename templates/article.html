@@ -357,9 +357,6 @@
         video::-internal-media-controls-download-button { display: none !important; }
         video::-webkit-media-controls-enclosure { overflow: hidden !important; }
         .no-save { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-    
-        video::-webkit-media-controls-enclosure { overflow: hidden !important; }
-        .no-save { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     </style>
 <style id="a11y-custom-style">
         html.a11y-large {
@@ -428,7 +425,7 @@
                 </span>
                 <div id="breaking-ticker-container" class="overflow-hidden flex-1 relative h-8 flex items-center min-w-0" style="position: relative !important; height: 32px !important; overflow: hidden !important;">
                     {% if breaking_news and breaking_news|length > 0 %}
-                        {% for b in breaking_news %}
+                        {% for b in breaking_news[:5] %}
                         <a href="/haber/{{ b.slug }}" class="breaking-item" style="position: absolute; left: 0; top: 0; width: 100%; height: 32px; display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #0f172a; line-height: normal; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.4s ease-in-out; {% if loop.first %}opacity: 1; transform: translateY(0); pointer-events: auto;{% else %}opacity: 0; transform: translateY(24px); pointer-events: none;{% endif %}" title="{{ b.title }}">
                             <span style="background-color: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; margin-right: 8px; flex-shrink: 0; text-transform: uppercase;">[{{ b.category }}]</span>
                             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #0f172a;" class="hover:text-red-600">{{ b.title }}</span>
@@ -641,10 +638,10 @@
                     <button type="button" onclick="shareArticleWhatsApp()" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95" style="background-color: #075E54 !important; color: #ffffff !important;">
                         💬 WhatsApp
                     </button>
-                    <a href="https://t.me/share/url?url={{ request.url }}&text={{ article.title }}" target="_blank" class="px-4 py-2 rounded-full bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95">
+                    <a href="https://t.me/share/url?url={{ (canonical_url or request.url) | string | urlencode }}&text={{ article.title | urlencode }}" target="_blank" rel="nofollow noopener noreferrer" class="px-4 py-2 rounded-full bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95">
                         📲 Telegram
                     </a>
-                    <a href="https://twitter.com/intent/tweet?text={{ article.title }}&url={{ request.url }}" target="_blank" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95 border border-slate-700" style="background-color: #0f1419 !important; color: #ffffff !important;">
+                    <a href="https://twitter.com/intent/tweet?text={{ article.title | urlencode }}&url={{ (canonical_url or request.url) | string | urlencode }}" target="_blank" rel="nofollow noopener noreferrer" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95 border border-slate-700" style="background-color: #0f1419 !important; color: #ffffff !important;">
                         𝕏 Paylaş
                     </a>
                     <button type="button" onclick="copyArticleLink(this)" aria-label="Haber bağlantısını kopyala" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition flex items-center gap-1.5 shadow-xs">
@@ -1106,213 +1103,6 @@
         </div>
     </div>
 
-    <script>
-        function initLucideSafe() {
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                try { lucide.createIcons(); } catch(e){}
-            }
-        }
-        initLucideSafe();
-        window.addEventListener('DOMContentLoaded', initLucideSafe);
-        window.addEventListener('load', initLucideSafe);
-        
-        function acceptCookies(mode) {
-            var val = mode || 'accepted';
-            localStorage.setItem('ga_cookie_consent', val);
-            var cb = document.getElementById('cookie-banner');
-            if (cb) cb.classList.add('hidden');
-            if (typeof gtag === 'function') {
-                var granted = (val === 'accepted') ? 'granted' : 'denied';
-                gtag('consent', 'update', {
-                    'ad_storage': granted,
-                    'ad_user_data': granted,
-                    'ad_personalization': granted,
-                    'analytics_storage': granted
-                });
-            }
-        }
-        document.addEventListener('DOMContentLoaded', function() {
-            if (!localStorage.getItem('ga_cookie_consent')) {
-                var cb = document.getElementById('cookie-banner');
-                if (cb) cb.classList.remove('hidden');
-            }
-        });
-        function copyArticleLink(btn) {
-            navigator.clipboard.writeText(window.location.href);
-            const orig = btn.innerText;
-            btn.innerText = 'Kopyalandı ✓';
-            setTimeout(() => { btn.innerText = orig; }, 2000);
-        }
-        function openIhbarModal() {
-            document.getElementById('ihbar-modal').classList.remove('hidden');
-        }
-        function closeIhbarModal() {
-            document.getElementById('ihbar-modal').classList.add('hidden');
-        }
-        async function submitIhbarForm(e) {
-            e.preventDefault();
-            const btn = document.getElementById('ih-submit');
-            const st = document.getElementById('ih-status');
-            btn.disabled = true;
-            btn.innerText = '⏳ Gönderiliyor...';
-            st.className = 'hidden';
-
-            const fd = new FormData();
-            fd.append('message', document.getElementById('ih-msg').value);
-            fd.append('contact', document.getElementById('ih-contact').value);
-            const fInput = document.getElementById('ih-file');
-            if (fInput.files.length > 0) {
-                fd.append('media_file', fInput.files[0]);
-            }
-
-            try {
-                const res = await fetch('/api/ihbar', { method: 'POST', body: fd });
-                const data = await res.json();
-                st.classList.remove('hidden');
-                if (res.ok && data.ok) {
-                    st.className = 'p-3 rounded-xl text-xs font-bold text-center bg-emerald-950 text-emerald-300 border border-emerald-500/40';
-                    st.innerText = '✅ ' + data.message;
-                    document.getElementById('ihbar-form').reset();
-                    setTimeout(() => closeIhbarModal(), 2500);
-                } else {
-                    st.className = 'p-3 rounded-xl text-xs font-bold text-center bg-red-950 text-red-300 border border-red-500/40';
-                    st.innerText = '❌ Hata: ' + (data.detail || 'Gönderilemedi');
-                }
-            } catch (err) {
-                st.className = 'p-3 rounded-xl text-xs font-bold text-center bg-red-950 text-red-300 border border-red-500/40';
-                st.innerText = '❌ Bağlantı hatası: ' + err;
-            } finally {
-                btn.disabled = false;
-                btn.innerText = '🚀 İhbarı Haber Merkezine Gönder';
-            }
-        }
-
-        function shareArticleWhatsApp() {
-            const title = {{ article.title | tojson }};
-            const pageUrl = window.location.href;
-            const text = "🔴 " + title + "\n\nHaberi oku ve videoyu izle:\n" + pageUrl;
-            const waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
-            
-            if (navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
-                navigator.share({
-                    title: title,
-                    text: text,
-                    url: pageUrl
-                }).catch(() => {
-                    window.location.href = waUrl;
-                });
-            } else {
-                window.location.href = waUrl;
-            }
-        }
-
-            // Videoları indirilmeye karşı koru (Görsellerde sağ tık okuyucu ve denetçi için serbesttir)
-        document.addEventListener("DOMContentLoaded", () => {
-            document.querySelectorAll("video").forEach(v => {
-                v.setAttribute("controlsList", "nodownload noplaybackrate");
-                v.setAttribute("disablePictureInPicture", "true");
-                v.oncontextmenu = (e) => e.preventDefault();
-            });
-            document.querySelectorAll("img").forEach(img => {
-            // Görsellerde sağ tıklama (yeni sekmede açma) serbest bırakıldı
-            });
-        });
-
-        // Canlı Finans & Piyasa Kurları Otomatik Güncelleme (Her 60 saniyede bir)
-        async function refreshMarketRates() {
-            try {
-                const res = await fetch('/api/market-rates');
-                if (!res.ok) return;
-                const data = await res.json();
-                if (!data.ok || !data.rates) return;
-                const container = document.getElementById('market-rates-bar');
-                if (!container) return;
-                container.innerHTML = data.rates.map(r => `
-                    <a href="/piyasalar" title="Canlı Döviz ve Altın Hesaplama Aracı" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
-                        <div class="flex items-center gap-2 truncate">
-                            <span class="text-base sm:text-lg select-none">${r.icon}</span>
-                            <div>
-                                <div class="font-bold text-slate-900 text-[11px] sm:text-xs leading-tight">${r.name}</div>
-                                <div class="text-[9px] text-slate-500 font-mono hidden sm:block leading-none">${r.symbol}</div>
-                            </div>
-                        </div>
-                        <div class="text-right pl-2">
-                            <div class="font-black text-slate-900 text-xs sm:text-sm tracking-tight font-mono leading-tight">
-                                ${r.price} <span class="text-[10px] font-semibold text-slate-500">${r.unit}</span>
-                            </div>
-                            <div class="text-[10px] font-bold font-mono flex items-center justify-end gap-0.5 leading-none ${r.direction === 'up' ? 'text-emerald-600' : 'text-red-600'}">
-                                <span>${r.direction === 'up' ? '▲' : '▼'}</span>
-                                <span>%${Math.abs(r.change)}</span>
-                            </div>
-                        </div>
-                    </a>
-                `).join('');
-            } catch (e) {}
-        }
-        setInterval(refreshMarketRates, 60000);
-
-        // Okuma İlerleme Çubuğu (Reading Progress Bar)
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-            const bar = document.getElementById('reading-progress');
-            if (bar) bar.style.width = scrolled + '%';
-        });
-
-        // Yazı Boyutu Ayarlama (A- / A+)
-        function adjustFontSize(delta) {
-            const body = document.querySelector('.article-body');
-            if (!body) return;
-            const cur = parseFloat(window.getComputedStyle(body).fontSize);
-            const next = Math.min(26, Math.max(14, cur + delta * 2));
-            body.style.fontSize = next + 'px';
-            body.style.lineHeight = (next * 1.65) + 'px';
-        }
-
-        // Son Dakika Kayan Bant (Ticker) - Kesilme Garantili & Kusursuz Dikey Ortalama
-        (function() {
-            const items = document.querySelectorAll('.breaking-item');
-            if (items.length <= 1) return;
-            let idx = 0;
-            let timer = setInterval(nextBreaking, 5000);
-            const container = document.getElementById('breaking-ticker-container');
-            if (container) {
-                container.addEventListener('mouseenter', () => clearInterval(timer));
-                container.addEventListener('mouseleave', () => timer = setInterval(nextBreaking, 5000));
-            }
-            function nextBreaking() {
-                const prev = items[idx];
-                prev.style.opacity = '0';
-                prev.style.transform = 'translateY(-24px)';
-                prev.style.pointerEvents = 'none';
-
-                idx = (idx + 1) % items.length;
-                const next = items[idx];
-                next.style.transform = 'translateY(24px)';
-                next.style.opacity = '0';
-                requestAnimationFrame(() => {
-                    next.style.opacity = '1';
-                    next.style.transform = 'translateY(0)';
-                    next.style.pointerEvents = 'auto';
-                });
-            }
-        })();
-
-        // Yukarı Çık Buton Görünürlüğü (Mobilde ve PC'de)
-        const bttBtn = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 350) {
-                bttBtn?.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-                bttBtn?.classList.add('opacity-100', 'translate-y-0');
-            } else {
-                bttBtn?.classList.remove('opacity-100', 'translate-y-0');
-                bttBtn?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
-            }
-        });
-    
-        </script>
-
     <!-- MOBİL & MASAÜSTÜ YUKARI ÇIK BUTONU -->
     <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-5 z-40 p-3 rounded-full bg-red-600/90 hover:bg-red-500 text-white shadow-2xl border border-red-400/40 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 flex items-center justify-center" title="Yukarı Çık">
         <i data-lucide="chevron-up" class="w-5 h-5"></i>
@@ -1399,111 +1189,16 @@
         </div>
     </div>
     <script>
-        // ♿ GELİŞMİŞ ERİŞİLEBİLİRLİK (WCAG 2.1 AA) YÖNETİM MOTORU (MOBİL & PC)
-        function applyA11ySettings() {
-            const root = document.documentElement;
-            const body = document.body;
-            if (!root || !body) return;
-
-            const fs = localStorage.getItem('a11y_fs') || 'normal';
-            root.classList.remove('a11y-large', 'a11y-xlarge');
-            body.classList.remove('a11y-large', 'a11y-xlarge');
-            if (fs === 'large') { root.classList.add('a11y-large'); body.classList.add('a11y-large'); }
-            else if (fs === 'xlarge') { root.classList.add('a11y-xlarge'); body.classList.add('a11y-xlarge'); }
-
-            document.querySelectorAll('.a11y-fs-btn').forEach(btn => {
-                const btnFs = btn.getAttribute('data-fs') || 'normal';
-                btn.className = (btnFs === fs)
-                    ? 'a11y-fs-btn py-2.5 rounded-xl bg-blue-600 text-white border-2 border-blue-700 font-black text-center transition shadow-sm cursor-pointer'
-                    : 'a11y-fs-btn py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 hover:border-blue-500 font-bold text-center transition cursor-pointer';
-            });
-
-            const toggles = [
-                { key: 'a11y_contrast_v2', cls: 'a11y-contrast', id: 'a11y-contrast-toggle', defVal: false },
-                { key: 'a11y_dyslexia', cls: 'a11y-dyslexia', id: 'a11y-dyslexia-toggle', defVal: false },
-                { key: 'a11y_underline', cls: 'a11y-underline', id: 'a11y-underline-toggle', defVal: false },
-                { key: 'a11y_focus', cls: 'a11y-focus-visible', id: 'a11y-focus-toggle', defVal: true }
-            ];
-            toggles.forEach(t => {
-                const raw = localStorage.getItem(t.key);
-                const active = (raw === null) ? t.defVal : (raw === 'true');
-                root.classList.toggle(t.cls, active);
-                body.classList.toggle(t.cls, active);
-                const btn = document.getElementById(t.id);
-                if (btn) {
-                    btn.innerText = active ? '✓ Açık' : 'Kapalı';
-                    btn.className = active
-                        ? 'px-4 py-1.5 rounded-lg text-xs font-black bg-blue-600 text-white border border-blue-700 shadow-xs transition cursor-pointer'
-                        : 'px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-200 border border-slate-300 text-slate-700 hover:bg-slate-300 transition cursor-pointer';
-                }
-            });
-        }
-        window.applyA11ySettings = applyA11ySettings;
-
-        window.openA11yModal = function() {
-            applyA11ySettings();
-            const el = document.getElementById('a11y-modal-backdrop');
-            if (el) {
-                el.classList.remove('hidden');
-                el.style.setProperty('display', 'flex', 'important');
-            }
-        };
-
-        window.closeA11yModal = function() {
-            const el = document.getElementById('a11y-modal-backdrop');
-            if (el) {
-                el.classList.add('hidden');
-                el.style.setProperty('display', 'none', 'important');
-            }
-        };
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeA11yModal();
-        });
-
-        window.setA11yFontSize = function(val) {
-            localStorage.setItem('a11y_fs', val || 'normal');
-            applyA11ySettings();
-        };
-
-        window.toggleA11yContrast = function() {
-            const cur = localStorage.getItem('a11y_contrast_v2') === 'true';
-            localStorage.setItem('a11y_contrast_v2', (!cur).toString());
-            applyA11ySettings();
-        };
-
-        window.toggleA11yDyslexia = function() {
-            const cur = localStorage.getItem('a11y_dyslexia') === 'true';
-            localStorage.setItem('a11y_dyslexia', (!cur).toString());
-            applyA11ySettings();
-        };
-
-        window.toggleA11yUnderline = function() {
-            const cur = localStorage.getItem('a11y_underline') === 'true';
-            localStorage.setItem('a11y_underline', (!cur).toString());
-            applyA11ySettings();
-        };
-
-        window.toggleA11yFocus = function() {
-            const cur = localStorage.getItem('a11y_focus') !== 'false';
-            localStorage.setItem('a11y_focus', (!cur).toString());
-            applyA11ySettings();
-        };
-
-        window.resetA11ySettings = function() {
-            ['a11y_fs', 'a11y_contrast_v2', 'a11y_dyslexia', 'a11y_underline', 'a11y_focus'].forEach(k => localStorage.removeItem(k));
-            applyA11ySettings();
-        };
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', applyA11ySettings);
-        } else {
-            applyA11ySettings();
-        }
+      window.__GA_ARTICLE__ = {
+        title: {{ article.title | tojson }},
+        canonicalUrl: {{ (canonical_url or ('https://xn--gndemanalizi-dlb.com.tr/haber/' ~ article.slug)) | tojson }},
+        hasVideo: {{ ('<video' in (article.content or '')|lower) | tojson }}
+      };
     </script>
-    <!-- MOBİL VE DESKTOP İÇİN SABİT SIRADAKİ HABER BARI -->
+    <script src="/assets/article-ui.js?v=20261130_1" defer></script>
+    <!-- MASAÜSTÜ İÇİN SABİT SIRADAKİ HABER BARI (Mobilde AdSense Anchor ile çakışmaz) -->
     {% if next_article %}
-    <div id="floating-next-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 sm:px-6 shadow-lg transition-transform duration-300">
+    <div id="floating-next-bar" class="hidden lg:block fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 sm:px-6 shadow-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-full">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-black uppercase shrink-0">Sıradaki</span>
