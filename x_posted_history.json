@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "bursa-osmangazi-mahallesinde-alkollu-surucu-dehseti",
-    "title": "Bursa Osmangazi Mahallesinde Alkollü Sürücü Dehşeti",
-    "summary": "Bursa merkez Osmangazi ilçesinde yaya geçidinden geçen kişilere çarpan sürücünün ehliyetsiz ve alkollü olduğu tespit edildi.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794796153.0746765
-  },
-  {
     "slug": "qnb-leasing-ve-proparco-arasinda-yesil-enerji-kredisi-imzalandi",
     "title": "QNB Leasing ve Proparco Arasında Yeşil Enerji Kredisi İmzalandı",
     "summary": "QNB Leasing, sürdürülebilir enerji projelerini desteklemek amacıyla Proparco ile önemli bir kredi sözleşmesi yaptı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795947346.9319224
+  },
+  {
+    "slug": "vivo-yeni-akilli-telefon-modeli-x500e-ile-x500-serisini-genisletti",
+    "title": "Vivo yeni akıllı telefon modeli X500E ile X500 serisini genişletti",
+    "summary": "Çinli akıllı telefon üreticisi Vivo, X500 serisine 7.200 mAh bataryaya sahip yeni X500e modelini dahil etti. Cihaz, Snapdragon 7 Gen 4 işlemcisi ve 144 Hz yenileme hızı sunan AMOLED ekranıyla öne çıkıyor.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795950068.1170757
   }
 ]
