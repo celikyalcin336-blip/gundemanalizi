@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "emre-belozoglu-yonetimindeki-fenerbahce-milli-arada-kocaelispor-mesaisine-odakla",
-    "title": "Emre Belözoğlu Yönetimindeki Fenerbahçe Milli Arada Kocaelispor Mesaisine Odaklandı",
-    "summary": "Milli ara öncesinde Arca Çorum FK deplasmanından net bir galibiyetle dönen Fenerbahçe, yeni teknik direktörüyle yakaladığı ivmeyi sürdürmeyi hedefliyor.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794758016.5502648
-  },
-  {
     "slug": "alman-otomotiv-devinde-yeni-nesil-elektrikli-model-takvimi-degisti",
     "title": "Alman Otomotiv Devinde Yeni Nesil Elektrikli Model Takvimi Değişti",
     "summary": "Audi, SSP mimarisini kullanacak olan elektrikli A4 modelinin üretim takvimini ileri bir tarihe öteledi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795909206.7777834
+  },
+  {
+    "slug": "fenerbahce-ve-brentford-slavia-prag-formasi-giyen-wiktor-nowak-ile-ilgileniyor",
+    "title": "Fenerbahçe ve Brentford Slavia Prag forması giyen Wiktor Nowak ile ilgileniyor",
+    "summary": "Fenerbahçe ve Brentford'un Slavia Prag forması giyen 22 yaşındaki orta saha oyuncusu Wiktor Nowak'ı gündemine aldığı iddia edildi.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795911928.7405722
   }
 ]
