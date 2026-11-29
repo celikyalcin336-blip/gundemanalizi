@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "kahramanmarastaki-saglik-calisanlari-hali-saha-macinda-hakemi-darp-etti",
-    "title": "Kahramanmaraş'taki Sağlık Çalışanları Halı Saha Maçında Hakemi Darp Etti",
-    "summary": "Kahramanmaraş'ta hastane çalışanları arasında oynanan halı saha maçının ardından kararlara tepki gösteren üç kişi hakeme saldırdı.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794766192.608018
-  },
-  {
     "slug": "gaziantep-futbol-kulubunde-volkan-demirel-donemi-basliyor",
     "title": "Gaziantep Futbol Kulübünde Volkan Demirel Dönemi Başlıyor",
     "status": "skipped",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795917373.3370838
+  },
+  {
+    "slug": "cin-ordusu-tayvan-yakinlarinda-sivil-gemilerle-yuzer-kopru-tatbikati",
+    "title": "Çin ordusu Tayvan yakınlarında sivil gemilerle yüzer köprü tatbikatı gerçekleştirdi",
+    "summary": "Çin Halk Kurtuluş Ordusu, Tayvan ana karasına 280 kilometre uzaklıktaki Dacheng Körfezi'nde sivil gemileri uç uca ekleyerek çıkarma tatbikatı düzenledi.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795920117.5527055
   }
 ]
