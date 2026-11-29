@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "a-milli-takimin-fransa-deplasmanindaki-tartismali-pozisyonu",
-    "title": "A Milli Takım'ın Fransa Deplasmanındaki Tartışmalı Pozisyonu",
-    "summary": "A Milli Takım'ın UEFA Uluslar A Ligi 1. Grup son maçında Fransa'ya konuk olduğu karşılaşmada, kaleyi bulan şut çizgi tartışması yarattı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794777085.5545502
-  },
-  {
     "slug": "amerikan-hava-trafik-sisteminde-yasanan-aksamalarin-giderilme-sureci",
     "title": "Amerikan Hava Trafik Sisteminde Yaşanan Aksamaların Giderilme Süreci",
     "summary": "ABD Ulaştırma Bakanı Sean Duffy, ülkedeki hava trafiğinin pazartesi gününe kadar büyük ölçüde normale dönmesini beklediklerini açıkladı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795928279.3882506
+  },
+  {
+    "slug": "meteorolojiden-bircok-sehir-icin-kuvvetli-yagis-ve-firtina-uyarisi",
+    "title": "Meteoroloji'den birçok şehir için kuvvetli yağış ve fırtına uyarısı",
+    "summary": "Meteoroloji Genel Müdürlüğü ülke genelinde beklenen aralıklı yağışlar ile kuzey ve doğu kesimlerde düşecek hava sıcaklıklarına karşı uyarıda bulundu. Bazı bölgelerde rüzgarın tam fırtına seviyesine ulaşması bekleniyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795931000.436441
   }
 ]
