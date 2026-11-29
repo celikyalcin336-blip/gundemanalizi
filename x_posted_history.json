@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "porsche-markasinin-yeni-konsept-super-otomobili-nurburgring-pistinde-goruntulend",
-    "title": "Porsche Markasının Yeni Konsept Süper Otomobili Nürburgring Pistinde Görüntülendi",
-    "summary": "Porsche'nin 911 modelinin üzerinde konumlandırılması planlanan ve Mission S adıyla anılan yeni orta motorlu süper otomobili Nürburgring pistinde görüntülendi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794774362.4150677
-  },
-  {
     "slug": "a-milli-takimin-fransa-deplasmanindaki-tartismali-pozisyonu",
     "title": "A Milli Takım'ın Fransa Deplasmanındaki Tartışmalı Pozisyonu",
     "summary": "A Milli Takım'ın UEFA Uluslar A Ligi 1. Grup son maçında Fransa'ya konuk olduğu karşılaşmada, kaleyi bulan şut çizgi tartışması yarattı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795925558.4253416
+  },
+  {
+    "slug": "uluslararasi-karz-sempozyumu-uskudarda-akademisyen-ve-finans-temsilcilerinin",
+    "title": "Uluslararası karz Sempozyumu Üsküdar'da akademisyen ve finans temsilcilerinin katılımıyla başladı",
+    "summary": "Uluslararası Karz Sempozyumu'nun açılışı akademisyenler ve finans sektörü temsilcilerinin katılımıyla Üsküdar'da gerçekleştirildi.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795928279.3882506
   }
 ]
