@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "fransayi-zorlayan-millilerden-bordeaux-deplasmaninda-kritik-mucadele",
-    "title": "Fransa'yı Zorlayan Millilerden Bordeaux Deplasmanında Kritik Mücadele",
-    "summary": "UEFA Uluslar A Ligi son maçında Fransa, Bordeaux kentindeki Matmut Atlantique Stadı'nda konuk ettiği Türkiye'yi 2-1 mağlup etti.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794790706.7318747
-  },
-  {
     "slug": "vilniusta-tarihi-kiliseden-calinan-isa-heykelinin-tahrip-edilmesi-tepki-cekti",
     "title": "Vilnius'ta Tarihi Kiliseden Çalınan İsa Heykelinin Tahrip Edilmesi Tepki Çekti",
     "summary": "Litvanya'nın başkenti Vilnius'ta 15. yüzyıldan kalma tarihi kiliseden çıkarılan altın kaplama İsa heykeli sokak ortasında parçalandı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795941896.0624318
+  },
+  {
+    "slug": "fizik-tedavi-icin-gittigi-hastanede-enfeksiyon-nedeniyle-ameliyat-edilen-hasta",
+    "title": "Fizik tedavi için gittiği hastanede enfeksiyon nedeniyle ameliyat edilen hasta suç duyurusunda bulundu",
+    "summary": "Bel ağrısı şikayetiyle gittiği fizik tedavi sürecinde vücudunda yaralar oluşan hasta, enfeksiyon nedeniyle acil ameliyata alındı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795944625.2154746
   }
 ]
