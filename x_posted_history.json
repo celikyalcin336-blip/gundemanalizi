@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "elektrikli-arac-sarj-altyapisinda-sharznet-ve-ovolt-birlesmesi",
-    "title": "Elektrikli Araç Şarj Altyapısında Sharz.net ve Ovolt Birleşmesi",
-    "summary": "Sharz.net ile Ovolt şarj altyapısı alanında birleşerek ortak ağlarını 53 ile taşıdı. Gerçekleşen operasyon sonucunda toplam soket sayısı 707 adede ulaştı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794815226.1759007
-  },
-  {
     "slug": "nvidiada-jensen-huangin-koltuguna-donusu-icin-silikon-vadisinde-lobi-harekati",
     "title": "Nvidia’da Jensen Huang’ın Koltuğuna Dönüşü İçin Silikon Vadisi’nde Lobi Harekâtı",
     "summary": "Çip devi Nvidia'da casusluk iddiaları gölgesinde istifa eden Kurucu CEO Jensen Huang'ın görevine iadesi amacıyla Silikon Vadisi liderleri geniş kapsamlı bir girişim başlattı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795966414.0847163
+  },
+  {
+    "slug": "cupra-terramar-modelinin-390-beygirlik-yeni-versiyonu-yola-cikiyor",
+    "title": "Cupra Terramar modelinin 390 beygirlik yeni versiyonu yola çıkıyor",
+    "summary": "Cupra, kompakt SUV modeli Terramar için daha güçlü bir versiyon geliştirdiğini yol testleriyle gösterdi. Türkiye pazarında da yer alan markanın yeni yüksek performanslı modelinin detayları netleşmeye başladı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795969135.9037104
   }
 ]
