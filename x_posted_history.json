@@ -210,15 +210,6 @@
     "ts": 1794591764.9883463
   },
   {
-    "slug": "alman-otomotiv-devinde-yeni-nesil-elektrikli-model-takvimi-degisti",
-    "title": "Alman Otomotiv Devinde Yeni Nesil Elektrikli Model Takvimi Değişti",
-    "summary": "Audi, SSP mimarisini kullanacak olan elektrikli A4 modelinin üretim takvimini ileri bir tarihe öteledi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794760746.086234
-  },
-  {
     "slug": "israil-ordusunun-lubnan-guneyindeki-ihlalleri-sahadaki-ateskes-anlasmasini-tehdi",
     "title": "İsrail Ordusunun Lübnan Güneyindeki İhlalleri Sahadaki Ateşkes Anlaşmasını Tehdit Ediyor",
     "summary": "İsrail, Amerika Birleşik Devletleri arabuluculuğunda varılan uzlaşıya rağmen Lübnan'ın güney bölgelerine yönelik kara patlamaları ve hava ihlallerini sürdürüyor.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795911928.7405722
+  },
+  {
+    "slug": "saglik-bakani-memisoglu-fizyoterapi-ve-ruhsatlandirma-calismalarini-acikladi",
+    "title": "Sağlık Bakanı Memişoğlu Fizyoterapi ve ruhsatlandırma çalışmalarını açıkladı",
+    "summary": "Sağlık Bakanı Kemal Memişoğlu, 1. Uluslararası 10. Ulusal Fizyoterapi ve Rehabilitasyon Kongresi'nde sağlık sistemindeki gelişmeleri ve yeni düzenlemeleri değerlendirdi.",
+    "category": "Sağlık",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795914650.9340928
   }
 ]
