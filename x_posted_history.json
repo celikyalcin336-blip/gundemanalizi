@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "karadenizde-misir-seyrindeki-bugday-yuklu-gemide-patlama-sonrasi-murettebat-kurt",
-    "title": "Karadeniz’de Mısır Seyrindeki Buğday Yüklü Gemide Patlama Sonrası Mürettebat Kurtarıldı",
-    "summary": "Romanya’dan Mısır’a gitmekte olan Somali bayraklı yük gemisi Bulgaristan açıklarında meydana gelen patlama sonucu batarken, 12 kişilik mürettebat kurtarıldı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794834296.0392368
-  },
-  {
     "slug": "konya-merkezli-tarikat-davasinda-onurlandirilan-cezanin-ardindan-sanigin-olumu-o",
     "title": "Konya Merkezli Tarikat Davasında Onurlandırılan Cezanın Ardından Sanığın Ölümü Ortaya Çıktı",
     "summary": "Tarikat şeyhi kisvesiyle cinsel istismarda bulunduğu suçlamasıyla yargılanan Süleyman Işık'a verilen hapis cezası Yargıtay tarafından onandı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795985483.8320978
+  },
+  {
+    "slug": "opec-toplantisinda-uretim-hedefleri-degistirilmedi-ve-kotalar-belirsiz-kaldi",
+    "title": "OPEC+ toplantısında üretim hedefleri değiştirilmedi ve kotalar belirsiz kaldı",
+    "summary": "Opec+ üyeleri toplantı sonrasında mevcut petrol üretim hedeflerini değiştirmezken kapasite incelemesi sonuçlarını erteledi. Irak'ın itirazları ve kota uyarıları nedeniyle gelecek yıla ait kotalar açıklanmadı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795988204.8056955
   }
 ]
