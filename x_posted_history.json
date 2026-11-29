@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "gokova-korfezinde-meydana-gelen-sismik-hareketlilik",
-    "title": "Gökova Körfezi'nde Meydana Gelen Sismik Hareketlilik",
-    "summary": "Afet ve Acil Durum Yönetimi Başkanlığı verilerine göre Gökova Körfezi açıklarında hafif şiddetli bir sarsıntı kaydedildi. Bölgedeki sismik hareketlilik ilgili birimler tarafından anlık olarak izlendi.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794804333.8520534
-  },
-  {
     "slug": "meksika-yasakli-madde-trafiginin-tarihi-figuru-hayatini-kaybetti",
     "title": "Meksika Yasaklı Madde Trafiğinin Tarihi Figürü Hayatını Kaybetti",
     "summary": "Guadalajara Karteli'nin kurucusu Felix Gallardo, cezaevinde bulunduğu süreçte gelişen sağlık sorunları nedeniyle hayata veda etti.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795955509.5498786
+  },
+  {
+    "slug": "turk-kizilay-filistin-halkiyla-uluslararasi-dayanisma-gununde-gazzedeki-yardim",
+    "title": "Türk Kızılay Filistin Halkıyla Uluslararası Dayanışma Günü'nde Gazze'deki yardım faaliyetlerini açıkladı",
+    "summary": "Türk Kızılay, Gazze'deki ihtiyaç sahiplerine yönelik su, gıda, tıbbi malzeme ve psikososyal destek faaliyetlerini aralıksız sürdürüyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795958238.0014358
   }
 ]
