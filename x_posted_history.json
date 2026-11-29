@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "erzurumlu-hastaya-anne-ve-babasinin-fedakarligi-sifa-oldu",
-    "title": "Erzurumlu hastaya anne ve babasının fedakarlığı şifa oldu",
-    "summary": "Erzurum'da yaşayan Ömer Demircan, beyin kanaması sonrası yatağa bağımlı kaldıktan sonra annesinin evdeki fizik tedavi desteğiyle yeniden yürümeye başladı.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794842468.6298137
-  },
-  {
     "slug": "avrupa-birligi-komisyonundan-unicredit-ve-commerzbank-birlesmesine-kosulsuz-onay",
     "title": "Avrupa Birliği Komisyonundan UniCredit ve Commerzbank Birleşmesine Koşulsuz Onay Kararı",
     "summary": "Avrupa Birliği Komisyonu, UniCredit şirketinin Commerzbank firmasını devralma talebine ilişkin yürüttüğü rekabet değerlendirmesini tamamlayarak işleme onay verdi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795993659.6687183
+  },
+  {
+    "slug": "tursab-kuzeydogu-anadolu-bolge-baskanligi-gurcistan-turlarini-durdurma-karari",
+    "title": "TÜRSAB Kuzeydoğu Anadolu Bölge Başkanlığı Gürcistan turlarını durdurma kararı aldı",
+    "summary": "Gürcistan'ın Batum kentindeki maçta Türk taraftarlara yönelik polis müdahalesinin ardından bölgedeki tur acenteleri Gürcistan tur organizasyonlarını iptal etti.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795996390.5349622
   }
 ]
