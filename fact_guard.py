@@ -341,6 +341,9 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bsatış\s+sonrasi\b", re.I), "satış sonrası"),
     (re.compile(r"\bistanbul\s+fuar\s+merkezi", re.I), "İstanbul Fuar Merkezi"),
     (re.compile(r"\basgari\s+ücret\s+tespit\s+komisyonu\b", re.I), "Asgari Ücret Tespit Komisyonu"),
+    (re.compile(r"\btbmm\s+genel\s+kurulu\b", re.I), "TBMM Genel Kurulu"),
+    (re.compile(r"\bbakanlar\s+kurulu\b", re.I), "Bakanlar Kurulu"),
+    (re.compile(r"\bmilli\s+güvenlik\s+kurulu\b", re.I), "Milli Güvenlik Kurulu"),
 ]
 
 

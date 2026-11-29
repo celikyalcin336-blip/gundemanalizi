@@ -607,11 +607,11 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
         except Exception:
             _hr = 12
         if _hr < 13:
-            _slot_lbl = "Sabah Analizi · 10:00"
+            _slot_lbl = "Sabah Analizi"
         elif _hr < 18:
-            _slot_lbl = "Öğle Analizi · 15:00"
+            _slot_lbl = "Öğle Analizi"
         else:
-            _slot_lbl = "Akşam Analizi · 19:00"
+            _slot_lbl = "Akşam Analizi"
         _raw_body = s.get("content") or ""
         _src_cnt = max(1, _raw_body.split('class="ga-sources"', 1)[-1].split("</ul>", 1)[0].count("<li>")) if 'class="ga-sources"' in _raw_body else 1
         _ed_note = bool((database.get_setting(f"editor_note_{s.get('id')}", "") or "").strip()) if s.get("id") else False
