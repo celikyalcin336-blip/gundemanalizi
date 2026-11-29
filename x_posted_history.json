@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "qwen4-max-yapay-zeka-modelinin-maliyet-avantaji-sektorde-yanki-uyandirdi",
-    "title": "Qwen4 Max Yapay Zeka Modelinin Maliyet Avantajı Sektörde Yankı Uyandırdı",
-    "summary": "Qwen4-Max yapay zeka modeli, Token Plan önizlemesinin ardından genel kullanıma sunuldu ve önceki sürüme kıyasla dikkat çekici maliyet düşüşleri sağladı.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794812503.6709664
-  },
-  {
     "slug": "elektrikli-arac-sarj-altyapisinda-sharznet-ve-ovolt-birlesmesi",
     "title": "Elektrikli Araç Şarj Altyapısında Sharz.net ve Ovolt Birleşmesi",
     "summary": "Sharz.net ile Ovolt şarj altyapısı alanında birleşerek ortak ağlarını 53 ile taşıdı. Gerçekleşen operasyon sonucunda toplam soket sayısı 707 adede ulaştı.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795963692.444536
+  },
+  {
+    "slug": "antalyada-yemek-siparisi-getiren-kuryenin-yumruklu-saldirisina-ugrayan-kadin",
+    "title": "Antalya'da yemek siparişi getiren kuryenin yumruklu saldırısına uğrayan kadın yaralandı",
+    "summary": "Antalya'nın Muratpaşa ilçesinde mobil uygulama üzerinden sipariş veren bir kadın, adrese gelen motokuryenin yumruklu saldırısı sonucu darbedilerek hastaneye kaldırıldı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795966414.0847163
   }
 ]
