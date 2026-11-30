@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "abd-new-york-fed-imalat-endeksi-kasim-ayinda-sert-yavaslama-gosterdi",
-    "title": "ABD New York Fed İmalat Endeksi Kasım Ayında Sert Yavaşlama Gösterdi",
-    "summary": "New York Fed tarafından açıklanan kasım ayı imalat endeksi raporu bölgedeki imalat faaliyetlerinin ivme kaybettiğini gösterdi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794877891.9413543
-  },
-  {
     "slug": "isvicre-farkli-galibiyetle-uluslar-b-ligi-grubunu-lider-tamamladi",
     "title": "İsviçre Farklı Galibiyetle Uluslar B Ligi Grubunu Lider Tamamladı",
     "summary": "UEFA Uluslar B Ligi 1. Grup son mücadelesinde İsviçre, kendi sahasında karşılaştığı İskoçya’yı sekizinci gruptaki farklı skorla geçerek mağlubiyetsiz zirvede yer aldı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796029050.0541193
+  },
+  {
+    "slug": "turkiyenin-ekim-ayi-enerji-ithalati-faturasi-yuzde-721-artti",
+    "title": "Türkiye'nin ekim ayı enerji ithalatı faturası yüzde 72,1 arttı",
+    "summary": "Türkiye'nin ekim ayında enerji ithalatı için ödediği tutar geçen yılın aynı dönemine kıyasla belirgin bir artış gösterdi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796031773.0996487
   }
 ]
