@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "otomotiv-sanayii-dernegi-2026-yili-ilk-on-aylik-raporunu-acikladi",
-    "title": "Otomotiv Sanayii Derneği 2026 Yılı İlk On Aylık Raporunu Açıkladı",
-    "summary": "Otomotiv Sanayii Derneği tarafından açıklanan veriler, 2026 yılının ocak-ekim döneminde araç üretimi ile iç pazar satışlarında gerileme yaşandığını gösterdi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794847914.166711
-  },
-  {
     "slug": "almanya-siyasetinde-surpriz-adaylik-tartismasi-ve-parti-hamlesi",
     "title": "Almanya Siyasetinde Sürpriz Adaylık Tartışması ve Parti Hamlesi",
     "summary": "Almanya'nın aşırı sağcı partisi AfD, eski milli futbolcu Thomas Berthold'u cumhurbaşkanı adayı göstermeye hazırlanıyor. Parti yönetimi, 62 yaşındaki ismin tüm vatandaşları temsil edebileceğini savunuyor.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795999112.0281687
+  },
+  {
+    "slug": "rusya-savunma-bakanligi-ukraynadaki-askeri-ve-enerji-tesislerini-vurdu",
+    "title": "Rusya Savunma Bakanlığı Ukrayna'daki askeri ve enerji tesislerini vurdu",
+    "summary": "Rusya Savunma Bakanlığı, Ukrayna'nın Harkov ve Dnipro bölgelerindeki askeri sanayi ile enerji altyapısına insansız hava araçlarıyla saldırılar düzenlendiğini açıkladı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796001834.3884642
   }
 ]
