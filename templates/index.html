@@ -23,7 +23,7 @@
     {% if _lcp_list and _lcp_list[0].image_path %}
     <link rel="preload" as="image" href="/images/{{ _lcp_list[0].image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_2">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_3">
     <script src="/assets/lucide.min.js" defer></script>
     <script src="/assets/app.js?v=20261130_2" defer></script>
 
@@ -303,38 +303,53 @@
             </div>
         </div>
 
-        <!-- ALT KAT (CANLI HABER KIRMIZISI ŞERİT): Tam Ortalanmış, Bembeyaz Kristal Netlikte Kategori Yazıları -->
-        <div class="bg-red-600" style="background-color: #dc2626 !important; border-top: 1px solid #b91c1c !important; border-bottom: 1px solid #991b1b !important;">
-            <nav aria-label="Ana Kategoriler" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 overflow-x-auto no-scrollbar flex items-center justify-start gap-1 sm:gap-1.5 whitespace-nowrap text-xs sm:text-[13px] font-extrabold">
-                <a href="/son-dakika"
-                   style="color: #ffffff !important; background-color: {{ 'rgba(0,0,0,0.35)' if active_category in ['Son Dakika', 'sondakika'] else 'rgba(0,0,0,0.2)' }} !important; border: 1px solid rgba(255,255,255,0.45) !important;"
-                   class="shrink-0 px-2.5 py-1 rounded-lg font-black transition flex items-center gap-1.5 hover:opacity-90">
-                    <span class="w-2 h-2 rounded-full bg-white animate-ping" style="background-color: #ffffff !important;"></span>
-                    <span style="color: #ffffff !important;">Son Dakika</span>
-                </a>
-                <a href="/analiz"
-                   style="color: #ffffff !important; background-color: rgba(0,0,0,0.22) !important; border: 1px solid rgba(255,255,255,0.45) !important;"
-                   class="shrink-0 px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 hover:opacity-90">
-                    <span style="color: #ffffff !important;">📊</span>
-                    <span style="color: #ffffff !important;">Analiz</span>
-                </a>
-                <a href="/?kategori=G%C3%BCndem" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Gündem' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Gündem</a>
-                <a href="/?kategori=Ekonomi" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Ekonomi' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Ekonomi</a>
-                <a href="/?kategori=E%C4%9Fitim" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Eğitim' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Eğitim</a>
-                <a href="/?kategori=Otomobil" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Otomobil' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Otomobil</a>
-                <a href="/?kategori=Teknoloji" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Teknoloji' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Teknoloji</a>
-                <a href="/?kategori=Sa%C4%9Fl%C4%B1k" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Sağlık' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Sağlık</a>
-                <a href="/?kategori=Spor" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Spor' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Spor</a>
-                <a href="/?kategori=D%C3%BCnya" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Dünya' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Dünya</a>
-                <span class="shrink-0 text-white/40 select-none">|</span>
-                <a href="/dosya" style="color: #ffffff !important; background-color: rgba(0,0,0,0.2) !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/30 transition font-extrabold">📁 Rehberler</a>
-                <a href="/hesaplama" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">🧮 Hesaplama</a>
-                <a href="/piyasalar" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">🪙 Piyasalar</a>
-                <a href="/piyasalar/kiyasla" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">⚖️ 10Y Kıyasla</a>
-                <a href="/piyasalar/portfoyum" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">📊 Portföyüm</a>
-                <a href="/super-lig-puan-durumu" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">🏆 Puan Durumu</a>
-                <a href="/son-depremler" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">🌍 Deprem</a>
-            </nav>
+        <!-- ALT KAT (CANLI HABER KIRMIZISI ŞERİT): Tek Satır Ortalanmış Kategoriler + Araçlar Açılır Menüsü -->
+        <div class="bg-red-600 relative z-40" style="background-color: #dc2626 !important; border-top: 1px solid #b91c1c !important; border-bottom: 1px solid #991b1b !important;">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-center gap-1.5 sm:gap-2">
+                <nav aria-label="Ana Kategoriler" class="min-w-0 py-2 overflow-x-auto no-scrollbar flex items-center justify-start gap-1 sm:gap-1.5 whitespace-nowrap text-xs sm:text-[13px] font-extrabold">
+                    <a href="/son-dakika"
+                       style="color: #ffffff !important; background-color: {{ 'rgba(0,0,0,0.35)' if active_category in ['Son Dakika', 'sondakika'] else 'rgba(0,0,0,0.2)' }} !important; border: 1px solid rgba(255,255,255,0.45) !important;"
+                       class="shrink-0 px-2.5 py-1 rounded-lg font-black transition flex items-center gap-1.5 hover:opacity-90">
+                        <span class="w-2 h-2 rounded-full bg-white animate-ping" style="background-color: #ffffff !important;"></span>
+                        <span style="color: #ffffff !important;">Son Dakika</span>
+                    </a>
+                    <a href="/analiz"
+                       style="color: #ffffff !important; background-color: rgba(0,0,0,0.22) !important; border: 1px solid rgba(255,255,255,0.45) !important;"
+                       class="shrink-0 px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 hover:opacity-90">
+                        <span style="color: #ffffff !important;">📊</span>
+                        <span style="color: #ffffff !important;">Analiz</span>
+                    </a>
+                    <a href="/?kategori=G%C3%BCndem" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Gündem' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Gündem</a>
+                    <a href="/?kategori=Ekonomi" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Ekonomi' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Ekonomi</a>
+                    <a href="/?kategori=E%C4%9Fitim" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Eğitim' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Eğitim</a>
+                    <a href="/?kategori=Otomobil" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Otomobil' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Otomobil</a>
+                    <a href="/?kategori=Teknoloji" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Teknoloji' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Teknoloji</a>
+                    <a href="/?kategori=Sa%C4%9Fl%C4%B1k" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Sağlık' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Sağlık</a>
+                    <a href="/?kategori=Spor" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Spor' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Spor</a>
+                    <a href="/?kategori=D%C3%BCnya" style="color: #ffffff !important; {{ 'background-color: rgba(0,0,0,0.28) !important;' if active_category == 'Dünya' else '' }}" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Dünya</a>
+                    <a href="/piyasalar" style="color: #ffffff !important;" class="shrink-0 px-2.5 py-1 rounded-lg hover:bg-black/20 transition">Piyasalar</a>
+                </nav>
+                <details class="ga-nav-dd shrink-0">
+                    <summary style="background-color: rgba(0,0,0,0.24) !important; border: 1px solid rgba(255,255,255,0.45) !important; color: #ffffff !important;" class="px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-black flex items-center gap-1 whitespace-nowrap hover:opacity-90">
+                        <span style="color: #ffffff !important;">Araçlar</span>
+                        <span class="ga-dd-caret text-[10px]" style="color: #ffffff !important;">▾</span>
+                    </summary>
+                    <div class="ga-nav-dd-menu" role="menu">
+                        <a href="/dosya">📁 Rehberler &amp; Dosyalar</a>
+                        <a href="/hesaplama">🧮 Hesaplama Araçları</a>
+                        <a href="/piyasalar">🪙 Canlı Piyasalar</a>
+                        <a href="/piyasalar/kiyasla">⚖️ 10 Yıllık Kıyasla</a>
+                        <a href="/piyasalar/portfoyum">📊 Altın &amp; Döviz Portföyüm</a>
+                        <a href="/piyasalar/karne">🏆 Canlı Piyasa Karnesi</a>
+                        <a href="/super-lig-puan-durumu">⚽ Süper Lig Puan Durumu</a>
+                        <a href="/son-depremler">🌍 Son Depremler</a>
+                        <a href="/namaz-vakitleri">🕌 Namaz Vakitleri</a>
+                        <a href="/nobetci-eczaneler">💊 Nöbetçi Eczaneler</a>
+                        <a href="/hava-durumu">🌤️ Hava Durumu</a>
+                    </div>
+                </details>
+            </div>
+            <script>if(!window._gaNavDdInit){window._gaNavDdInit=1;document.addEventListener('click',function(e){document.querySelectorAll('details.ga-nav-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});}</script>
         </div>
     </header>
 

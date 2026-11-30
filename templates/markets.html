@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_2">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_3">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
@@ -164,26 +164,37 @@
                 <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition">← Ana Sayfa</a>
             </div>
         </div>
-        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
-            <div class="max-w-6xl mx-auto px-2 sm:px-4">
-                <nav aria-label="Ana Kategoriler" class="flex items-center justify-start gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
+        <div class="w-full bg-red-600 border-t border-red-700 relative z-40" style="background-color: #dc2626 !important;">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4 flex items-center justify-center gap-1.5 sm:gap-2">
+                <nav aria-label="Ana Kategoriler" class="min-w-0 flex items-center justify-start gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
                     <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
                     <a href="/analiz" class="px-3 py-1 rounded-full bg-white text-red-600 font-black shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">Analiz</a>
-                    <a href="/?kategori=G%C3%BCndem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
-                    <a href="/?kategori=Ekonomi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Ekonomi</a>
                     <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Altın</a>
+                    <a href="/doviz-kurlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Döviz</a>
                     <a href="/piyasalar/kiyasla" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">10Y Kıyasla</a>
                     <a href="/piyasalar/karne" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasa Karnesi</a>
                     <a href="/piyasalar/portfoyum" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Portföyüm</a>
-                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Altın</a>
-                    <a href="/doviz-kurlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Döviz</a>
                     <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hesaplama</a>
-                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Namaz Vakitleri</a>
-                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Nöbetçi Eczane</a>
-                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hava Durumu</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Deprem</a>
                 </nav>
+                <details class="ga-nav-dd shrink-0">
+                    <summary style="background-color: rgba(0,0,0,0.24) !important; border: 1px solid rgba(255,255,255,0.45) !important; color: #ffffff !important;" class="px-3 py-1 rounded-full text-xs sm:text-[13px] font-black flex items-center gap-1 whitespace-nowrap hover:opacity-90">
+                        <span style="color: #ffffff !important;">Araçlar</span>
+                        <span class="ga-dd-caret text-[10px]" style="color: #ffffff !important;">▾</span>
+                    </summary>
+                    <div class="ga-nav-dd-menu" role="menu">
+                        <a href="/?kategori=G%C3%BCndem">📰 Gündem Haberleri</a>
+                        <a href="/?kategori=Ekonomi">💼 Ekonomi Haberleri</a>
+                        <a href="/dosya">📁 Rehberler &amp; Dosyalar</a>
+                        <a href="/son-depremler">🌍 Son Depremler</a>
+                        <a href="/super-lig-puan-durumu">⚽ Süper Lig Puan Durumu</a>
+                        <a href="/namaz-vakitleri">🕌 Namaz Vakitleri</a>
+                        <a href="/nobetci-eczaneler">💊 Nöbetçi Eczaneler</a>
+                        <a href="/hava-durumu">🌤️ Hava Durumu</a>
+                    </div>
+                </details>
             </div>
+            <script>if(!window._gaNavDdInit){window._gaNavDdInit=1;document.addEventListener('click',function(e){document.querySelectorAll('details.ga-nav-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});}</script>
         </div>
     </header>
 
