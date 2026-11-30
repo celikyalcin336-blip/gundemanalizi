@@ -2608,9 +2608,44 @@ async def portfolio_page(request: Request):
 
 
 @app.api_route("/api/asset-history", methods=["GET", "HEAD"])
-async def asset_history_api(code: str = "KULCEALTIN", price: float = 0.0, unit: str = "TL"):
-    data = await asyncio.to_thread(_market_engine.get_asset_history, code, price, unit)
-    return {"ok": bool(data), "code": code, "history": data}
+async def asset_history_api(
+    code: str = "KULCEALTIN",
+    range: str = "1y",
+    price: float = 0.0,
+    unit: str = "",
+):
+    rk = (range or "1y").lower()
+    if rk not in ("1g", "1h", "1a", "3a", "6a", "ybb", "1y", "5y", "10y"):
+        rk = "1y"
+    resolved_price = price
+    resolved_unit = unit
+    if resolved_price <= 0 or not resolved_unit:
+        m = _market_engine.get_market_cache()
+        if not m.get("gold"):
+            await asyncio.to_thread(_market_engine.refresh_market_cache, False)
+            m = _market_engine.get_market_cache()
+        found = None
+        for grp in ("gold", "metals", "fx", "parities", "commodities", "crypto", "indices", "stocks"):
+            for it in (m.get(grp) or []):
+                if it.get("code") == code:
+                    found = it
+                    break
+            if found:
+                break
+        if found:
+            if resolved_price <= 0:
+                if "price_usd_num" in found:
+                    resolved_price = float(found["price_usd_num"] or 0.0)
+                elif "sell_num" in found:
+                    resolved_price = float(found["sell_num"] or 0.0)
+                else:
+                    resolved_price = float(found.get("price_num") or 0.0)
+            if not resolved_unit:
+                resolved_unit = str(found.get("unit") or "TL")
+    if not resolved_unit:
+        resolved_unit = "TL"
+    data = await asyncio.to_thread(_market_engine.get_asset_history, code, resolved_price, resolved_unit, rk)
+    return {"ok": bool(data), "code": code, "range": rk, "history": data}
 
 
 @app.api_route("/piyasalar/{asset_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)

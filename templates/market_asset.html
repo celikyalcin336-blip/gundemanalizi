@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_5">
 
     <script type="application/ld+json">
     {
@@ -208,38 +208,77 @@
         </section>
 
         {% if data.history and data.history.points %}
-        <!-- 1.5. 7 / 30 GÜNLÜK FİYAT TRENDİ (SAF SVG GRAFİK) -->
-        <section class="ga-card ga-card-pad space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- 1.5. FİNANS KANALI STANDARDI GRAFİK TERMİNALİ (1G..10Y · ALAN/MUM · MA50 & MA200) -->
+        <section class="ga-card ga-card-pad space-y-3.5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                    <h2 class="ga-h2">{{ data.asset.short_name }} Fiyat Grafiği</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Günlük kapanış ve canlı serbest piyasa eğrisi · <span id="chart-hover-info" class="font-semibold text-slate-700 ga-num">Son {{ data.history.days }} gün</span></p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span id="chart-chg-badge" class="ga-delta {{ 'ga-delta-up' if data.history.change_30d >= 0 else 'ga-delta-down' }}">
-                        {{ '▲' if data.history.change_30d >= 0 else '▼' }} %{{ data.history.change_30d|abs }}
-                    </span>
-                    <div class="ga-seg">
-                        <button type="button" id="btn-chart-7" onclick="drawAssetChart(7)" class="ga-seg-btn">7 Gün</button>
-                        <button type="button" id="btn-chart-30" onclick="drawAssetChart(30)" class="ga-seg-btn active">30 Gün</button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="ga-h2">{{ data.asset.short_name }} Teknik Grafiği</h2>
+                        <span id="chart-chg-badge" class="ga-delta {{ 'ga-delta-up' if data.history.change_pct >= 0 else 'ga-delta-down' }}">
+                            {{ '▲' if data.history.change_pct >= 0 else '▼' }} %{{ data.history.change_pct|abs }}
+                        </span>
                     </div>
+                    <p id="chart-period-lbl" class="text-xs text-slate-500 mt-1 ga-num">Son 1 Yıl · {{ data.history.days }} mum/veri</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="ga-seg" role="group" aria-label="Grafik Tipi">
+                        <button type="button" id="btn-mode-area" onclick="setGaChartMode('area')" class="ga-seg-btn active">Alan</button>
+                        <button type="button" id="btn-mode-candle" onclick="setGaChartMode('candle')" class="ga-seg-btn">Mum</button>
+                    </div>
+                    <button type="button" id="btn-ma50-toggle" onclick="toggleGaMa50()" class="ga-ma-toggle ga-ma50-toggle active">
+                        <span class="ga-ma50-dot"></span><span>MA50</span>
+                    </button>
+                    <button type="button" id="btn-ma200-toggle" onclick="toggleGaMa200()" class="ga-ma-toggle active">
+                        <span class="ga-ma-dot"></span><span>MA200</span>
+                    </button>
                 </div>
             </div>
-            <div class="ga-chart-wrap">
-                <svg id="asset-chart-svg" class="ga-chart-svg" viewBox="0 0 720 210" preserveAspectRatio="none" aria-label="{{ data.asset.short_name }} fiyat grafiği"></svg>
+
+            <div class="ga-chart-ranges" role="tablist" aria-label="Grafik Zaman Aralığı">
+                <button type="button" id="btn-chart-1g" onclick="setGaChartRange('1g')" class="ga-seg-btn">1G</button>
+                <button type="button" id="btn-chart-1h" onclick="setGaChartRange('1h')" class="ga-seg-btn">1H</button>
+                <button type="button" id="btn-chart-1a" onclick="setGaChartRange('1a')" class="ga-seg-btn">1A</button>
+                <button type="button" id="btn-chart-3a" onclick="setGaChartRange('3a')" class="ga-seg-btn">3A</button>
+                <button type="button" id="btn-chart-6a" onclick="setGaChartRange('6a')" class="ga-seg-btn">6A</button>
+                <button type="button" id="btn-chart-ybb" onclick="setGaChartRange('ybb')" class="ga-seg-btn">YBB</button>
+                <button type="button" id="btn-chart-1y" onclick="setGaChartRange('1y')" class="ga-seg-btn active">1Y</button>
+                <button type="button" id="btn-chart-5y" onclick="setGaChartRange('5y')" class="ga-seg-btn">5Y</button>
+                <button type="button" id="btn-chart-10y" onclick="setGaChartRange('10y')" class="ga-seg-btn">10Y</button>
             </div>
-            <div class="ga-chart-meta ga-num text-xs">
+
+            <!-- Canlı OHLC + Hareketli Ortalama Bilgi Bandı -->
+            <div id="ga-ohlc-bar" class="ga-ohlc-bar">
+                <span id="ohlc-date" class="font-bold text-slate-500">-</span>
+                <span>A: <strong id="ohlc-o" class="text-slate-900">-</strong></span>
+                <span>Y: <strong id="ohlc-h" class="text-slate-900">-</strong></span>
+                <span>D: <strong id="ohlc-l" class="text-slate-900">-</strong></span>
+                <span>K: <strong id="ohlc-c" class="font-extrabold text-slate-900">-</strong></span>
+                <span style="color:#1d4ed8;">MA50: <strong id="ohlc-ma50">-</strong></span>
+                <span style="color:#92400e;">MA200: <strong id="ohlc-ma200">-</strong></span>
+            </div>
+
+            <div id="ga-pro-chart-box" class="ga-pro-chart-box">
+                <canvas id="ga-pro-chart" class="ga-chart-canvas" aria-label="{{ data.asset.short_name }} interaktif teknik grafik"></canvas>
+                <div id="ga-chart-tip" class="ga-chart-tooltip hidden"></div>
+            </div>
+
+            <div class="ga-chart-meta-4 ga-num text-xs">
                 <div>
                     <span class="text-slate-500 block">Dönem En Düşük</span>
                     <strong id="chart-min" class="text-slate-900 font-bold">{{ data.history.min_str }}</strong>
                 </div>
-                <div class="text-center">
+                <div>
                     <span class="text-slate-500 block">Dönem En Yüksek</span>
                     <strong id="chart-max" class="text-slate-900 font-bold">{{ data.history.max_str }}</strong>
                 </div>
-                <div class="text-right">
-                    <span class="text-slate-500 block">Son Değer</span>
-                    <strong id="chart-last" class="text-slate-900 font-bold">{{ data.sell_str }}{% if data.asset.unit in ('TL', 'Puan') and 'TL' not in data.sell_str %} {{ data.asset.unit }}{% endif %}</strong>
+                <div>
+                    <span class="text-slate-500 block">50G Hareketli Ort.</span>
+                    <strong id="chart-ma50" class="text-slate-900 font-bold">{{ data.history.ma50_str }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">200G Hareketli Ort.</span>
+                    <strong id="chart-ma200" class="text-slate-900 font-bold">{{ data.history.ma200_str }}</strong>
+                    <span id="chart-ma-diff"></span>
                 </div>
             </div>
         </section>
@@ -343,6 +382,7 @@
         </div>
     </footer>
 
+    <script src="/assets/market-chart.js?v=20261130_5"></script>
     <script>
         let AC_BUY = {{ data.try_per_unit_buy }};
         let AC_SELL = {{ data.try_per_unit_sell }};
@@ -356,72 +396,9 @@
         function fmtN(n, dec) {
             return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
         }
-
-        function fmtChartPrice(v) {
-            const dec = ASSET_HISTORY.decimals !== undefined ? ASSET_HISTORY.decimals : 2;
-            if (ASSET_UNIT === '$') return '$' + fmtN(v, dec);
-            if (ASSET_UNIT === 'TL' || ASSET_UNIT === 'Puan') return fmtN(v, dec) + ' ' + ASSET_UNIT;
-            return fmtN(v, dec);
+        if (typeof window.initGaProChart === 'function' && ASSET_HISTORY && ASSET_HISTORY.points) {
+            window.initGaProChart({ code: ASSET_CODE, unit: ASSET_UNIT, initialHistory: ASSET_HISTORY });
         }
-
-        function drawAssetChart(days) {
-            const ptsAll = ASSET_HISTORY.points || [];
-            if (!ptsAll.length) return;
-            const pts = days === 7 ? ptsAll.slice(-7) : ptsAll;
-            document.getElementById('btn-chart-7').classList.toggle('active', days === 7);
-            document.getElementById('btn-chart-30').classList.toggle('active', days !== 7);
-
-            const svg = document.getElementById('asset-chart-svg');
-            if (!svg || pts.length < 2) return;
-            const W = 720, H = 210, padX = 10, padT = 18, padB = 28;
-            const vals = pts.map(p => p.val);
-            const minV = Math.min(...vals);
-            const maxV = Math.max(...vals);
-            const span = (maxV - minV) || (maxV * 0.01) || 1;
-            const isUp = pts[pts.length - 1].val >= pts[0].val;
-            const stroke = isUp ? '#059669' : '#dc2626';
-            const fillTop = isUp ? 'rgba(5, 150, 105, 0.18)' : 'rgba(220, 38, 38, 0.18)';
-
-            const coords = pts.map((p, i) => {
-                const x = padX + (i / (pts.length - 1)) * (W - padX * 2);
-                const y = padT + (1 - (p.val - minV) / span) * (H - padT - padB);
-                return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), p };
-            });
-
-            const lineD = coords.map((c, i) => (i === 0 ? 'M' : 'L') + c.x + ',' + c.y).join(' ');
-            const areaD = lineD + ' L' + coords[coords.length - 1].x + ',' + (H - padB) + ' L' + coords[0].x + ',' + (H - padB) + ' Z';
-
-            const firstLbl = pts[0].label;
-            const midLbl = pts[Math.floor(pts.length / 2)].label;
-            const lastLbl = pts[pts.length - 1].label;
-            const lastC = coords[coords.length - 1];
-
-            svg.innerHTML =
-                '<defs><linearGradient id="gaChartGrad" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="' + fillTop + '"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>' +
-                '</linearGradient></defs>' +
-                '<line x1="0" y1="' + (padT) + '" x2="' + W + '" y2="' + (padT) + '" stroke="#f1f5f9" stroke-width="1"/>' +
-                '<line x1="0" y1="' + ((padT + H - padB) / 2) + '" x2="' + W + '" y2="' + ((padT + H - padB) / 2) + '" stroke="#f1f5f9" stroke-width="1"/>' +
-                '<line x1="0" y1="' + (H - padB) + '" x2="' + W + '" y2="' + (H - padB) + '" stroke="#e2e8f0" stroke-width="1"/>' +
-                '<path d="' + areaD + '" fill="url(#gaChartGrad)"/>' +
-                '<path d="' + lineD + '" fill="none" stroke="' + stroke + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<circle cx="' + lastC.x + '" cy="' + lastC.y + '" r="4.5" fill="' + stroke + '" stroke="#ffffff" stroke-width="2"/>' +
-                '<text x="10" y="' + (H - 8) + '" font-size="11" fill="#64748b" font-family="Inter,sans-serif">' + firstLbl + '</text>' +
-                '<text x="' + (W / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#64748b" font-family="Inter,sans-serif">' + midLbl + '</text>' +
-                '<text x="' + (W - 10) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter,sans-serif">' + lastLbl + '</text>';
-
-            const pct = pts[0].val > 0 ? (((pts[pts.length - 1].val - pts[0].val) / pts[0].val) * 100) : 0;
-            const badge = document.getElementById('chart-chg-badge');
-            if (badge) {
-                badge.className = 'ga-delta ' + (pct >= 0 ? 'ga-delta-up' : 'ga-delta-down');
-                badge.innerText = (pct >= 0 ? '▲ %' : '▼ %') + Math.abs(pct).toFixed(2);
-            }
-            document.getElementById('chart-min').innerText = fmtChartPrice(minV);
-            document.getElementById('chart-max').innerText = fmtChartPrice(maxV);
-            document.getElementById('chart-last').innerText = fmtChartPrice(pts[pts.length - 1].val);
-            document.getElementById('chart-hover-info').innerText = 'Son ' + pts.length + ' gün';
-        }
-        if ((ASSET_HISTORY.points || []).length >= 2) drawAssetChart(30);
 
         function setAcMode(m) {
             AC_MODE = (m === 'buy') ? 'buy' : 'sell';

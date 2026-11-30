@@ -38,7 +38,12 @@ _LAST_DB_SAVE_TS = 0.0
 _INDICES_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
 _YAHOO_CACHE: Dict[str, Any] = {"ts": 0.0, "indices": [], "commodities": [], "stocks": []}
 _CRYPTO_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
-_HISTORY_CACHE: Dict[str, Any] = {"ts": 0.0, "series": {}}
+_HISTORY_CACHE: Dict[str, Any] = {
+    "intraday": {"ts": 0.0, "ttl": 300, "series": {}},
+    "hourly": {"ts": 0.0, "ttl": 900, "series": {}},
+    "daily": {"ts": 0.0, "ttl": 21600, "series": {}},
+    "weekly": {"ts": 0.0, "ttl": 21600, "series": {}},
+}
 _DAILY_HISTORY_DB_KEY = "market_daily_history_json"
 
 
@@ -846,84 +851,171 @@ def _load_db_history() -> Dict[str, Dict[str, float]]:
         return {}
 
 
-def _fetch_single_yahoo_history(ysym: str) -> tuple:
+def _fetch_single_yahoo_history(ysym: str, rng: str = "2y", interval: str = "1d") -> tuple:
     try:
-        api = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?interval=1d&range=1mo"
-        r = requests.get(api, headers={"User-Agent": _UA}, timeout=5)
+        api = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?interval={interval}&range={rng}"
+        r = requests.get(api, headers={"User-Agent": _UA}, timeout=6)
         if r.status_code != 200:
             return ysym, []
         res = ((r.json().get("chart") or {}).get("result") or [{}])[0]
         ts_list = res.get("timestamp") or []
-        closes = (((res.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
-        pts = []
-        by_day: Dict[str, float] = {}
-        for ts_v, cl_v in zip(ts_list, closes):
-            if ts_v is None or cl_v is None:
+        q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+        opens = q.get("open") or []
+        highs = q.get("high") or []
+        lows = q.get("low") or []
+        closes = q.get("close") or []
+        is_subday = interval in ("15m", "1h")
+        by_key: Dict[str, Dict[str, Any]] = {}
+        for i, ts_v in enumerate(ts_list):
+            if ts_v is None or i >= len(closes) or closes[i] is None:
                 continue
-            val = float(cl_v)
-            if val <= 0:
+            c_v = float(closes[i])
+            if c_v <= 0:
                 continue
+            o_raw = opens[i] if i < len(opens) else None
+            h_raw = highs[i] if i < len(highs) else None
+            l_raw = lows[i] if i < len(lows) else None
+            o_v = float(o_raw) if (o_raw is not None and float(o_raw) > 0) else c_v
+            h_v = float(h_raw) if (h_raw is not None and float(h_raw) > 0) else max(o_v, c_v)
+            l_v = float(l_raw) if (l_raw is not None and float(l_raw) > 0) else min(o_v, c_v)
+            h_v = max(h_v, o_v, c_v)
+            l_v = min(l_v, o_v, c_v)
+
             dt = datetime.fromtimestamp(int(ts_v), tz=_TR_TZ)
+            key = dt.strftime("%Y-%m-%d %H:%M") if is_subday else dt.strftime("%Y-%m-%d")
             d_str = dt.strftime("%Y-%m-%d")
-            by_day[d_str] = val
-        for d_str in sorted(by_day.keys()):
-            dt = datetime.strptime(d_str, "%Y-%m-%d")
-            pts.append({
+            iso = dt.isocalendar()
+            if interval == "15m":
+                lbl = dt.strftime("%H:%M")
+            elif interval == "1h":
+                lbl = f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]} {dt.strftime('%H:%M')}"
+            elif interval == "1wk":
+                lbl = f"{_TR_MONTHS_SHORT[dt.month - 1]} {dt.year}"
+            else:
+                lbl = f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]} {str(dt.year)[2:]}"
+            by_key[key] = {
+                "key": key,
                 "date": d_str,
-                "label": f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]}",
-                "val": by_day[d_str],
-            })
+                "wk": f"{iso[0]}-W{iso[1]:02d}",
+                "label": lbl,
+                "o": o_v,
+                "h": h_v,
+                "lo": l_v,
+                "val": c_v,
+            }
+        pts = [by_key[k] for k in sorted(by_key.keys())]
         return ysym, pts
     except Exception:
         return ysym, []
 
 
-def fetch_yahoo_history_map(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+_POOL_PARAMS = {
+    "intraday": ("1d", "15m"),
+    "hourly": ("5d", "1h"),
+    "daily": ("2y", "1d"),
+    "weekly": ("10y", "1wk"),
+}
+
+
+def fetch_yahoo_history_pool(pool: str = "daily", force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+    p_key = pool if pool in _POOL_PARAMS else "daily"
+    rng, interval = _POOL_PARAMS[p_key]
+    bucket = _HISTORY_CACHE[p_key]
+    ttl = int(bucket.get("ttl") or 21600)
     now = time.time()
-    if not force and _HISTORY_CACHE["series"] and (now - float(_HISTORY_CACHE["ts"])) < 21600:
-        return dict(_HISTORY_CACHE["series"])
+    if not force and bucket["series"] and (now - float(bucket["ts"])) < ttl:
+        return dict(bucket["series"])
 
     out: Dict[str, List[Dict[str, Any]]] = {}
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-            for sym, pts in ex.map(_fetch_single_yahoo_history, _HISTORY_YAHOO_SYMS):
+            results = list(ex.map(lambda s: _fetch_single_yahoo_history(s, rng, interval), _HISTORY_YAHOO_SYMS))
+            for sym, pts in results:
                 if pts:
                     out[sym] = pts
     except Exception:
         pass
 
     if out:
-        _HISTORY_CACHE["ts"] = now
-        _HISTORY_CACHE["series"] = out
+        bucket["ts"] = now
+        bucket["series"] = out
         return out
-    return dict(_HISTORY_CACHE.get("series") or {})
+    return dict(bucket.get("series") or {})
 
 
-def get_asset_history(code: str, current_price: float, unit: str = "TL") -> Dict[str, Any]:
-    """Varlığın son 30 günlük gerçek fiyat trend serisini (günlük DB + Yahoo) üretir."""
+def fetch_yahoo_history_map(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+    return fetch_yahoo_history_pool("daily", force=force)
+
+
+_VALID_RANGES = ("1g", "1h", "1a", "3a", "6a", "ybb", "1y", "5y", "10y")
+
+
+def _rolling_sma(vals: List[float], win: int, dec: int) -> List[Optional[float]]:
+    if win <= 1:
+        return [None for _ in vals]
+    out: List[Optional[float]] = []
+    run_sum = 0.0
+    for idx, v in enumerate(vals):
+        run_sum += v
+        if idx >= win:
+            run_sum -= vals[idx - win]
+        out.append(round(run_sum / win, dec) if idx >= win - 1 else None)
+    return out
+
+
+def get_asset_history(
+    code: str,
+    current_price: float,
+    unit: str = "TL",
+    range_key: str = "1y",
+) -> Dict[str, Any]:
+    """Varlığın seçilen dönem (1G..10Y) için gerçek OHLC serisini ve MA50/MA200 ortalamalarını üretir."""
     if not current_price or current_price <= 0:
         return {}
-    hmap = fetch_yahoo_history_map()
+    rk = (range_key or "1y").lower()
+    if rk not in _VALID_RANGES:
+        rk = "1y"
+
+    if rk == "1g":
+        pool = "intraday"
+    elif rk == "1h":
+        pool = "hourly"
+    elif rk in ("5y", "10y"):
+        pool = "weekly"
+    else:
+        pool = "daily"
+
+    hmap = fetch_yahoo_history_pool(pool)
     pts_raw: List[Dict[str, Any]] = []
     needs_scale = False
 
-    if code in _GOLD_TL_CODES:
-        gc = hmap.get("GC=F") or []
+    if code in _GOLD_TL_CODES or code == "GUMUSTRY":
+        base_sym = "SI=F" if code == "GUMUSTRY" else "GC=F"
+        metal = hmap.get(base_sym) or []
         usd = hmap.get("TRY=X") or []
+        usd_by_key = {p["key"]: p["val"] for p in usd}
+        usd_by_hr = {p["key"][:13]: p["val"] for p in usd}
         usd_by_day = {p["date"]: p["val"] for p in usd}
+        usd_by_wk = {p.get("wk"): p["val"] for p in usd if p.get("wk")}
         fallback_usd = usd[-1]["val"] if usd else 50.8
-        for p in gc:
-            u = usd_by_day.get(p["date"], fallback_usd)
-            pts_raw.append({"date": p["date"], "label": p["label"], "val": p["val"] * u})
-        needs_scale = True
-    elif code == "GUMUSTRY":
-        si = hmap.get("SI=F") or []
-        usd = hmap.get("TRY=X") or []
-        usd_by_day = {p["date"]: p["val"] for p in usd}
-        fallback_usd = usd[-1]["val"] if usd else 50.8
-        for p in si:
-            u = usd_by_day.get(p["date"], fallback_usd)
-            pts_raw.append({"date": p["date"], "label": p["label"], "val": p["val"] * u})
+        for p in metal:
+            u = (
+                usd_by_key.get(p["key"])
+                or usd_by_hr.get(p["key"][:13])
+                or usd_by_day.get(p["date"])
+                or usd_by_wk.get(p.get("wk"))
+                or fallback_usd
+            )
+            pts_raw.append({
+                "key": p["key"],
+                "date": p["date"],
+                "wk": p.get("wk", ""),
+                "label": p["label"],
+                "o": p["o"] * u,
+                "h": p["h"] * u,
+                "lo": p["lo"] * u,
+                "val": p["val"] * u,
+            })
         needs_scale = True
     elif code in _DIRECT_HISTORY_MAP:
         pts_raw = [dict(p) for p in (hmap.get(_DIRECT_HISTORY_MAP[code]) or [])]
@@ -937,57 +1029,150 @@ def get_asset_history(code: str, current_price: float, unit: str = "TL") -> Dict
     if needs_scale and pts_raw[-1]["val"] > 0:
         ratio = current_price / pts_raw[-1]["val"]
         for p in pts_raw:
+            p["o"] = p["o"] * ratio
+            p["h"] = p["h"] * ratio
+            p["lo"] = p["lo"] * ratio
             p["val"] = p["val"] * ratio
 
-    db_hist = _load_db_history()
-    by_date: Dict[str, Dict[str, Any]] = {p["date"]: p for p in pts_raw}
-    for d_str, snap in db_hist.items():
-        if isinstance(snap, dict) and code in snap and _to_float(snap[code]) > 0:
-            dt = datetime.strptime(d_str, "%Y-%m-%d")
-            by_date[d_str] = {
-                "date": d_str,
-                "label": f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]}",
-                "val": float(snap[code]),
-            }
+    by_key: Dict[str, Dict[str, Any]] = {p["key"]: p for p in pts_raw}
+    if pool == "daily":
+        db_hist = _load_db_history()
+        for d_str, snap in db_hist.items():
+            if isinstance(snap, dict) and code in snap and _to_float(snap[code]) > 0:
+                v = float(snap[code])
+                if d_str in by_key:
+                    by_key[d_str]["val"] = v
+                    by_key[d_str]["h"] = max(by_key[d_str]["h"], v)
+                    by_key[d_str]["lo"] = min(by_key[d_str]["lo"], v)
+                else:
+                    dt = datetime.strptime(d_str, "%Y-%m-%d")
+                    by_key[d_str] = {
+                        "key": d_str,
+                        "date": d_str,
+                        "label": f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]} {str(dt.year)[2:]}",
+                        "o": v,
+                        "h": v,
+                        "lo": v,
+                        "val": v,
+                    }
+
+    all_keys = sorted(by_key.keys())
+    all_pts = [by_key[k] for k in all_keys]
 
     today_dt = _now_tr()
     today_str = today_dt.strftime("%Y-%m-%d")
-    by_date[today_str] = {
-        "date": today_str,
-        "label": f"{today_dt.day:02d} {_TR_MONTHS_SHORT[today_dt.month - 1]}",
-        "val": float(current_price),
-    }
+    live_v = float(current_price)
+    if pool in ("intraday", "hourly"):
+        all_pts[-1]["val"] = live_v
+        all_pts[-1]["h"] = max(all_pts[-1]["h"], live_v)
+        all_pts[-1]["lo"] = min(all_pts[-1]["lo"], live_v)
+    elif today_str in by_key:
+        by_key[today_str]["val"] = live_v
+        by_key[today_str]["h"] = max(by_key[today_str]["h"], live_v)
+        by_key[today_str]["lo"] = min(by_key[today_str]["lo"], live_v)
+    else:
+        prev_c = all_pts[-1]["val"]
+        lbl_t = f"{_TR_MONTHS_SHORT[today_dt.month - 1]} {today_dt.year}" if pool == "weekly" else f"{today_dt.day:02d} {_TR_MONTHS_SHORT[today_dt.month - 1]} {str(today_dt.year)[2:]}"
+        all_pts.append({
+            "key": today_str,
+            "date": today_str,
+            "label": lbl_t,
+            "o": prev_c,
+            "h": max(prev_c, live_v),
+            "lo": min(prev_c, live_v),
+            "val": live_v,
+        })
 
-    sorted_pts = [by_date[k] for k in sorted(by_date.keys())[-30:]]
-    if len(sorted_pts) < 4:
+    if len(all_pts) < 4:
         return {}
 
     dec = 4 if current_price < 5 else (0 if current_price >= 10000 else 2)
+
+    vals_all = [float(p["val"]) for p in all_pts]
+    if pool == "daily":
+        ma50_all = _rolling_sma(vals_all, 50, dec)
+        ma200_all = _rolling_sma(vals_all, 200, dec)
+    elif pool == "weekly":
+        ma50_all = _rolling_sma(vals_all, 10, dec)
+        ma200_all = _rolling_sma(vals_all, 40, dec)
+    else:
+        ma50_all = [None for _ in vals_all]
+        ma200_all = [None for _ in vals_all]
+
+    is_24_7 = code in ("BTC", "ETH")
+    if rk in ("1g", "1h"):
+        start_i = max(0, len(all_pts) - 120)
+    elif rk == "ybb":
+        ytd_prefix = f"{today_dt.year}-01-01"
+        start_i = 0
+        for idx, p in enumerate(all_pts):
+            if p["date"] >= ytd_prefix:
+                start_i = idx
+                break
+    elif rk == "5y":
+        start_i = max(0, len(all_pts) - 260)
+    elif rk == "10y":
+        start_i = 0
+    elif rk == "1a":
+        start_i = max(0, len(all_pts) - (30 if is_24_7 else 23))
+    elif rk == "3a":
+        start_i = max(0, len(all_pts) - (90 if is_24_7 else 65))
+    elif rk == "6a":
+        start_i = max(0, len(all_pts) - (180 if is_24_7 else 126))
+    else:  # 1y
+        start_i = max(0, len(all_pts) - (365 if is_24_7 else 252))
+
+    sliced_pts = all_pts[start_i:]
+    sliced_ma50 = ma50_all[start_i:]
+    sliced_ma200 = ma200_all[start_i:]
+
     clean_pts = [
-        {"date": p["date"], "label": p["label"], "val": round(float(p["val"]), dec)}
-        for p in sorted_pts
+        {
+            "d": p["key"],
+            "l": p["label"],
+            "o": round(float(p["o"]), dec),
+            "h": round(float(p["h"]), dec),
+            "lo": round(float(p["lo"]), dec),
+            "v": round(float(p["val"]), dec),
+            "ma50": m50,
+            "ma": m200,
+        }
+        for p, m50, m200 in zip(sliced_pts, sliced_ma50, sliced_ma200)
     ]
-    vals = [p["val"] for p in clean_pts]
-    min_v = min(vals)
-    max_v = max(vals)
-    p7 = clean_pts[-7]["val"] if len(clean_pts) >= 7 else clean_pts[0]["val"]
-    p30 = clean_pts[0]["val"]
-    chg7 = round(((clean_pts[-1]["val"] - p7) / p7) * 100.0, 2) if p7 > 0 else 0.0
-    chg30 = round(((clean_pts[-1]["val"] - p30) / p30) * 100.0, 2) if p30 > 0 else 0.0
+
+    min_v = min(p["lo"] for p in clean_pts)
+    max_v = max(p["h"] for p in clean_pts)
+    first_v = clean_pts[0]["v"]
+    last_v = clean_pts[-1]["v"]
+    chg_pct = round(((last_v - first_v) / first_v) * 100.0, 2) if first_v > 0 else 0.0
+
+    ma50_last = clean_pts[-1]["ma50"]
+    ma200_last = clean_pts[-1]["ma"]
+    ma200_diff_pct = round(((last_v - ma200_last) / ma200_last) * 100.0, 2) if ma200_last and ma200_last > 0 else None
 
     prefix = "$" if unit == "$" else ""
     suffix = f" {unit}" if unit in ("TL", "Puan") else ""
+    fmt_p = lambda x: f"{prefix}{fmt_tr(x, dec)}{suffix}" if x is not None else "-"
     return {
+        "range": rk,
         "points": clean_pts,
         "min_val": min_v,
         "max_val": max_v,
-        "min_str": f"{prefix}{fmt_tr(min_v, dec)}{suffix}",
-        "max_str": f"{prefix}{fmt_tr(max_v, dec)}{suffix}",
-        "change_7d": chg7,
-        "change_30d": chg30,
+        "min_str": fmt_p(min_v),
+        "max_str": fmt_p(max_v),
+        "high_str": fmt_p(max_v),
+        "low_str": fmt_p(min_v),
+        "open_first": clean_pts[0]["o"],
+        "ma50_last": ma50_last,
+        "ma50_str": fmt_p(ma50_last),
+        "ma200_last": ma200_last,
+        "ma200_str": fmt_p(ma200_last),
+        "ma200_diff_pct": ma200_diff_pct,
+        "change_pct": chg_pct,
         "days": len(clean_pts),
         "decimals": dec,
         "unit": unit,
+        "has_ma": pool in ("daily", "weekly"),
     }
 
 
@@ -1436,7 +1621,7 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         page_title = f"{meta['short_name']} Ne Kadar? {sell_str} TL — Canlı Alış Satış Fiyatları"
 
     hist_price = float(live["price_usd_num"]) if "price_usd_num" in live else sell_num
-    history = get_asset_history(code, hist_price, meta.get("unit", "TL"))
+    history = get_asset_history(code, hist_price, meta.get("unit", "TL"), range_key="1y")
 
     return {
         "asset": meta,

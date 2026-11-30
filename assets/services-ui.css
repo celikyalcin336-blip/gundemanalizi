@@ -610,16 +610,119 @@ body.ga-svc-body {
   .ga-table td:first-child { min-width: 112px; max-width: 155px; line-height: 1.3; }
 }
 
-/* SVG Fiyat Trendi Grafiği */
+/* SVG / Canvas Fiyat Trendi Grafiği */
 .ga-chart-wrap {
   position: relative;
   width: 100%;
   overflow: hidden;
 }
-.ga-chart-svg {
+.ga-pro-chart-box {
+  position: relative;
   width: 100%;
-  height: 210px;
+  height: 250px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 768px) {
+  .ga-pro-chart-box { height: 310px; }
+}
+.ga-chart-canvas {
+  width: 100%;
+  height: 100%;
   display: block;
+  cursor: crosshair;
+}
+.ga-chart-tooltip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.96);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ga-ma-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ga-ma-toggle.active {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.ga-ma-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d97706;
+  display: inline-block;
+}
+.ga-ma50-toggle.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.ga-ma50-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  display: inline-block;
+}
+.ga-ohlc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ga-chart-ranges {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 3px;
+  background: #eef2f6;
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  max-width: 100%;
+}
+.ga-chart-ranges::-webkit-scrollbar { display: none; }
+.ga-chart-meta-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+@media (min-width: 640px) {
+  .ga-chart-meta-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .ga-chart-meta {
   display: grid;
