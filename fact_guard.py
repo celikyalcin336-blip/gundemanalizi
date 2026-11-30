@@ -154,11 +154,13 @@ _ALWAYS_ACRONYMS = {
     "FETÖ", "CIA", "FBI", "BBC", "CNN", "TRT", "AA", "DHA", "İHA", "ANKA", "RT", "AP", "AFP", "LNG", "LPG",
     "DNA", "RNA", "MR", "BT", "KOAH", "SMA", "AIDS", "HIV", "HPV", "USB", "SSD", "RAM", "GPU", "CPU", "AI",
     "CEO", "CFO", "CTO", "IPO", "ETF", "NFT", "KKTC", "BAE", "Katar",
+    "TÜMBİFED", "TOBB", "TÜSİAD", "MÜSİAD", "TESK", "DİSK",
 }
 _ACRONYM_ASCII_FIX = {
     "tuik": "TÜİK", "osym": "ÖSYM", "yok": None, "iskur": "İŞKUR", "tubitak": "TÜBİTAK",
     "rtuk": "RTÜK", "dso": "DSÖ", "toki": "TOKİ", "ibb": "İBB", "mit": "MİT",
     "siha": "SİHA", "tiha": "TİHA", "aihm": "AİHM", "feto": "FETÖ", "kdv": "KDV", "otv": "ÖTV", "tufe": "TÜFE",
+    "tumbifed": "TÜMBİFED", "tümbifed": "TÜMBİFED", "tusiad": "TÜSİAD", "musiad": "MÜSİAD", "tobb": "TOBB", "tesk": "TESK",
 }
 # "AB", "BM", "AA", "AP", "BT", "MR", "AI", "RT" gibi çok kısa kısaltmalar küçük yazıldığında Türkçe kelime/ek ile
 # karışabileceği için ("ab" nadir ama "mr", "ai") yalnızca net olanları zorla büyüt:
@@ -209,7 +211,7 @@ def restore_acronyms(title: str, source_text: str = "") -> str:
         return m.group(0)
 
     return re.sub(
-        r"(?<![\wçğıöşüÇĞİÖŞÜ])([A-Za-zÇĞİÖŞÜçğıöşü]{2,7}|[A-Za-z]{1,3}\d{1,3}[A-Za-z]?)(['’][A-Za-zÇĞİÖŞÜçğıöşü]+)?(?![\wçğıöşüÇĞİÖŞÜ])",
+        r"(?<![\wçğıöşüÇĞİÖŞÜ])([A-Za-zÇĞİÖŞÜçğıöşü]{2,9}|[A-Za-z]{1,3}\d{1,3}[A-Za-z]?)(['’][A-Za-zÇĞİÖŞÜçğıöşü]+)?(?![\wçğıöşüÇĞİÖŞÜ])",
         fix,
         title,
     )
@@ -319,6 +321,7 @@ _COMMON_NON_PROPER_LOWER = {
     "tatiller", "tatil", "masası", "konferansı", "konferans", "forumu",
     "kongresi", "fuarı", "sempozyumu", "festivali", "resmî",
     "düzeyinde", "düzeyde", "düzeyi", "düzey", "yüzer", "futbolcular", "futbolcu", "rafinerisinde",
+    "ayı", "ayında", "ayına", "ayından",
 }
 
 # Çok kelimeli kurumsal / coğrafi özel ad kalıpları (ASCII yazım hataları dahil düzeltilir):
@@ -390,6 +393,7 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\b[uü]luslararas[ıi]\s+dayan[ıi][şs]ma\s+g[üu]n[üu](['’]\w+)?\b", re.I), lambda m: "Uluslararası Dayanışma Günü" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bbakanlar\s+d[üu]zeyinde\b", re.I), "bakanlar düzeyinde"),
     (re.compile(r"\b(\d+)\s*hz\b", re.I), r"\1 Hz"),
+    (re.compile(r"\b(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\s+Ayı(n[daıuü]*)?\b"), lambda m: f"{m.group(1)} ayı{m.group(2) or ''}"),
     (re.compile(r"(?<=\s)resm[iî]\s+tatil(?:ler)?\b", re.I), lambda m: m.group(0).lower()),
 ]
 
