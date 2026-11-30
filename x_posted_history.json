@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "avrupa-birligi-komisyonundan-unicredit-ve-commerzbank-birlesmesine-kosulsuz-onay",
-    "title": "Avrupa Birliği Komisyonundan UniCredit ve Commerzbank Birleşmesine Koşulsuz Onay Kararı",
-    "summary": "Avrupa Birliği Komisyonu, UniCredit şirketinin Commerzbank firmasını devralma talebine ilişkin yürüttüğü rekabet değerlendirmesini tamamlayarak işleme onay verdi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794845191.870092
-  },
-  {
     "slug": "otomotiv-sanayii-dernegi-2026-yili-ilk-on-aylik-raporunu-acikladi",
     "title": "Otomotiv Sanayii Derneği 2026 Yılı İlk On Aylık Raporunu Açıkladı",
     "summary": "Otomotiv Sanayii Derneği tarafından açıklanan veriler, 2026 yılının ocak-ekim döneminde araç üretimi ile iç pazar satışlarında gerileme yaşandığını gösterdi.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1795996390.5349622
+  },
+  {
+    "slug": "merkez-bankasi-baskani-karahandan-guclu-turk-lirasi-talebi-ve-rezerv-aciklamasi",
+    "title": "Merkez Bankası Başkanı Karahan'dan güçlü Türk lirası talebi ve rezerv açıklaması",
+    "summary": "Merkez Bankası Başkanı Fatih Karahan, makroekonomik temellerin sağlam olduğunu vurgulayarak yurt içi yerleşiklerin Türk lirası talebinin güçlü şekilde devam ettiğini belirtti.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1795999112.0281687
   }
 ]
