@@ -179,6 +179,25 @@ def create_dual_news_collage(url1: str, url2: str, output_path: str, width: int 
     sharp.save(output_path, "JPEG", quality=82, optimize=True, progressive=True)
     return output_path
 
+_BLOCKED_IMAGE_URL_TOKENS = (
+    'stock', 'alamy', 'shutterstock', 'dreamstime', 'gettyimages', 'istockphoto',
+    'depositphotos', '123rf', 'vecteezy', 'bigstock', 'canstockphoto', 'stock.adobe',
+    'adobe.com/stock', 'pond5', 'agefotostock', 'watermark', 'filigran', 'clipart',
+    'freepng', 'vector', 'icon', 'logo', 'placeholder', 'pinimg', 'pinterest',
+    'blogspot', 'trendtesettur', 'alvina', 'sorsware', 'trendyol', 'hepsiburada',
+    'n11', 'ciceksepeti', 'yenibirlik', 'oncevatan', 'yeniakit', 'kose-yazisi',
+    '/yazar/', 'köşe',
+)
+
+
+def is_blocked_image_url(url: str) -> bool:
+    """Filigranlı stok siteleri, ajans şablonları veya logo/reklam URL'lerini engeller."""
+    u = (url or "").strip().lower()
+    if not u:
+        return True
+    return any(tok in u for tok in _BLOCKED_IMAGE_URL_TOKENS)
+
+
 def search_editorial_web_image_candidates(title: str, category: str = "", max_results: int = 8) -> list:
     """Haberin konusuyla doğrudan ilgili gerçek basın fotoğrafı adaylarını liste olarak döndürür."""
     candidates = []
@@ -205,7 +224,7 @@ def search_editorial_web_image_candidates(title: str, category: str = "", max_re
             if not murls:
                 murls = re.findall(r'"murl":"(https?://[^"]+?\.(?:jpg|jpeg|png|webp))"', r.text)
             for candidate in murls:
-                if any(b in candidate.lower() for b in ['stock', 'alamy', 'shutterstock', 'dreamstime', 'vector', 'icon', 'logo', 'placeholder', 'pinimg', 'pinterest', 'blogspot', 'trendtesettur', 'alvina', 'sorsware', 'trendyol', 'hepsiburada', 'n11', 'ciceksepeti', 'yenibirlik', 'oncevatan', 'yeniakit', 'kose-yazisi', '/yazar/', 'köşe']):
+                if is_blocked_image_url(candidate):
                     continue
                 if candidate not in candidates:
                     candidates.append(candidate)
@@ -347,7 +366,7 @@ def create_news_visual(candidate_urls: list, output_filename: str, title: str = 
     
     cleaned_urls = []
     for u in candidate_urls:
-        if u and u.startswith("http") and u not in cleaned_urls:
+        if u and u.startswith("http") and not is_blocked_image_url(u) and u not in cleaned_urls:
             cleaned_urls.append(u)
             
     # 1. Aday görseller varsa: Konunun tekil, orijinal ve kristal netliğindeki 16:9 HD basın görselini üret
