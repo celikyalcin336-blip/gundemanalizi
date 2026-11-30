@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "kiliste-karbonmonoksit-zehirlenmesi-faciasi-yasandi",
-    "title": "Kilis'te Karbonmonoksit Zehirlenmesi Faciası Yaşandı",
-    "summary": "Kilis'te ev içerisinde yakılan mangaldan sızan karbonmonoksit gazından zehirlenen bir kişi hayatını kaybetti, üvey oğlu ise tedavi altına alındı. Olayla ilgili resmi tahkikat sürdürülüyor.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794853364.436216
-  },
-  {
     "slug": "fed-baskani-warsh-yapay-zekanin-para-politikasina-etkisini-acikladi",
     "title": "Fed Başkanı Warsh Yapay Zekanın Para Politikasına Etkisini Açıkladı",
     "summary": "ABD Merkez Bankası Başkanı Kevin Warsh, yapay zeka teknolojisinin para politikasının geleceğini şekillendireceğini belirtti.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796004555.593845
+  },
+  {
+    "slug": "stres-aninda-neden-sekerli-ve-yagli-gidalara-yoneliyoruz",
+    "title": "Stres anında neden şekerli ve yağlı gıdalara yöneliyoruz",
+    "summary": "Günlük stres, böbreküstü bezlerinden salgılanan kortizol hormonu aracılığıyla vücudun enerji ihtiyacını ve kandaki glikoz seviyesini artırır.",
+    "category": "Sağlık",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796007277.5009546
   }
 ]
