@@ -353,7 +353,29 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\borta\s+doğu\b", re.I), "Orta Doğu"),
     (re.compile(r"\bavrupa\s+birliği\b", re.I), "Avrupa Birliği"),
     (re.compile(r"\bbirleşmiş\s+milletler\b", re.I), "Birleşmiş Milletler"),
+    (re.compile(r"\bsermaye\s+piyasası\s+kurulu(['’]\w+)?\b", re.I), lambda m: "Sermaye Piyasası Kurulu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bbankacılık\s+düzenleme\s+ve\s+denetleme\s+kurumu(['’]\w+)?\b", re.I), lambda m: "Bankacılık Düzenleme ve Denetleme Kurumu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\benerji\s+piyasası\s+düzenleme\s+kurumu(['’]\w+)?\b", re.I), lambda m: "Enerji Piyasası Düzenleme Kurumu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\brekabet\s+kurumu(['’]\w+)?\b", re.I), lambda m: "Rekabet Kurumu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bsosyal\s+güvenlik\s+kurumu(['’]\w+)?\b", re.I), lambda m: "Sosyal Güvenlik Kurumu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bgelir\s+idaresi\s+başkanlığı(['’]\w+)?\b", re.I), lambda m: "Gelir İdaresi Başkanlığı" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\banayasa\s+mahkemesi(['’]\w+)?\b", re.I), lambda m: "Anayasa Mahkemesi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bcumhuriyet\s+halk\s+partisi(['’]\w+)?\b", re.I), lambda m: "Cumhuriyet Halk Partisi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\badalet\s+ve\s+kalkınma\s+partisi(['’]\w+)?\b", re.I), lambda m: "Adalet ve Kalkınma Partisi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bmilliyetçi\s+hareket\s+partisi(['’]\w+)?\b", re.I), lambda m: "Milliyetçi Hareket Partisi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bhalk\s+partisi(['’]\w+)?\b", re.I), lambda m: "Halk Partisi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bişçi\s+partisi(['’]\w+)?\b", re.I), lambda m: "İşçi Partisi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bkim\s+jong[- ]un(['’]\w+)?\b", re.I), lambda m: "Kim Jong-un" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bdeportivo\s+la\s+coru[nñ]a(['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\b(savunma|içişleri|dışişleri|adalet|sağlık|ticaret)\s+bakanlığı(['’]\w+)?\b", re.I), lambda m: _tr_cap_word(m.group(1)) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
+    (re.compile(r"\b(mill[iî]\s+eğitim|hazine\s+ve\s+maliye|çalışma\s+ve\s+sosyal\s+güvenlik|ulaştırma\s+ve\s+altyapı|tarım\s+ve\s+orman|sanayi\s+ve\s+teknoloji|kültür\s+ve\s+turizm|aile\s+ve\s+sosyal\s+hizmetler|gençlik\s+ve\s+spor|enerji\s+ve\s+tabii\s+kaynaklar)\s+bakanlığı(['’]\w+)?\b", re.I), lambda m: " ".join("ve" if w.lower() == "ve" else _tr_cap_word(w) for w in m.group(1).split()) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
 ]
+
+_INSTITUTION_TAIL_STEMS = {
+    "partisi", "kurulu", "kurumu", "bakanlığı", "başkanlığı", "müdürlüğü",
+    "üniversitesi", "mahkemesi", "belediyesi", "valiliği", "federasyonu",
+    "komisyonu", "borsası", "bankası",
+}
 
 
 def _extract_prose_proper_nouns(source_text: str) -> Set[str]:
@@ -486,20 +508,29 @@ def to_turkish_sentence_case(title: str, source_text: str = "") -> str:
             elif stem_low in _COMMON_NON_PROPER_LOWER:
                 new_core = _tr_lower_word(stem)
             elif "-" in stem:
-                # ABD-Japonya, T-Roc, Bağ-Kur gibi tireli yapılar
+                # ABD-Japonya, T-Roc, Bağ-Kur, Jong-un gibi tireli yapılar
                 h_parts = stem.split("-")
                 fixed_h = []
-                for hp in h_parts:
+                for i_h, hp in enumerate(h_parts):
                     hpl = _tr_lower(hp)
                     if hpl in force_cap_map:
                         fixed_h.append(force_cap_map[hpl])
                     elif hp.isupper() or hp in keep_if_already_cap:
                         fixed_h.append(hp)
+                    elif i_h == 0 and hp and hp[0].isupper() and hpl not in _COMMON_NON_PROPER_LOWER:
+                        fixed_h.append(hp)
                     else:
                         fixed_h.append(_tr_lower_word(hp))
-                new_core = "-".join(fixed_h)
-            elif stem and stem[0].isupper() and stem in keep_if_already_cap:
-                new_core = stem
+                new_core = "-".join(fixed_h) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
+            elif stem and stem[0].isupper() and (
+                stem in keep_if_already_cap
+                or (
+                    stem_low in _INSTITUTION_TAIL_STEMS
+                    and pos > 0
+                    and out[non_space_indices[pos - 1]][:1].isupper()
+                )
+            ):
+                new_core = stem + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
             else:
                 new_core = _tr_lower_word(stem) if stem else core
 

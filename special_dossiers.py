@@ -250,6 +250,71 @@ SPECIAL_DOSSIERS: List[Dict] = [
 <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Adayların Başvuru Öncesi Kontrol Etmesi Gereken 3 Kural</h2>
 <p class="text-slate-800 leading-relaxed mb-4">ÖSYM Aday İşlemleri Sistemi (AİS) üzerinden yapılan tüm 2027 başvurularında fotoğraf geçerlilik süresi (son 50 ay) ile e-Devlet/kimlik kartı doğrulaması zorunlu tutuluyor. Geç başvuru günlerinde sınav ücreti yüzde 50 artırımlı tahsil edildiği için adayların normal başvuru süresi içinde (YKS için en geç 2 Mart 2027, MSÜ için en geç 10 Şubat 2027) işlemlerini tamamlaması önem taşıyor. Sınav kılavuzları, oturum süreleri ve yıl içindeki son dakika değişikliklerini <a href="/dosya/sinav-takvimi" class="text-red-600 font-semibold hover:underline">ÖSYM ve MEB Sınav Dosyası</a> sayfamızdan canlı kronolojiyle takip edebilirsiniz.</p>""",
     },
+    {
+        "key": "special_dossier_2026_11_30_resmi_tatiller_2027",
+        "title": "2027 resmî tatiller ve izin birleştirme rehberi: 3,5 gün yıllık izinle 18 gün kesintisiz tatil tablosu",
+        "summary": "2429 sayılı Kanun ve Diyanet İşleri Başkanlığı 2027 takvimine göre Ramazan Bayramı (8–11 Mart), Kurban Bayramı (15–19 Mayıs) ve yıl boyu tüm resmî tatillerin hafta içi dağılımı, 19 Mayıs çakışması ve 4857 sayılı İş Kanunu izin kuralları netleşti.",
+        "category": "Gündem",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261130_tatil2027.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1474000/takvim-1475619.jpg",
+        ],
+        "tg_bullets": [
+            "2027 Ramazan Bayramı 8–11 Mart'ta (Pazartesi arife), Kurban Bayramı 15–19 Mayıs'ta (19 Mayıs Çarşamba ile çakışıyor).",
+            "Yılbaşı (1 Ocak Cuma), 23 Nisan Cuma, 30 Ağustos Pazartesi otomatik 3 günlük hafta sonu tatili getiriyor.",
+            "Ramazan ve Kurban Bayramı'nda toplam 3,5 gün yıllık izin kullanarak 2 ayrı 9 günlük tatil planlanabiliyor.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun ile Diyanet İşleri Başkanlığı tarafından yayımlanan 2027 yılı Dini Günler Takvimi esas alındığında, 2027 yılının hafta içi tatil ve izin birleştirme tablosu şimdiden netleşti. Hicri takvim farkı nedeniyle her yıl yaklaşık 10–11 gün öne gelen dinî bayramlar 2027'de ilkbahar aylarına denk gelirken, Kurban Bayramı'nın dördüncü günüyle 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı'nın aynı tarihte buluşması yıllık toplam tatil hesabını doğrudan etkiliyor.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">2027 Yılı Tam Resmî Tatil Takvimi ve Gün Dağılımı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Yasal takvime göre Türkiye'de yılbaşı, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos ve 29 Ekim Cumhuriyet Bayramı (28 Ekim saat 13.00'ten itibaren yarım gün olmak üzere) ulusal bayram ve genel tatil günü sayılıyor. 2027 yılında resmî tatillerin önemli bir bölümünün Pazartesi veya Cuma günlerine denk gelmesi, herhangi bir ek yıllık izin kullanmadan üç günlük hafta sonu molaları oluşturuyor.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Buna karşılık 1 Mayıs Emek ve Dayanışma Günü 2027 yılında Cumartesi gününe rastladığı için 5 gün çalışma düzenindeki işyerlerinde ekstra hafta içi boşluğu yaratmıyor. Dinî bayramlardan Ramazan Bayramı Arifesi 8 Mart Pazartesi saat 13.00'te başlıyor ve bayram 11 Mart Perşembe günü sona eriyor; Kurban Bayramı Arifesi ise 15 Mayıs Cumartesi öğleden sonra başlayıp 19 Mayıs Çarşamba akşamı tamamlanıyor.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Resmî Tatil / Bayram (2027)</th>
+<th class="p-2.5 border border-slate-200">Tarih Aralığı</th>
+<th class="p-2.5 border border-slate-200">Haftanın Günü</th>
+<th class="p-2.5 border border-slate-200">Yasal Süre</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Yılbaşı</td><td class="p-2.5 border border-slate-200">1 Ocak 2027</td><td class="p-2.5 border border-slate-200">Cuma</td><td class="p-2.5 border border-slate-200 font-bold">1 Gün</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">Ramazan Bayramı (Arife + 3 Gün)</td><td class="p-2.5 border border-slate-200 font-bold">8 – 11 Mart 2027</td><td class="p-2.5 border border-slate-200">Pazartesi (Yarım) – Perşembe</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">3,5 Gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Ulusal Egemenlik ve Çocuk Bayramı</td><td class="p-2.5 border border-slate-200">23 Nisan 2027</td><td class="p-2.5 border border-slate-200">Cuma</td><td class="p-2.5 border border-slate-200 font-bold">1 Gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Emek ve Dayanışma Günü</td><td class="p-2.5 border border-slate-200">1 Mayıs 2027</td><td class="p-2.5 border border-slate-200">Cumartesi</td><td class="p-2.5 border border-slate-200 font-bold">1 Gün</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">Kurban Bayramı (Arife + 4 Gün)</td><td class="p-2.5 border border-slate-200 font-bold">15 – 19 Mayıs 2027</td><td class="p-2.5 border border-slate-200">Cumartesi (Yarım) – Çarşamba</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">3,5 Gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Atatürk'ü Anma, Gençlik ve Spor Bayramı</td><td class="p-2.5 border border-slate-200">19 Mayıs 2027</td><td class="p-2.5 border border-slate-200">Çarşamba (Kurban 4. günüyle çakışır)</td><td class="p-2.5 border border-slate-200 font-bold">Çakışan Gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Demokrasi ve Millî Birlik Günü</td><td class="p-2.5 border border-slate-200">15 Temmuz 2027</td><td class="p-2.5 border border-slate-200">Perşembe</td><td class="p-2.5 border border-slate-200 font-bold">1 Gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Zafer Bayramı</td><td class="p-2.5 border border-slate-200">30 Ağustos 2027</td><td class="p-2.5 border border-slate-200">Pazartesi</td><td class="p-2.5 border border-slate-200 font-bold">1 Gün</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">Cumhuriyet Bayramı (Arife + 29 Ekim)</td><td class="p-2.5 border border-slate-200 font-bold">28 – 29 Ekim 2027</td><td class="p-2.5 border border-slate-200">Perşembe (Yarım) – Cuma</td><td class="p-2.5 border border-slate-200 font-bold">1,5 Gün</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">19 Mayıs ve Kurban Bayramı Çakışması İş Gününü Nasıl Etkiliyor?</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Normal bir takvim yılında 2429 sayılı Kanun'da yer alan ulusal, genel ve dinî bayramların toplamı arife yarım günleriyle birlikte 15,5 gün ediyor. Ancak 2027 yılında Kurban Bayramı'nın dördüncü günü olan 19 Mayıs Çarşamba tarihinin Gençlik ve Spor Bayramı ile örtüşmesi nedeniyle fiilî tatil günü 14,5 güne düşüyor. İş hukuku bakımından iki resmî tatilin aynı takvim gününde çakışması durumunda çalışanlara ek bir telafi tatili günü doğmuyor; yalnızca o gün fiilen çalışan işçiler için sözleşmede aksine hüküm yoksa tek günlük genel tatil çalışma zammı uygulanıyor.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Öğrenciler açısından bakıldığında ise 2027 Ramazan Bayramı takvimi Millî Eğitim Bakanlığı'nın ikinci dönem ara tatil dönemiyle (8–12 Mart 2027) aynı haftaya yerleşiyor. Böylece okullarda ara tatil ve Ramazan Bayramı eş zamanlı geçerken, çalışan veliler de sadece 1,5 günlük izinle aynı hafta aileleriyle 9 günlük kesintisiz program oluşturabiliyor. Resmî sınav tarihlerini ve okul ara tatil takvimini <a href="/dosya/sinav-takvimi" class="text-red-600 font-semibold hover:underline">ÖSYM ve MEB Sınav Dosyası</a> sayfamızdan ayrıca inceleyebilirsiniz.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Az Yıllık İzinle Uzun Tatil Köprüsü Tablosu (2027 İzin Planı)</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Yıllık ücretli izin bakiyesini tasarruflu kullanmak isteyen özel sektör çalışanları ve kamu personeli için 2027 yılı dört belirgin köprü fırsatı sunuyor. Özellikle Mart ayındaki Ramazan Bayramı ile Mayıs ayındaki Kurban Bayramı'nda yalnızca 3,5 iş günü yıllık izin kullanarak iki ayrı 9 günlük tatil elde etmek mümkün hale geliyor. Yıl içindeki istediğiniz başlangıç ve bitiş tarihleri arasında tam olarak kaç gün izin düşeceğini <a href="/hesaplama/resmi-tatiller" class="text-red-600 font-semibold hover:underline">2027 Resmî Tatiller &amp; İzin Planlayıcı</a> aracımızdan canlı hesaplayabilirsiniz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Dönem</th>
+<th class="p-2.5 border border-slate-200">İzin Alınacak İş Günleri</th>
+<th class="p-2.5 border border-slate-200">Kullanılan İzin</th>
+<th class="p-2.5 border border-slate-200">Kesintisiz Tatil Aralığı</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">Ramazan Bayramı Köprüsü</td><td class="p-2.5 border border-slate-200">8 Mart Pzt sabah (0,5) + 12 Mart Cuma (1)</td><td class="p-2.5 border border-slate-200 font-bold">1,5 İş Günü</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">6 – 14 Mart 2027 (9 Gün)</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">Kurban Bayramı Köprüsü</td><td class="p-2.5 border border-slate-200">20 Mayıs Perşembe + 21 Mayıs Cuma</td><td class="p-2.5 border border-slate-200 font-bold">2 İş Günü</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">15 – 23 Mayıs 2027 (9 Gün)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">15 Temmuz Hafta Sonu Köprüsü</td><td class="p-2.5 border border-slate-200">16 Temmuz Cuma</td><td class="p-2.5 border border-slate-200 font-bold">1 İş Günü</td><td class="p-2.5 border border-slate-200 font-bold">15 – 18 Temmuz 2027 (4 Gün)</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">29 Ekim Cumhuriyet Bayramı Köprüsü</td><td class="p-2.5 border border-slate-200">28 Ekim Perşembe sabah (0,5)</td><td class="p-2.5 border border-slate-200 font-bold">0,5 İş Günü</td><td class="p-2.5 border border-slate-200 font-bold">28 – 31 Ekim 2027 (4 Gün)</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">4857 Sayılı İş Kanunu'na Göre Yıllık İzin ve Tatil Mesaisi Kuralları</h2>
+<p class="text-slate-800 leading-relaxed mb-4">İşçi ve işverenler arasında sıkça tartışma konusu olan izin hesabında belirleyici hüküm 4857 sayılı İş Kanunu'nun 56. maddesidir. Kanuna göre yıllık ücretli izin günlerinin hesabında izin süresine rastlayan ulusal bayram, hafta tatili ve genel tatil günleri izin süresinden sayılmaz. Buna göre hafta sonu dahil 9 günlük bayram köprüsü için dilekçe veren bir çalışanın yıllık izin hakkından yalnızca fiilî iş günü olan 1,5 veya 2 gün düşülebilir; hafta tatilleri ve resmî bayram günleri işverence izin bakiyesinden kesilemez.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Öte yandan 4857 sayılı Kanun'un 47. maddesi uyarınca ulusal bayram ve genel tatil günlerinde çalışmayan işçiye o günün ücreti tam ödenirken, tatil yapmayarak işyerinde mesai yapan işçiye çalıştığı her gün için ayrıca bir günlük ilave ücret (toplam iki günlük yevmiye) ödenir. Yarım gün olan arife saatlerinde saat 13.00'ten sonra sürdürülen çalışmalar için de yarım günlük ek tatil ücreti bordroya yansıtılır. Güncel maaş bordrosu ve kesinti hesaplamalarınızı <a href="/hesaplama/maas" class="text-red-600 font-semibold hover:underline">Brüt–Net Maaş Hesaplama</a> sayfamızdan kontrol edebilirsiniz.</p>""",
+    },
 ]
 
 

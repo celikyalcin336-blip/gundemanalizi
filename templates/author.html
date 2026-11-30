@@ -8,6 +8,16 @@
         (function() {
             var c = null;
             try { c = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+            if (c !== 'accepted') {
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied',
+                    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+                    'wait_for_update': 500
+                });
+            }
             var g = (c === 'rejected' || c === 'essential') ? 'denied' : 'granted';
             gtag('consent', 'default', {
                 'ad_storage': g,
@@ -20,206 +30,200 @@
     </script>
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yalçın Çelik — Genel Yayın Yönetmeni | Gündem Analizi</title>
-    <meta name="description" content="Gündem Analizi İmtiyaz Sahibi ve Genel Yayın Yönetmeni Yalçın Çelik'in biyografisi, yayın ilkeleri ve denetiminde yayımlanan güncel haber analizleri.">
-    <meta name="robots" content="index, follow">
+    <title>Yalçın Çelik — İmtiyaz Sahibi ve Özel Dosya Editörü | Gündem Analizi</title>
+    <meta name="description" content="Gündem Analizi İmtiyaz Sahibi ve Genel Yayın Yönetmeni Yalçın Çelik'in biyografisi, yayın ilkeleri ve birincil resmi verilerle hazırladığı imzalı özel dosyalar.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik">
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Gündem Analizi">
-    <meta property="og:title" content="Yalçın Çelik — Genel Yayın Yönetmeni | Gündem Analizi">
+    <meta property="og:title" content="Yalçın Çelik — Özel Dosyalar &amp; Biyografi | Gündem Analizi">
     <meta property="og:description" content="Gündem Analizi İmtiyaz Sahibi ve Genel Yayın Yönetmeni Yalçın Çelik'in imzalı özel dosyaları ve yayın ilkeleri.">
     <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik">
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Yalçın Çelik — Genel Yayın Yönetmeni | Gündem Analizi">
-    <meta name="twitter:description" content="Gündem Analizi İmtiyaz Sahibi ve Genel Yayın Yönetmeni Yalçın Çelik'in imzalı özel dosyaları ve yayın ilkeleri.">
-    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "mainEntity": {
-        "@type": "Person",
-        "name": "Yalçın Çelik",
-        "jobTitle": "İmtiyaz Sahibi & Genel Yayın Yönetmeni",
-        "worksFor": {
-          "@type": "NewsMediaOrganization",
-          "name": "Gündem Analizi",
-          "url": "https://xn--gndemanalizi-dlb.com.tr"
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
+            {"@type": "ListItem", "position": 2, "name": "Yalçın Çelik", "item": "https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik"}
+          ]
         },
-        "url": "https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik"
-      }
+        {
+          "@type": "ProfilePage",
+          "mainEntity": {
+            "@type": "Person",
+            "name": "Yalçın Çelik",
+            "jobTitle": "İmtiyaz Sahibi & Genel Yayın Yönetmeni",
+            "worksFor": {
+              "@type": "NewsMediaOrganization",
+              "name": "Gündem Analizi",
+              "url": "https://xn--gndemanalizi-dlb.com.tr"
+            },
+            "url": "https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik"
+          }
+        }
+      ]
     }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <script src="/assets/lucide.min.js" defer></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    </style>
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+<body class="ga-svc-body min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
 
     <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3.5 group">
-                <img width="800" height="450" src="/assets/logo.png" alt="Logo" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/assets/logo-128.png" width="38" height="38" alt="Gündem Analizi" class="w-9 h-9 rounded-full border-2 border-red-600" onerror="this.onerror=null;this.src='/assets/logo.png';">
                 <div>
-                    <span class="text-xl font-black tracking-tight text-slate-900 flex items-center gap-1">
-                        GÜNDEM <span class="text-red-600">ANALİZİ</span>
-                    </span>
-                    <p class="text-[10px] font-semibold text-slate-500 tracking-wider uppercase">
-                        Doğru Haber • Tarafsız Analiz
-                    </p>
+                    <span class="text-lg font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Editör &amp; Özel Dosyalar</span>
                 </div>
             </a>
-            <div class="flex items-center gap-2.5">
-                <a href="/" class="text-xs font-bold text-slate-700 hover:text-red-600 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50">← Ana Sayfa</a>
-                <a href="/kunye" class="text-xs font-bold text-slate-700 hover:text-red-600 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50">Künye</a>
+            <div class="flex items-center gap-2">
+                <a href="/kunye" class="ga-btn ga-btn-ghost hidden sm:inline-flex">Resmî Künye</a>
+                <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition">← Ana Sayfa</a>
             </div>
         </div>
-        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
             <div class="max-w-6xl mx-auto px-2 sm:px-4">
                 <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
-                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 hover:bg-red-900 text-white transition flex items-center gap-1.5 shrink-0 shadow-xs" style="background-color: #991b1b !important; color: #ffffff !important;">
-                        <span class="w-2 h-2 rounded-full bg-white animate-pulse" style="background-color: #ffffff !important;"></span>
-                        <span style="color: #ffffff !important;">Son Dakika</span>
-                    </a>
-                    <a href="/analiz" class="px-3 py-1 rounded-full bg-white text-red-600 hover:bg-red-50 font-black transition flex items-center gap-1 shrink-0 shadow-xs" style="background-color: #ffffff !important; color: #dc2626 !important;">
-                        <span style="color: #dc2626 !important;">📊 Analiz</span>
-                    </a>
-                    <a href="/?kategori=Gündem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
-                    <a href="/?kategori=Ekonomi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Ekonomi</a>
-                    <a href="/?kategori=Eğitim" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Eğitim</a>
-                    <a href="/?kategori=Otomobil" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Otomobil</a>
-                    <a href="/?kategori=Teknoloji" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Teknoloji</a>
-                    <a href="/?kategori=Sağlık" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
-                    <a href="/?kategori=Spor" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Spor</a>
-                    <a href="/?kategori=Dünya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
-                    <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">📁 Rehberler</a>
-                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
-                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
-                    <a href="/super-lig-puan-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏆 Puan Durumu</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
+                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
+                    <a href="/analiz" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Analiz</a>
+                    <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Rehberler</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/piyasalar/kiyasla" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">10Y Kıyasla</a>
+                    <a href="/piyasalar/karne" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasa Karnesi</a>
+                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hesaplama</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Deprem</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-10 flex-1 w-full space-y-8">
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-md">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-slate-200">
-                <div class="w-20 h-20 rounded-full bg-red-50 border-2 border-red-600 flex items-center justify-center text-2xl font-black text-red-600 shrink-0">
-                    YÇ
-                </div>
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold mb-1">
-                        İmtiyaz Sahibi & Genel Yayın Yönetmeni
+    <main class="ga-main">
+        <section class="ga-page-head">
+            <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Ana Sayfa</a><span>/</span>
+                <span class="cur">Yalçın Çelik</span>
+            </nav>
+            <div class="ga-head-row">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-red-50 border-2 border-red-600 flex items-center justify-center text-xl font-black text-red-600 shrink-0">
+                        YÇ
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Yalçın Çelik</h1>
-                    <p class="text-slate-600 text-xs sm:text-sm font-medium mt-1">Gündem Analizi Sorumlu Yazı İşleri Müdürü ve Baş Editörü</p>
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-600 block">İmtiyaz Sahibi &amp; Genel Yayın Yönetmeni</span>
+                        <h1 class="ga-h1">Yalçın Çelik</h1>
+                    </div>
+                </div>
+                <div class="ga-live-pill">
+                    <span class="ga-live-dot"></span>
+                    <span>{{ signed_articles|length }} İmzalı Özel Dosya</span>
                 </div>
             </div>
+        </section>
 
-            <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed pt-6">
-                <p>
-                    <strong>Yalçın Çelik</strong>, İstanbul merkezli bağımsız haber sitesi <strong>Gündem Analizi</strong> (<strong>gündemanalizi.com.tr</strong>)'nin kurucusu, imtiyaz sahibi ve sorumlu yazı işleri müdürüdür. İnternet haberciliğinde okuru yoran yanıltıcı başlıkların ve bilgi kirliliğinin önüne geçmek; güncel gelişmeleri resmi verilerle ve anlaşılır bir dille okura ulaştırmak amacıyla yayın sürecini yönetmektedir.
-                </p>
-                <p>
-                    Gündem, Ekonomi, Dünya, Teknoloji, Otomobil, Sağlık, Eğitim ve Spor kategorilerinde yayımlanan haberlerin <a href="/yayin-ilkeleri" class="text-red-600 underline font-semibold">Yayın İlkeleri</a>'ne uygunluğunu, kaynak şeffaflığını ve okurlardan gelen düzeltme/cevap hakkı başvurularını doğrudan denetler.
-                </p>
-                <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-600 font-medium">
-                    <span>İletişim: <a href="mailto:iletisim@xn--gndemanalizi-dlb.com.tr" class="text-red-600 font-bold hover:underline"><!--email_off-->iletisim@gündemanalizi.com.tr<!--/email_off--></a></span>
-                    <span>•</span>
-                    <a href="/hakkimizda" class="text-red-600 hover:underline font-bold">Hakkımızda &amp; Yayın Anlayışımız →</a>
-                    <span>•</span>
-                    <a href="/kunye" class="text-red-600 hover:underline font-bold">Resmi Künye Bilgileri →</a>
-                    <span>•</span>
-                    <a href="/iletisim" class="text-red-600 hover:underline font-bold">İletişim Formu →</a>
+        <!-- EDİTÖR PROFİLİ -->
+        <section class="ga-card ga-card-pad space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>
+                <strong>Yalçın Çelik</strong>, İstanbul merkezli bağımsız haber ve analiz platformu <strong>Gündem Analizi</strong> (<strong>gündemanalizi.com.tr</strong>)'nin kurucusu, imtiyaz sahibi ve sorumlu yazı işleri müdürüdür. İnternet haberciliğinde okuru yoran yanıltıcı başlıkların ve bilgi kirliliğinin önüne geçmek; Resmî Gazete, TÜİK, TCMB, Gelir İdaresi Başkanlığı, ÖSYM ve bakanlıklar tarafından yayımlanan birincil resmi verileri anlaşılır tablolar ve hesaplama araçlarıyla okura ulaştırmak amacıyla yayın sürecini yönetmektedir.
+            </p>
+            <p>
+                Anlık gündem akışının yanında ekonomi, çalışma hayatı, vergi, eğitim ve emeklilik alanlarında doğrudan birincil mevzuat ve resmi istatistiklere dayanan özgün özel dosyalar hazırlamakta; ayrıca okurlardan gelen düzeltme ve cevap hakkı başvurularını <a href="/yayin-ilkeleri" class="text-red-600 font-bold hover:underline">Yayın İlkeleri</a> çerçevesinde doğrudan denetlemektedir.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-600">
+                <span>E-posta: <a href="mailto:iletisim@xn--gndemanalizi-dlb.com.tr" class="text-red-600 font-bold hover:underline"><!--email_off-->iletisim@gündemanalizi.com.tr<!--/email_off--></a></span>
+                <span>•</span>
+                <a href="/hakkimizda" class="text-red-600 hover:underline font-bold">Hakkımızda &amp; Vizyonumuz →</a>
+                <span>•</span>
+                <a href="/kunye" class="text-red-600 hover:underline font-bold">Resmî Künye Bilgileri →</a>
+                <span>•</span>
+                <a href="/iletisim" class="text-red-600 hover:underline font-bold">İletişim &amp; Düzeltme →</a>
+            </div>
+        </section>
+
+        <!-- İMZALI ÖZEL DOSYALAR -->
+        <section class="ga-card ga-card-pad space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="ga-h2">✍️ Yalçın Çelik İmzalı Birincil Kaynaklı Özel Dosyalar</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">TÜİK, TCMB, Resmî Gazete, Diyanet, ÖSYM ve MEB birincil verilerinden hazırlanan özgün analizler</p>
                 </div>
+                <span class="ga-pill active ga-num">{{ signed_articles|length }} Özel Dosya</span>
             </div>
-        </div>
 
-        {% if signed_articles %}
-        <div class="rounded-2xl border border-red-200 bg-white p-6 sm:p-8 shadow-md mb-6">
-            <div class="flex items-center justify-between gap-2 mb-4">
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">✍️ Yalçın Çelik İmzalı Özel Dosya ve Değerlendirmeler</h2>
-                <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-extrabold">{{ signed_articles|length }} Özel Dosya</span>
-            </div>
+            {% if signed_articles %}
             <div class="divide-y divide-slate-200">
                 {% for a in signed_articles %}
-                <a href="/haber/{{ a.slug }}" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group block">
-                    <div>
+                <a href="/haber/{{ a.slug }}" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group block">
+                    <div class="min-w-0">
                         <span class="text-[11px] font-extrabold text-red-600 uppercase">{{ a.category }} • Özel Dosya</span>
                         <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-red-600 transition mt-0.5">{{ a.title }}</h3>
                         {% if a.summary %}
-                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">{{ a.summary }}</p>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{{ a.summary }}</p>
                         {% endif %}
                     </div>
-                    <span class="text-xs font-semibold text-slate-500 shrink-0">{{ (a.created_at or '')[:16] }}</span>
+                    <span class="text-xs font-semibold text-slate-500 shrink-0 ga-num">{{ (a.created_at or '')[:16] }}</span>
                 </a>
                 {% endfor %}
             </div>
-        </div>
-        {% endif %}
+            {% else %}
+            <p class="text-sm text-slate-500">Yayımlanmış özel dosya bulunmamaktadır.</p>
+            {% endif %}
+        </section>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-md">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📋 Genel Yayın Yönetmeni Denetimindeki Haber Masası Akışı</h2>
-                <span class="text-xs font-semibold text-slate-500">Gündem Analizi Haber Masası</span>
-            </div>
-            <div class="divide-y divide-slate-200">
-                {% for a in articles %}
-                <a href="/haber/{{ a.slug }}" class="py-3.5 flex items-center justify-between gap-4 group block">
-                    <div>
-                        <span class="text-[11px] font-extrabold text-slate-500 uppercase">{{ a.category }} • Haber Masası</span>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-red-600 transition">{{ a.title }}</h3>
-                    </div>
-                    <span class="text-xs text-slate-500 shrink-0">{{ (a.created_at or '')[:16] }}</span>
+        <!-- İLGİLİ REHBERLER & ARAÇLAR -->
+        <section class="ga-card ga-card-pad space-y-3">
+            <h2 class="ga-h2">İnteraktif Finans Araçları ve Konu Dosyaları</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                <a href="/dosya" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition">
+                    <div class="text-xs font-extrabold text-slate-900">📁 Konu Dosyaları →</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Asgari ücret, emekli zammı, kıdem ve sınavlar</div>
                 </a>
-                {% endfor %}
+                <a href="/piyasalar/kiyasla" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition">
+                    <div class="text-xs font-extrabold text-slate-900">⚖️ 10Y Yatırım Kıyasla →</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Altın, döviz, BIST 100 ve hisse getirileri</div>
+                </a>
+                <a href="/piyasalar/karne" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition">
+                    <div class="text-xs font-extrabold text-slate-900">🏆 Piyasa Karnesi →</div>
+                    <div class="text-[11px] text-slate-500 mt-1">27 varlığın 1G–1Y liderlik matrisi</div>
+                </a>
+                <a href="/hesaplama" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition">
+                    <div class="text-xs font-extrabold text-slate-900">🧮 Hesaplama Araçları →</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Mevduat, kredi, kira, ÖTV, sınav ve tatil</div>
+                </a>
             </div>
-        </div>
+        </section>
     </main>
 
-    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-12">
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p class="text-slate-800 font-bold">GÜNDEM ANALİZİ © 2026 • Doğru Haber • Tarafsız Analiz</p>
-            <div class="flex flex-wrap items-center justify-center gap-3 font-medium text-slate-600">
-                <a href="/hakkimizda" class="hover:text-red-600 transition">Hakkımızda</a>
-                <span>•</span>
-                <a href="/kunye" class="hover:text-red-600 transition">Künye</a>
-                <span>•</span>
-                <a href="/yazar/yalcin-celik" class="hover:text-red-600 transition">Yalçın Çelik</a>
-                <span>•</span>
-                <a href="/yayin-ilkeleri" class="hover:text-red-600 transition">Yayın İlkeleri</a>
-                <span>•</span>
-                <a href="/iletisim" class="hover:text-red-600 transition">İletişim</a>
-                <span>•</span>
-                <a href="/gizlilik-politikasi" class="hover:text-red-600 transition">Gizlilik Politikası</a>
-                <span>•</span>
-                <a href="/cerez-politikasi" class="hover:text-red-600 transition">Çerez Politikası</a>
-                <span>•</span>
-                <a href="/kullanim-sartlari" class="hover:text-red-600 transition">Kullanım Şartları</a>
+            <span>© 2026 Gündem Analizi · Doğru Haber • Tarafsız Analiz</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                <a href="/hakkimizda" class="hover:text-slate-900">Hakkımızda</a>
+                <a href="/kunye" class="hover:text-slate-900">Künye</a>
+                <a href="/yayin-ilkeleri" class="hover:text-slate-900">Yayın İlkeleri</a>
+                <a href="/gizlilik-politikasi" class="hover:text-slate-900">Gizlilik</a>
+                <a href="/iletisim" class="hover:text-slate-900">İletişim</a>
             </div>
         </div>
     </footer>
-    <script>lucide.createIcons();</script>
-    <!-- 1 Seferlik Ortak Çerez Onay Kutusu (Onaylanınca tüm sitede ve sekmelerde bir daha çıkmaz) -->
-    <!-- KVKK, GDPR & GOOGLE CONSENT MODE V2 UYUMLU ÇEREZ RIZASI BARI -->
+
     <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <p class="text-xs text-slate-700 leading-relaxed">
-                🍪 <strong>Çerez ve Gizlilik Tercihleri:</strong> Size daha iyi bir haber deneyimi sunmak, site trafiğini analiz etmek ve kişiselleştirilmiş içerik/reklam göstermek için çerezler kullanıyoruz. Detaylar için <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a> ve <a href="/gizlilik-politikasi" class="text-red-600 font-bold underline">KVKK Aydınlatma Metni</a> sayfalarımızı inceleyebilirsiniz.
+                Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a>
             </p>
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition cursor-pointer">
-                    Yalnızca Zorunlu Çerezler
-                </button>
-                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
-                    Tümünü Kabul Et
-                </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark">Tümünü Kabul Et</button>
             </div>
         </div>
     </div>
@@ -231,12 +235,7 @@
             if (cb) cb.classList.add('hidden');
             if (typeof gtag === 'function') {
                 var granted = (val === 'accepted') ? 'granted' : 'denied';
-                gtag('consent', 'update', {
-                    'ad_storage': granted,
-                    'ad_user_data': granted,
-                    'ad_personalization': granted,
-                    'analytics_storage': granted
-                });
+                gtag('consent', 'update', {'ad_storage': granted, 'ad_user_data': granted, 'ad_personalization': granted, 'analytics_storage': granted});
             }
         }
         document.addEventListener('DOMContentLoaded', function() {

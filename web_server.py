@@ -2910,6 +2910,7 @@ def _render_calc(request: Request, tool: str):
         context={
             "tool": tool,
             "meta": _CALC_META[tool],
+            "guide": calc_params.CALC_GUIDES.get(tool),
             "tools": _CALC_TOOLS,
             "params": calc_params.CALC_PARAMS,
             "today": datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d"),
@@ -3040,19 +3041,10 @@ async def author_yalcin_page(request: Request):
                 signed.append(d)
     except Exception:
         signed = []
-    signed_ids = {s.get("id") for s in signed if s.get("id")}
-    pool = database.get_sitemap_articles(limit=40)
-    curated = [
-        a for a in pool
-        if a.get("id") not in signed_ids
-        and not content_quality.is_thin(a.get("content") or "")
-        and not main.is_commodity_news(a.get("title", ""))
-    ][:8]
-    articles = curated[:8] or database.get_articles(limit=8)
     return templates.TemplateResponse(
         request=request,
         name="author.html",
-        context={"articles": articles, "signed_articles": signed},
+        context={"signed_articles": signed},
     )
 
 @app.get("/yayin-ilkeleri", response_class=HTMLResponse)

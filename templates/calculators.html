@@ -76,6 +76,23 @@
       "publisher": {"@type": "NewsMediaOrganization", "name": "Gündem Analizi", "url": "https://xn--gndemanalizi-dlb.com.tr/"}
     }
     </script>
+    {% if guide and guide.faqs %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for q, a in guide.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ q | tojson }},
+          "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+    {% endif %}
     {% endif %}
 </head>
 <body class="ga-svc-body min-h-screen flex flex-col">
@@ -759,6 +776,30 @@
         {% endif %}
 
         {% if tool != 'hub' %}
+        {% if guide %}
+        <section class="ga-card ga-card-pad space-y-4">
+            <h2 class="ga-h2">{{ guide.h2 }}</h2>
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                {% for p in guide.paragraphs %}
+                <p>{{ p }}</p>
+                {% endfor %}
+            </div>
+            {% if guide.faqs %}
+            <div class="pt-4 border-t border-slate-100 space-y-2">
+                <h3 class="text-sm font-extrabold text-slate-900">Sıkça Sorulan Sorular</h3>
+                <div class="ga-faq">
+                    {% for q, a in guide.faqs %}
+                    <details {% if loop.first %}open{% endif %}>
+                        <summary>{{ q }}</summary>
+                        <p>{{ a }}</p>
+                    </details>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </section>
+        {% endif %}
+
         <section class="ga-card ga-card-pad space-y-3">
             <h2 class="ga-h2">Diğer Hesaplama Araçları</h2>
             <div class="flex flex-wrap gap-2">

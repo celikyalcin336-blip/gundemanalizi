@@ -251,11 +251,35 @@
 
         <!-- REHBER & SSS -->
         <section class="ga-card ga-card-pad space-y-5">
-            <div>
-                <h2 class="ga-h2">Metodoloji ve Yatırım Kıyaslama Rehberi</h2>
-                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                    Bu araç, geçmiş tarihlerde elinizde bulunan TL birikimi farklı yatırım araçlarına yönlendirmeniz halinde bugünkü karşılığının ne olacağını tarihsel fiyat ve döviz kuru serileri üzerinden hesaplar. Altın ve gümüş serileri uluslararası ons fiyatı ve ilgili günün USD/TRY kuruyla, Bitcoin ve S&amp;P 500 gibi dolar bazlı varlıklar ise doğrudan o dönemin dolar kuruyla TL'ye çevrilerek kıyaslanır. Veriler geçmiş performansı gösterir; yatırım tavsiyesi değildir ve temettü/kira/vergi kesintileri içermez.
+            <div class="space-y-3">
+                <h2 class="ga-h2">Nominal Getiri, Bileşik Yıllık Büyüme (CAGR) ve Logaritmik Ölçek Rehberi</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Bu araç, geçmiş tarihlerde elinizde bulunan TL birikimi farklı yatırım araçlarına yönlendirmeniz halinde bugünkü karşılığının ne olacağını tarihsel fiyat ve döviz kuru serileri üzerinden hesaplar. Altın ve gümüş serileri uluslararası ons fiyatı ve ilgili günün USD/TRY kuruyla, Bitcoin, Ethereum ve S&amp;P 500 gibi dolar bazlı varlıklar ise doğrudan o dönemin dolar kuruyla TL'ye çevrilerek kıyaslanır. Böylece tüm enstrümanlar Türk Lirası bazında eşit başlangıç noktasına getirilerek net getiri farkı şeffaf biçimde ortaya konur.
                 </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Tablodaki <strong>Toplam Getiri (%)</strong> sütunu seçilen dönemin başı ile bugünkü fiyat arasındaki kümülatif artışı, <strong>Yıllık Ortalama (CAGR)</strong> sütunu ise her bir varlığın yıl başına düşen bileşik büyüme hızını gösterir. Özellikle 3, 5 ve 10 yıl gibi uzun vadelerde varlıklar arasındaki makas birkaç kat açıldığında, standart lineer grafikte kısa vadeli değişimler düzleşmiş gibi görünebilir; üst bölümdeki <strong>Log</strong> ölçek seçeneğini açarak tüm dönemlerdeki yüzdesel ivmeyi bozulmadan okuyabilirsiniz.
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Hesaplamalar geçmiş dönem fiyat hareketlerini yansıtır; gelecekteki getiriler için garanti oluşturmaz ve yatırım tavsiyesi niteliği taşımaz. Ayrıca hisse senetlerinde nakit temettü ödemeleri, gayrimenkul veya mevduatta ise kira/faiz ve stopaj kesintileri kapsam dışındadır. Güncel kısa vadeli getiri sıralamasını görmek için <a href="/piyasalar/karne" class="text-red-600 font-bold hover:underline">Canlı Piyasa Karnesi</a> sayfasını ziyaret edebilirsiniz.
+                </p>
+            </div>
+            <div class="ga-faq pt-3 border-t border-slate-100">
+                <details open>
+                    <summary>Yatırım kıyaslamasında dolar ve kripto varlıklar nasıl TL'ye çevriliyor?</summary>
+                    <p>Bitcoin, Ethereum, S&amp;P 500, Ons Altın ve Gümüş gibi dolar bazlı varlıklar, serideki her işlem gününe ait gerçek tarihsel USD/TRY kuruyla çarpılarak TL bazında eşit koşulda kıyaslanır.</p>
+                </details>
+                <details>
+                    <summary>Logaritmik ölçek (Log) ne zaman tercih edilmelidir?</summary>
+                    <p>5 yıl ve 10 yıl gibi yüksek getirili uzun dönemlerde varlıklar arasındaki fark çok açıldığında, yüzdesel büyüme hızlarını bozulmadan görmek için Log ölçeği daha net okuma sağlar.</p>
+                </details>
+                <details>
+                    <summary>Aynı anda kaç yatırım aracını kıyaslayabilirim?</summary>
+                    <p>Grafiğin okunaklı kalması için aynı anda en az 2, en fazla 6 yatırım aracını seçip karşılaştırabilirsiniz.</p>
+                </details>
+                <details>
+                    <summary>Yıllık ortalama bileşik getiri (CAGR) ne ifade eder?</summary>
+                    <p>Seçilen dönem birden fazla yılı kapsıyorsa toplam getirinin yıllık bileşik ortalama karşılığını gösterir; farklı sürelerdeki araçları adil kıyaslamayı sağlar.</p>
+                </details>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
                 <a href="/piyasalar/karne" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition">

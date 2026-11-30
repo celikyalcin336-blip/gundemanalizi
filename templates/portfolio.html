@@ -249,11 +249,24 @@
             </div>
         </section>
 
-        <!-- 3. HIZLI FİNANS ARAÇLARI & SSS -->
-        <section class="ga-card ga-card-pad space-y-4">
-            <h2 class="ga-h2">Diğer Finans Araçları ve Sıkça Sorulan Sorular</h2>
-            <div class="flex flex-wrap gap-2">
+        <!-- 3. PORTFÖY YÖNETİM REHBERİ, ARAÇLAR & SSS -->
+        <section class="ga-card ga-card-pad space-y-5">
+            <div class="space-y-3">
+                <h2 class="ga-h2">Altın ve Döviz Portföy Takibi Nasıl Yapılır? Makas, Maliyet ve Dağılım Rehberi</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Birikimlerini gram altın, çeyrek altın, döviz ve kripto varlıklarda değerlendiren yatırımcılar için net varlık değerini doğru ölçmenin ilk adımı, alış (bozdurma) ve satış fiyatları arasındaki piyasa makasını dikkate almaktır. Kuyumcudan veya bankadan yeni alım yaparken satış fiyatı ödenir; buna karşılık acil nakit ihtiyacında veya portföy değişikliğinde varlığınızı bozdururken kuyumcu ya da banka alış kuru uygulanır. Sayfanın üst bölümünde yer alan <strong>Alış (Bozdurma)</strong> ve <strong>Satış</strong> anahtarı sayesinde portföyünüzün hem gerçek likidasyon değerini hem de yerine koyma maliyetini tek tıkla görebilirsiniz.
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Kâr ve zarar takibinde sağlıklı sonuç alabilmek için her varlığı satın aldığınız tarihteki gerçek birim maliyetini TL cinsinden girmeniz yeterlidir. Örneğin farklı tarihlerde 5.600 TL ve 6.100 TL fiyatlardan toplam 20 gram altın aldıysanız ağırlıklı ortalama maliyetiniz olan 5.850 TL'yi girdiğinizde, serbest piyasa alış kuru değiştikçe net kârınız ve yüzdelik getiriniz otomatik güncellenir. Sayfamız ayrıca birikimlerinizi anlık TL değerinin yanında Dolar, Euro ve Gram Altın cinsinden göstererek kur etkisinden arındırılmış gerçek alım gücünüzü de takip etmenizi sağlar.
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Portföy dağılımı çubuğunu kullanarak tüm birikiminizin tek bir varlık sınıfında toplanıp toplanmadığını kontrol edebilir, varlık ağırlıklarını piyasa koşullarına göre dengeleyebilirsiniz. Geçmiş 10 yıllık dönemlerde altın, döviz, BIST 100 ve kripto paraların TL bazında nasıl bir getiri yarışı sergilediğini incelemek için <a href="/piyasalar/kiyasla" class="text-red-600 font-bold hover:underline">10 Yıllık Yatırım Kıyaslayıcı</a> ve <a href="/piyasalar/karne" class="text-red-600 font-bold hover:underline">Canlı Piyasa Karnesi</a> sayfalarımızdan yararlanabilirsiniz.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                 <a href="/piyasalar" class="ga-pill">Canlı Piyasalar</a>
+                <a href="/piyasalar/kiyasla" class="ga-pill">10Y Yatırım Kıyasla</a>
+                <a href="/piyasalar/karne" class="ga-pill">Piyasa Karnesi</a>
                 <a href="/hesaplama/mevduat-faizi" class="ga-pill">Mevduat Faizi Hesaplama</a>
                 <a href="/hesaplama/kredi-hesaplama" class="ga-pill">Kredi Hesaplama</a>
                 <a href="/hesaplama/kira-artisi" class="ga-pill">Kira Artışı Hesaplama</a>
@@ -262,11 +275,19 @@
             <div class="ga-faq pt-2 border-t border-slate-100">
                 <details open>
                     <summary>Eklediğim veriler başka biri tarafından görülebilir mi?</summary>
-                    <p>Hayır. Tüm kayıtlar yalnızca sizin kullandığınız tarayıcının yerel depolama alanında (localStorage) tutulur ve hiçbir sunucuya iletilmez.</p>
+                    <p>Hayır. Tüm kayıtlar yalnızca sizin kullandığınız tarayıcının yerel depolama alanında (localStorage) tutulur; sunucularımıza gönderilmez, üyelik veya şifre gerektirmez.</p>
                 </details>
                 <details>
                     <summary>Bozdurma (Alış) ve Satış modları arasındaki fark nedir?</summary>
-                    <p>Elinizdeki altını veya dövizi nakde çevirdiğinizde geçerli olacak fiyatı görmek için <strong>Alış (Bozdurma)</strong> modunu seçebilirsiniz.</p>
+                    <p>Elinizdeki altını veya dövizi nakde çevirdiğinizde geçerli olacak fiyatı görmek için <strong>Alış (Bozdurma)</strong> modunu, aynı varlıkları sıfırdan yeniden satın alma maliyetini görmek için <strong>Satış</strong> modunu seçebilirsiniz.</p>
+                </details>
+                <details>
+                    <summary>Portföy değerindeki Dolar, Euro ve Gram Altın karşılıkları nasıl hesaplanır?</summary>
+                    <p>Toplam TL portföy değeriniz, seçili moda göre anlık serbest piyasa USD/TRY, EUR/TRY ve 24 ayar Gram Altın kurlarına bölünerek çapraz alım gücü göstergeleri üretilir.</p>
+                </details>
+                <details>
+                    <summary>Farklı cihazdan girdiğimde verilerim taşınır mı?</summary>
+                    <p>Gizliliğinizi korumak adına bulut kaydı tutulmadığı için her tarayıcı/cihaz kendi yerel listesini saklar; tarayıcı çerez ve site verilerini temizlemediğiniz sürece portföyünüz korunur.</p>
                 </details>
             </div>
         </section>
