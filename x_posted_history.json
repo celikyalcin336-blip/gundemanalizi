@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "sozcu-medya-grubuna-yonelik-operasyon-ve-kayyum-atamasi",
-    "title": "Sözcü Medya Grubuna Yönelik Operasyon ve Kayyum Ataması",
-    "summary": "Sözcü TV binasına sabah saatlerinde polis ekipleri tarafından operasyon düzenlenirken, Tasarruf Mevduatı Sigorta Fonu kanala kayyum olarak atandı.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794896966.0357983
-  },
-  {
     "slug": "volkswagen-yeni-elektrikli-sedan-modeli-id-aura-l5-icin-on-siparis-surecini-basl",
     "title": "Volkswagen Yeni Elektrikli Sedan Modeli ID Aura L5 İçin Ön Sipariş Sürecini Başlattı",
     "summary": "Volkswagen, Çin pazarı için geliştirdiği ID Aura L5 elektrikli sedan modelini ön siparişe açarak ürün gamını genişletti. Araç, gelişmiş teknik altyapısı ve sunduğu yüksek menzil kapasitesiyle dikkat çekiyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796048101.1986742
+  },
+  {
+    "slug": "kuresel-hisse-senetleri-teknoloji-dalgalanmalariyla-kasim-ayini-dususle",
+    "title": "Küresel hisse senetleri teknoloji dalgalanmalarıyla kasım ayını düşüşle kapatıyor",
+    "summary": "Küresel hisse senetleri, teknoloji hisselerindeki dalgalanmaların etkisiyle kasım ayında belirgin bir değer kaybı yaşadı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796050822.7383323
   }
 ]
