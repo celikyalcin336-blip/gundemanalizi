@@ -2323,7 +2323,15 @@ async def article_detail(request: Request, slug: str):
                 _is_scaled_batch = not bool(_gh)
         except Exception:
             _is_scaled_batch = True
-    is_thin_article = _is_scaled_batch or ((category != "Analiz") and content_quality.is_thin(raw_content, threshold=_thin_threshold))
+    is_thin_article = _is_scaled_batch or (
+        (category != "Analiz")
+        and content_quality.is_thin_article(
+            raw_content,
+            title=article.get("title") or "",
+            summary=article.get("summary") or "",
+            threshold=_thin_threshold,
+        )
+    )
     # Google AdSense Yayıncı Kısıtlamaları (Marka Güvenliği): intihar, cinsel/çocuk istismarı, tecavüz veya ağır aile içi
     # ölüm içeren adli haberler yayında ve dizinde kalır; ancak bu sayfalarda reklam kodu (adsbygoogle.js) yüklenmez.
     _brand_safety_blob = f"{slug} {article.get('title') or ''} {article.get('summary') or ''} {_html_mod.unescape(re.sub(r'<[^>]+>', ' ', raw_content or ''))}"
@@ -3343,7 +3351,12 @@ def _indexable_articles() -> list:
                 ):
                     continue
                 t_thresh = 200 if 'class="ga-multi"' in raw_c else 220
-                if content_quality.is_thin(raw_c, threshold=t_thresh):
+                if content_quality.is_thin_article(
+                    raw_c,
+                    title=d.get("title") or "",
+                    summary=d.get("summary") or "",
+                    threshold=t_thresh,
+                ):
                     continue
             rows.append(d)
         _INDEX_CACHE["rows"] = rows

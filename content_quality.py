@@ -453,9 +453,9 @@ def _fast_clean_for_word_count(content: str) -> str:
     return c
 
 
-def is_thin(content: str, threshold: int = 200) -> bool:
+def _body_word_count(content: str) -> int:
     if not content:
-        return True
+        return 0
     key = (len(content), content[:80], content[-80:])
     wc = _THIN_WORD_MEMO.get(key)
     if wc is None:
@@ -463,7 +463,49 @@ def is_thin(content: str, threshold: int = 200) -> bool:
             _THIN_WORD_MEMO.clear()
         wc = visible_word_count(_fast_clean_for_word_count(content))
         _THIN_WORD_MEMO[key] = wc
-    return wc < threshold
+    return wc
+
+
+def is_thin(content: str, threshold: int = 200) -> bool:
+    if not content:
+        return True
+    return _body_word_count(content) < threshold
+
+
+def is_thin_article(
+    content: str,
+    title: str = "",
+    summary: str = "",
+    threshold: int = 200,
+) -> bool:
+    """
+    Sayfadaki gerçek editoryal metni (Başlık + Spot Özet + Gövde) birlikte değerlendirir;
+    kısa gövde tabanını (<130 kelime) ve gövdeyle çifte sayım korumasını uygular.
+    """
+    body_wc = _body_word_count(content)
+    if body_wc < 130:
+        return True
+    if body_wc >= threshold:
+        return False
+
+    body_norm = _norm(_fast_clean_for_word_count(content)).lower()
+    extra_wc = 0
+
+    t_clean = _norm(title)
+    t_low = t_clean.lower()
+    if len(t_clean.split()) >= 2 and t_low[:40] not in body_norm:
+        extra_wc += len(t_clean.split())
+
+    s_clean = clean_summary_text(summary or "")
+    s_low = s_clean.lower()
+    if (
+        len(s_clean.split()) >= 2
+        and s_low != t_low
+        and s_low[:50] not in body_norm
+    ):
+        extra_wc += len(s_clean.split())
+
+    return (body_wc + extra_wc) < threshold
 
 
 def diversify_article_layout(content: str, article_id: int = 0) -> str:

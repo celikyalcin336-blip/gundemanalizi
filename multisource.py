@@ -209,7 +209,7 @@ def _build_prompt(sources: List[Dict], category: str, mode: str, extra_length_hi
     else:
         length_rule = (
             "UZUNLUK KURALI (ÇOK KRİTİK): Metnin uzunluğunu kaynaklardaki GERÇEK BİLGİ miktarı belirler. "
-            "Kaynak kısaysa kısa ve net yaz (yaklaşık 180-300 kelime); kaynaklar zenginse 300-550 kelimeye çıkabilirsin. "
+            "Kaynak kısaysa kısa ve net yaz (yaklaşık 210-320 kelime); kaynaklar zenginse 300-550 kelimeye çıkabilirsin. "
             "Metni uzatmak için genel geçer, her habere uyacak cümleler YAZMA "
             "(örnek yasak cümleler: '... dikkatle izleniyor', '... bir kez daha gösterdi', '... önem taşıyor', "
             "'... dengeleri yeniden şekillendirebilir', '... küresel çapta takip edilecek'). "
