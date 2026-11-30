@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "bursa-inegol-mahallesinde-cikan-yangin-bes-evi-kul-etti",
-    "title": "Bursa İnegöl Mahallesinde Çıkan Yangın Beş Evi Kül Etti",
-    "summary": "Bursa İnegölün kırsal Turgutalp Mahallesinde bir evde başlayarak bitişikteki yapılara sıçrayan alevler, çok sayıda kurumun müdahalesiyle söndürüldü.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794869716.1632998
-  },
-  {
     "slug": "senator-cantwellden-bakan-lutnicke-nvidia-cipi-mektubu",
     "title": "Senatör Cantwell'den Bakan Lutnick'e Nvidia çipi mektubu",
     "summary": "ABD Senatörü Maria Cantwell, Ticaret Bakanı Howard Lutnick'e hitaben kaleme aldığı mektupta, Nvidia çiplerinin Çin bağlantılı şirketlerin eline geçmesine izin verildiğini iddia etti.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796020884.9813325
+  },
+  {
+    "slug": "cinli-uretici-byd-almanya-pazarinda-fiyatlari-yari-yariya-indirdi",
+    "title": "Çinli üretici BYD Almanya pazarında fiyatları yarı yarıya indirdi",
+    "summary": "Çinli otomotiv markası BYD, Avrupa pazarındaki rekabeti kızıştıracak şekilde Almanya'daki araç fiyatlarında büyük indirimler uyguladı. Bu hamle, ülkedeki diğer otomobil üreticileri için ciddi bir tehdit oluşturuyor.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796023605.528769
   }
 ]
