@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_1">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_2">
 
     <script type="application/ld+json">
     {
@@ -164,89 +164,65 @@
                     <span>Canlı Veri · <strong id="mkt-updated" class="ga-num">{{ market_data.updated_at }}</strong></span>
                 </div>
             </div>
-
-            <div class="ga-cross-bar">
-                <div class="ga-seg">
-                    <a href="/piyasalar" class="ga-seg-btn {{ 'active' if page_mode == 'all' else '' }}">Tüm Piyasalar</a>
-                    <a href="/altin-fiyatlari" class="ga-seg-btn {{ 'active' if page_mode == 'gold' else '' }}">Altın Fiyatları</a>
-                    <a href="/doviz-kurlari" class="ga-seg-btn {{ 'active' if page_mode == 'fx' else '' }}">Döviz Kurları</a>
-                </div>
-                <a href="/altin-fiyatlari/gram-altin" class="ga-pill">Gram Altın</a>
-                <a href="/altin-fiyatlari/ceyrek-altin" class="ga-pill">Çeyrek Altın</a>
-                <a href="/altin-fiyatlari/22-ayar-bilezik" class="ga-pill">22 Ayar Bilezik</a>
-                <a href="/doviz-kurlari/dolar" class="ga-pill">Dolar</a>
-                <a href="/doviz-kurlari/euro" class="ga-pill">Euro</a>
-            </div>
         </section>
 
-        <!-- 1. 4 ANA GÖSTERGE KARTI -->
-        <section id="hero-primary-grid" class="ga-grid-4">
-            {% for c in market_data.hero_cards[:4] %}
-            <a href="{{ c.url }}" class="ga-kpi-card">
+        <!-- 1. 5 ANA ÖZET KARTI (Tek Satır Sade Şerit) -->
+        <section id="hero-summary-strip" class="ga-summary-5">
+            {% for c in market_data.hero_cards[:5] %}
+            <a href="{{ c.url }}" class="ga-summary-card">
                 <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <span class="text-sm font-bold text-slate-900 block">{{ c.title }}</span>
-                        <span class="text-[11px] font-medium text-slate-500">{{ c.sub }}</span>
+                    <div class="min-w-0">
+                        <span class="text-xs font-bold text-slate-900 block truncate">{{ c.title }}</span>
+                        <span class="text-[11px] font-medium text-slate-500 block truncate">{{ c.sub }}</span>
                     </div>
                     <span class="ga-delta {{ 'ga-delta-up' if c.direction == 'up' else 'ga-delta-down' }}">
                         {{ '▲' if c.direction == 'up' else '▼' }} %{{ c.change|abs }}
                     </span>
                 </div>
                 <div class="ga-num">
-                    <div class="text-2xl font-extrabold text-slate-900 tracking-tight">
-                        {{ c.price }} <span class="text-xs font-semibold text-slate-500">{{ c.unit }}</span>
+                    <div class="text-lg font-extrabold text-slate-900 tracking-tight truncate">
+                        {{ c.price }}{% if c.unit %} <span class="text-[11px] font-semibold text-slate-500">{{ c.unit }}</span>{% endif %}
                     </div>
-                    <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5 pt-2 border-t border-slate-100">
-                        <span>{{ c.buy_label or 'Alış' }}: <strong class="text-slate-700">{{ c.buy }}</strong></span>
-                        <span class="hidden sm:inline">{{ c.low }} – {{ c.high }}</span>
+                    <div class="text-[11px] text-slate-500 mt-1 pt-1.5 border-t border-slate-100 truncate">
+                        {{ c.buy_label or 'Alış' }}: <strong class="text-slate-700">{{ c.buy }}</strong>
                     </div>
                 </div>
             </a>
             {% endfor %}
         </section>
 
-        <!-- İKİNCİL PİYASA ŞERİDİ (22 Ayar, Ons Altın, BIST 100, Bitcoin) -->
-        {% if market_data.hero_cards|length > 4 %}
-        <section id="hero-secondary-strip" class="ga-mini-strip ga-num">
-            {% for c in market_data.hero_cards[4:8] %}
-            <a href="{{ c.url }}" class="ga-mini-cell">
-                <div class="min-w-0">
-                    <span class="text-xs font-bold text-slate-900 block truncate">{{ c.title }}</span>
-                    <span class="text-[11px] text-slate-500 block">{{ c.sub }}</span>
-                </div>
-                <div class="text-right shrink-0">
-                    <span class="text-sm font-extrabold text-slate-900 block">{{ c.price }}{% if c.unit %} <span class="text-[10px] font-semibold text-slate-500">{{ c.unit }}</span>{% endif %}</span>
-                    <span class="text-[11px] font-bold {{ 'text-emerald-700' if c.direction == 'up' else 'text-red-700' }}">{{ '▲' if c.direction == 'up' else '▼' }} %{{ c.change|abs }}</span>
-                </div>
-            </a>
-            {% endfor %}
-        </section>
-        {% endif %}
-
-        <!-- 2. CANLI FİYAT TABLOSU -->
+        <!-- 2. CANLI FİYAT TABLOSU (5 SADE SEKME: ALTIN | DÖVİZ | EMTİA | KRİPTO | BORSA) -->
         <section class="ga-card overflow-hidden">
-            <div class="p-4 sm:px-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white">
-                <div class="ga-seg" role="tablist">
-                    <button type="button" id="tab-btn-gold" onclick="switchMktTab('gold')" class="ga-seg-btn {{ 'active' if page_mode in ('all', 'gold') else '' }}">
-                        Altın ({{ market_data.gold|length }})
+            <div class="ga-tabs-bar">
+                <div class="ga-tabs-nav" role="tablist" aria-label="Piyasa Kategorileri">
+                    <button type="button" id="tab-btn-altin" onclick="switchMktTab('altin')" class="ga-tab {{ 'active' if page_mode in ('all', 'gold') else '' }}">
+                        <span>Altın</span>
+                        <span class="ga-tab-cnt">{{ market_data.gold|length }}</span>
                     </button>
-                    <button type="button" id="tab-btn-fx" onclick="switchMktTab('fx')" class="ga-seg-btn {{ 'active' if page_mode == 'fx' else '' }}">
-                        Döviz &amp; Parite ({{ (market_data.fx|length) + (market_data.parities|length) }})
+                    <button type="button" id="tab-btn-doviz" onclick="switchMktTab('doviz')" class="ga-tab {{ 'active' if page_mode == 'fx' else '' }}">
+                        <span>Döviz</span>
+                        <span class="ga-tab-cnt">{{ (market_data.fx|length) + (market_data.parities|length) }}</span>
                     </button>
-                    <button type="button" id="tab-btn-metals" onclick="switchMktTab('metals')" class="ga-seg-btn">
-                        Gümüş &amp; Maden ({{ market_data.metals|length }})
+                    <button type="button" id="tab-btn-emtia" onclick="switchMktTab('emtia')" class="ga-tab">
+                        <span>Emtia</span>
+                        <span class="ga-tab-cnt">{{ (market_data.metals|length) + ((market_data.commodities or [])|length) }}</span>
                     </button>
-                    <button type="button" id="tab-btn-crypto" onclick="switchMktTab('crypto')" class="ga-seg-btn">
-                        Kripto &amp; Borsa ({{ (market_data.crypto|length) + (market_data.indices|length) }})
+                    <button type="button" id="tab-btn-kripto" onclick="switchMktTab('kripto')" class="ga-tab">
+                        <span>Kripto</span>
+                        <span class="ga-tab-cnt">{{ market_data.crypto|length }}</span>
+                    </button>
+                    <button type="button" id="tab-btn-borsa" onclick="switchMktTab('borsa')" class="ga-tab">
+                        <span>Borsa</span>
+                        <span class="ga-tab-cnt">{{ (market_data.indices|length) + ((market_data.stocks or [])|length) }}</span>
                     </button>
                 </div>
-                <div class="w-full md:w-64">
-                    <input id="mkt-search" type="search" oninput="filterMktRows(this.value)" placeholder="Tabloda ara (örn: Bilezik, Sterlin)..." class="ga-input">
+                <div class="ga-search-box">
+                    <input id="mkt-search" type="search" oninput="filterMktRows(this.value)" placeholder="Varlık ara..." class="ga-input">
                 </div>
             </div>
 
-            <!-- ALTIN -->
-            <div id="panel-gold" class="mkt-panel ga-table-wrap {{ '' if page_mode in ('all', 'gold') else 'hidden' }}">
+            <!-- 1. ALTIN -->
+            <div id="panel-altin" class="mkt-panel ga-table-wrap {{ '' if page_mode in ('all', 'gold') else 'hidden' }}">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -258,7 +234,7 @@
                             <th class="text-right">Değişim</th>
                         </tr>
                     </thead>
-                    <tbody id="tbody-gold">
+                    <tbody id="tbody-altin">
                         {% for item in market_data.gold %}
                         <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
                             <td>
@@ -275,8 +251,8 @@
                 </table>
             </div>
 
-            <!-- DÖVİZ & PARİTELER -->
-            <div id="panel-fx" class="mkt-panel ga-table-wrap {{ '' if page_mode == 'fx' else 'hidden' }}">
+            <!-- 2. DÖVİZ & PARİTELER -->
+            <div id="panel-doviz" class="mkt-panel ga-table-wrap {{ '' if page_mode == 'fx' else 'hidden' }}">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -288,7 +264,7 @@
                             <th class="text-right">Değişim</th>
                         </tr>
                     </thead>
-                    <tbody id="tbody-fx">
+                    <tbody id="tbody-doviz">
                         {% for item in market_data.fx + market_data.parities %}
                         <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }} {{ item.short|lower }}">
                             <td>
@@ -306,19 +282,19 @@
                 </table>
             </div>
 
-            <!-- GÜMÜŞ & MADENLER -->
-            <div id="panel-metals" class="mkt-panel ga-table-wrap hidden">
+            <!-- 3. EMTİA (KIYMETLİ MADENLER + PETROL & KÜRESEL EMTİA) -->
+            <div id="panel-emtia" class="mkt-panel ga-table-wrap hidden">
                 <table class="ga-table">
                     <thead>
                         <tr>
-                            <th class="text-left">Kıymetli Maden</th>
+                            <th class="text-left">Kıymetli Madenler</th>
                             <th class="text-right">Alış</th>
                             <th class="text-right">Satış</th>
                             <th class="text-right ga-col-md">Gün Aralığı</th>
                             <th class="text-right">Değişim</th>
                         </tr>
                     </thead>
-                    <tbody id="tbody-metals">
+                    <tbody id="tbody-emtia-metals">
                         {% for item in market_data.metals %}
                         <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
                             <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
@@ -330,10 +306,34 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                <div class="border-t border-slate-200">
+                    <table class="ga-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left">Enerji &amp; Sanayi Emtia</th>
+                                <th class="text-right">Fiyat</th>
+                                <th class="text-right ga-col-md">Önceki Kapanış</th>
+                                <th class="text-right ga-col-md">Gün Aralığı</th>
+                                <th class="text-right">Değişim</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-emtia-comm">
+                            {% for item in (market_data.commodities or []) %}
+                            <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                                <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
+                                <td class="text-right font-extrabold text-slate-900">{{ item.price }}</td>
+                                <td class="text-right text-slate-500 ga-col-md">{{ item.prev }}</td>
+                                <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
+                                <td class="text-right"><span class="ga-delta {{ 'ga-delta-up' if item.direction == 'up' else 'ga-delta-down' }}">{{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- KRİPTO & BORSA -->
-            <div id="panel-crypto" class="mkt-panel ga-table-wrap hidden">
+            <!-- 4. KRİPTO -->
+            <div id="panel-kripto" class="mkt-panel ga-table-wrap hidden">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -344,7 +344,7 @@
                             <th class="text-right">24s Değişim</th>
                         </tr>
                     </thead>
-                    <tbody id="tbody-crypto">
+                    <tbody id="tbody-kripto">
                         {% for item in market_data.crypto %}
                         <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
                             <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %} <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span></td>
@@ -356,27 +356,58 @@
                         {% endfor %}
                     </tbody>
                 </table>
+            </div>
+
+            <!-- 5. BORSA (ENDEKSLER + BIST HİSSELERİ) -->
+            <div id="panel-borsa" class="mkt-panel ga-table-wrap hidden">
+                <table class="ga-table">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Borsa Endeksleri</th>
+                            <th class="text-right">Güncel Değer</th>
+                            <th class="text-right ga-col-md">Önceki Kapanış</th>
+                            <th class="text-right ga-col-md">Gün Aralığı</th>
+                            <th class="text-right">Değişim</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-borsa-idx">
+                        {% for item in market_data.indices %}
+                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
+                            <td class="text-right font-extrabold text-slate-900">{{ item.price }} {% if item.unit %}<span class="text-[11px] text-slate-500">{{ item.unit }}</span>{% endif %}</td>
+                            <td class="text-right text-slate-500 ga-col-md">{{ item.prev }}</td>
+                            <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
+                            <td class="text-right"><span class="ga-delta {{ 'ga-delta-up' if item.direction == 'up' else 'ga-delta-down' }}">{{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
                 <div class="border-t border-slate-200">
                     <table class="ga-table">
                         <thead>
                             <tr>
-                                <th class="text-left">Borsa &amp; Emtia Endeksi</th>
-                                <th class="text-right">Güncel Değer</th>
+                                <th class="text-left">Popüler BIST Hisseleri</th>
+                                <th class="text-right">Fiyat</th>
                                 <th class="text-right ga-col-md">Önceki Kapanış</th>
+                                <th class="text-right ga-col-md">Gün Aralığı</th>
                                 <th class="text-right">Değişim</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            {% for item in market_data.indices %}
+                        <tbody id="tbody-borsa-stocks">
+                            {% for item in (market_data.stocks or []) %}
                             <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                                <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
-                                <td class="text-right font-extrabold text-slate-900">{{ item.price }} {% if item.unit and item.unit != '$' %}<span class="text-[11px] text-slate-500">{{ item.unit }}</span>{% endif %}</td>
-                                <td class="text-right text-slate-500 ga-col-md">{{ item.prev }}</td>
+                                <td><span class="font-bold text-slate-900">{{ item.name }}</span> <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span></td>
+                                <td class="text-right font-extrabold text-slate-900">{{ item.price }} <span class="text-[11px] text-slate-500">{{ item.unit }}</span></td>
+                                <td class="text-right text-slate-500 ga-col-md">{{ item.prev }} {{ item.unit }}</td>
+                                <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
                                 <td class="text-right"><span class="ga-delta {{ 'ga-delta-up' if item.direction == 'up' else 'ga-delta-down' }}">{{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}</span></td>
                             </tr>
                             {% endfor %}
                         </tbody>
                     </table>
+                </div>
+                <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
+                    Borsa verileri 15 dakika gecikmeli olarak güncellenir.
                 </div>
             </div>
         </section>
@@ -529,7 +560,8 @@
     <script>
         let MARKET_DATA = {{ market_data | tojson }};
         let PRICE_MODE = 'sell';
-        let ACTIVE_TAB = '{{ "fx" if page_mode == "fx" else "gold" }}';
+        const VALID_TABS = ['altin', 'doviz', 'emtia', 'kripto', 'borsa'];
+        let ACTIVE_TAB = '{{ "doviz" if page_mode == "fx" else "altin" }}';
         const CODE_MAP = {};
 
         function rebuildCodeMap(data) {
@@ -586,8 +618,9 @@
         }
 
         function switchMktTab(tab) {
+            if (!VALID_TABS.includes(tab)) return;
             ACTIVE_TAB = tab;
-            ['gold', 'fx', 'metals', 'crypto'].forEach(t => {
+            VALID_TABS.forEach(t => {
                 const btn = document.getElementById('tab-btn-' + t);
                 const panel = document.getElementById('panel-' + t);
                 if (btn) btn.classList.toggle('active', t === tab);
@@ -611,7 +644,7 @@
         }
 
         function renderTables(data) {
-            const rowHtml = (item, showSpread, isFx) => {
+            const bidAskRow = (item, showSpread, isFx) => {
                 const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                 const arr = item.direction === 'up' ? '▲' : '▼';
                 const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
@@ -625,32 +658,54 @@
                     '<td class="text-right text-slate-500 text-xs ga-col-md">' + esc(item.low) + ' – ' + esc(item.high) + '</td>' +
                     '<td class="text-right"><span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</span></td></tr>';
             };
+            const yahooRow = (item, showCode, showUnitOnPrice) => {
+                const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
+                const arr = item.direction === 'up' ? '▲' : '▼';
+                const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
+                    + (showCode ? ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>' : '');
+                const unitHtml = (showUnitOnPrice && item.unit) ? ' <span class="text-[11px] text-slate-500">' + esc(item.unit) + '</span>' : '';
+                const prevUnit = (showCode && item.unit) ? (' ' + esc(item.unit)) : '';
+                return '<tr class="mkt-row" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                    '<td>' + nameHtml + '</td>' +
+                    '<td class="text-right font-extrabold text-slate-900">' + esc(item.price) + unitHtml + '</td>' +
+                    '<td class="text-right text-slate-500 ga-col-md">' + esc(item.prev) + prevUnit + '</td>' +
+                    '<td class="text-right text-slate-500 text-xs ga-col-md">' + esc(item.low) + ' – ' + esc(item.high) + '</td>' +
+                    '<td class="text-right"><span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</span></td></tr>';
+            };
 
-            if (data.gold && data.gold.length) document.getElementById('tbody-gold').innerHTML = data.gold.map(x => rowHtml(x, true, false)).join('');
+            if (data.gold && data.gold.length) document.getElementById('tbody-altin').innerHTML = data.gold.map(x => bidAskRow(x, true, false)).join('');
             const fxAll = (data.fx || []).concat(data.parities || []);
-            if (fxAll.length) document.getElementById('tbody-fx').innerHTML = fxAll.map(x => rowHtml(x, true, true)).join('');
-            if (data.metals && data.metals.length) document.getElementById('tbody-metals').innerHTML = data.metals.map(x => rowHtml(x, false, false)).join('');
+            if (fxAll.length) document.getElementById('tbody-doviz').innerHTML = fxAll.map(x => bidAskRow(x, true, true)).join('');
+            if (data.metals && data.metals.length) document.getElementById('tbody-emtia-metals').innerHTML = data.metals.map(x => bidAskRow(x, false, false)).join('');
+            if (data.commodities && data.commodities.length) document.getElementById('tbody-emtia-comm').innerHTML = data.commodities.map(x => yahooRow(x, false, false)).join('');
+            if (data.crypto && data.crypto.length) {
+                document.getElementById('tbody-kripto').innerHTML = data.crypto.map(item => {
+                    const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
+                    const arr = item.direction === 'up' ? '▲' : '▼';
+                    const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
+                        + ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>';
+                    return '<tr class="mkt-row" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                        '<td>' + nameHtml + '</td>' +
+                        '<td class="text-right font-extrabold text-slate-900">' + esc(item.price_usd) + '</td>' +
+                        '<td class="text-right font-semibold text-slate-700">' + esc(item.price_try) + '</td>' +
+                        '<td class="text-right text-slate-500 text-xs ga-col-md">' + esc(item.low) + ' – ' + esc(item.high) + '</td>' +
+                        '<td class="text-right"><span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</span></td></tr>';
+                }).join('');
+            }
+            if (data.indices && data.indices.length) document.getElementById('tbody-borsa-idx').innerHTML = data.indices.map(x => yahooRow(x, false, true)).join('');
+            if (data.stocks && data.stocks.length) document.getElementById('tbody-borsa-stocks').innerHTML = data.stocks.map(x => yahooRow(x, true, true)).join('');
 
-            if (data.hero_cards && data.hero_cards.length >= 4) {
-                document.getElementById('hero-primary-grid').innerHTML = data.hero_cards.slice(0, 4).map(c => {
+            const strip = document.getElementById('hero-summary-strip');
+            if (strip && data.hero_cards && data.hero_cards.length) {
+                strip.innerHTML = data.hero_cards.slice(0, 5).map(c => {
                     const cls = c.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                     const arr = c.direction === 'up' ? '▲' : '▼';
-                    return '<a href="' + esc(c.url) + '" class="ga-kpi-card">' +
-                        '<div class="flex items-start justify-between gap-2"><div><span class="text-sm font-bold text-slate-900 block">' + esc(c.title) + '</span><span class="text-[11px] font-medium text-slate-500">' + esc(c.sub) + '</span></div>' +
+                    return '<a href="' + esc(c.url) + '" class="ga-summary-card">' +
+                        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="text-xs font-bold text-slate-900 block truncate">' + esc(c.title) + '</span><span class="text-[11px] font-medium text-slate-500 block truncate">' + esc(c.sub) + '</span></div>' +
                         '<span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(c.change) + '</span></div>' +
-                        '<div class="ga-num"><div class="text-2xl font-extrabold text-slate-900 tracking-tight">' + esc(c.price) + ' <span class="text-xs font-semibold text-slate-500">' + esc(c.unit) + '</span></div>' +
-                        '<div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5 pt-2 border-t border-slate-100"><span>' + esc(c.buy_label || 'Alış') + ': <strong class="text-slate-700">' + esc(c.buy) + '</strong></span><span class="hidden sm:inline">' + esc(c.low) + ' – ' + esc(c.high) + '</span></div></div></a>';
+                        '<div class="ga-num"><div class="text-lg font-extrabold text-slate-900 tracking-tight truncate">' + esc(c.price) + (c.unit ? ' <span class="text-[11px] font-semibold text-slate-500">' + esc(c.unit) + '</span>' : '') + '</div>' +
+                        '<div class="text-[11px] text-slate-500 mt-1 pt-1.5 border-t border-slate-100 truncate">' + esc(c.buy_label || 'Alış') + ': <strong class="text-slate-700">' + esc(c.buy) + '</strong></div></div></a>';
                 }).join('');
-                const sec = document.getElementById('hero-secondary-strip');
-                if (sec && data.hero_cards.length >= 8) {
-                    sec.innerHTML = data.hero_cards.slice(4, 8).map(c => {
-                        const cls = c.direction === 'up' ? 'text-emerald-700' : 'text-red-700';
-                        const arr = c.direction === 'up' ? '▲' : '▼';
-                        return '<a href="' + esc(c.url) + '" class="ga-mini-cell"><div class="min-w-0"><span class="text-xs font-bold text-slate-900 block truncate">' + esc(c.title) + '</span><span class="text-[11px] text-slate-500 block">' + esc(c.sub) + '</span></div>' +
-                            '<div class="text-right shrink-0"><span class="text-sm font-extrabold text-slate-900 block">' + esc(c.price) + (c.unit ? ' <span class="text-[10px] font-semibold text-slate-500">' + esc(c.unit) + '</span>' : '') + '</span>' +
-                            '<span class="text-[11px] font-bold ' + cls + '">' + arr + ' %' + Math.abs(c.change) + '</span></div></a>';
-                    }).join('');
-                }
             }
         }
 
@@ -673,6 +728,17 @@
             }).catch(() => {});
         }
 
+        (function initRequestedTab() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qTab = (params.get('tab') || '').toLowerCase();
+                const hTab = (window.location.hash || '').replace('#', '').toLowerCase();
+                const pick = VALID_TABS.includes(qTab) ? qTab : (VALID_TABS.includes(hTab) ? hTab : ACTIVE_TAB);
+                switchMktTab(pick);
+            } catch (e) {
+                switchMktTab(ACTIVE_TAB);
+            }
+        })();
         recalcMarkets();
         setInterval(refreshLiveMarkets, 30000);
     </script>

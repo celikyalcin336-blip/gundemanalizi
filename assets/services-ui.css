@@ -16,6 +16,7 @@ body.ga-svc-body {
   background-color: var(--ga-bg) !important;
   color: var(--ga-ink) !important;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 .ga-num {
@@ -456,3 +457,155 @@ body.ga-svc-body {
   100% { background-color: transparent; }
 }
 .ga-flash { animation: gaFlash 0.8s ease-out; }
+
+/* 5'li Sade Piyasa Özet Şeridi */
+.ga-summary-5 {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.ga-summary-5::-webkit-scrollbar { display: none; }
+
+.ga-summary-card {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  min-width: 0;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-border);
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.ga-summary-card:hover {
+  border-color: var(--ga-border-strong);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+@media (min-width: 768px) {
+  .ga-summary-5 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .ga-summary-card { flex: initial; }
+}
+@media (min-width: 1024px) {
+  .ga-summary-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Finans Terminali Tarzı Tek Satır Alt-Çizgili Sekme Çubuğu */
+.ga-tabs-bar {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ga-border);
+}
+.ga-tabs-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ga-tabs-nav::-webkit-scrollbar { display: none; }
+
+.ga-tab {
+  height: 48px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.ga-tab:hover { color: #0f172a; }
+.ga-tab.active {
+  color: #0f172a;
+  border-bottom-color: #dc2626;
+}
+.ga-tab-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+.ga-tab.active .ga-tab-cnt {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.ga-search-box {
+  padding: 10px 14px;
+}
+@media (min-width: 860px) {
+  .ga-tabs-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+  .ga-tabs-nav {
+    border-bottom: none;
+    padding: 0;
+  }
+  .ga-search-box {
+    width: 220px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* Kart Altı Aksiyon Butonları (Mobil Sıfır Çakışma) */
+.ga-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+.ga-card-actions .ga-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.ga-price-hero {
+  font-size: clamp(22px, 5.5vw, 30px);
+  line-height: 1.15;
+}
+
+@media (max-width: 639px) {
+  .ga-main { padding: 18px 12px 44px; gap: 18px; }
+  .ga-card-pad { padding: 16px; }
+  .ga-table thead th, .ga-table tbody td { padding: 10px 10px; font-size: 12.5px; }
+  .ga-table td:not(:first-child), .ga-table th:not(:first-child) { white-space: nowrap; }
+  .ga-table td:first-child { min-width: 112px; max-width: 155px; line-height: 1.3; }
+}

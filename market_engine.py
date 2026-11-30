@@ -13,6 +13,7 @@ Gündem Analizi Canlı Piyasa Motoru (Harem Altın + Kripto + Küresel Endeksler
 from __future__ import annotations
 
 import base64
+import concurrent.futures
 import json
 import os
 import re
@@ -35,6 +36,7 @@ _UA = (
 _LOCK = threading.Lock()
 _LAST_DB_SAVE_TS = 0.0
 _INDICES_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
+_YAHOO_CACHE: Dict[str, Any] = {"ts": 0.0, "indices": [], "commodities": [], "stocks": []}
 _CRYPTO_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
 
 
@@ -336,7 +338,7 @@ def _normalize_harem_item(
 
 
 # ---------------------------------------------------------------------------
-# Kripto (Binance Vision + CoinGecko Yedeği) ve Küresel Endeksler (Yahoo v8)
+# Kripto (Binance Vision + CoinGecko Yedeği) ve Küresel Endeksler / Emtia / BIST (Yahoo v8)
 # ---------------------------------------------------------------------------
 _CRYPTO_META = [
     ("BTCUSDT", "BTC", "Bitcoin", "₿", "bitcoin", 0),
@@ -344,7 +346,11 @@ _CRYPTO_META = [
     ("BNBUSDT", "BNB", "BNB", "◈", "binancecoin", 2),
     ("SOLUSDT", "SOL", "Solana", "◎", "solana", 2),
     ("XRPUSDT", "XRP", "Ripple (XRP)", "✕", "ripple", 4),
+    ("DOGEUSDT", "DOGE", "Dogecoin", "Ð", "dogecoin", 4),
+    ("ADAUSDT", "ADA", "Cardano", "₳", "cardano", 4),
     ("AVAXUSDT", "AVAX", "Avalanche", "▲", "avalanche-2", 2),
+    ("TRXUSDT", "TRX", "TRON", "◈", "tron", 4),
+    ("LINKUSDT", "LINK", "Chainlink", "⬡", "chainlink", 2),
 ]
 
 _CRYPTO_URLS = {
@@ -440,54 +446,113 @@ def fetch_crypto_rates(usd_try: float) -> List[Dict[str, Any]]:
 
 _INDEX_DEFS = [
     ("XU100.IS", "BIST100", "BIST 100 Endeksi", "📈", "Puan", 2, "/piyasalar/bist-100"),
-    ("BZ=F", "BRENT", "Brent Petrol (Varil)", "🛢️", "$", 2, "/piyasalar/brent-petrol"),
+    ("XU030.IS", "BIST30", "BIST 30 Endeksi", "📈", "Puan", 2, ""),
     ("^GSPC", "SP500", "S&P 500 (ABD)", "🏛️", "Puan", 2, ""),
+    ("^IXIC", "NASDAQ", "NASDAQ Composite", "🏛️", "Puan", 2, ""),
+    ("^GDAXI", "DAX", "DAX (Almanya)", "🏛️", "Puan", 2, ""),
     ("DX-Y.NYB", "DXY", "Dolar Endeksi (DXY)", "🌐", "", 2, ""),
 ]
 
+_COMMODITY_DEFS = [
+    ("BZ=F", "BRENT", "Brent Petrol (Varil)", "🛢️", "$", 2, "/piyasalar/brent-petrol"),
+    ("CL=F", "WTI", "Ham Petrol (WTI)", "🛢️", "$", 2, ""),
+    ("HG=F", "COPPER", "Bakır (Vadeli)", "🧱", "$", 2, ""),
+    ("NG=F", "NATGAS", "Doğalgaz (Vadeli)", "🔥", "$", 2, ""),
+]
+
+_BIST_STOCK_DEFS = [
+    ("THYAO.IS", "THYAO", "Türk Hava Yolları", "✈️", "TL", 2, ""),
+    ("ASELS.IS", "ASELS", "Aselsan", "🛡️", "TL", 2, ""),
+    ("GARAN.IS", "GARAN", "Garanti BBVA", "🏦", "TL", 2, ""),
+    ("AKBNK.IS", "AKBNK", "Akbank", "🏦", "TL", 2, ""),
+    ("ISCTR.IS", "ISCTR", "İş Bankası (C)", "🏦", "TL", 2, ""),
+    ("EREGL.IS", "EREGL", "Ereğli Demir Çelik", "🏭", "TL", 2, ""),
+    ("TUPRS.IS", "TUPRS", "Tüpraş", "⛽", "TL", 2, ""),
+    ("KCHOL.IS", "KCHOL", "Koç Holding", "🏢", "TL", 2, ""),
+    ("BIMAS.IS", "BIMAS", "BİM Mağazalar", "🛒", "TL", 2, ""),
+    ("SAHOL.IS", "SAHOL", "Sabancı Holding", "🏢", "TL", 2, ""),
+    ("SISE.IS", "SISE", "Şişecam", "🏭", "TL", 2, ""),
+    ("FROTO.IS", "FROTO", "Ford Otosan", "🚗", "TL", 2, ""),
+]
+
+
+def _fetch_single_yahoo_quote(defn: tuple) -> Optional[Dict[str, Any]]:
+    ysym, code, name, icon, unit, dec, url = defn
+    try:
+        api = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?interval=1d&range=5d"
+        r = requests.get(api, headers={"User-Agent": _UA}, timeout=4)
+        if r.status_code != 200:
+            return None
+        meta = ((r.json().get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
+        price = _to_float(meta.get("regularMarketPrice"))
+        prev = _to_float(meta.get("chartPreviousClose") or meta.get("previousClose"))
+        if price <= 0:
+            return None
+        chg = round(((price - prev) / prev) * 100.0, 2) if prev > 0 else 0.0
+        day_hi = _to_float(meta.get("regularMarketDayHigh"))
+        day_lo = _to_float(meta.get("regularMarketDayLow"))
+        return {
+            "code": code,
+            "name": name,
+            "icon": icon,
+            "unit": unit,
+            "url": url,
+            "price_num": round(price, dec),
+            "price": (f"${fmt_tr(price, dec)}" if unit == "$" else fmt_tr(price, dec)),
+            "prev": (f"${fmt_tr(prev, dec)}" if (prev > 0 and unit == "$") else (fmt_tr(prev, dec) if prev > 0 else "-")),
+            "high": (f"${fmt_tr(day_hi, dec)}" if (day_hi > 0 and unit == "$") else (fmt_tr(day_hi, dec) if day_hi > 0 else "-")),
+            "low": (f"${fmt_tr(day_lo, dec)}" if (day_lo > 0 and unit == "$") else (fmt_tr(day_lo, dec) if day_lo > 0 else "-")),
+            "change": chg,
+            "direction": "up" if chg >= 0 else "down",
+        }
+    except Exception:
+        return None
+
+
+def fetch_yahoo_bundle(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+    now = time.time()
+    if not force and _YAHOO_CACHE["indices"] and (now - float(_YAHOO_CACHE["ts"])) < 180:
+        return {
+            "indices": list(_YAHOO_CACHE["indices"]),
+            "commodities": list(_YAHOO_CACHE["commodities"]),
+            "stocks": list(_YAHOO_CACHE["stocks"]),
+        }
+
+    all_defs = (
+        [("indices", d) for d in _INDEX_DEFS]
+        + [("commodities", d) for d in _COMMODITY_DEFS]
+        + [("stocks", d) for d in _BIST_STOCK_DEFS]
+    )
+    grouped: Dict[str, List[Dict[str, Any]]] = {"indices": [], "commodities": [], "stocks": []}
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+            results = list(ex.map(lambda pair: (pair[0], _fetch_single_yahoo_quote(pair[1])), all_defs))
+        for grp, item in results:
+            if item:
+                grouped[grp].append(item)
+    except Exception:
+        pass
+
+    if any(grouped.values()):
+        _YAHOO_CACHE["ts"] = now
+        for grp in ("indices", "commodities", "stocks"):
+            if grouped[grp]:
+                _YAHOO_CACHE[grp] = grouped[grp]
+            else:
+                grouped[grp] = list(_YAHOO_CACHE.get(grp) or [])
+        _INDICES_CACHE["ts"] = now
+        _INDICES_CACHE["data"] = list(_YAHOO_CACHE["indices"])
+        return grouped
+
+    return {
+        "indices": list(_YAHOO_CACHE.get("indices") or _INDICES_CACHE.get("data") or []),
+        "commodities": list(_YAHOO_CACHE.get("commodities") or []),
+        "stocks": list(_YAHOO_CACHE.get("stocks") or []),
+    }
+
 
 def fetch_global_indices(force: bool = False) -> List[Dict[str, Any]]:
-    now = time.time()
-    if not force and _INDICES_CACHE["data"] and (now - float(_INDICES_CACHE["ts"])) < 180:
-        return list(_INDICES_CACHE["data"])
-
-    out: List[Dict[str, Any]] = []
-    for ysym, code, name, icon, unit, dec, url in _INDEX_DEFS:
-        try:
-            api = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?interval=1d&range=5d"
-            r = requests.get(api, headers={"User-Agent": _UA}, timeout=4)
-            if r.status_code != 200:
-                continue
-            meta = ((r.json().get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
-            price = _to_float(meta.get("regularMarketPrice"))
-            prev = _to_float(meta.get("chartPreviousClose") or meta.get("previousClose"))
-            if price <= 0:
-                continue
-            chg = round(((price - prev) / prev) * 100.0, 2) if prev > 0 else 0.0
-            day_hi = _to_float(meta.get("regularMarketDayHigh"))
-            day_lo = _to_float(meta.get("regularMarketDayLow"))
-            out.append({
-                "code": code,
-                "name": name,
-                "icon": icon,
-                "unit": unit,
-                "url": url,
-                "price_num": round(price, dec),
-                "price": (f"${fmt_tr(price, dec)}" if unit == "$" else fmt_tr(price, dec)),
-                "prev": fmt_tr(prev, dec) if prev > 0 else "-",
-                "high": fmt_tr(day_hi, dec) if day_hi > 0 else "-",
-                "low": fmt_tr(day_lo, dec) if day_lo > 0 else "-",
-                "change": chg,
-                "direction": "up" if chg >= 0 else "down",
-            })
-        except Exception:
-            continue
-
-    if out:
-        _INDICES_CACHE["ts"] = now
-        _INDICES_CACHE["data"] = out
-        return out
-    return list(_INDICES_CACHE.get("data") or [])
+    return fetch_yahoo_bundle(force=force)["indices"]
 
 
 # ---------------------------------------------------------------------------
@@ -514,8 +579,10 @@ MARKET_CACHE: Dict[str, Any] = {
         "metals": [],
         "fx": [],
         "parities": [],
+        "commodities": [],
         "crypto": [],
         "indices": [],
+        "stocks": [],
     },
 }
 
@@ -528,6 +595,8 @@ def init_market_cache_from_db() -> bool:
         if saved and "harem" not in saved.lower():
             parsed = json.loads(saved)
             if isinstance(parsed, dict) and parsed.get("gold") and parsed.get("rates"):
+                parsed.setdefault("commodities", [])
+                parsed.setdefault("stocks", [])
                 with _LOCK:
                     MARKET_CACHE["data"] = parsed
                     MARKET_CACHE["ts"] = time.time() - 25.0
@@ -566,7 +635,10 @@ def build_market_payload(harem_raw: Dict[str, Any]) -> Dict[str, Any]:
     usd_item = by_code.get("USDTRY")
     usd_try = usd_item["sell_num"] if usd_item and usd_item.get("sell_num") else 50.80
     crypto = fetch_crypto_rates(usd_try)
-    indices = fetch_global_indices()
+    yahoo_bundle = fetch_yahoo_bundle()
+    indices = yahoo_bundle["indices"]
+    commodities = yahoo_bundle["commodities"]
+    stocks = yahoo_bundle["stocks"]
 
     gram_item = by_code.get("KULCEALTIN") or by_code.get("ALTIN") or {}
     eur_item = by_code.get("EURTRY") or {}
@@ -623,18 +695,13 @@ def build_market_payload(harem_raw: Dict[str, Any]) -> Dict[str, Any]:
         },
     ]
 
-    ceyrek_item = by_code.get("CEYREK_YENI") or {}
-    ayar22_item = by_code.get("AYAR22") or {}
-    ons_item = by_code.get("ONS") or {}
+    eur_item = by_code.get("EURTRY") or {}
     bist_item = next((x for x in indices if x.get("code") == "BIST100"), None) or {}
 
     hero_cards = [
         {"title": "Gram Altın", "sub": "24 Ayar · TL", "icon": "🪙", "url": "/altin-fiyatlari/gram-altin", "price": gram_item.get("sell") or "-", "buy": gram_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": gram_item.get("change", 0.0), "direction": gram_item.get("direction", "up"), "low": gram_item.get("low", "-"), "high": gram_item.get("high", "-")},
-        {"title": "Çeyrek Altın", "sub": "Yeni Tarihli · TL", "icon": "🏅", "url": "/altin-fiyatlari/ceyrek-altin", "price": ceyrek_item.get("sell") or "-", "buy": ceyrek_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": ceyrek_item.get("change", 0.0), "direction": ceyrek_item.get("direction", "up"), "low": ceyrek_item.get("low", "-"), "high": ceyrek_item.get("high", "-")},
         {"title": "Dolar", "sub": "USD / TRY", "icon": "💵", "url": "/doviz-kurlari/dolar", "price": usd_item.get("sell") if usd_item else "-", "buy": usd_item.get("buy") if usd_item else "-", "buy_label": "Alış", "unit": "TL", "change": usd_item.get("change", 0.0) if usd_item else 0.0, "direction": usd_item.get("direction", "up") if usd_item else "up", "low": usd_item.get("low", "-") if usd_item else "-", "high": usd_item.get("high", "-") if usd_item else "-"},
         {"title": "Euro", "sub": "EUR / TRY", "icon": "💶", "url": "/doviz-kurlari/euro", "price": eur_item.get("sell") or "-", "buy": eur_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": eur_item.get("change", 0.0), "direction": eur_item.get("direction", "up"), "low": eur_item.get("low", "-"), "high": eur_item.get("high", "-")},
-        {"title": "22 Ayar Bilezik", "sub": "Gram · TL", "icon": "💍", "url": "/altin-fiyatlari/22-ayar-bilezik", "price": ayar22_item.get("sell") or "-", "buy": ayar22_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": ayar22_item.get("change", 0.0), "direction": ayar22_item.get("direction", "up"), "low": ayar22_item.get("low", "-"), "high": ayar22_item.get("high", "-")},
-        {"title": "Ons Altın", "sub": "XAU / USD", "icon": "✨", "url": "/altin-fiyatlari/ons-altin", "price": ons_item.get("sell") or "-", "buy": ons_item.get("buy") or "-", "buy_label": "Alış", "unit": "$", "change": ons_item.get("change", 0.0), "direction": ons_item.get("direction", "up"), "low": ons_item.get("low", "-"), "high": ons_item.get("high", "-")},
         {"title": "BIST 100", "sub": "Borsa İstanbul", "icon": "📈", "url": "/piyasalar/bist-100", "price": bist_item.get("price") or "-", "buy": bist_item.get("prev") or "-", "buy_label": "Kapanış", "unit": "Puan", "change": bist_item.get("change", 0.0), "direction": bist_item.get("direction", "up"), "low": bist_item.get("low", "-"), "high": bist_item.get("high", "-")},
         {"title": "Bitcoin", "sub": "BTC / USD", "icon": "₿", "url": "/piyasalar/bitcoin", "price": btc_item.get("price_usd") or "-", "buy": btc_item.get("price_try") or "-", "buy_label": "TL", "unit": "", "change": btc_item.get("change", 0.0), "direction": btc_item.get("direction", "up"), "low": btc_item.get("low", "-"), "high": btc_item.get("high", "-")},
     ]
@@ -652,8 +719,10 @@ def build_market_payload(harem_raw: Dict[str, Any]) -> Dict[str, Any]:
         "metals": metals,
         "fx": fx,
         "parities": parities,
+        "commodities": commodities,
         "crypto": crypto,
         "indices": indices,
+        "stocks": stocks,
     }
 
 
@@ -1042,12 +1111,10 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
 
     m = payload or get_market_cache()
     by_code: Dict[str, Dict[str, Any]] = {}
-    for grp in ("gold", "metals", "fx", "parities"):
+    for grp in ("gold", "metals", "fx", "parities", "commodities", "indices", "stocks"):
         for item in (m.get(grp) or []):
             by_code[item["code"]] = item
     for item in (m.get("crypto") or []):
-        by_code[item["code"]] = item
-    for item in (m.get("indices") or []):
         by_code[item["code"]] = item
 
     code = meta["code"]

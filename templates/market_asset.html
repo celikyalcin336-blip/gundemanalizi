@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_1">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_2">
 
     <script type="application/ld+json">
     {
@@ -139,13 +139,13 @@
                 <div class="ga-grid-2 ga-num">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <span class="text-[11px] font-bold text-slate-500 uppercase block">Alış (Bozdurma)</span>
-                        <strong id="asset-buy" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 block">
+                        <strong id="asset-buy" class="ga-price-hero font-extrabold text-slate-900 mt-1 block">
                             {{ data.buy_str }}{% if data.asset.unit in ('TL', 'Puan') %} <span class="text-sm font-semibold text-slate-500">{{ data.asset.unit }}</span>{% endif %}
                         </strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-900 text-white">
                         <span class="text-[11px] font-bold text-slate-300 uppercase block">Satış (Satın Alma)</span>
-                        <strong id="asset-sell" class="text-2xl sm:text-3xl font-extrabold mt-1 block">
+                        <strong id="asset-sell" class="ga-price-hero font-extrabold mt-1 block">
                             {{ data.sell_str }}{% if data.asset.unit in ('TL', 'Puan') and 'TL' not in data.sell_str %} <span class="text-sm font-semibold text-slate-300">{{ data.asset.unit }}</span>{% endif %}
                         </strong>
                     </div>
