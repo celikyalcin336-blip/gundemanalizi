@@ -1399,8 +1399,20 @@
         }
 
         function onNamazCityChange(cityName) {
-            updateNamazModal(cityName);
-            startPrayerCountdown();
+            currentNamazCity = cityName || 'İstanbul';
+            fetch('/api/namaz-vakitleri?city=' + encodeURIComponent(currentNamazCity))
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    if (data && data.ok && data.base_mins) {
+                        BASE_TIMES = data.base_mins;
+                    }
+                    updateNamazModal(currentNamazCity);
+                    startPrayerCountdown();
+                })
+                .catch(function() {
+                    updateNamazModal(currentNamazCity);
+                    startPrayerCountdown();
+                });
         }
         window.onNamazCityChange = onNamazCityChange;
 

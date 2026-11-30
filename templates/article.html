@@ -547,7 +547,7 @@
                         CANLI PİYASA
                     </span>
                     <span class="text-[9px] font-semibold text-slate-500 block leading-none">
-                        Anlık Kurlar
+                        Harem Altın
                     </span>
                 </div>
             </div>
@@ -556,7 +556,8 @@
             <div id="market-rates-bar" class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 text-xs">
                 {% if market_rates %}
                     {% for r in market_rates %}
-                    <a href="/piyasalar" title="Canlı Döviz ve Altın Hesaplama Aracı" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
+                    {% set r_href = '/altin-fiyatlari/gram-altin' if r.key == 'altin' else ('/doviz-kurlari/dolar' if r.key == 'dolar' else ('/doviz-kurlari/euro' if r.key == 'euro' else '/piyasalar/bitcoin')) %}
+                    <a href="{{ r_href }}" title="{{ r.name }}{% if r.buy %} • Alış: {{ r.buy }} / Satış: {{ r.price }} {{ r.unit }}{% endif %}" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
                         <div class="flex items-center gap-2 truncate">
                             <span class="text-base sm:text-lg select-none">{{ r.icon }}</span>
                             <div>
@@ -1206,7 +1207,7 @@
         hasVideo: {{ ('<video' in (article.content or '')|lower) | tojson }}
       };
     </script>
-    <script src="/assets/article-ui.js?v=20261130_1" defer></script>
+    <script src="/assets/article-ui.js?v=20261130_2" defer></script>
     <!-- MASAÜSTÜ İÇİN SABİT SIRADAKİ HABER BARI (Mobilde AdSense Anchor ile çakışmaz) -->
     {% if next_article %}
     <div id="floating-next-bar" class="hidden lg:block fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 sm:px-6 shadow-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-full">

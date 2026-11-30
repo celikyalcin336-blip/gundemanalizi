@@ -218,6 +218,11 @@ async def lifespan(app: FastAPI):
             analysis_engine.ensure_daily_synthesis_reports()
         except Exception as _se:
             print(f'Sentez raporu başlangıç uyarısı: {_se}')
+        try:
+            import market_engine
+            market_engine.init_market_cache_from_db()
+        except Exception:
+            pass
         _warmup_turbo_cache()
         gc.collect()
     threading.Thread(target=_bg_startup_pipeline, daemon=True).start()
@@ -731,138 +736,16 @@ def get_site_ad_settings(force_refresh: bool = False) -> dict:
         }
         return fallback
 
-_DEFAULT_MARKET_RATES = [
-    {"key": "altin", "name": "Gram Altın", "symbol": "ALTIN", "icon": "🪙", "price": "6.430", "unit": "TL", "change": 0.15, "direction": "up"},
-    {"key": "dolar", "name": "Dolar", "symbol": "USD/TRY", "icon": "💵", "price": "49,70", "unit": "TL", "change": 0.10, "direction": "up"},
-    {"key": "euro", "name": "Euro", "symbol": "EUR/TRY", "icon": "💶", "price": "55,70", "unit": "TL", "change": -0.15, "direction": "down"},
-    {"key": "btc", "name": "Bitcoin", "symbol": "BTC/USD", "icon": "₿", "price": "$81.750", "unit": "", "change": 0.10, "direction": "up"},
-]
+import market_engine as _market_engine
 
-_MARKET_CACHE = {
-    "ts": 0.0,
-    "data": {
-        "ok": True,
-        "rates": _DEFAULT_MARKET_RATES,
-        "updated_at": "Canlı"
-    }
-}
+_DEFAULT_MARKET_RATES = _market_engine.DEFAULT_MARKET_RATES
+_MARKET_CACHE = _market_engine.MARKET_CACHE
+
 
 def _fetch_fresh_market_rates():
-    """Arka planda çalışır, API'lerden güncel kurları çeker ve hafıza önbelleğini günceller."""
-    global _MARKET_CACHE
+    """Arka planda Harem Altın canlı akışı, kripto ve endeks verilerini günceller."""
     try:
-        def parse_truncgil_num(s):
-            if not s:
-                return 0.0
-            clean = str(s).replace(".", "").replace(",", ".").replace("$", "").replace("%", "").strip()
-            return float(clean)
-
-        altin_p, altin_c = None, None
-        usd_p, usd_c = None, None
-        eur_p, eur_c = None, None
-
-        # 1. Truncgil API (Türkiye Serbest Piyasa & Kapalıçarşı Anlık Kurları)
-        try:
-            r_tr = requests.get("https://finans.truncgil.com/today.json", headers={"User-Agent": "Mozilla/5.0"}, timeout=3).json()
-            if "gram-altin" in r_tr:
-                g = r_tr["gram-altin"]
-                satis = g.get("Satış") or g.get("Sat") or list(g.values())[2]
-                degisim = g.get("Değişim") or list(g.values())[3]
-                altin_p = parse_truncgil_num(satis)
-                altin_c = parse_truncgil_num(degisim)
-            if "USD" in r_tr:
-                u = r_tr["USD"]
-                satis = u.get("Satış") or u.get("Sat") or list(u.values())[2]
-                degisim = u.get("Değişim") or list(u.values())[3]
-                usd_p = parse_truncgil_num(satis)
-                usd_c = parse_truncgil_num(degisim)
-            if "EUR" in r_tr:
-                e = r_tr["EUR"]
-                satis = e.get("Satış") or e.get("Sat") or list(e.values())[2]
-                degisim = e.get("Değişim") or list(e.values())[3]
-                eur_p = parse_truncgil_num(satis)
-                eur_c = parse_truncgil_num(degisim)
-        except Exception:
-            pass
-
-        # 2. Binance BTC & Gerekirse Dolar/Euro/Altın Yedekleri
-        r_btc = requests.get("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT", timeout=3).json()
-        btc_p = float(r_btc["lastPrice"])
-        btc_c = float(r_btc["priceChangePercent"])
-
-        if usd_p is None or usd_c is None:
-            r_usdt = requests.get("https://api.binance.com/api/v3/ticker/24hr?symbol=USDTTRY", timeout=3).json()
-            usd_p = float(r_usdt["lastPrice"])
-            usd_c = float(r_usdt["priceChangePercent"])
-
-        if eur_p is None or eur_c is None:
-            r_eur = requests.get("https://api.binance.com/api/v3/ticker/24hr?symbol=EURUSDT", timeout=3).json()
-            eur_usd = float(r_eur["lastPrice"])
-            eur_p = eur_usd * usd_p
-            eur_usd_c = float(r_eur["priceChangePercent"])
-            eur_c = ((1 + eur_usd_c / 100.0) * (1 + usd_c / 100.0) - 1.0) * 100.0
-
-        if altin_p is None or altin_c is None:
-            try:
-                r_paxg = requests.get("https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT", timeout=3).json()
-                ounce = float(r_paxg["lastPrice"])
-                gold_usd_c = float(r_paxg["priceChangePercent"])
-                altin_p = (ounce / 31.1034768) * usd_p
-                altin_c = ((1 + gold_usd_c / 100.0) * (1 + usd_c / 100.0) - 1.0) * 100.0
-            except Exception:
-                r_gold = requests.get("https://api.gold-api.com/price/XAU", timeout=3).json()
-                ounce = float(r_gold["price"])
-                altin_p = (ounce / 31.1034768) * usd_p
-                altin_c = usd_c
-
-        rates = [
-            {
-                "key": "altin",
-                "name": "Gram Altın",
-                "symbol": "ALTIN",
-                "icon": "🪙",
-                "price": f"{altin_p:,.0f}".replace(",", "."),
-                "unit": "TL",
-                "change": round(altin_c, 2),
-                "direction": "up" if altin_c >= 0 else "down"
-            },
-            {
-                "key": "dolar",
-                "name": "Dolar",
-                "symbol": "USD/TRY",
-                "icon": "💵",
-                "price": f"{usd_p:.2f}".replace(".", ","),
-                "unit": "TL",
-                "change": round(usd_c, 2),
-                "direction": "up" if usd_c >= 0 else "down"
-            },
-            {
-                "key": "euro",
-                "name": "Euro",
-                "symbol": "EUR/TRY",
-                "icon": "💶",
-                "price": f"{eur_p:.2f}".replace(".", ","),
-                "unit": "TL",
-                "change": round(eur_c, 2),
-                "direction": "up" if eur_c >= 0 else "down"
-            },
-            {
-                "key": "btc",
-                "name": "Bitcoin",
-                "symbol": "BTC/USD",
-                "icon": "₿",
-                "price": f"${btc_p:,.0f}".replace(",", "."),
-                "unit": "",
-                "change": round(btc_c, 2),
-                "direction": "up" if btc_c >= 0 else "down"
-            },
-        ]
-        _MARKET_CACHE["data"] = {
-            "ok": True,
-            "rates": rates,
-            "updated_at": datetime.now(timezone(timedelta(hours=3))).strftime("%H:%M:%S")
-        }
-        _MARKET_CACHE["ts"] = time.time()
+        _market_engine.refresh_market_cache(force=True)
     except Exception:
         pass
 
@@ -900,7 +783,7 @@ def get_live_weather() -> list:
     return _WEATHER_CACHE["data"]
 
 def market_rates_background_worker():
-    """Piyasa kurlarını ve canlı hava durumunu arka planda günceller (Sıfır bekleme, 0ms sayfa hızı)."""
+    """Harem Altın piyasa kurlarını (30 sn) ve canlı hava durumunu (15 dk) arka planda günceller."""
     time.sleep(2)
     _fetch_fresh_weather()
     loop_count = 0
@@ -908,12 +791,12 @@ def market_rates_background_worker():
         try:
             _fetch_fresh_market_rates()
             loop_count += 1
-            # Her 15 dakikada bir hava durumunu tazele (900 sn / 60 sn = 15 döngü)
-            if loop_count % 15 == 0:
+            # Her 15 dakikada bir hava durumunu tazele (30 döngü * 30 sn = 900 sn)
+            if loop_count % 30 == 0:
                 _fetch_fresh_weather()
         except Exception:
             pass
-        time.sleep(60)
+        time.sleep(30)
 
 def keep_alive_background_worker():
     """
@@ -931,20 +814,17 @@ def keep_alive_background_worker():
 
 def get_market_rates() -> dict:
     """
-    Canlı Finans & Piyasa Kurları:
+    Harem Altın Canlı Finans & Piyasa Kurları:
     Hafızada anlık önbellekten döner (0.0001 ms).
     Kullanıcıyı ve ana sayfayı ASLA bekletmez.
     """
-    return _MARKET_CACHE.get("data") or {
-        "ok": True,
-        "rates": _DEFAULT_MARKET_RATES,
-        "updated_at": "Canlı"
-    }
+    return _market_engine.get_market_cache()
+
 
 @app.get("/api/market-rates")
 async def api_market_rates():
-    """Canlı altın, dolar, euro ve bitcoin fiyatlarını JSON olarak döner."""
-    return JSONResponse(get_market_rates())
+    """Harem Altın canlı altın, döviz, kıymetli madenler, kripto ve endeksleri JSON olarak döner."""
+    return JSONResponse(get_market_rates(), headers={"Cache-Control": "public, max-age=15"})
 
 # ========================================================
 # ⚡ AFAD & KANDİLLİ CANLI SON DEPREMLER SERVİSİ (RAM ÖNBELLEKLİ)
@@ -1079,10 +959,18 @@ async def api_superlig():
     return JSONResponse(data)
 
 @app.get("/api/namaz-vakitleri")
-async def api_namaz_vakitleri():
-    """T.C. Diyanet İşleri Başkanlığı (Method 13) Günlük Canlı Namaz Vakitleri API'si."""
+async def api_namaz_vakitleri(city: str = "istanbul"):
+    """T.C. Diyanet İşleri Başkanlığı (Method 13) 81 İl Günlük ve Aylık Namaz Vakitleri API'si."""
     import live_services
-    data = await asyncio.to_thread(live_services.get_live_prayer_times)
+    data = await asyncio.to_thread(live_services.get_city_prayer_times, city)
+    return JSONResponse(data)
+
+
+@app.get("/api/hava-durumu")
+async def api_hava_durumu(city: str = "istanbul"):
+    """81 İl Anlık, 24 Saatlik ve 7 Günlük Hava Durumu API'si."""
+    import live_services
+    data = await asyncio.to_thread(live_services.get_city_weather, city)
     return JSONResponse(data)
 
 @app.get("/son-dakika", response_class=HTMLResponse)
@@ -1389,6 +1277,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
     import live_services
     import analysis_engine
     superlig_data = await asyncio.to_thread(live_services.get_live_superlig)
+    istanbul_prayer = live_services.get_cached_prayer_times_nonblocking("istanbul")
     radar_data = analysis_engine.get_agenda_radar_data(widgets)
     resp = templates.TemplateResponse(
         request=request,
@@ -1412,6 +1301,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
             "market_rates": get_market_rates()["rates"],
             "weather_data": get_live_weather(),
             "superlig_data": superlig_data,
+            "istanbul_prayer": istanbul_prayer,
             "canonical_url": canonical_url,
             "current_page": page,
             "total_pages": total_pages,
@@ -2582,22 +2472,214 @@ async def article_detail(request: Request, slug: str):
 
 _CONTACT_RATE_LIMIT = {}
 
-@app.get("/piyasalar", response_class=HTMLResponse)
-@app.get("/canli-piyasalar", response_class=HTMLResponse)
-async def markets_page(request: Request):
-    """Canlı Altın, Dolar, Euro Kurları ve Döviz/Altın Hesaplama Aracı Sayfası."""
+def _render_markets_hub(request: Request, page_mode: str):
+    if not _market_engine.get_market_cache().get("gold"):
+        _market_engine.refresh_market_cache(force=False)
+    mdata = get_market_rates()
     widgets = get_cached_category_widgets()
     eco_articles = widgets.get("economy_articles") or database.get_articles(limit=12, category="Ekonomi")
     if len(eco_articles) < 6:
         eco_articles = database.get_articles(limit=12, category="Ekonomi") or database.get_articles(limit=12)
+
+    meta_map = {
+        "all": {
+            "title": "Canlı Altın Fiyatları, Döviz Kurları ve Harem Altın Piyasalar",
+            "h1": "Canlı Altın Fiyatları, Döviz Kurları ve Harem Altın",
+            "desc": "Harem Altın canlı gram altın, çeyrek altın, 22 ayar bilezik, dolar, euro, gümüş, bitcoin ve BIST 100 fiyatları ile çift yönlü kuyumcu çevirici.",
+            "lead": "Doğrudan Harem Altın canlı akışıyla kuyumcu referans alış-satış kurları, kıymetli madenler, kripto ve döviz çevirici.",
+            "canonical": "https://xn--gndemanalizi-dlb.com.tr/piyasalar",
+            "label": "Canlı Piyasalar",
+        },
+        "gold": {
+            "title": "Canlı Altın Fiyatları — Harem Altın Anlık Gram, Çeyrek, 22 Ayar Bilezik",
+            "h1": "Canlı Altın Fiyatları (Harem Altın)",
+            "desc": "Anlık Harem Altın gram altın, has altın, 22 ayar bilezik, çeyrek, yarım, tam, Cumhuriyet ve gremse altın alış satış fiyatları.",
+            "lead": "Harem Altın anlık kuyumcu verileriyle yeni ve eski tarihli tüm altın ürünlerinin alış, satış, makas ve gün içi değişim tablosu.",
+            "canonical": "https://xn--gndemanalizi-dlb.com.tr/altin-fiyatlari",
+            "label": "Altın Fiyatları",
+        },
+        "fx": {
+            "title": "Canlı Döviz Kurları — Harem Altın Anlık Dolar, Euro, Sterlin",
+            "h1": "Canlı Döviz Kurları (Harem Altın)",
+            "desc": "Serbest piyasa Harem Altın anlık Amerikan Doları, Euro, İngiliz Sterlini, İsviçre Frangı, Riyal alış satış kurları ve uluslararası pariteler.",
+            "lead": "Harem Altın serbest piyasa akışıyla 13 döviz kuru ve 6 uluslararası paritenin anlık alış-satış tablosu.",
+            "canonical": "https://xn--gndemanalizi-dlb.com.tr/doviz-kurlari",
+            "label": "Döviz Kurları",
+        },
+    }
+    meta = meta_map[page_mode]
     return templates.TemplateResponse(
         request=request,
         name="markets.html",
         context={
-            "market_rates": get_market_rates()["rates"],
+            "page_mode": page_mode,
+            "page_title": meta["title"],
+            "h1_title": meta["h1"],
+            "page_desc": meta["desc"],
+            "page_lead": meta["lead"],
+            "canonical_url": meta["canonical"],
+            "breadcrumb_label": meta["label"],
+            "market_data": mdata,
+            "market_rates": mdata["rates"],
+            "pseo_assets": _market_engine.PSEO_ASSETS,
             "articles": eco_articles[:12],
-        }
+        },
     )
+
+
+@app.api_route("/piyasalar", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def markets_page(request: Request):
+    """Harem Altın Canlı Altın, Döviz, Kripto ve Hesaplama Merkezi."""
+    return await asyncio.to_thread(_render_markets_hub, request, "all")
+
+
+@app.api_route("/canli-piyasalar", methods=["GET", "HEAD"])
+async def markets_redirect():
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(url="/piyasalar", status_code=301)
+
+
+@app.api_route("/altin-fiyatlari", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def gold_prices_page(request: Request):
+    """Harem Altın Canlı Altın Fiyatları Sayfası."""
+    return await asyncio.to_thread(_render_markets_hub, request, "gold")
+
+
+@app.api_route("/doviz-kurlari", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def fx_rates_page(request: Request):
+    """Harem Altın Canlı Döviz Kurları Sayfası."""
+    return await asyncio.to_thread(_render_markets_hub, request, "fx")
+
+
+def _render_market_asset(request: Request, section: str, asset_slug: str):
+    if not _market_engine.get_market_cache().get("gold"):
+        _market_engine.refresh_market_cache(force=False)
+    data = _market_engine.get_asset_page_data(section, asset_slug, get_market_rates())
+    if not data:
+        raise StarletteHTTPException(status_code=404)
+    kw = data["asset"].get("search_keyword") or "ekonomi"
+    try:
+        related = database.search_articles(kw, limit=6)
+        if len(related) < 3:
+            related = (related + database.get_articles(limit=6, category="Ekonomi"))[:6]
+    except Exception:
+        related = []
+    return templates.TemplateResponse(
+        request=request,
+        name="market_asset.html",
+        context={
+            "data": data,
+            "related_articles": related[:6],
+        },
+    )
+
+
+@app.api_route("/altin-fiyatlari/{asset_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def gold_asset_page(request: Request, asset_slug: str):
+    return await asyncio.to_thread(_render_market_asset, request, "altin-fiyatlari", asset_slug)
+
+
+@app.api_route("/doviz-kurlari/{asset_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def fx_asset_page(request: Request, asset_slug: str):
+    return await asyncio.to_thread(_render_market_asset, request, "doviz-kurlari", asset_slug)
+
+
+@app.api_route("/piyasalar/{asset_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def crypto_index_asset_page(request: Request, asset_slug: str):
+    return await asyncio.to_thread(_render_market_asset, request, "piyasalar", asset_slug)
+
+
+def _render_namaz(request: Request, city_slug: str, is_city_page: bool):
+    import live_services
+    info = live_services.get_city_info(city_slug)
+    if not info:
+        raise StarletteHTTPException(status_code=404)
+    prayer = live_services.get_city_prayer_times(info["slug"])
+    canonical = f"https://xn--gndemanalizi-dlb.com.tr/namaz-vakitleri/{info['slug']}" if is_city_page else "https://xn--gndemanalizi-dlb.com.tr/namaz-vakitleri"
+    metro = [live_services.CITY_BY_SLUG[s] for s in live_services.TOP_METRO_SLUGS if s in live_services.CITY_BY_SLUG]
+    return templates.TemplateResponse(
+        request=request,
+        name="namaz.html",
+        context={
+            "prayer": prayer,
+            "canonical_url": canonical,
+            "is_city_page": is_city_page,
+            "all_cities": live_services.TURKEY_81_CITIES,
+            "metro_cities": metro,
+        },
+    )
+
+
+@app.api_route("/namaz-vakitleri", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def namaz_hub_page(request: Request):
+    return await asyncio.to_thread(_render_namaz, request, "istanbul", False)
+
+
+@app.api_route("/namaz-vakitleri/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def namaz_city_page(request: Request, city_slug: str):
+    return await asyncio.to_thread(_render_namaz, request, city_slug, True)
+
+
+def _render_eczaneler(request: Request, city_slug: str, is_city_page: bool):
+    import live_services
+    info = live_services.get_city_info(city_slug)
+    if not info:
+        raise StarletteHTTPException(status_code=404)
+    data = live_services.get_pharmacies_page_data(info["slug"])
+    canonical = f"https://xn--gndemanalizi-dlb.com.tr/nobetci-eczaneler/{info['slug']}" if is_city_page else "https://xn--gndemanalizi-dlb.com.tr/nobetci-eczaneler"
+    metro = [live_services.CITY_BY_SLUG[s] for s in live_services.TOP_METRO_SLUGS if s in live_services.CITY_BY_SLUG]
+    return templates.TemplateResponse(
+        request=request,
+        name="eczaneler.html",
+        context={
+            "data": data,
+            "canonical_url": canonical,
+            "is_city_page": is_city_page,
+            "all_cities": live_services.TURKEY_81_CITIES,
+            "metro_cities": metro,
+        },
+    )
+
+
+@app.api_route("/nobetci-eczaneler", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def eczaneler_hub_page(request: Request):
+    return await asyncio.to_thread(_render_eczaneler, request, "istanbul", False)
+
+
+@app.api_route("/nobetci-eczaneler/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def eczaneler_city_page(request: Request, city_slug: str):
+    return await asyncio.to_thread(_render_eczaneler, request, city_slug, True)
+
+
+def _render_hava(request: Request, city_slug: str, is_city_page: bool):
+    import live_services
+    info = live_services.get_city_info(city_slug)
+    if not info:
+        raise StarletteHTTPException(status_code=404)
+    weather = live_services.get_city_weather(info["slug"])
+    canonical = f"https://xn--gndemanalizi-dlb.com.tr/hava-durumu/{info['slug']}" if is_city_page else "https://xn--gndemanalizi-dlb.com.tr/hava-durumu"
+    metro = [live_services.CITY_BY_SLUG[s] for s in live_services.TOP_METRO_SLUGS if s in live_services.CITY_BY_SLUG]
+    return templates.TemplateResponse(
+        request=request,
+        name="hava.html",
+        context={
+            "weather": weather,
+            "canonical_url": canonical,
+            "is_city_page": is_city_page,
+            "all_cities": live_services.TURKEY_81_CITIES,
+            "metro_cities": metro,
+        },
+    )
+
+
+@app.api_route("/hava-durumu", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def hava_hub_page(request: Request):
+    return await asyncio.to_thread(_render_hava, request, "istanbul", False)
+
+
+@app.api_route("/hava-durumu/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def hava_city_page(request: Request, city_slug: str):
+    return await asyncio.to_thread(_render_hava, request, city_slug, True)
 
 @app.api_route("/super-lig-puan-durumu", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def superlig_page(request: Request):
@@ -3274,7 +3356,12 @@ _STATIC_SITEMAP_PAGES = [
     ("/", "hourly", "1.0", "Ana Sayfa"),
     ("/analiz", "hourly", "0.95", "Gündem Analizi Veri Radarı ve Derin Analiz Dosyaları"),
     ("/son-dakika", "always", "1.0", "Son Dakika Haberleri"),
-    ("/piyasalar", "hourly", "0.9", "Canlı Piyasalar & Döviz/Altın Çevirici"),
+    ("/piyasalar", "hourly", "0.95", "Canlı Piyasalar — Harem Altın & Döviz"),
+    ("/altin-fiyatlari", "hourly", "0.95", "Canlı Altın Fiyatları (Harem Altın)"),
+    ("/doviz-kurlari", "hourly", "0.95", "Canlı Döviz Kurları (Harem Altın)"),
+    ("/namaz-vakitleri", "daily", "0.9", "81 İl Diyanet Namaz Vakitleri"),
+    ("/nobetci-eczaneler", "daily", "0.9", "81 İl Canlı Nöbetçi Eczaneler"),
+    ("/hava-durumu", "hourly", "0.9", "81 İl 7 Günlük Hava Durumu"),
     ("/super-lig-puan-durumu", "hourly", "0.9", "Trendyol Süper Lig Canlı Puan Durumu ve 34 Haftalık Fikstür"),
     ("/son-depremler", "always", "0.9", "Son Depremler — Canlı Liste ve Harita"),
     ("/hesaplama", "monthly", "0.8", "Hesaplama Araçları"),
@@ -3294,6 +3381,20 @@ _STATIC_SITEMAP_PAGES = [
     ("/gizlilik-politikasi", "monthly", "0.5", "Gizlilik Politikası"),
     ("/kullanim-sartlari", "monthly", "0.5", "Kullanım Şartları"),
     ("/cerez-politikasi", "monthly", "0.5", "Çerez Politikası"),
+] + [
+    (f"/{a['section']}/{a['slug']}", "hourly", "0.85", f"Harem Altın {a['name']}")
+    for a in _market_engine.PSEO_ASSETS
+] + [
+    (f"/{srv}/{cs}", "daily", "0.8", f"{cs.capitalize()} {lbl}")
+    for cs in (
+        "istanbul", "ankara", "izmir", "bursa", "antalya", "adana", "konya", "gaziantep",
+        "kocaeli", "mersin", "sanliurfa", "diyarbakir", "kayseri", "eskisehir", "samsun",
+    )
+    for srv, lbl in (
+        ("namaz-vakitleri", "Namaz Vakitleri"),
+        ("nobetci-eczaneler", "Nöbetçi Eczaneler"),
+        ("hava-durumu", "Hava Durumu"),
+    )
 ]
 _SITEMAP_CATEGORIES = ("Gündem", "Ekonomi", "Eğitim", "Teknoloji", "Otomobil", "Sağlık", "Dünya", "Spor")
 

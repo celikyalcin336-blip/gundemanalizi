@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ weather.city.name }} Hava Durumu — Anlık, Saatlik ve 7 Günlük Tahmin | Gündem Analizi</title>
+    <meta name="description" content="{{ weather.city.name }} hava durumu canlı: Şu an {{ weather.current.temp }}°C ({{ weather.current.label }}). 24 saatlik ve 7 günlük {{ weather.city.name }} hava tahmini, yağış ihtimali, rüzgar ve nem bilgileri.">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gündem Analizi">
+    <meta property="og:title" content="{{ weather.city.name }} Hava Durumu (7 Günlük & Saatlik) | Gündem Analizi">
+    <meta property="og:description" content="{{ weather.city.name }} şu an {{ weather.current.temp }}°C, {{ weather.current.label }}. 7 günlük canlı hava tahmini.">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ weather.city.name }} Hava Durumu | Gündem Analizi">
+    <meta name="twitter:description" content="{{ weather.city.name }} anlık, saatlik ve 7 günlük canlı hava durumu tahmini.">
+    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        var _savedConsent = null;
+        try { _savedConsent = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+        if (_savedConsent !== 'accepted') {
+            gtag('consent', 'default', {
+                'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied',
+                'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+                'wait_for_update': 500
+            });
+        }
+        gtag('consent', 'default', {
+            'ad_storage': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'ad_user_data': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'ad_personalization': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'analytics_storage': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'wait_for_update': 500
+        });
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-3827167989675699">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/assets/style.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
+        .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
+        {"@type": "ListItem", "position": 2, "name": "Hava Durumu", "item": "https://xn--gndemanalizi-dlb.com.tr/hava-durumu"}{% if is_city_page %},
+        {"@type": "ListItem", "position": 3, "name": {{ (weather.city.name + ' Hava Durumu') | tojson }}, "item": {{ canonical_url | tojson }}}{% endif %}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "{{ weather.city.name }} bugünkü hava durumu nasıl?", "acceptedAnswer": {"@type": "Answer", "text": "{{ weather.city.name }} ilinde sıcaklık şu an {{ weather.current.temp }}°C, hissedilen {{ weather.current.apparent }}°C ve hava {{ weather.current.label }} durumundadır. Nem oranı %{{ weather.current.humidity }}, rüzgar hızı {{ weather.current.wind }} km/s seviyesindedir."}},
+        {"@type": "Question", "name": "{{ weather.city.name }} haftalık hava tahmininde yağmur var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Yukarıdaki 7 günlük {{ weather.city.name }} hava durumu tablosundan her günün en yüksek/en düşük sıcaklığını ve yüzde yağış olasılığını inceleyebilirsiniz."}}
+      ]
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+
+    <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/assets/logo-128.png" width="40" height="40" alt="Gündem Analizi" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-xs" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <div>
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">81 İl Canlı Hava Durumu</span>
+                </div>
+            </a>
+            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition shadow-sm">← Ana Sayfa</a>
+        </div>
+        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4">
+                <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
+                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
+                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏅 Altın</a>
+                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🕌 Namaz</a>
+                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">💊 Eczane</a>
+                    <a href="/hava-durumu" class="px-3 py-1 rounded-full bg-white text-red-600 font-black transition shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">🌤️ Hava</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
+                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
+        <!-- Başlık & İl Seçici -->
+        <div class="border-b border-slate-200 pb-6 space-y-4">
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500" aria-label="Breadcrumb">
+                <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a><span>/</span>
+                <a href="/hava-durumu" class="hover:text-red-600 transition">Hava Durumu</a><span>/</span>
+                <span class="text-red-600 font-bold">{{ weather.city.name }}</span>
+            </nav>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">{{ weather.current.icon }} {{ weather.city.name }} Hava Durumu</h1>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">{{ weather.date_tr }} • {{ weather.city.region }} Bölgesi • Son ölçüm: <strong>{{ weather.updated_tr }} TSİ</strong></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="hw-city" class="text-xs font-extrabold text-slate-700">İl Değiştir:</label>
+                    <select id="hw-city" onchange="if(this.value) location.href='/hava-durumu/' + this.value;"
+                            class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-sky-600 cursor-pointer">
+                        {% for c in all_cities %}
+                        <option value="{{ c.slug }}" {{ 'selected' if c.slug == weather.city.slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Şehir İçi Çapraz pSEO Ağı -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 text-xs font-extrabold">🌤️ {{ weather.city.name }} Hava Durumu</span>
+                <a href="/namaz-vakitleri/{{ weather.city.slug }}" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">🕌 {{ weather.city.name }} Namaz Vakitleri →</a>
+                <a href="/nobetci-eczaneler/{{ weather.city.slug }}" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">💊 {{ weather.city.name }} Nöbetçi Eczaneler →</a>
+            </div>
+        </div>
+
+        <!-- 1. ANLIK DURUM KARTI -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold text-sky-700 uppercase block">Şu An {{ weather.city.name }}</span>
+                    <strong class="text-5xl font-black text-slate-900 font-mono num mt-1 block">{{ weather.current.temp }}°C</strong>
+                    <span class="text-sm font-bold text-slate-700 mt-1 block">{{ weather.current.label }}</span>
+                    <span class="text-xs text-slate-500">Hissedilen: <strong>{{ weather.current.apparent }}°C</strong></span>
+                </div>
+                <span class="text-6xl select-none">{{ weather.current.icon }}</span>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase block">💧 Nem</span>
+                    <strong class="text-2xl font-black text-slate-900 num mt-1 block">%{{ weather.current.humidity }}</strong>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase block">💨 Rüzgar</span>
+                    <strong class="text-2xl font-black text-slate-900 num mt-1 block">{{ weather.current.wind }} <span class="text-xs font-bold text-slate-500">km/s</span></strong>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase block">🧭 Basınç</span>
+                    <strong class="text-2xl font-black text-slate-900 num mt-1 block">{{ weather.current.pressure }} <span class="text-xs font-bold text-slate-500">hPa</span></strong>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase block">🌅 Gün Doğumu / Batımı</span>
+                    {% if weather.daily_7 %}
+                    <strong class="text-base font-black text-slate-900 font-mono mt-1 block">{{ weather.daily_7[0].sunrise }} / {{ weather.daily_7[0].sunset }}</strong>
+                    {% else %}
+                    <strong class="text-base font-black text-slate-900 mt-1 block">-</strong>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Popüler Büyükşehirler -->
+        <section class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold text-slate-600">Popüler İller:</span>
+            {% for c in metro_cities %}
+            <a href="/hava-durumu/{{ c.slug }}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition {{ 'bg-sky-600 text-white border-sky-600' if c.slug == weather.city.slug else 'bg-white text-slate-700 border-slate-200 hover:border-sky-400' }}">
+                {{ c.name }}
+            </a>
+            {% endfor %}
+        </section>
+
+        <!-- 2. 24 SAATLİK TAHMİN ŞERİDİ -->
+        {% if weather.hourly_24 %}
+        <section class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-lg font-black text-slate-900">🕒 {{ weather.city.name }} 24 Saatlik Hava Tahmini</h2>
+            <div class="flex gap-3 overflow-x-auto pb-2">
+                {% for h in weather.hourly_24 %}
+                <div class="shrink-0 w-20 p-3 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
+                    <span class="text-[11px] font-bold text-slate-500 font-mono block">{{ h.hour }}</span>
+                    <span class="text-2xl block">{{ h.icon }}</span>
+                    <strong class="text-sm font-black text-slate-900 num block">{{ h.temp }}°</strong>
+                    <span class="text-[10px] font-bold text-sky-700 block">💧 %{{ h.precip_prob }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- 3. 7 GÜNLÜK TAHMİN TABLOSU -->
+        <section class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50">
+                <h2 class="text-lg font-black text-slate-900">📅 {{ weather.city.name }} 7 Günlük Hava Durumu Tahmini</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Gün</th>
+                            <th class="py-3 px-3">Durum</th>
+                            <th class="py-3 px-3 text-right">En Yüksek</th>
+                            <th class="py-3 px-3 text-right">En Düşük</th>
+                            <th class="py-3 px-3 text-right">Yağış %</th>
+                            <th class="py-3 px-4 text-right hidden sm:table-cell">UV</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for d in weather.daily_7 %}
+                        <tr class="{{ 'bg-sky-50 font-black' if d.is_today else 'hover:bg-slate-50' }}">
+                            <td class="py-3 px-4 whitespace-nowrap">{{ d.weekday_tr }} <span class="text-slate-500 font-normal">({{ d.date_tr }})</span></td>
+                            <td class="py-3 px-3">{{ d.icon }} {{ d.label }}</td>
+                            <td class="py-3 px-3 text-right font-mono font-black text-red-600">{{ d.max }}°C</td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-sky-700">{{ d.min }}°C</td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">%{{ d.precip_prob }}</td>
+                            <td class="py-3 px-4 text-right font-mono text-slate-500 hidden sm:table-cell">{{ d.uv }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. 81 İL DİZİNİ -->
+        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-base sm:text-lg font-black text-slate-900">🗺️ 81 İl Hava Durumu Dizini</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
+                {% for c in all_cities %}
+                <a href="/hava-durumu/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-sky-600 text-white border-sky-600 font-black' if c.slug == weather.city.slug else 'bg-slate-50 text-slate-800 border-slate-200 hover:border-sky-400 font-semibold' }}">
+                    {{ c.plate }} {{ c.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>© 2026 Gündem Analizi • 81 İl Canlı Hava Durumu</span>
+            <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
+                <a href="/hava-durumu" class="hover:text-red-600">Hava Durumu</a><span>•</span>
+                <a href="/namaz-vakitleri" class="hover:text-red-600">Namaz Vakitleri</a><span>•</span>
+                <a href="/nobetci-eczaneler" class="hover:text-red-600">Nöbetçi Eczaneler</a><span>•</span>
+                <a href="/piyasalar" class="hover:text-red-600">Canlı Piyasalar</a><span>•</span>
+                <a href="/kunye" class="hover:text-red-600">Künye</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-700 leading-relaxed">🍪 Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-extrabold text-xs cursor-pointer">Tümünü Kabul Et</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function(){ try { if (!localStorage.getItem('ga_cookie_consent')) { var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.remove('hidden'); } } catch(e) {} })();
+        function acceptSiteCookies(mode) {
+            try { localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted'); if (typeof gtag === 'function') { var g = (mode === 'essential') ? 'denied' : 'granted'; gtag('consent', 'update', {'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g, 'analytics_storage': g}); } } catch(e) {}
+            var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.add('hidden');
+        }
+        window.acceptSiteCookies = acceptSiteCookies; window.acceptCookies = acceptSiteCookies;
+    </script>
+</body>
+</html>

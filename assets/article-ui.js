@@ -133,8 +133,10 @@
             container.innerHTML = data.rates.map(function (r) {
                 var dirCls = r.direction === "up" ? "text-emerald-600" : "text-red-600";
                 var dirSym = r.direction === "up" ? "▲" : "▼";
+                var href = r.key === "altin" ? "/altin-fiyatlari/gram-altin" : (r.key === "dolar" ? "/doviz-kurlari/dolar" : (r.key === "euro" ? "/doviz-kurlari/euro" : "/piyasalar/bitcoin"));
+                var tip = r.buy ? (r.name + " • Alış: " + r.buy + " / Satış: " + r.price + " " + (r.unit || "")) : "Canlı Döviz ve Altın Hesaplama Aracı";
                 return (
-                    '<a href="/piyasalar" title="Canlı Döviz ve Altın Hesaplama Aracı" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">' +
+                    '<a href="' + href + '" title="' + tip + '" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">' +
                     '<div class="flex items-center gap-2 truncate">' +
                     '<span class="text-base sm:text-lg select-none">' + r.icon + "</span>" +
                     "<div>" +
@@ -149,7 +151,7 @@
             }).join("");
         } catch (e) {}
     }
-    setInterval(refreshMarketRates, 60000);
+    setInterval(refreshMarketRates, 30000);
 
     // Tek passive scroll dinleyicisi: okuma çubuğu + yukarı çık + masaüstü sonraki haber barı
     var _scrollTicking = false;

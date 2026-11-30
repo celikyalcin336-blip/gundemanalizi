@@ -6,12 +6,14 @@ Gündem Analizi Canlı Servisler Motoru:
 """
 
 import urllib.request
+import urllib.parse
 import ssl
 import re
 import time
 import os
 import json
 import hashlib
+import threading
 from datetime import datetime, timezone, timedelta
 import bs4
 from typing import Dict, List, Optional
@@ -59,6 +61,104 @@ def normalize_city(city: str) -> str:
     s = s.replace("Ç", "c").replace("ç", "c")
     s = s.replace("Ğ", "g").replace("ğ", "g")
     return s.lower()
+
+
+TURKEY_81_CITIES: List[Dict] = [
+    {"plate": "01", "slug": "adana", "name": "Adana", "lat": 37.0000, "lon": 35.3213, "region": "Akdeniz"},
+    {"plate": "02", "slug": "adiyaman", "name": "Adıyaman", "lat": 37.7648, "lon": 38.2786, "region": "Güneydoğu Anadolu"},
+    {"plate": "03", "slug": "afyonkarahisar", "name": "Afyonkarahisar", "lat": 38.7507, "lon": 30.5567, "region": "Ege"},
+    {"plate": "04", "slug": "agri", "name": "Ağrı", "lat": 39.7191, "lon": 43.0503, "region": "Doğu Anadolu"},
+    {"plate": "05", "slug": "amasya", "name": "Amasya", "lat": 40.6499, "lon": 35.8353, "region": "Karadeniz"},
+    {"plate": "06", "slug": "ankara", "name": "Ankara", "lat": 39.9334, "lon": 32.8597, "region": "İç Anadolu"},
+    {"plate": "07", "slug": "antalya", "name": "Antalya", "lat": 36.8969, "lon": 30.7133, "region": "Akdeniz"},
+    {"plate": "08", "slug": "artvin", "name": "Artvin", "lat": 41.1828, "lon": 41.8183, "region": "Karadeniz"},
+    {"plate": "09", "slug": "aydin", "name": "Aydın", "lat": 37.8560, "lon": 27.8416, "region": "Ege"},
+    {"plate": "10", "slug": "balikesir", "name": "Balıkesir", "lat": 39.6484, "lon": 27.8826, "region": "Marmara"},
+    {"plate": "11", "slug": "bilecik", "name": "Bilecik", "lat": 40.1451, "lon": 29.9799, "region": "Marmara"},
+    {"plate": "12", "slug": "bingol", "name": "Bingöl", "lat": 38.8855, "lon": 40.4966, "region": "Doğu Anadolu"},
+    {"plate": "13", "slug": "bitlis", "name": "Bitlis", "lat": 38.4006, "lon": 42.1095, "region": "Doğu Anadolu"},
+    {"plate": "14", "slug": "bolu", "name": "Bolu", "lat": 40.7392, "lon": 31.6089, "region": "Karadeniz"},
+    {"plate": "15", "slug": "burdur", "name": "Burdur", "lat": 37.7203, "lon": 30.2908, "region": "Akdeniz"},
+    {"plate": "16", "slug": "bursa", "name": "Bursa", "lat": 40.1885, "lon": 29.0610, "region": "Marmara"},
+    {"plate": "17", "slug": "canakkale", "name": "Çanakkale", "lat": 40.1553, "lon": 26.4142, "region": "Marmara"},
+    {"plate": "18", "slug": "cankiri", "name": "Çankırı", "lat": 40.6013, "lon": 33.6134, "region": "İç Anadolu"},
+    {"plate": "19", "slug": "corum", "name": "Çorum", "lat": 40.5506, "lon": 34.9556, "region": "Karadeniz"},
+    {"plate": "20", "slug": "denizli", "name": "Denizli", "lat": 37.7765, "lon": 29.0864, "region": "Ege"},
+    {"plate": "21", "slug": "diyarbakir", "name": "Diyarbakır", "lat": 37.9144, "lon": 40.2306, "region": "Güneydoğu Anadolu"},
+    {"plate": "22", "slug": "edirne", "name": "Edirne", "lat": 41.6818, "lon": 26.5623, "region": "Marmara"},
+    {"plate": "23", "slug": "elazig", "name": "Elazığ", "lat": 38.6810, "lon": 39.2264, "region": "Doğu Anadolu"},
+    {"plate": "24", "slug": "erzincan", "name": "Erzincan", "lat": 39.7500, "lon": 39.5000, "region": "Doğu Anadolu"},
+    {"plate": "25", "slug": "erzurum", "name": "Erzurum", "lat": 39.9000, "lon": 41.2700, "region": "Doğu Anadolu"},
+    {"plate": "26", "slug": "eskisehir", "name": "Eskişehir", "lat": 39.7767, "lon": 30.5206, "region": "İç Anadolu"},
+    {"plate": "27", "slug": "gaziantep", "name": "Gaziantep", "lat": 37.0662, "lon": 37.3833, "region": "Güneydoğu Anadolu"},
+    {"plate": "28", "slug": "giresun", "name": "Giresun", "lat": 40.9128, "lon": 38.3895, "region": "Karadeniz"},
+    {"plate": "29", "slug": "gumushane", "name": "Gümüşhane", "lat": 40.4603, "lon": 39.4814, "region": "Karadeniz"},
+    {"plate": "30", "slug": "hakkari", "name": "Hakkari", "lat": 37.5744, "lon": 43.7408, "region": "Doğu Anadolu"},
+    {"plate": "31", "slug": "hatay", "name": "Hatay", "lat": 36.4018, "lon": 36.3498, "region": "Akdeniz"},
+    {"plate": "32", "slug": "isparta", "name": "Isparta", "lat": 37.7648, "lon": 30.5566, "region": "Akdeniz"},
+    {"plate": "33", "slug": "mersin", "name": "Mersin", "lat": 36.8121, "lon": 34.6415, "region": "Akdeniz"},
+    {"plate": "34", "slug": "istanbul", "name": "İstanbul", "lat": 41.0082, "lon": 28.9784, "region": "Marmara"},
+    {"plate": "35", "slug": "izmir", "name": "İzmir", "lat": 38.4192, "lon": 27.1287, "region": "Ege"},
+    {"plate": "36", "slug": "kars", "name": "Kars", "lat": 40.6013, "lon": 43.0975, "region": "Doğu Anadolu"},
+    {"plate": "37", "slug": "kastamonu", "name": "Kastamonu", "lat": 41.3887, "lon": 33.7827, "region": "Karadeniz"},
+    {"plate": "38", "slug": "kayseri", "name": "Kayseri", "lat": 38.7312, "lon": 35.4787, "region": "İç Anadolu"},
+    {"plate": "39", "slug": "kirklareli", "name": "Kırklareli", "lat": 41.7333, "lon": 27.2167, "region": "Marmara"},
+    {"plate": "40", "slug": "kirsehir", "name": "Kırşehir", "lat": 39.1425, "lon": 34.1709, "region": "İç Anadolu"},
+    {"plate": "41", "slug": "kocaeli", "name": "Kocaeli", "lat": 40.8533, "lon": 29.8815, "region": "Marmara"},
+    {"plate": "42", "slug": "konya", "name": "Konya", "lat": 37.8667, "lon": 32.4833, "region": "İç Anadolu"},
+    {"plate": "43", "slug": "kutahya", "name": "Kütahya", "lat": 39.4167, "lon": 29.9833, "region": "Ege"},
+    {"plate": "44", "slug": "malatya", "name": "Malatya", "lat": 38.3552, "lon": 38.3095, "region": "Doğu Anadolu"},
+    {"plate": "45", "slug": "manisa", "name": "Manisa", "lat": 38.6191, "lon": 27.4289, "region": "Ege"},
+    {"plate": "46", "slug": "kahramanmaras", "name": "Kahramanmaraş", "lat": 37.5858, "lon": 36.9371, "region": "Akdeniz"},
+    {"plate": "47", "slug": "mardin", "name": "Mardin", "lat": 37.3212, "lon": 40.7245, "region": "Güneydoğu Anadolu"},
+    {"plate": "48", "slug": "mugla", "name": "Muğla", "lat": 37.2153, "lon": 28.3636, "region": "Ege"},
+    {"plate": "49", "slug": "mus", "name": "Muş", "lat": 38.9462, "lon": 41.7539, "region": "Doğu Anadolu"},
+    {"plate": "50", "slug": "nevsehir", "name": "Nevşehir", "lat": 38.6939, "lon": 34.6857, "region": "İç Anadolu"},
+    {"plate": "51", "slug": "nigde", "name": "Niğde", "lat": 37.9667, "lon": 34.6833, "region": "İç Anadolu"},
+    {"plate": "52", "slug": "ordu", "name": "Ordu", "lat": 40.9839, "lon": 37.8764, "region": "Karadeniz"},
+    {"plate": "53", "slug": "rize", "name": "Rize", "lat": 41.0201, "lon": 40.5234, "region": "Karadeniz"},
+    {"plate": "54", "slug": "sakarya", "name": "Sakarya", "lat": 40.7569, "lon": 30.3783, "region": "Marmara"},
+    {"plate": "55", "slug": "samsun", "name": "Samsun", "lat": 41.2867, "lon": 36.3300, "region": "Karadeniz"},
+    {"plate": "56", "slug": "siirt", "name": "Siirt", "lat": 37.9333, "lon": 41.9500, "region": "Güneydoğu Anadolu"},
+    {"plate": "57", "slug": "sinop", "name": "Sinop", "lat": 42.0231, "lon": 35.1531, "region": "Karadeniz"},
+    {"plate": "58", "slug": "sivas", "name": "Sivas", "lat": 39.7477, "lon": 37.0179, "region": "İç Anadolu"},
+    {"plate": "59", "slug": "tekirdag", "name": "Tekirdağ", "lat": 40.9833, "lon": 27.5167, "region": "Marmara"},
+    {"plate": "60", "slug": "tokat", "name": "Tokat", "lat": 40.3167, "lon": 36.5500, "region": "Karadeniz"},
+    {"plate": "61", "slug": "trabzon", "name": "Trabzon", "lat": 41.0015, "lon": 39.7178, "region": "Karadeniz"},
+    {"plate": "62", "slug": "tunceli", "name": "Tunceli", "lat": 39.1079, "lon": 39.5401, "region": "Doğu Anadolu"},
+    {"plate": "63", "slug": "sanliurfa", "name": "Şanlıurfa", "lat": 37.1591, "lon": 38.7969, "region": "Güneydoğu Anadolu"},
+    {"plate": "64", "slug": "usak", "name": "Uşak", "lat": 38.6823, "lon": 29.4082, "region": "Ege"},
+    {"plate": "65", "slug": "van", "name": "Van", "lat": 38.4891, "lon": 43.4089, "region": "Doğu Anadolu"},
+    {"plate": "66", "slug": "yozgat", "name": "Yozgat", "lat": 39.8181, "lon": 34.8147, "region": "İç Anadolu"},
+    {"plate": "67", "slug": "zonguldak", "name": "Zonguldak", "lat": 41.4564, "lon": 31.7987, "region": "Karadeniz"},
+    {"plate": "68", "slug": "aksaray", "name": "Aksaray", "lat": 38.3687, "lon": 34.0370, "region": "İç Anadolu"},
+    {"plate": "69", "slug": "bayburt", "name": "Bayburt", "lat": 40.2552, "lon": 40.2249, "region": "Karadeniz"},
+    {"plate": "70", "slug": "karaman", "name": "Karaman", "lat": 37.1759, "lon": 33.2287, "region": "İç Anadolu"},
+    {"plate": "71", "slug": "kirikkale", "name": "Kırıkkale", "lat": 39.8468, "lon": 33.5153, "region": "İç Anadolu"},
+    {"plate": "72", "slug": "batman", "name": "Batman", "lat": 37.8812, "lon": 41.1351, "region": "Güneydoğu Anadolu"},
+    {"plate": "73", "slug": "sirnak", "name": "Şırnak", "lat": 37.5164, "lon": 42.4611, "region": "Güneydoğu Anadolu"},
+    {"plate": "74", "slug": "bartin", "name": "Bartın", "lat": 41.6344, "lon": 32.3375, "region": "Karadeniz"},
+    {"plate": "75", "slug": "ardahan", "name": "Ardahan", "lat": 41.1105, "lon": 42.7022, "region": "Doğu Anadolu"},
+    {"plate": "76", "slug": "igdir", "name": "Iğdır", "lat": 39.9167, "lon": 44.0333, "region": "Doğu Anadolu"},
+    {"plate": "77", "slug": "yalova", "name": "Yalova", "lat": 40.6500, "lon": 29.2667, "region": "Marmara"},
+    {"plate": "78", "slug": "karabuk", "name": "Karabük", "lat": 41.2061, "lon": 32.6204, "region": "Karadeniz"},
+    {"plate": "79", "slug": "kilis", "name": "Kilis", "lat": 36.7184, "lon": 37.1212, "region": "Güneydoğu Anadolu"},
+    {"plate": "80", "slug": "osmaniye", "name": "Osmaniye", "lat": 37.0742, "lon": 36.2478, "region": "Akdeniz"},
+    {"plate": "81", "slug": "duzce", "name": "Düzce", "lat": 40.8438, "lon": 31.1565, "region": "Karadeniz"},
+]
+
+CITY_BY_SLUG: Dict[str, Dict] = {c["slug"]: c for c in TURKEY_81_CITIES}
+TOP_METRO_SLUGS: List[str] = [
+    "istanbul", "ankara", "izmir", "bursa", "antalya", "adana", "konya", "gaziantep",
+    "kocaeli", "mersin", "sanliurfa", "diyarbakir", "kayseri", "eskisehir", "samsun", "trabzon",
+]
+
+
+def get_city_info(city_or_slug: str) -> Optional[Dict]:
+    """81 il içinden slug veya il adına göre il kaydını döner; geçersizse None."""
+    norm = normalize_city(city_or_slug or "")
+    slug = CITY_SLUGS.get(norm, norm)
+    return CITY_BY_SLUG.get(slug)
 
 def _load_81_db() -> dict:
     """data/pharmacies_81.json dosyasını yükler."""
@@ -546,7 +646,19 @@ def get_live_superlig() -> Dict:
     return {"success": False, "week": current_week, "standings": [], "standings_icsaha": [], "standings_deplasman": [], "matches": [], "weeks": {}, "updated_at": int(now)}
 
 
-_PRAYER_CACHE: Dict[str, object] = {"date": "", "data": None}
+_PRAYER_CACHE: Dict[str, dict] = {}
+_CITY_WEATHER_CACHE: Dict[str, dict] = {}
+
+_TR_MONTH_FULL = {
+    1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
+    7: "Temmuz", 8: "Ağustos", 9: "Eylül", 10: "Ekim", 11: "Kasım", 12: "Aralık",
+}
+_TR_WEEKDAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+_HIJRI_MONTHS_TR = {
+    1: "Muharrem", 2: "Safer", 3: "Rebiülevvel", 4: "Rebiülahir",
+    5: "Cemaziyelevvel", 6: "Cemaziyelahir", 7: "Recep", 8: "Şaban",
+    9: "Ramazan", 10: "Şevval", 11: "Zilkade", 12: "Zilhicce",
+}
 
 
 def _hhmm_to_mins(val: str, default_mins: int) -> int:
@@ -556,47 +668,375 @@ def _hhmm_to_mins(val: str, default_mins: int) -> int:
     return int(m.group(1)) * 60 + int(m.group(2))
 
 
-def get_live_prayer_times() -> Dict:
-    """
-    T.C. Diyanet İşleri Başkanlığı hesaplama metoduyla (method=13) İstanbul'un
-    bugünkü gerçek namaz vakitlerini çeker ve gün boyunca RAM'de saklar.
-    """
-    tz_tr = timezone(timedelta(hours=3))
-    today_str = datetime.now(tz_tr).strftime("%Y-%m-%d")
-    if _PRAYER_CACHE.get("date") == today_str and _PRAYER_CACHE.get("data"):
-        return _PRAYER_CACHE["data"]  # type: ignore
+def _mins_to_hhmm(mins: int) -> str:
+    mins = mins % (24 * 60)
+    return f"{mins // 60:02d}:{mins % 60:02d}"
 
-    default_base = {
-        "imsak": 362,   # 06:02
-        "gunes": 448,   # 07:28
-        "ogle": 774,    # 12:54
-        "ikindi": 935,  # 15:35
-        "aksam": 1078,  # 17:58
-        "yatsi": 1158,  # 19:18
+
+def _clean_hhmm(val: str, fallback: str = "06:00") -> str:
+    m = re.search(r"(\d{1,2}:\d{2})", str(val or ""))
+    if not m:
+        return fallback
+    hh, mm = m.group(1).split(":")
+    return f"{int(hh):02d}:{int(mm):02d}"
+
+
+def _duration_str(m1: int, m2: int) -> str:
+    diff = m2 - m1
+    if diff < 0:
+        diff += 24 * 60
+    return f"{diff // 60} sa {diff % 60} dk"
+
+
+def _compute_next_prayer(today_map: Dict[str, str], now_tr: datetime) -> Dict:
+    cur_mins = now_tr.hour * 60 + now_tr.minute
+    order = [
+        ("imsak", "Sabah Ezanı (İmsak)", "İmsak"),
+        ("gunes", "Güneş (Sabah Çıkışı)", "Güneş"),
+        ("ogle", "Öğle Ezanı", "Öğle"),
+        ("ikindi", "İkindi Ezanı", "İkindi"),
+        ("aksam", "Akşam Ezanı (İftar)", "Akşam"),
+        ("yatsi", "Yatsı Ezanı", "Yatsı"),
+    ]
+    for key, name, short in order:
+        pm = _hhmm_to_mins(today_map.get(key, ""), 0)
+        if pm > cur_mins:
+            diff = pm - cur_mins
+            return {
+                "key": key,
+                "name": name,
+                "short_name": short,
+                "time": today_map[key],
+                "target_mins": pm,
+                "remaining_str": (f"{diff // 60} sa {diff % 60} dk" if diff >= 60 else f"{diff} dk"),
+            }
+    pm0 = _hhmm_to_mins(today_map.get("imsak", "06:00"), 360)
+    diff = pm0 + 24 * 60 - cur_mins
+    return {
+        "key": "imsak",
+        "name": "Sabah Ezanı (İmsak)",
+        "short_name": "İmsak",
+        "time": today_map.get("imsak", "06:00"),
+        "target_mins": pm0,
+        "remaining_str": (f"{diff // 60} sa {diff % 60} dk" if diff >= 60 else f"{diff} dk"),
     }
-    try:
-        url = "https://api.aladhan.com/v1/timingsByCity?city=Istanbul&country=Turkey&method=13"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=4, context=_SSL_CTX) as r:
-            payload = json.loads(r.read().decode("utf-8", errors="ignore"))
-            timings = (payload.get("data") or {}).get("timings") or {}
-            if timings:
-                base = {
-                    "imsak": _hhmm_to_mins(timings.get("Fajr"), default_base["imsak"]),
-                    "gunes": _hhmm_to_mins(timings.get("Sunrise"), default_base["gunes"]),
-                    "ogle": _hhmm_to_mins(timings.get("Dhuhr"), default_base["ogle"]),
-                    "ikindi": _hhmm_to_mins(timings.get("Asr"), default_base["ikindi"]),
-                    "aksam": _hhmm_to_mins(timings.get("Maghrib"), default_base["aksam"]),
-                    "yatsi": _hhmm_to_mins(timings.get("Isha"), default_base["yatsi"]),
-                }
-                res = {"ok": True, "date": today_str, "base_mins": base}
-                _PRAYER_CACHE["date"] = today_str
-                _PRAYER_CACHE["data"] = res
-                return res
-    except Exception as e:
-        print(f"⚠️ Canlı namaz vakti çekme uyarısı: {e}")
 
-    res = {"ok": True, "date": today_str, "base_mins": default_base}
-    _PRAYER_CACHE["date"] = today_str
-    _PRAYER_CACHE["data"] = res
-    return res
+
+def get_city_prayer_times(city: str = "istanbul") -> Dict:
+    """
+    Seçilen ilin gerçek enlem/boylamına göre T.C. Diyanet İşleri Başkanlığı (Method 13)
+    günlük ve tüm aylık namaz vakitlerini çeker; ay boyunca RAM'de saklar.
+    """
+    info = get_city_info(city) or CITY_BY_SLUG["istanbul"]
+    slug = info["slug"]
+    tz_tr = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tz_tr)
+    today_str = now_tr.strftime("%Y-%m-%d")
+    ym_key = now_tr.strftime("%Y-%m")
+    cache_key = f"{slug}:{ym_key}"
+
+    cached = _PRAYER_CACHE.get(cache_key)
+    month_days = cached.get("days") if cached else None
+
+    if not month_days:
+        try:
+            url = (
+                f"https://api.aladhan.com/v1/calendar/{now_tr.year}/{now_tr.month}"
+                f"?latitude={info['lat']}&longitude={info['lon']}&method=13"
+            )
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=6, context=_SSL_CTX) as r:
+                payload = json.loads(r.read().decode("utf-8", errors="ignore"))
+                raw_days = payload.get("data") or []
+                parsed_days = []
+                for d in raw_days:
+                    tim = d.get("timings") or {}
+                    g = (d.get("date") or {}).get("gregorian") or {}
+                    h = (d.get("date") or {}).get("hijri") or {}
+                    g_date = str(g.get("date") or "")  # DD-MM-YYYY
+                    try:
+                        dt_obj = datetime.strptime(g_date, "%d-%m-%Y")
+                        iso_d = dt_obj.strftime("%Y-%m-%d")
+                        date_label = f"{dt_obj.day} {_TR_MONTH_FULL[dt_obj.month]} {dt_obj.year}"
+                        wday_tr = _TR_WEEKDAYS[dt_obj.weekday()]
+                    except Exception:
+                        iso_d = today_str
+                        date_label = g_date
+                        wday_tr = ""
+                    h_mon_num = int((h.get("month") or {}).get("number") or 1)
+                    hijri_str = f"{h.get('day', '')} {_HIJRI_MONTHS_TR.get(h_mon_num, '')} {h.get('year', '')}".strip()
+                    parsed_days.append({
+                        "iso_date": iso_d,
+                        "date_tr": date_label,
+                        "weekday_tr": wday_tr,
+                        "hijri_tr": hijri_str,
+                        "imsak": _clean_hhmm(tim.get("Fajr"), "06:00"),
+                        "gunes": _clean_hhmm(tim.get("Sunrise"), "07:30"),
+                        "ogle": _clean_hhmm(tim.get("Dhuhr"), "12:55"),
+                        "ikindi": _clean_hhmm(tim.get("Asr"), "15:25"),
+                        "aksam": _clean_hhmm(tim.get("Maghrib"), "17:45"),
+                        "yatsi": _clean_hhmm(tim.get("Isha"), "19:10"),
+                    })
+                if parsed_days:
+                    month_days = parsed_days
+                    _PRAYER_CACHE[cache_key] = {"days": month_days, "ts": time.time()}
+        except Exception as e:
+            print(f"⚠️ Canlı namaz vakti çekme uyarısı ({slug}): {e}")
+
+    today_row = None
+    if month_days:
+        today_row = next((d for d in month_days if d["iso_date"] == today_str), month_days[0])
+    else:
+        today_row = {
+            "iso_date": today_str,
+            "date_tr": f"{now_tr.day} {_TR_MONTH_FULL[now_tr.month]} {now_tr.year}",
+            "weekday_tr": _TR_WEEKDAYS[now_tr.weekday()],
+            "hijri_tr": "",
+            "imsak": "06:31", "gunes": "08:01", "ogle": "12:58",
+            "ikindi": "15:23", "aksam": "17:44", "yatsi": "19:09",
+        }
+
+    today_map = {k: today_row[k] for k in ("imsak", "gunes", "ogle", "ikindi", "aksam", "yatsi")}
+    base_mins = {k: _hhmm_to_mins(v, 360) for k, v in today_map.items()}
+    next_p = _compute_next_prayer(today_map, now_tr)
+    monthly = [{**d, "is_today": (d["iso_date"] == today_str)} for d in (month_days or [today_row])]
+
+    return {
+        "ok": True,
+        "city_slug": slug,
+        "city_name": info["name"],
+        "plate": info["plate"],
+        "region": info["region"],
+        "date": today_str,
+        "date_tr": f"{today_row['date_tr']} {today_row['weekday_tr']}".strip(),
+        "hijri_tr": today_row.get("hijri_tr") or "",
+        "today": today_map,
+        "base_mins": base_mins,
+        "daylight_str": _duration_str(base_mins["gunes"], base_mins["aksam"]),
+        "fasting_str": _duration_str(base_mins["imsak"], base_mins["aksam"]),
+        "next_prayer": next_p,
+        "monthly": monthly,
+    }
+
+
+def get_cached_prayer_times_nonblocking(city: str = "istanbul") -> Optional[Dict]:
+    """Ana sayfa açılışını bekletmeden önbellekteki namaz vaktini döner; yoksa arka planda çeker."""
+    info = get_city_info(city) or CITY_BY_SLUG["istanbul"]
+    tz_tr = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tz_tr)
+    cache_key = f"{info['slug']}:{now_tr.strftime('%Y-%m')}"
+    if _PRAYER_CACHE.get(cache_key):
+        return get_city_prayer_times(info["slug"])
+    threading.Thread(target=get_city_prayer_times, args=(info["slug"],), daemon=True).start()
+    return None
+
+
+def get_live_prayer_times(city: str = "istanbul") -> Dict:
+    """Geriye dönük uyumlu canlı namaz vakitleri API'si."""
+    return get_city_prayer_times(city)
+
+
+def get_pharmacies_page_data(city: str = "istanbul") -> Dict:
+    """81 il nöbetçi eczane sayfası için şehir, nöbet durumu, ilçe dağılımı ve eczane listesini döner."""
+    info = get_city_info(city) or CITY_BY_SLUG["istanbul"]
+    raw_list = get_live_pharmacies(info["slug"])
+    shift = get_current_shift_info()
+
+    tz_tr = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tz_tr)
+    if now_tr.hour < 8 or (now_tr.hour == 8 and now_tr.minute < 30):
+        start_dt = now_tr - timedelta(days=1)
+        end_dt = now_tr
+    else:
+        start_dt = now_tr
+        end_dt = now_tr + timedelta(days=1)
+    shift_date_tr = f"{start_dt.day}–{end_dt.day} {_TR_MONTH_FULL[end_dt.month]} {end_dt.year}"
+
+    enriched = []
+    dist_map: Dict[str, int] = {}
+    for p in raw_list:
+        phone = p.get("phone") or ""
+        phone_clean = re.sub(r"[^0-9+]", "", phone)
+        district = (p.get("district") or info["name"]).strip()
+        dist_map[district] = dist_map.get(district, 0) + 1
+        q_str = urllib.parse.quote(f"{p.get('name', '')} {district} {info['name']} {p.get('address', '')}")
+        enriched.append({
+            **p,
+            "city": info["name"],
+            "district": district,
+            "phone_clean": phone_clean,
+            "maps_url": f"https://www.google.com/maps/search/?api=1&query={q_str}",
+        })
+
+    tr_order = "abcçdefgğhıijklmnoöprsştuüvyz"
+    tr_key = lambda s: [tr_order.find(c) if c in tr_order else 99 for c in s.replace("İ", "i").replace("I", "ı").lower()]
+    district_counts = [
+        {"district": d, "count": cnt}
+        for d, cnt in sorted(dist_map.items(), key=lambda x: tr_key(x[0]))
+    ]
+
+    return {
+        "city": info,
+        "pharmacies": enriched,
+        "count": len(enriched),
+        "district_counts": district_counts,
+        "district_total": len(district_counts),
+        "shift": shift,
+        "shift_date_tr": shift_date_tr,
+        "updated_at": now_tr.strftime("%H:%M"),
+        "official_url": "https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama",
+    }
+
+
+WMO_WEATHER_TR = {
+    0: ("Açık / Güneşli", "☀️"),
+    1: ("Az Bulutlu", "🌤️"),
+    2: ("Parçalı Bulutlu", "⛅"),
+    3: ("Çok Bulutlu", "☁️"),
+    45: ("Sisli", "🌫️"),
+    48: ("Kırağı / Sisli", "🌫️"),
+    51: ("Hafif Çiseleme", "🌦️"),
+    53: ("Çiseleme", "🌦️"),
+    55: ("Yoğun Çiseleme", "🌧️"),
+    61: ("Hafif Yağmurlu", "🌧️"),
+    63: ("Yağmurlu", "🌧️"),
+    65: ("Şiddetli Yağmur", "⛈️"),
+    66: ("Dondurucu Yağmur", "🌨️"),
+    67: ("Şiddetli Dondurucu Yağmur", "🌨️"),
+    71: ("Hafif Kar Yağışlı", "❄️"),
+    73: ("Kar Yağışlı", "❄️"),
+    75: ("Yoğun Kar Yağışlı", "❄️"),
+    77: ("Kar Taneleri", "❄️"),
+    80: ("Hafif Sağanak", "🌦️"),
+    81: ("Sağanak Yağışlı", "🌧️"),
+    82: ("Kuvvetli Sağanak", "⛈️"),
+    85: ("Kar Sağanağı", "🌨️"),
+    86: ("Yoğun Kar Sağanağı", "❄️"),
+    95: ("Gök Gürültülü Sağanak", "⛈️"),
+    96: ("Dolu & Gök Gürültülü", "⛈️"),
+    99: ("Şiddetli Fırtına", "⛈️"),
+}
+
+
+def get_city_weather(city: str = "istanbul") -> Dict:
+    """Open-Meteo üzerinden 81 il için anlık, 24 saatlik ve 7 günlük canlı hava durumu döner (30 dk RAM cache)."""
+    info = get_city_info(city) or CITY_BY_SLUG["istanbul"]
+    slug = info["slug"]
+    now = time.time()
+    cached = _CITY_WEATHER_CACHE.get(slug)
+    if cached and (now - cached["ts"]) < 1800 and cached.get("data"):
+        return cached["data"]
+
+    tz_tr = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tz_tr)
+    today_iso = now_tr.strftime("%Y-%m-%d")
+
+    try:
+        url = (
+            f"https://api.open-meteo.com/v1/forecast?"
+            f"latitude={info['lat']}&longitude={info['lon']}"
+            f"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,pressure_msl"
+            f"&hourly=temperature_2m,weather_code,precipitation_probability"
+            f"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max"
+            f"&timezone=Europe%2FIstanbul&forecast_days=7"
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "GundemAnalizi/1.0"})
+        with urllib.request.urlopen(req, timeout=6, context=_SSL_CTX) as r:
+            payload = json.loads(r.read().decode("utf-8", errors="ignore"))
+
+        cur = payload.get("current") or {}
+        c_code = int(cur.get("weather_code") or 0)
+        c_label, c_icon = WMO_WEATHER_TR.get(c_code, ("Parçalı Bulutlu", "⛅"))
+        current = {
+            "temp": round(float(cur.get("temperature_2m") or 0)),
+            "apparent": round(float(cur.get("apparent_temperature") or cur.get("temperature_2m") or 0)),
+            "humidity": int(round(float(cur.get("relative_humidity_2m") or 0))),
+            "wind": round(float(cur.get("wind_speed_10m") or 0), 1),
+            "pressure": round(float(cur.get("pressure_msl") or 1013)),
+            "code": c_code,
+            "label": c_label,
+            "icon": c_icon,
+        }
+
+        hourly = payload.get("hourly") or {}
+        h_times = hourly.get("time") or []
+        h_temps = hourly.get("temperature_2m") or []
+        h_codes = hourly.get("weather_code") or []
+        h_probs = hourly.get("precipitation_probability") or []
+        cur_hour_prefix = now_tr.strftime("%Y-%m-%dT%H:00")
+        start_idx = 0
+        for idx, t_val in enumerate(h_times):
+            if str(t_val) >= cur_hour_prefix:
+                start_idx = idx
+                break
+        hourly_24 = []
+        for idx in range(start_idx, min(start_idx + 24, len(h_times))):
+            hc = int(h_codes[idx]) if idx < len(h_codes) and h_codes[idx] is not None else 0
+            hl, hi = WMO_WEATHER_TR.get(hc, ("Açık", "☀️"))
+            hourly_24.append({
+                "hour": str(h_times[idx])[11:16],
+                "temp": round(float(h_temps[idx])) if idx < len(h_temps) and h_temps[idx] is not None else 0,
+                "icon": hi,
+                "label": hl,
+                "precip_prob": int(h_probs[idx] or 0) if idx < len(h_probs) and h_probs[idx] is not None else 0,
+            })
+
+        daily = payload.get("daily") or {}
+        d_times = daily.get("time") or []
+        d_codes = daily.get("weather_code") or []
+        d_max = daily.get("temperature_2m_max") or []
+        d_min = daily.get("temperature_2m_min") or []
+        d_prob = daily.get("precipitation_probability_max") or []
+        d_uv = daily.get("uv_index_max") or []
+        d_sr = daily.get("sunrise") or []
+        d_ss = daily.get("sunset") or []
+        daily_7 = []
+        for idx, d_iso in enumerate(d_times):
+            try:
+                dt_obj = datetime.strptime(str(d_iso)[:10], "%Y-%m-%d")
+                date_tr = f"{dt_obj.day} {_TR_MONTH_FULL[dt_obj.month]}"
+                wday_tr = "Bugün" if str(d_iso)[:10] == today_iso else _TR_WEEKDAYS[dt_obj.weekday()]
+            except Exception:
+                date_tr = str(d_iso)
+                wday_tr = ""
+            dc = int(d_codes[idx]) if idx < len(d_codes) and d_codes[idx] is not None else 0
+            dl, di = WMO_WEATHER_TR.get(dc, ("Parçalı Bulutlu", "⛅"))
+            daily_7.append({
+                "iso_date": str(d_iso)[:10],
+                "date_tr": date_tr,
+                "weekday_tr": wday_tr,
+                "is_today": (str(d_iso)[:10] == today_iso),
+                "icon": di,
+                "label": dl,
+                "max": round(float(d_max[idx])) if idx < len(d_max) and d_max[idx] is not None else 0,
+                "min": round(float(d_min[idx])) if idx < len(d_min) and d_min[idx] is not None else 0,
+                "precip_prob": int(d_prob[idx] or 0) if idx < len(d_prob) and d_prob[idx] is not None else 0,
+                "uv": round(float(d_uv[idx] or 0), 1) if idx < len(d_uv) and d_uv[idx] is not None else 0,
+                "sunrise": str(d_sr[idx])[11:16] if idx < len(d_sr) else "",
+                "sunset": str(d_ss[idx])[11:16] if idx < len(d_ss) else "",
+            })
+
+        res = {
+            "ok": True,
+            "city": info,
+            "date_tr": f"{now_tr.day} {_TR_MONTH_FULL[now_tr.month]} {now_tr.year}",
+            "updated_tr": now_tr.strftime("%H:%M"),
+            "current": current,
+            "hourly_24": hourly_24,
+            "daily_7": daily_7,
+        }
+        _CITY_WEATHER_CACHE[slug] = {"ts": now, "data": res}
+        return res
+    except Exception as e:
+        print(f"⚠️ Hava durumu çekme uyarısı ({slug}): {e}")
+        if cached and cached.get("data"):
+            return cached["data"]
+        return {
+            "ok": False,
+            "city": info,
+            "date_tr": f"{now_tr.day} {_TR_MONTH_FULL[now_tr.month]} {now_tr.year}",
+            "updated_tr": now_tr.strftime("%H:%M"),
+            "current": {"temp": 15, "apparent": 14, "humidity": 65, "wind": 12.0, "pressure": 1015, "code": 2, "label": "Parçalı Bulutlu", "icon": "⛅"},
+            "hourly_24": [],
+            "daily_7": [],
+        }

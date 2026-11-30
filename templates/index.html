@@ -21,7 +21,7 @@
     <!-- Ultra Hızlı Statik CSS (3.5MB Tailwind CDN Yerine 14KB Gzip) -->
     <link rel="stylesheet" href="/assets/style.min.css">
     <script src="/assets/lucide.min.js" defer></script>
-    <script src="/assets/app.js?v=20261103_v9" defer></script>
+    <script src="/assets/app.js?v=20261130_2" defer></script>
 
     {% if ad_settings and ad_settings.google_site_verification %}
         {% if "<meta" in ad_settings.google_site_verification %}
@@ -243,18 +243,19 @@
                     {% endif %}
                 </div>
             </div>
-                        <!-- Canlı Hava Durumu (İstanbul, Ankara, İzmir) -->
+                        <!-- Canlı Hava Durumu (İstanbul, Ankara, İzmir -> 81 İl Hava Durumu) -->
             <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-200">
                 {% if weather_data %}
                     {% for w in weather_data %}
-                    <span class="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px] flex items-center gap-1">
+                    {% set w_slug = 'istanbul' if 'İstanbul' in w.city else ('ankara' if 'Ankara' in w.city else 'izmir') %}
+                    <a href="/hava-durumu/{{ w_slug }}" title="{{ w.city }} 7 Günlük Hava Durumu" class="px-2 py-0.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/10 text-[11px] flex items-center gap-1 transition">
                         <span>{{ w.icon }}</span> <span>{{ w.city }}</span> <span class="text-amber-300 font-bold">{{ w.temp }}</span>
-                    </span>
+                    </a>
                     {% endfor %}
                 {% else %}
-                    <span class="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">⛅ İstanbul 19°C</span>
-                    <span class="hidden md:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ Ankara 20°C</span>
-                    <span class="hidden lg:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ İzmir 24°C</span>
+                    <a href="/hava-durumu/istanbul" class="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">⛅ İstanbul 19°C</a>
+                    <a href="/hava-durumu/ankara" class="hidden md:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ Ankara 20°C</a>
+                    <a href="/hava-durumu/izmir" class="hidden lg:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ İzmir 24°C</a>
                 {% endif %}
             </div>
         </div>
@@ -341,7 +342,8 @@
             <div id="market-rates-bar" class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 text-xs">
                 {% if market_rates %}
                     {% for r in market_rates %}
-                    <a href="/piyasalar" title="Canlı Döviz ve Altın Hesaplama Aracı" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
+                    {% set r_href = '/altin-fiyatlari/gram-altin' if r.key == 'altin' else ('/doviz-kurlari/dolar' if r.key == 'dolar' else ('/doviz-kurlari/euro' if r.key == 'euro' else '/piyasalar/bitcoin')) %}
+                    <a href="{{ r_href }}" title="{{ r.name }}{% if r.buy %} • Alış: {{ r.buy }} / Satış: {{ r.price }} {{ r.unit }}{% endif %} (Harem Altın)" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
                         <div class="flex items-center gap-2 truncate">
                             <span class="text-base sm:text-lg select-none">{{ r.icon }}</span>
                             <div>
@@ -1397,64 +1399,78 @@
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Canlı Dinamik Namaz Vakti Butonu -->
-                    <button type="button" 
-                            id="btn-open-namaz"
-                            onclick="window.openNamazModal()" 
-                            aria-label="81 İl Canlı Namaz Vakitleri Sayfasını Aç"
-                            class="p-4 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200 hover:border-amber-400 transition-all duration-200 flex items-center justify-between group cursor-pointer text-left shadow-xs hover:-translate-y-0.5">
-                        <div class="flex items-center gap-3">
-                            <span class="text-3xl p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-slate-900">🕌</span>
-                            <div>
-                                <div class="font-extrabold text-slate-900 group-hover:text-amber-600 transition text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 81 İl Diyanet Namaz Vakitleri -->
+                    <a href="/namaz-vakitleri"
+                       aria-label="81 İl Canlı Namaz Vakitleri Sayfası"
+                       class="p-4 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200 hover:border-amber-400 transition-all duration-200 flex items-center justify-between group text-left shadow-xs hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl p-2 rounded-xl bg-amber-50 border border-amber-200 text-slate-900 shrink-0">🕌</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-slate-900 group-hover:text-amber-600 transition text-sm truncate">
                                     <span id="card-city-name">İstanbul</span> Namaz Vakitleri
                                 </div>
-                                <div class="text-[11px] text-slate-500 font-medium">81 İl Diyanet Saatleri & İftar/Sahur</div>
+                                <div class="text-[11px] text-slate-500 font-medium truncate">81 İl Diyanet &amp; İmsakiye</div>
                             </div>
                         </div>
-                        <span id="live-namaz-vakti" class="font-mono text-amber-700 font-black text-xs px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 shadow-xs">
-                            Yatsı 19:44
+                        <span id="live-namaz-vakti" class="font-mono text-amber-700 font-black text-xs px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 shadow-xs shrink-0">
+                            {% if istanbul_prayer and istanbul_prayer.next_prayer %}{{ istanbul_prayer.next_prayer.short_name }} {{ istanbul_prayer.next_prayer.time }}{% else %}İncele →{% endif %}
                         </span>
-                    </button>
+                    </a>
 
-                    <!-- Tıklanabilir Nöbetçi Eczaneler Butonu -->
-                    <button type="button" 
-                            id="btn-open-nobetci"
-                            onclick="window.openNobetciModal()" 
-                            aria-label="81 İl Nöbetçi Eczaneler Rehberini Aç"
-                            class="p-4 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 transition-all duration-200 flex items-center justify-between group cursor-pointer text-left shadow-xs hover:-translate-y-0.5">
-                        <div class="flex items-center gap-3">
-                            <span class="text-3xl p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600">💊</span>
-                            <div>
-                                <div class="font-extrabold text-slate-900 group-hover:text-emerald-600 transition text-sm">Nöbetçi Eczaneler</div>
-                                <div class="text-[11px] text-slate-500 font-medium">81 İl & İlçe Açık Nöbetçi Listesi</div>
+                    <!-- 81 İl Nöbetçi Eczaneler -->
+                    <a href="/nobetci-eczaneler"
+                       aria-label="81 İl Nöbetçi Eczaneler Sayfası"
+                       class="p-4 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 transition-all duration-200 flex items-center justify-between group text-left shadow-xs hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 shrink-0">💊</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-slate-900 group-hover:text-emerald-600 transition text-sm truncate">Nöbetçi Eczaneler</div>
+                                <div class="text-[11px] text-slate-500 font-medium truncate">81 İl &amp; İlçe Açık Liste</div>
                             </div>
                         </div>
-                        <span class="text-emerald-700 text-xs font-black px-3 py-1.5 rounded-lg bg-emerald-100 border border-emerald-300 shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <span class="text-emerald-700 text-xs font-black px-2.5 py-1.5 rounded-lg bg-emerald-100 border border-emerald-300 shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition shrink-0">
                             Listele →
                         </span>
-                    </button>
+                    </a>
 
-                    <!-- Tıklanabilir Son Depremler Butonu -->
-                    <button type="button" 
-                            id="btn-open-deprem"
-                            onclick="window.openDepremModal()" 
-                            aria-label="Kandilli ve AFAD Son Depremler Sayfasını Aç"
-                            class="p-4 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200 hover:border-rose-400 transition-all duration-200 flex items-center justify-between group cursor-pointer text-left shadow-xs hover:-translate-y-0.5">
-                        <div class="flex items-center gap-3">
-                            <span class="text-3xl p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600">📉</span>
-                            <div>
-                                <div class="font-extrabold text-slate-900 group-hover:text-rose-600 transition text-sm">Son Depremler</div>
-                                <div class="text-[11px] text-slate-500 font-medium">AFAD & Kandilli Canlı Veri Akışı</div>
+                    <!-- 81 İl Hava Durumu -->
+                    <a href="/hava-durumu"
+                       aria-label="81 İl Canlı Hava Durumu Sayfası"
+                       class="p-4 rounded-xl bg-slate-50 hover:bg-sky-50/50 border border-slate-200 hover:border-sky-400 transition-all duration-200 flex items-center justify-between group text-left shadow-xs hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 shrink-0">🌤️</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-slate-900 group-hover:text-sky-600 transition text-sm truncate">81 İl Hava Durumu</div>
+                                <div class="text-[11px] text-slate-500 font-medium truncate">Anlık, Saatlik &amp; 7 Günlük</div>
                             </div>
                         </div>
-                        <span class="text-rose-700 text-xs font-black px-3 py-1.5 rounded-lg bg-rose-100 border border-rose-300 shadow-xs group-hover:bg-rose-600 group-hover:text-white transition">
+                        <span class="text-sky-700 text-xs font-black px-2.5 py-1.5 rounded-lg bg-sky-100 border border-sky-300 shadow-xs group-hover:bg-sky-600 group-hover:text-white transition shrink-0">
+                            Tahmin →
+                        </span>
+                    </a>
+
+                    <!-- Son Depremler -->
+                    <a href="/son-depremler"
+                       aria-label="Kandilli ve AFAD Son Depremler Sayfası"
+                       class="p-4 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200 hover:border-rose-400 transition-all duration-200 flex items-center justify-between group text-left shadow-xs hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 shrink-0">📉</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-slate-900 group-hover:text-rose-600 transition text-sm truncate">Son Depremler</div>
+                                <div class="text-[11px] text-slate-500 font-medium truncate">AFAD &amp; Kandilli Canlı</div>
+                            </div>
+                        </div>
+                        <span class="text-rose-700 text-xs font-black px-2.5 py-1.5 rounded-lg bg-rose-100 border border-rose-300 shadow-xs group-hover:bg-rose-600 group-hover:text-white transition shrink-0">
                             İncele →
                         </span>
-                    </button>
+                    </a>
                 </div>
                 <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <a href="/altin-fiyatlari" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 text-xs font-extrabold text-slate-900 hover:text-amber-800 transition">🪙 Harem Altın Fiyatları</a>
+                    <a href="/doviz-kurlari" class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 hover:border-emerald-400 text-xs font-extrabold text-slate-900 hover:text-emerald-800 transition">💵 Canlı Döviz Kurları</a>
+                    <a href="/altin-fiyatlari/22-ayar-bilezik" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">💍 22 Ayar Bilezik Fiyatı</a>
+                    <a href="/altin-fiyatlari/ceyrek-altin" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">🏅 Çeyrek Altın Fiyatı</a>
                     <a href="/son-depremler" class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 hover:border-rose-400 text-xs font-extrabold text-slate-900 hover:text-rose-700 transition">🗺️ Haritalı Deprem Listesi</a>
                     <a href="/hesaplama/maas" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">💼 Brüt–Net Maaş Hesaplama</a>
                     <a href="/hesaplama/kidem-tazminati" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">📑 Kıdem Tazminatı Hesaplama</a>
@@ -1487,6 +1503,11 @@
                     <li><a href="/?kategori=Otomobil" class="text-slate-700 hover:text-red-600 font-medium transition">Otomobil & Fiyatlar</a></li>
                     <li><a href="/?kategori=Teknoloji" class="text-slate-700 hover:text-red-600 font-medium transition">Teknoloji & Bilim</a></li>
                     <li><a href="/?kategori=Spor" class="text-slate-700 hover:text-red-600 font-medium transition">Spor & Süper Lig</a></li>
+                    <li><a href="/altin-fiyatlari" class="text-slate-700 hover:text-red-600 font-medium transition">Harem Altın Fiyatları</a></li>
+                    <li><a href="/doviz-kurlari" class="text-slate-700 hover:text-red-600 font-medium transition">Canlı Döviz Kurları</a></li>
+                    <li><a href="/namaz-vakitleri" class="text-slate-700 hover:text-red-600 font-medium transition">81 İl Namaz Vakitleri</a></li>
+                    <li><a href="/nobetci-eczaneler" class="text-slate-700 hover:text-red-600 font-medium transition">81 İl Nöbetçi Eczaneler</a></li>
+                    <li><a href="/hava-durumu" class="text-slate-700 hover:text-red-600 font-medium transition">81 İl Hava Durumu</a></li>
                 </ul>
             </div>
             <div>

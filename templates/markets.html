@@ -3,24 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canlı Altın Fiyatları, Döviz Kurları ve Döviz Çevirici | Gündem Analizi</title>
-    <meta name="description" content="Anlık gram altın, çeyrek altın, dolar (USD/TRY), euro (EUR/TRY), bitcoin fiyatları ve canlı döviz-altın hesaplama aracı. Gündem Analizi Ekonomi ve Piyasalar ekranı.">
-    <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/piyasalar">
+    <title>{{ page_title }} | Gündem Analizi</title>
+    <meta name="description" content="{{ page_desc }}">
+    <link rel="canonical" href="{{ canonical_url }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
-    <meta property="og:title" content="Canlı Altın Fiyatları, Döviz Kurları ve Döviz Çevirici | Gündem Analizi">
-    <meta property="og:description" content="Anlık gram altın, çeyrek altın, dolar (USD/TRY), euro (EUR/TRY), bitcoin fiyatları ve canlı döviz-altın hesaplama aracı.">
-    <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr/piyasalar">
+    <meta property="og:title" content="{{ page_title }} | Gündem Analizi">
+    <meta property="og:description" content="{{ page_desc }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Canlı Altın Fiyatları, Döviz Kurları ve Döviz Çevirici | Gündem Analizi">
-    <meta name="twitter:description" content="Anlık gram altın, çeyrek altın, dolar (USD/TRY), euro (EUR/TRY), bitcoin fiyatları ve canlı döviz-altın hesaplama aracı.">
+    <meta name="twitter:title" content="{{ page_title }} | Gündem Analizi">
+    <meta name="twitter:description" content="{{ page_desc }}">
     <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
 
-    <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu -->
-        <!-- Google Consent Mode v2 (AdSense & KVKK/GDPR Uyumlu) -->
+    <!-- Google Consent Mode v2 (AdSense & KVKK/GDPR Uyumlu) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -51,9 +50,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <script src="/assets/lucide.min.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
+        .num { font-variant-numeric: tabular-nums; }
+        .mkt-tab.active { background-color: #dc2626 !important; color: #ffffff !important; border-color: #dc2626 !important; }
+        .mode-btn.active { background-color: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; }
+        @keyframes pulseFlash { 0% { background-color: rgba(16,185,129,0.22); } 100% { background-color: transparent; } }
+        .flash-up { animation: pulseFlash 0.9s ease-out; }
     </style>
     <script type="application/ld+json">
     {
@@ -61,7 +64,48 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
+        {% if page_mode != 'all' %}
+        {"@type": "ListItem", "position": 2, "name": "Canlı Piyasalar", "item": "https://xn--gndemanalizi-dlb.com.tr/piyasalar"},
+        {"@type": "ListItem", "position": 3, "name": {{ breadcrumb_label | tojson }}, "item": {{ canonical_url | tojson }}}
+        {% else %}
         {"@type": "ListItem", "position": 2, "name": "Canlı Piyasalar", "item": "https://xn--gndemanalizi-dlb.com.tr/piyasalar"}
+        {% endif %}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": {{ h1_title | tojson }},
+      "url": {{ canonical_url | tojson }},
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Tüm cihazlar",
+      "inLanguage": "tr",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+      "publisher": {"@type": "NewsMediaOrganization", "name": "Gündem Analizi", "url": "https://xn--gndemanalizi-dlb.com.tr/"}
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Harem Altın canlı fiyatları ne sıklıkla güncellenir?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki tüm altın, döviz ve kıymetli maden kurları doğrudan Harem Altın canlı piyasa akışından alınır ve her 30 saniyede bir otomatik yenilenir."}
+        },
+        {
+          "@type": "Question",
+          "name": "Altın ve döviz alım satımında hangi fiyat geçerlidir?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Kuyumcudan veya döviz bürosundan satın alırken Satış (Satan) fiyatı, elinizdeki altın veya dövizi bozdururken Alış (Alan) fiyatı uygulanır."}
+        },
+        {
+          "@type": "Question",
+          "name": "Harem Altın gram altın fiyatı ile bankalar neden farklıdır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Bankalar özellikle mesai dışında makası geniş tutarken Harem Altın serbest piyasa arz-talebine ve fiziki kuyumcu referansına göre anlık fiyat verir."}
+        }
       ]
     }
     </script>
@@ -78,7 +122,7 @@
                         GÜNDEM <span class="text-red-600">ANALİZİ</span>
                     </span>
                     <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                        Ekonomi &amp; Canlı Piyasalar
+                        Harem Altın &amp; Canlı Piyasalar
                     </span>
                 </div>
             </a>
@@ -109,10 +153,10 @@
                     <a href="/?kategori=Sağlık" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
                     <a href="/?kategori=Spor" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Spor</a>
                     <a href="/?kategori=Dünya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
-                    <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">📁 Rehberler</a>
-                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
                     <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
-                    <a href="/super-lig-puan-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏆 Puan Durumu</a>
+                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🕌 Namaz</a>
+                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">💊 Eczane</a>
+                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌤️ Hava</a>
                     <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
                 </nav>
             </div>
@@ -121,159 +165,394 @@
 
     <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
         <!-- Breadcrumb & Başlık -->
-        <div class="border-b border-slate-200 pb-6">
-            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3" aria-label="Breadcrumb">
+        <div class="border-b border-slate-200 pb-6 space-y-4">
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500" aria-label="Breadcrumb">
                 <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a>
                 <span>/</span>
-                <span class="text-red-600 font-bold">Canlı Piyasalar &amp; Döviz/Altın Çevirici</span>
+                {% if page_mode != 'all' %}
+                <a href="/piyasalar" class="hover:text-red-600 transition">Canlı Piyasalar</a>
+                <span>/</span>
+                <span class="text-red-600 font-bold">{{ breadcrumb_label }}</span>
+                {% else %}
+                <span class="text-red-600 font-bold">Canlı Piyasalar &amp; Harem Altın</span>
+                {% endif %}
             </nav>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                        Canlı Altın Fiyatları, Döviz Kurları ve Hesaplama Aracı
-                    </h1>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">
-                        Serbest piyasa ve Kapalıçarşı anlık verileriyle Dolar, Euro, Gram/Çeyrek Altın kurları ve canlı çevirici.
-                    </p>
+                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">{{ h1_title }}</h1>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">{{ page_lead }}</p>
                 </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold self-start">
-                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
-                    <span>Anlık Veri Akışı Aktif</span>
+                <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                        <span>Harem Altın Canlı: <strong id="mkt-updated" class="font-mono">{{ market_data.updated_at }}</strong></span>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Piyasa Hub Hızlı Geçiş -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="/piyasalar" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition {{ 'bg-red-600 text-white border-red-600 shadow-xs' if page_mode == 'all' else 'bg-white text-slate-700 border-slate-200 hover:border-red-400' }}">🪙 Tüm Piyasalar</a>
+                <a href="/altin-fiyatlari" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition {{ 'bg-red-600 text-white border-red-600 shadow-xs' if page_mode == 'gold' else 'bg-white text-slate-700 border-slate-200 hover:border-red-400' }}">🏅 Harem Altın Fiyatları</a>
+                <a href="/doviz-kurlari" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition {{ 'bg-red-600 text-white border-red-600 shadow-xs' if page_mode == 'fx' else 'bg-white text-slate-700 border-slate-200 hover:border-red-400' }}">💵 Döviz Kurları</a>
+                <a href="/altin-fiyatlari/gram-altin" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400 transition">Gram Altın</a>
+                <a href="/altin-fiyatlari/ceyrek-altin" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400 transition">Çeyrek Altın</a>
+                <a href="/altin-fiyatlari/22-ayar-bilezik" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400 transition">22 Ayar Bilezik</a>
+                <a href="/doviz-kurlari/dolar" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:border-red-400 transition">Dolar Kuru</a>
             </div>
         </div>
 
-        <!-- 1. 4 BÜYÜK CANLI KUR KARTI -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {% for r in market_rates %}
-            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl p-2 rounded-xl bg-slate-50 border border-slate-200">{{ r.icon }}</span>
-                        <div>
-                            <h2 class="text-sm font-extrabold text-slate-900">{{ r.name }}</h2>
-                            <span class="text-[10px] font-mono font-bold text-slate-500 uppercase">{{ r.symbol }}</span>
+        <!-- 1. 8 BÜYÜK HAREM ALTIN & PİYASA ÖZET KARTI -->
+        <section id="hero-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {% for c in market_data.hero_cards %}
+            <a href="{{ c.url }}" class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-400 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-xl sm:text-2xl p-2 rounded-xl bg-slate-50 border border-slate-200 shrink-0">{{ c.icon }}</span>
+                        <div class="min-w-0">
+                            <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition truncate">{{ c.title }}</h2>
+                            <span class="text-[10px] font-semibold text-slate-500 block truncate">{{ c.sub }}</span>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-black font-mono {{ 'bg-emerald-50 text-emerald-700 border border-emerald-200' if r.direction == 'up' else 'bg-red-50 text-red-700 border border-red-200' }}">
-                        {{ '▲' if r.direction == 'up' else '▼' }} %{{ r.change|abs }}
+                    <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-black font-mono shrink-0 {{ 'bg-emerald-50 text-emerald-700 border border-emerald-200' if c.direction == 'up' else 'bg-red-50 text-red-700 border border-red-200' }}">
+                        {{ '▲' if c.direction == 'up' else '▼' }} %{{ c.change|abs }}
                     </span>
                 </div>
-                <div class="pt-2 border-t border-slate-100 flex items-baseline justify-between">
-                    <span class="text-[11px] font-semibold text-slate-500">Güncel Satış</span>
-                    <span class="text-2xl font-black text-slate-900 font-mono tracking-tight">
-                        {{ r.price }} <span class="text-xs font-bold text-slate-500">{{ r.unit }}</span>
-                    </span>
+                <div class="pt-2 border-t border-slate-100 space-y-1">
+                    <div class="flex items-baseline justify-between">
+                        <span class="text-[10px] font-semibold text-slate-500">Satış</span>
+                        <span class="text-lg sm:text-2xl font-black text-slate-900 font-mono num tracking-tight">
+                            {{ c.price }} <span class="text-xs font-bold text-slate-500">{{ c.unit }}</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-600 font-mono num">
+                        <span>Alış: <strong>{{ c.buy }}</strong></span>
+                        <span class="hidden sm:inline text-slate-400">{{ c.low }}–{{ c.high }}</span>
+                    </div>
                 </div>
-            </div>
+            </a>
             {% endfor %}
         </section>
 
-        <!-- 2. CANLI DÖVİZ & ALTIN ÇEVİRİCİ + ALTIN TABLOSU -->
+        <!-- 2. HAREM ALTIN CANLI TABLOLAR (SEKMELİ + ARAMA FİLTRELİ) -->
+        <section class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50/70">
+                <div class="flex flex-wrap items-center gap-2" role="tablist">
+                    <button type="button" id="tab-btn-gold" onclick="switchMktTab('gold')" class="mkt-tab {{ 'active' if page_mode in ('all', 'gold') else '' }} px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-700 cursor-pointer transition">
+                        🪙 Altın Fiyatları ({{ market_data.gold|length }})
+                    </button>
+                    <button type="button" id="tab-btn-fx" onclick="switchMktTab('fx')" class="mkt-tab {{ 'active' if page_mode == 'fx' else '' }} px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-700 cursor-pointer transition">
+                        💵 Döviz &amp; Pariteler ({{ (market_data.fx|length) + (market_data.parities|length) }})
+                    </button>
+                    <button type="button" id="tab-btn-metals" onclick="switchMktTab('metals')" class="mkt-tab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-700 cursor-pointer transition">
+                        ⚪ Gümüş &amp; Madenler ({{ market_data.metals|length }})
+                    </button>
+                    <button type="button" id="tab-btn-crypto" onclick="switchMktTab('crypto')" class="mkt-tab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-700 cursor-pointer transition">
+                        ₿ Kripto &amp; Endeksler ({{ (market_data.crypto|length) + (market_data.indices|length) }})
+                    </button>
+                </div>
+                <div class="relative w-full lg:w-64">
+                    <input id="mkt-search" type="search" oninput="filterMktRows(this.value)" placeholder="Altın veya döviz ara (örn: Bilezik, Sterlin)..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:border-red-600">
+                </div>
+            </div>
+
+            <!-- ALTIN TABLOSU -->
+            <div id="panel-gold" class="mkt-panel overflow-x-auto {{ '' if page_mode in ('all', 'gold') else 'hidden' }}">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Altın Türü (Harem Altın)</th>
+                            <th class="py-3 px-3 text-right">Alış</th>
+                            <th class="py-3 px-3 text-right">Satış</th>
+                            <th class="py-3 px-3 text-right hidden md:table-cell">Makas</th>
+                            <th class="py-3 px-3 text-right hidden sm:table-cell">Gün Düşük – Yüksek</th>
+                            <th class="py-3 px-4 text-right">Değişim %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-gold" class="divide-y divide-slate-100">
+                        {% for item in market_data.gold %}
+                        <tr class="mkt-row hover:bg-slate-50 transition" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td class="py-3 px-4">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" class="font-extrabold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>
+                                {% else %}
+                                <span class="font-extrabold text-slate-900">{{ item.name }}</span>
+                                {% endif %}
+                                <span class="block text-[10px] font-mono text-slate-400">{{ item.code }}</span>
+                            </td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">{{ item.buy }} <span class="text-[10px] text-slate-400">{{ item.unit }}</span></td>
+                            <td class="py-3 px-3 text-right font-mono font-black text-slate-900">{{ item.sell }} <span class="text-[10px] text-slate-500">{{ item.unit }}</span></td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-600 hidden md:table-cell">{{ item.spread }} {{ item.unit }} <span class="text-[10px] text-slate-400">(%{{ item.spread_pct }})</span></td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-500 text-xs hidden sm:table-cell">{{ item.low }} – {{ item.high }}</td>
+                            <td class="py-3 px-4 text-right font-mono font-black {{ 'text-emerald-600' if item.direction == 'up' else 'text-red-600' }}">
+                                {{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- DÖVİZ & PARİTELER TABLOSU -->
+            <div id="panel-fx" class="mkt-panel overflow-x-auto {{ '' if page_mode == 'fx' else 'hidden' }}">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Döviz Kuru (Harem Altın)</th>
+                            <th class="py-3 px-3 text-right">Alış</th>
+                            <th class="py-3 px-3 text-right">Satış</th>
+                            <th class="py-3 px-3 text-right hidden md:table-cell">Makas</th>
+                            <th class="py-3 px-3 text-right hidden sm:table-cell">Gün Düşük – Yüksek</th>
+                            <th class="py-3 px-4 text-right">Değişim %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-fx" class="divide-y divide-slate-100">
+                        {% for item in market_data.fx + market_data.parities %}
+                        <tr class="mkt-row hover:bg-slate-50 transition" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td class="py-3 px-4">
+                                <div class="flex items-center gap-2">
+                                    <span>{{ item.icon }}</span>
+                                    <div>
+                                        {% if item.url %}
+                                        <a href="{{ item.url }}" class="font-extrabold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>
+                                        {% else %}
+                                        <span class="font-extrabold text-slate-900">{{ item.name }}</span>
+                                        {% endif %}
+                                        <span class="block text-[10px] font-mono text-slate-400">{{ item.short }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">{{ item.buy }} <span class="text-[10px] text-slate-400">{{ item.unit }}</span></td>
+                            <td class="py-3 px-3 text-right font-mono font-black text-slate-900">{{ item.sell }} <span class="text-[10px] text-slate-500">{{ item.unit }}</span></td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-600 hidden md:table-cell">{{ item.spread }} <span class="text-[10px] text-slate-400">(%{{ item.spread_pct }})</span></td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-500 text-xs hidden sm:table-cell">{{ item.low }} – {{ item.high }}</td>
+                            <td class="py-3 px-4 text-right font-mono font-black {{ 'text-emerald-600' if item.direction == 'up' else 'text-red-600' }}">
+                                {{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- GÜMÜŞ & KIYMETLİ MADENLER -->
+            <div id="panel-metals" class="mkt-panel overflow-x-auto hidden">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Kıymetli Maden (Harem Altın)</th>
+                            <th class="py-3 px-3 text-right">Alış</th>
+                            <th class="py-3 px-3 text-right">Satış</th>
+                            <th class="py-3 px-3 text-right hidden sm:table-cell">Gün Düşük – Yüksek</th>
+                            <th class="py-3 px-4 text-right">Değişim %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-metals" class="divide-y divide-slate-100">
+                        {% for item in market_data.metals %}
+                        <tr class="mkt-row hover:bg-slate-50 transition" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td class="py-3 px-4">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" class="font-extrabold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>
+                                {% else %}
+                                <span class="font-extrabold text-slate-900">{{ item.name }}</span>
+                                {% endif %}
+                                <span class="block text-[10px] font-mono text-slate-400">{{ item.code }}</span>
+                            </td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">{{ item.buy }} {{ item.unit }}</td>
+                            <td class="py-3 px-3 text-right font-mono font-black text-slate-900">{{ item.sell }} {{ item.unit }}</td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-500 text-xs hidden sm:table-cell">{{ item.low }} – {{ item.high }}</td>
+                            <td class="py-3 px-4 text-right font-mono font-black {{ 'text-emerald-600' if item.direction == 'up' else 'text-red-600' }}">
+                                {{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- KRİPTO & ENDEKSLER -->
+            <div id="panel-crypto" class="mkt-panel overflow-x-auto hidden space-y-4">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Kripto Para</th>
+                            <th class="py-3 px-3 text-right">USD Fiyatı</th>
+                            <th class="py-3 px-3 text-right">TL Karşılığı</th>
+                            <th class="py-3 px-3 text-right hidden sm:table-cell">24s Düşük – Yüksek</th>
+                            <th class="py-3 px-4 text-right">24s Değişim %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-crypto" class="divide-y divide-slate-100">
+                        {% for item in market_data.crypto %}
+                        <tr class="mkt-row hover:bg-slate-50 transition" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td class="py-3 px-4">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" class="font-extrabold text-slate-900 hover:text-red-600 transition">{{ item.icon }} {{ item.name }}</a>
+                                {% else %}
+                                <span class="font-extrabold text-slate-900">{{ item.icon }} {{ item.name }}</span>
+                                {% endif %}
+                                <span class="block text-[10px] font-mono text-slate-400">{{ item.symbol }}</span>
+                            </td>
+                            <td class="py-3 px-3 text-right font-mono font-black text-slate-900">{{ item.price_usd }}</td>
+                            <td class="py-3 px-3 text-right font-mono font-bold text-slate-700">{{ item.price_try }}</td>
+                            <td class="py-3 px-3 text-right font-mono text-slate-500 text-xs hidden sm:table-cell">{{ item.low }} – {{ item.high }}</td>
+                            <td class="py-3 px-4 text-right font-mono font-black {{ 'text-emerald-600' if item.direction == 'up' else 'text-red-600' }}">
+                                {{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="border-t border-slate-200">
+                    <table class="w-full text-left text-xs sm:text-sm num">
+                        <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-4">Borsa &amp; Emtia Endeksi</th>
+                                <th class="py-3 px-3 text-right">Güncel Değer</th>
+                                <th class="py-3 px-3 text-right hidden sm:table-cell">Önceki Kapanış</th>
+                                <th class="py-3 px-4 text-right">Değişim %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-indices" class="divide-y divide-slate-100">
+                            {% for item in market_data.indices %}
+                            <tr class="mkt-row hover:bg-slate-50 transition" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                                <td class="py-3 px-4">
+                                    {% if item.url %}
+                                    <a href="{{ item.url }}" class="font-extrabold text-slate-900 hover:text-red-600 transition">{{ item.icon }} {{ item.name }}</a>
+                                    {% else %}
+                                    <span class="font-extrabold text-slate-900">{{ item.icon }} {{ item.name }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="py-3 px-3 text-right font-mono font-black text-slate-900">{{ item.price }} <span class="text-[10px] text-slate-500">{{ item.unit if item.unit != '$' else '' }}</span></td>
+                                <td class="py-3 px-3 text-right font-mono text-slate-500 hidden sm:table-cell">{{ item.prev }}</td>
+                                <td class="py-3 px-4 text-right font-mono font-black {{ 'text-emerald-600' if item.direction == 'up' else 'text-red-600' }}">
+                                    {{ '▲' if item.direction == 'up' else '▼' }} %{{ item.change|abs }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GELİŞMİŞ KUYUMCU & DÖVİZ HESAPLAMA ARACI + HIZLI VARLIK LİNKLERİ -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Sol: Canlı Çevirici (7 Kolon) -->
             <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                     <div>
-                        <span class="text-[11px] font-extrabold text-red-600 uppercase tracking-wider block">Hızlı Finans Aracı</span>
-                        <h2 class="text-lg sm:text-xl font-black text-slate-900">🔄 Canlı Döviz ve Altın Hesaplama</h2>
+                        <span class="text-[11px] font-extrabold text-red-600 uppercase tracking-wider block">Harem Altın Hesaplayıcı</span>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-900">🧮 Çift Yönlü Kuyumcu &amp; Döviz Çevirici</h2>
                     </div>
-                    <span class="text-2xl">🧮</span>
+                    <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold self-start">
+                        <button type="button" id="btn-mode-sell" onclick="setPriceMode('sell')" class="mode-btn active px-3 py-1.5 rounded-lg transition cursor-pointer">Satış (Alırken)</button>
+                        <button type="button" id="btn-mode-buy" onclick="setPriceMode('buy')" class="mode-btn px-3 py-1.5 rounded-lg text-slate-700 transition cursor-pointer">Alış (Bozdururken)</button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="calc-amount" class="block text-xs font-extrabold text-slate-700 mb-1.5">Hesaplanacak Miktar</label>
-                        <input id="calc-amount" type="number" step="any" min="0" value="100" oninput="recalcMarkets()"
+                        <label for="calc-amount" class="block text-xs font-extrabold text-slate-700 mb-1.5">Miktar / Adet / Gram</label>
+                        <input id="calc-amount" type="number" step="any" min="0" value="1" oninput="recalcMarkets()"
                                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono font-black text-base focus:outline-none focus:border-red-600 focus:bg-white transition">
                     </div>
                     <div>
-                        <label for="calc-unit" class="block text-xs font-extrabold text-slate-700 mb-1.5">Para / Altın Birimi Seçin</label>
+                        <label for="calc-unit" class="block text-xs font-extrabold text-slate-700 mb-1.5">Altın / Döviz / Kripto Seçin</label>
                         <select id="calc-unit" onchange="recalcMarkets()"
                                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-bold text-sm focus:outline-none focus:border-red-600 focus:bg-white transition cursor-pointer">
-                            <option value="usd">💵 Amerikan Doları (USD)</option>
-                            <option value="eur">💶 Euro (EUR)</option>
-                            <option value="gram">🪙 Gram Altın (24 Ayar)</option>
-                            <option value="ceyrek">🏅 Çeyrek Altın</option>
-                            <option value="yarim">🏅 Yarım Altın</option>
-                            <option value="tam">🏅 Tam / Cumhuriyet Altını</option>
-                            <option value="try">₺ Türk Lirası (TL)</option>
+                            <option value="KULCEALTIN">🪙 Gram Altın (24 Ayar)</option>
+                            <option value="ALTIN">✨ Has Altın (999)</option>
+                            <option value="AYAR22">💍 22 Ayar Bilezik (Gram)</option>
+                            <option value="AYAR14">💎 14 Ayar Altın (Gram)</option>
+                            <option value="CEYREK_YENI">🏅 Yeni Çeyrek Altın</option>
+                            <option value="CEYREK_ESKI">🏅 Eski Çeyrek Altın</option>
+                            <option value="YARIM_YENI">🏅 Yeni Yarım Altın</option>
+                            <option value="TEK_YENI">🥇 Yeni Tam (Ziynet) Altın</option>
+                            <option value="ATA_YENI">🏛️ Cumhuriyet (Ata) Altını</option>
+                            <option value="ATA5_YENI">👑 Ata 5'li (Beşli)</option>
+                            <option value="GREMESE_YENI">🪙 Gremse Altın (2,5'luk)</option>
+                            <option value="GUMUSTRY">⚪ Gram Gümüş</option>
+                            <option value="USDTRY">💵 Amerikan Doları (USD)</option>
+                            <option value="EURTRY">💶 Euro (EUR)</option>
+                            <option value="GBPTRY">💷 İngiliz Sterlini (GBP)</option>
+                            <option value="CHFTRY">🇨🇭 İsviçre Frangı (CHF)</option>
+                            <option value="BTC">₿ Bitcoin (BTC)</option>
+                            <option value="TRY">₺ Türk Lirası (TL)</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Hızlı Hazır Tutar Butonları -->
                 <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <span class="text-[11px] font-bold text-slate-500">Hızlı Seçim:</span>
-                    <button type="button" onclick="setQuickCalc(100, 'usd')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">100 Dolar</button>
-                    <button type="button" onclick="setQuickCalc(1000, 'usd')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1.000 Dolar</button>
-                    <button type="button" onclick="setQuickCalc(100, 'eur')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">100 Euro</button>
-                    <button type="button" onclick="setQuickCalc(1, 'gram')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1 Gram Altın</button>
-                    <button type="button" onclick="setQuickCalc(1, 'ceyrek')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1 Çeyrek Altın</button>
-                    <button type="button" onclick="setQuickCalc(50000, 'try')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">50.000 TL</button>
+                    <span class="text-[11px] font-bold text-slate-500">Hızlı:</span>
+                    <button type="button" onclick="setQuickCalc(1, 'KULCEALTIN')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1 Gram Altın</button>
+                    <button type="button" onclick="setQuickCalc(1, 'CEYREK_YENI')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1 Çeyrek</button>
+                    <button type="button" onclick="setQuickCalc(20, 'AYAR22')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">20 gr 22 Ayar</button>
+                    <button type="button" onclick="setQuickCalc(1, 'ATA_YENI')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1 Cumhuriyet</button>
+                    <button type="button" onclick="setQuickCalc(100, 'USDTRY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">100 Dolar</button>
+                    <button type="button" onclick="setQuickCalc(1000, 'EURTRY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">1.000 Euro</button>
+                    <button type="button" onclick="setQuickCalc(100000, 'TRY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">100.000 TL</button>
                 </div>
 
-                <!-- Sonuç Kutuları -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                     <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200">
-                        <span class="text-[10px] font-extrabold text-red-700 uppercase block">Türk Lirası Karşılığı</span>
-                        <strong id="res-try" class="text-base sm:text-lg font-black text-slate-900 font-mono mt-1 block">- TL</strong>
+                        <span id="lbl-mode-note" class="text-[10px] font-extrabold text-red-700 uppercase block">TL Karşılığı (Satış)</span>
+                        <strong id="res-try" class="text-base sm:text-lg font-black text-slate-900 font-mono num mt-1 block">- TL</strong>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <span class="text-[10px] font-extrabold text-slate-500 uppercase block">Dolar Karşılığı</span>
-                        <strong id="res-usd" class="text-base sm:text-lg font-black text-slate-900 font-mono mt-1 block">- $</strong>
+                        <strong id="res-usd" class="text-base sm:text-lg font-black text-slate-900 font-mono num mt-1 block">- $</strong>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <span class="text-[10px] font-extrabold text-slate-500 uppercase block">Euro Karşılığı</span>
-                        <strong id="res-eur" class="text-base sm:text-lg font-black text-slate-900 font-mono mt-1 block">- €</strong>
+                        <strong id="res-eur" class="text-base sm:text-lg font-black text-slate-900 font-mono num mt-1 block">- €</strong>
                     </div>
                     <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
-                        <span class="text-[10px] font-extrabold text-amber-800 uppercase block">Gram Altın Karşılığı</span>
-                        <strong id="res-gram" class="text-base sm:text-lg font-black text-slate-900 font-mono mt-1 block">- gr</strong>
+                        <span class="text-[10px] font-extrabold text-amber-800 uppercase block">24 Ayar Gram</span>
+                        <strong id="res-gram" class="text-base sm:text-lg font-black text-slate-900 font-mono num mt-1 block">- gr</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- Sağ: Kapalıçarşı Altın Fiyatları Tablosu (5 Kolon) -->
-            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- Sağ: Popüler Piyasa & Altın Sayfaları (pSEO Ağı) -->
+            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
                 <div>
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-amber-700 uppercase tracking-wider block">Kapalıçarşı Referans</span>
-                            <h2 class="text-lg font-black text-slate-900">🪙 Güncel Altın Fiyatları</h2>
-                        </div>
-                        <span class="text-xs font-bold text-slate-500">TL Satış</span>
-                    </div>
-                    <div class="divide-y divide-slate-200 text-xs sm:text-sm">
-                        <div class="py-3 flex items-center justify-between">
-                            <span class="font-bold text-slate-800">Gram Altın (24 Ayar)</span>
-                            <strong id="tbl-gram" class="font-mono font-black text-slate-900">- TL</strong>
-                        </div>
-                        <div class="py-3 flex items-center justify-between">
-                            <span class="font-bold text-slate-800">Çeyrek Altın</span>
-                            <strong id="tbl-ceyrek" class="font-mono font-black text-slate-900">- TL</strong>
-                        </div>
-                        <div class="py-3 flex items-center justify-between">
-                            <span class="font-bold text-slate-800">Yarım Altın</span>
-                            <strong id="tbl-yarim" class="font-mono font-black text-slate-900">- TL</strong>
-                        </div>
-                        <div class="py-3 flex items-center justify-between">
-                            <span class="font-bold text-slate-800">Tam (Ziynet) Altın</span>
-                            <strong id="tbl-tam" class="font-mono font-black text-slate-900">- TL</strong>
-                        </div>
-                        <div class="py-3 flex items-center justify-between">
-                            <span class="font-bold text-slate-800">Cumhuriyet (Ata) Altını</span>
-                            <strong id="tbl-ata" class="font-mono font-black text-slate-900">- TL</strong>
-                        </div>
+                    <span class="text-[11px] font-extrabold text-amber-700 uppercase tracking-wider block">Detaylı Fiyat &amp; Dönüşüm</span>
+                    <h2 class="text-lg font-black text-slate-900 mb-3">📌 Tüm Altın, Döviz ve Piyasa Sayfaları</h2>
+                    <div class="flex flex-wrap gap-2">
+                        {% for a in pseo_assets %}
+                        <a href="/{{ a.section }}/{{ a.slug }}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-red-300 text-xs font-bold text-slate-800 hover:text-red-700 transition">
+                            {{ a.icon }} {{ a.short_name }}
+                        </a>
+                        {% endfor %}
                     </div>
                 </div>
                 <p class="text-[11px] text-slate-500 pt-3 border-t border-slate-100 leading-relaxed">
-                    * Piyasa verileri bilgilendirme amaçlıdır ve serbest piyasa ortalamalarını yansıtır; yatırım tavsiyesi değildir.
+                    * Fiyatlar doğrudan <strong>Harem Altın</strong> canlı yayınından, kripto verileri Binance Vision/CoinGecko'dan, endeksler küresel piyasalardan sağlanmaktadır. Yatırım tavsiyesi değildir.
                 </p>
             </div>
         </section>
 
-        <!-- 3. EKONOMİ & PİYASA ANALİZ HABERLERİ -->
+        <!-- 4. BİLGİLENDİRME VE SSS -->
+        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">Harem Altın Piyasa Verileri Hakkında Sıkça Sorulan Sorular</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900">Harem Altın neden kuyumcu referansıdır?</h3>
+                    <p>Kapalıçarşı ve Türkiye genelindeki kuyumcular, fiziki altın arz-talebine göre saniyelik güncellenen Harem Altın has altın ve külçe altın kurlarını baz alarak etiket ve bozdurma fiyatı belirler.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900">Alış ve Satış (Makas) ne anlama gelir?</h3>
+                    <p><strong>Satış</strong> fiyatı kuyumcu veya döviz bürosundan ürün alırken ödeyeceğiniz tutarı, <strong>Alış</strong> fiyatı ise elinizdeki altın veya dövizi nakde çevirirken alacağınız tutarı ifade eder.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900">Yeni ve Eski tarihli altın arasında fark var mı?</h3>
+                    <p>Çeyrek, yarım, tam ve Cumhuriyet altınlarında ağırlık ve 22 ayar saflık tamamen aynıdır; yalnızca üzerinde güncel yılın basım tarihini taşıyan ürünler yeni tarihli olarak sınıflandırılır.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EKONOMİ & PİYASA ANALİZ HABERLERİ -->
         <section class="pt-4 border-t border-slate-200">
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-2.5">
@@ -316,70 +595,172 @@
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>© 2026 Gündem Analizi • Doğru Haber, Tarafsız Analiz.</span>
             <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
-                <a href="/hakkimizda" class="hover:text-red-600">Hakkımızda</a>
-                <span>•</span>
-                <a href="/kunye" class="hover:text-red-600">Künye</a>
-                <span>•</span>
-                <a href="/yayin-ilkeleri" class="hover:text-red-600">Yayın İlkeleri</a>
-                <span>•</span>
-                <a href="/gizlilik-politikasi" class="hover:text-red-600">Gizlilik</a>
-                <span>•</span>
+                <a href="/altin-fiyatlari" class="hover:text-red-600">Altın Fiyatları</a><span>•</span>
+                <a href="/doviz-kurlari" class="hover:text-red-600">Döviz Kurları</a><span>•</span>
+                <a href="/namaz-vakitleri" class="hover:text-red-600">Namaz Vakitleri</a><span>•</span>
+                <a href="/nobetci-eczaneler" class="hover:text-red-600">Nöbetçi Eczaneler</a><span>•</span>
+                <a href="/hava-durumu" class="hover:text-red-600">Hava Durumu</a><span>•</span>
+                <a href="/kunye" class="hover:text-red-600">Künye</a><span>•</span>
                 <a href="/iletisim" class="hover:text-red-600">İletişim</a>
             </div>
         </div>
     </footer>
 
     <script>
-        const RAW_RATES = {{ market_rates | tojson }};
-        function parseTrPrice(str) {
-            if (!str) return 0;
-            const s = String(str).replace(/\./g, '').replace(',', '.').replace(/[^0-9.]/g, '');
-            return parseFloat(s) || 0;
-        }
-        const RATE_MAP = { usd: 36.5, eur: 39.5, gram: 3450 };
-        for (const r of (RAW_RATES || [])) {
-            const val = parseTrPrice(r.price);
-            if (r.key === 'dolar' && val > 0) RATE_MAP.usd = val;
-            if (r.key === 'euro' && val > 0) RATE_MAP.eur = val;
-            if (r.key === 'altin' && val > 0) RATE_MAP.gram = val;
-        }
-        RATE_MAP.ceyrek = RATE_MAP.gram * 1.635;
-        RATE_MAP.yarim = RATE_MAP.gram * 3.27;
-        RATE_MAP.tam = RATE_MAP.gram * 6.54;
-        RATE_MAP.ata = RATE_MAP.gram * 6.72;
-        RATE_MAP.try = 1.0;
+        let MARKET_DATA = {{ market_data | tojson }};
+        let PRICE_MODE = 'sell';
+        let ACTIVE_TAB = '{{ "fx" if page_mode == "fx" else "gold" }}';
+        const CODE_MAP = {};
 
-        function fmtTL(n) {
-            return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: n >= 100 ? 0 : 2 }).format(n);
+        function rebuildCodeMap(data) {
+            const usdObj = (data.fx || []).find(x => x.code === 'USDTRY') || { buy_num: 50.8, sell_num: 50.82 };
+            const usdRate = usdObj.sell_num || 50.82;
+            ['gold', 'metals', 'fx', 'parities'].forEach(grp => {
+                (data[grp] || []).forEach(item => {
+                    CODE_MAP[item.code] = {
+                        buy: item.unit === '$' ? (item.buy_num * usdRate) : item.buy_num,
+                        sell: item.unit === '$' ? (item.sell_num * usdRate) : item.sell_num,
+                        raw: item
+                    };
+                });
+            });
+            (data.crypto || []).forEach(c => {
+                CODE_MAP[c.code] = { buy: c.price_try_num, sell: c.price_try_num, raw: c };
+            });
+            CODE_MAP['TRY'] = { buy: 1.0, sell: 1.0 };
         }
-        function fmtDec(n) {
-            return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+        rebuildCodeMap(MARKET_DATA);
+
+        function fmtNum(n, dec) {
+            return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
+        }
+
+        function setPriceMode(mode) {
+            PRICE_MODE = (mode === 'buy') ? 'buy' : 'sell';
+            document.getElementById('btn-mode-sell').className = 'mode-btn px-3 py-1.5 rounded-lg transition cursor-pointer ' + (PRICE_MODE === 'sell' ? 'active' : 'text-slate-700');
+            document.getElementById('btn-mode-buy').className = 'mode-btn px-3 py-1.5 rounded-lg transition cursor-pointer ' + (PRICE_MODE === 'buy' ? 'active' : 'text-slate-700');
+            document.getElementById('lbl-mode-note').innerText = PRICE_MODE === 'buy' ? 'TL Karşılığı (Alış / Bozdurma)' : 'TL Karşılığı (Satış / Alım)';
+            recalcMarkets();
         }
 
         function recalcMarkets() {
             const amt = parseFloat(document.getElementById('calc-amount').value) || 0;
-            const unit = document.getElementById('calc-unit').value || 'usd';
-            const totalTry = amt * (RATE_MAP[unit] || 1);
-            document.getElementById('res-try').innerText = fmtTL(totalTry) + ' TL';
-            document.getElementById('res-usd').innerText = fmtDec(totalTry / RATE_MAP.usd) + ' $';
-            document.getElementById('res-eur').innerText = fmtDec(totalTry / RATE_MAP.eur) + ' €';
-            document.getElementById('res-gram').innerText = fmtDec(totalTry / RATE_MAP.gram) + ' gr';
+            const unit = document.getElementById('calc-unit').value || 'KULCEALTIN';
+            const entry = CODE_MAP[unit] || { buy: 1, sell: 1 };
+            const rateTry = PRICE_MODE === 'buy' ? entry.buy : entry.sell;
+            const totalTry = amt * rateTry;
 
-            document.getElementById('tbl-gram').innerText = fmtTL(RATE_MAP.gram) + ' TL';
-            document.getElementById('tbl-ceyrek').innerText = fmtTL(RATE_MAP.ceyrek) + ' TL';
-            document.getElementById('tbl-yarim').innerText = fmtTL(RATE_MAP.yarim) + ' TL';
-            document.getElementById('tbl-tam').innerText = fmtTL(RATE_MAP.tam) + ' TL';
-            document.getElementById('tbl-ata').innerText = fmtTL(RATE_MAP.ata) + ' TL';
+            const usdRate = (CODE_MAP['USDTRY'] || {})[PRICE_MODE] || 50.8;
+            const eurRate = (CODE_MAP['EURTRY'] || {})[PRICE_MODE] || 55.4;
+            const gramRate = (CODE_MAP['KULCEALTIN'] || {})[PRICE_MODE] || 6180;
+
+            document.getElementById('res-try').innerText = fmtNum(totalTry, totalTry >= 1000 ? 0 : 2) + ' TL';
+            document.getElementById('res-usd').innerText = fmtNum(totalTry / usdRate, 2) + ' $';
+            document.getElementById('res-eur').innerText = fmtNum(totalTry / eurRate, 2) + ' €';
+            document.getElementById('res-gram').innerText = fmtNum(totalTry / gramRate, 2) + ' gr';
         }
+
         function setQuickCalc(amount, unit) {
             document.getElementById('calc-amount').value = amount;
             document.getElementById('calc-unit').value = unit;
             recalcMarkets();
         }
+
+        function switchMktTab(tab) {
+            ACTIVE_TAB = tab;
+            ['gold', 'fx', 'metals', 'crypto'].forEach(t => {
+                const btn = document.getElementById('tab-btn-' + t);
+                const panel = document.getElementById('panel-' + t);
+                if (btn) btn.classList.toggle('active', t === tab);
+                if (panel) panel.classList.toggle('hidden', t !== tab);
+            });
+            filterMktRows(document.getElementById('mkt-search').value || '');
+        }
+
+        function filterMktRows(q) {
+            const clean = (q || '').trim().toLocaleLowerCase('tr');
+            const activePanel = document.getElementById('panel-' + ACTIVE_TAB);
+            if (!activePanel) return;
+            activePanel.querySelectorAll('.mkt-row').forEach(tr => {
+                const hay = (tr.getAttribute('data-name') || '').toLocaleLowerCase('tr');
+                tr.style.display = (!clean || hay.includes(clean)) ? '' : 'none';
+            });
+        }
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function renderTables(data) {
+            const rowHtml = (item, showSpread) => {
+                const cls = item.direction === 'up' ? 'text-emerald-600' : 'text-red-600';
+                const arr = item.direction === 'up' ? '▲' : '▼';
+                const nameHtml = item.url
+                    ? '<a href="' + esc(item.url) + '" class="font-extrabold text-slate-900 hover:text-red-600 transition">' + (item.icon && showSpread ? esc(item.icon) + ' ' : '') + esc(item.name) + '</a>'
+                    : '<span class="font-extrabold text-slate-900">' + (item.icon && showSpread ? esc(item.icon) + ' ' : '') + esc(item.name) + '</span>';
+                const sub = esc(item.short || item.code);
+                const spCell = showSpread
+                    ? '<td class="py-3 px-3 text-right font-mono text-slate-600 hidden md:table-cell">' + esc(item.spread) + ' <span class="text-[10px] text-slate-400">(%' + item.spread_pct + ')</span></td>'
+                    : '';
+                return '<tr class="mkt-row hover:bg-slate-50 transition" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                    '<td class="py-3 px-4">' + nameHtml + '<span class="block text-[10px] font-mono text-slate-400">' + sub + '</span></td>' +
+                    '<td class="py-3 px-3 text-right font-mono font-bold text-slate-700">' + esc(item.buy) + ' <span class="text-[10px] text-slate-400">' + esc(item.unit) + '</span></td>' +
+                    '<td class="py-3 px-3 text-right font-mono font-black text-slate-900">' + esc(item.sell) + ' <span class="text-[10px] text-slate-500">' + esc(item.unit) + '</span></td>' +
+                    spCell +
+                    '<td class="py-3 px-3 text-right font-mono text-slate-500 text-xs hidden sm:table-cell">' + esc(item.low) + ' – ' + esc(item.high) + '</td>' +
+                    '<td class="py-3 px-4 text-right font-mono font-black ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</td></tr>';
+            };
+
+            if (data.gold && data.gold.length) {
+                document.getElementById('tbody-gold').innerHTML = data.gold.map(x => rowHtml(x, true)).join('');
+            }
+            const fxAll = (data.fx || []).concat(data.parities || []);
+            if (fxAll.length) {
+                document.getElementById('tbody-fx').innerHTML = fxAll.map(x => rowHtml(x, true)).join('');
+            }
+            if (data.metals && data.metals.length) {
+                document.getElementById('tbody-metals').innerHTML = data.metals.map(x => rowHtml(x, false)).join('');
+            }
+            if (data.hero_cards && data.hero_cards.length) {
+                document.getElementById('hero-cards-grid').innerHTML = data.hero_cards.map(c => {
+                    const cls = c.direction === 'up' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200';
+                    const arr = c.direction === 'up' ? '▲' : '▼';
+                    return '<a href="' + esc(c.url) + '" class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-400 shadow-sm hover:shadow-md transition flex flex-col justify-between group">' +
+                        '<div class="flex items-start justify-between gap-2 mb-3">' +
+                        '<div class="flex items-center gap-2 min-w-0"><span class="text-xl sm:text-2xl p-2 rounded-xl bg-slate-50 border border-slate-200 shrink-0">' + esc(c.icon) + '</span>' +
+                        '<div class="min-w-0"><h2 class="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition truncate">' + esc(c.title) + '</h2>' +
+                        '<span class="text-[10px] font-semibold text-slate-500 block truncate">' + esc(c.sub) + '</span></div></div>' +
+                        '<span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-black font-mono shrink-0 ' + cls + '">' + arr + ' %' + Math.abs(c.change) + '</span></div>' +
+                        '<div class="pt-2 border-t border-slate-100 space-y-1"><div class="flex items-baseline justify-between"><span class="text-[10px] font-semibold text-slate-500">Satış</span>' +
+                        '<span class="text-lg sm:text-2xl font-black text-slate-900 font-mono num tracking-tight">' + esc(c.price) + ' <span class="text-xs font-bold text-slate-500">' + esc(c.unit) + '</span></span></div>' +
+                        '<div class="flex items-center justify-between text-[11px] text-slate-600 font-mono num"><span>Alış: <strong>' + esc(c.buy) + '</strong></span><span class="hidden sm:inline text-slate-400">' + esc(c.low) + '–' + esc(c.high) + '</span></div></div></a>';
+                }).join('');
+            }
+        }
+
+        function refreshLiveMarkets() {
+            if (document.hidden) return;
+            fetch('/api/market-rates').then(r => r.json()).then(d => {
+                if (!d || !d.ok || !d.gold) return;
+                MARKET_DATA = d;
+                rebuildCodeMap(d);
+                renderTables(d);
+                recalcMarkets();
+                const u = document.getElementById('mkt-updated');
+                if (u && d.updated_at) {
+                    u.innerText = d.updated_at;
+                    u.classList.remove('flash-up');
+                    void u.offsetWidth;
+                    u.classList.add('flash-up');
+                }
+                filterMktRows(document.getElementById('mkt-search').value || '');
+            }).catch(() => {});
+        }
+
         recalcMarkets();
+        setInterval(refreshLiveMarkets, 30000);
     </script>
 
-    <!-- ÇEREZ (COOKIE) VE KVKK ONAY BANDI (Google Consent Mode v2 Uyumlu) -->
     <!-- KVKK, GDPR & GOOGLE CONSENT MODE V2 UYUMLU ÇEREZ RIZASI BARI -->
     <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -405,7 +786,7 @@
                 }
             } catch(e) {}
         })();
-        function acceptCookies(mode) {
+        function acceptSiteCookies(mode) {
             try {
                 localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted');
                 localStorage.setItem('cookieConsentMode', mode || 'all');
@@ -422,7 +803,8 @@
             var cb = document.getElementById('cookie-banner');
             if (cb) cb.classList.add('hidden');
         }
+        window.acceptSiteCookies = acceptSiteCookies;
+        window.acceptCookies = acceptSiteCookies;
     </script>
-
 </body>
 </html>

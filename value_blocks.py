@@ -130,19 +130,21 @@ def market_block(text_low: str, market: Optional[Dict]) -> str:
         except Exception:
             ch = 0.0
         up = ch >= 0
+        buy_line = f'<span class="block text-[10px] text-slate-500 font-mono">Alış: {_e(r.get("buy"))}</span>' if r.get("buy") else ""
         cells += (
             '<div class="p-3 rounded-xl bg-white border border-slate-200">'
             f'<span class="block text-[10px] font-extrabold text-slate-500 uppercase">{_e(lbl)}</span>'
             f'<strong class="block text-base font-black text-slate-900 font-mono">{_e(r.get("price"))} {_e(r.get("unit") or "")}</strong>'
+            f'{buy_line}'
             f'<span class="text-[11px] font-bold {"text-emerald-700" if up else "text-red-700"}">{"▲" if up else "▼"} %{_e(abs(round(ch, 2)))}</span>'
             '</div>'
         )
     if not cells:
         return ""
     upd = _e(market.get("updated_at") or "")
-    return _box("📊 Piyasalarda son durum", f'<div class="grid grid-cols-3 gap-2">{cells}</div>',
-                "/piyasalar", "Tüm kurlar ve çevirici →",
-                note=f"Serbest piyasa verileri{(' • ' + upd + ' itibarıyla') if upd else ''}. Yatırım tavsiyesi değildir.")
+    return _box("📊 Piyasalarda son durum (Harem Altın)", f'<div class="grid grid-cols-3 gap-2">{cells}</div>',
+                "/altin-fiyatlari", "Tüm kurlar ve çevirici →",
+                note=f"Harem Altın canlı serbest piyasa verileri{(' • ' + upd + ' itibarıyla') if upd else ''}. Yatırım tavsiyesi değildir.")
 
 
 # ---------------------------------------------------------------------------

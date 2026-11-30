@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ prayer.city_name }} Namaz Vakitleri {{ prayer.date_tr }} (Diyanet İmsakiye) | Gündem Analizi</title>
+    <meta name="description" content="{{ prayer.city_name }} bugünkü namaz vakitleri: İmsak {{ prayer.today.imsak }}, Güneş {{ prayer.today.gunes }}, Öğle {{ prayer.today.ogle }}, İkindi {{ prayer.today.ikindi }}, Akşam (İftar) {{ prayer.today.aksam }}, Yatsı {{ prayer.today.yatsi }}. 30 günlük Diyanet namaz takvimi.">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gündem Analizi">
+    <meta property="og:title" content="{{ prayer.city_name }} Namaz Vakitleri (Diyanet) | Gündem Analizi">
+    <meta property="og:description" content="{{ prayer.city_name }} günlük ve 30 günlük Diyanet namaz vakitleri, sıradaki ezana canlı geri sayım.">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ prayer.city_name }} Namaz Vakitleri | Gündem Analizi">
+    <meta name="twitter:description" content="{{ prayer.city_name }} Diyanet namaz vakitleri: İmsak {{ prayer.today.imsak }}, Akşam {{ prayer.today.aksam }}.">
+    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        var _savedConsent = null;
+        try { _savedConsent = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+        if (_savedConsent !== 'accepted') {
+            gtag('consent', 'default', {
+                'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied',
+                'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+                'wait_for_update': 500
+            });
+        }
+        gtag('consent', 'default', {
+            'ad_storage': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'ad_user_data': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'ad_personalization': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'analytics_storage': (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted',
+            'wait_for_update': 500
+        });
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-3827167989675699">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/assets/style.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
+        .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
+        {"@type": "ListItem", "position": 2, "name": "Namaz Vakitleri", "item": "https://xn--gndemanalizi-dlb.com.tr/namaz-vakitleri"}{% if prayer.city_slug != 'istanbul' or is_city_page %},
+        {"@type": "ListItem", "position": 3, "name": {{ (prayer.city_name + ' Namaz Vakitleri') | tojson }}, "item": {{ canonical_url | tojson }}}{% endif %}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "{{ prayer.city_name }} sabah namazı ve imsak vakti saat kaçta?", "acceptedAnswer": {"@type": "Answer", "text": "{{ prayer.date_tr }} tarihinde {{ prayer.city_name }} için İmsak (sahur bitiş) vakti {{ prayer.today.imsak }}, güneş doğuşu {{ prayer.today.gunes }} olarak hesaplanmıştır."}},
+        {"@type": "Question", "name": "{{ prayer.city_name }} akşam namazı ve iftar saati kaçta?", "acceptedAnswer": {"@type": "Answer", "text": "{{ prayer.city_name }} için bugün Akşam ezanı (iftar) {{ prayer.today.aksam }}, Yatsı ezanı {{ prayer.today.yatsi }} saatindedir."}},
+        {"@type": "Question", "name": "Namaz vakitleri hangi hesaplama metoduna göre hazırlanıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Tüm 81 ilin namaz vakitleri {{ prayer.city_name }} ({{ prayer.plate }}) koordinatları esas alınarak T.C. Diyanet İşleri Başkanlığı resmi temkin hesaplama metoduyla (Method 13) oluşturulmaktadır."}}
+      ]
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+
+    <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/assets/logo-128.png" width="40" height="40" alt="Gündem Analizi" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-xs" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <div>
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">81 İl Diyanet Namaz Vakitleri</span>
+                </div>
+            </a>
+            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition shadow-sm">← Ana Sayfa</a>
+        </div>
+        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4">
+                <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
+                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
+                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏅 Altın</a>
+                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full bg-white text-red-600 font-black transition shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">🕌 Namaz</a>
+                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">💊 Eczane</a>
+                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌤️ Hava</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
+                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
+        <!-- Başlık & Şehir Seçici -->
+        <div class="border-b border-slate-200 pb-6 space-y-4">
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500" aria-label="Breadcrumb">
+                <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a><span>/</span>
+                <a href="/namaz-vakitleri" class="hover:text-red-600 transition">Namaz Vakitleri</a><span>/</span>
+                <span class="text-red-600 font-bold">{{ prayer.city_name }}</span>
+            </nav>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">🕌 {{ prayer.city_name }} Namaz Vakitleri</h1>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">
+                        <strong>{{ prayer.date_tr }}</strong>
+                        {% if prayer.hijri_tr %} • Hicri: <strong>{{ prayer.hijri_tr }}</strong>{% endif %}
+                        • Gündüz: <strong>{{ prayer.daylight_str }}</strong> • Diyanet Hesaplaması
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="city-nav" class="text-xs font-extrabold text-slate-700">İl Değiştir:</label>
+                    <select id="city-nav" onchange="if(this.value) location.href='/namaz-vakitleri/' + this.value;"
+                            class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-500 cursor-pointer">
+                        {% for c in all_cities %}
+                        <option value="{{ c.slug }}" {{ 'selected' if c.slug == prayer.city_slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Şehir İçi Çapraz pSEO Ağı -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 text-xs font-extrabold">🕌 {{ prayer.city_name }} Namaz Vakitleri</span>
+                <a href="/nobetci-eczaneler/{{ prayer.city_slug }}" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">💊 {{ prayer.city_name }} Nöbetçi Eczaneler →</a>
+                <a href="/hava-durumu/{{ prayer.city_slug }}" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">🌤️ {{ prayer.city_name }} Hava Durumu →</a>
+            </div>
+        </div>
+
+        <!-- 1. CANLI GERİ SAYIM & 6 VAKİT KARTI -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 p-6 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-sm flex flex-col justify-between text-center space-y-3">
+                <div>
+                    <span class="text-xs font-extrabold text-amber-800 uppercase tracking-wider block">{{ prayer.city_name }} • Sıradaki Vakit</span>
+                    <h2 id="np-name" class="text-xl font-black text-slate-900 mt-1">{{ prayer.next_prayer.name }}</h2>
+                    <span id="np-time" class="inline-block mt-1 px-3 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-black font-mono">{{ prayer.next_prayer.time }}</span>
+                </div>
+                <div class="py-2">
+                    <span id="np-countdown" class="text-4xl font-black text-amber-700 font-mono num tracking-wider block">--:--:--</span>
+                    <span id="np-sub" class="text-xs font-semibold text-slate-600 mt-1 block">Yaklaşık {{ prayer.next_prayer.remaining_str }} kaldı</span>
+                </div>
+                <div class="pt-3 border-t border-amber-200 flex items-center justify-between text-xs font-bold text-slate-700">
+                    <span>İmsak–İftar: {{ prayer.fasting_str }}</span>
+                    <span>Güneş–Akşam: {{ prayer.daylight_str }}</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                {% set cards = [
+                    ('imsak', 'İmsak (Sahur)', prayer.today.imsak, '🌙'),
+                    ('gunes', 'Güneş', prayer.today.gunes, '🌅'),
+                    ('ogle', 'Öğle Ezanı', prayer.today.ogle, '☀️'),
+                    ('ikindi', 'İkindi Ezanı', prayer.today.ikindi, '🌤️'),
+                    ('aksam', 'Akşam (İftar)', prayer.today.aksam, '🌇'),
+                    ('yatsi', 'Yatsı Ezanı', prayer.today.yatsi, '🌌'),
+                ] %}
+                {% for key, lbl, tm, ico in cards %}
+                {% set is_next = (prayer.next_prayer.key == key) %}
+                <div id="pcard-{{ key }}" class="p-4 sm:p-5 rounded-2xl border transition flex flex-col justify-between {{ 'bg-amber-50 border-2 border-amber-400 shadow-sm' if is_next else 'bg-white border-slate-200 shadow-xs' }}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-600">{{ lbl }}</span>
+                        <span class="text-xl">{{ ico }}</span>
+                    </div>
+                    <strong class="text-2xl sm:text-3xl font-black text-slate-900 font-mono num my-2 block">{{ tm }}</strong>
+                    <span class="text-[11px] font-bold {{ 'text-amber-700' if is_next else 'text-slate-400' }}">
+                        {{ '⏳ Sıradaki Vakit' if is_next else 'Diyanet Saati' }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- HIZLI BÜYÜKŞEHİR GEÇİŞİ -->
+        <section class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold text-slate-600">Popüler İller:</span>
+            {% for c in metro_cities %}
+            <a href="/namaz-vakitleri/{{ c.slug }}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition {{ 'bg-amber-600 text-white border-amber-600' if c.slug == prayer.city_slug else 'bg-white text-slate-700 border-slate-200 hover:border-amber-400' }}">
+                {{ c.name }}
+            </a>
+            {% endfor %}
+        </section>
+
+        <!-- 2. 30 GÜNLÜK AYLIK İMSAKİYE / NAMAZ TAKVİMİ (SSR) -->
+        <section class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="text-lg font-black text-slate-900">📅 {{ prayer.city_name }} Aylık Namaz Vakitleri (İmsakiye Tablosu)</h2>
+                <span class="text-xs font-semibold text-slate-500">T.C. Diyanet Hesaplaması • Bugün vurgulanmıştır</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm num">
+                    <thead class="bg-slate-50 text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">Tarih</th>
+                            <th class="py-3 px-2 hidden md:table-cell">Hicri</th>
+                            <th class="py-3 px-2 text-center">İmsak</th>
+                            <th class="py-3 px-2 text-center">Güneş</th>
+                            <th class="py-3 px-2 text-center">Öğle</th>
+                            <th class="py-3 px-2 text-center">İkindi</th>
+                            <th class="py-3 px-2 text-center text-red-700">Akşam</th>
+                            <th class="py-3 px-4 text-center">Yatsı</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for d in prayer.monthly %}
+                        <tr class="{{ 'bg-amber-50 font-black' if d.is_today else 'hover:bg-slate-50' }}">
+                            <td class="py-2.5 px-4 whitespace-nowrap">
+                                <span class="text-slate-900">{{ d.date_tr }}</span>
+                                <span class="text-[11px] text-slate-500 ml-1">{{ d.weekday_tr }}</span>
+                            </td>
+                            <td class="py-2.5 px-2 text-xs text-slate-500 hidden md:table-cell">{{ d.hijri_tr }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono">{{ d.imsak }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono">{{ d.gunes }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono">{{ d.ogle }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono">{{ d.ikindi }}</td>
+                            <td class="py-2.5 px-2 text-center font-mono font-extrabold text-red-700">{{ d.aksam }}</td>
+                            <td class="py-2.5 px-4 text-center font-mono">{{ d.yatsi }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. 81 İL TAM DİZİNİ -->
+        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-base sm:text-lg font-black text-slate-900">🗺️ 81 İl Namaz Vakitleri Dizini</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
+                {% for c in all_cities %}
+                <a href="/namaz-vakitleri/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-amber-600 text-white border-amber-600 font-black' if c.slug == prayer.city_slug else 'bg-slate-50 text-slate-800 border-slate-200 hover:border-amber-400 font-semibold' }}">
+                    {{ c.plate }} {{ c.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>© 2026 Gündem Analizi • 81 İl Namaz Vakitleri</span>
+            <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
+                <a href="/namaz-vakitleri" class="hover:text-red-600">Namaz Vakitleri</a><span>•</span>
+                <a href="/nobetci-eczaneler" class="hover:text-red-600">Nöbetçi Eczaneler</a><span>•</span>
+                <a href="/hava-durumu" class="hover:text-red-600">Hava Durumu</a><span>•</span>
+                <a href="/piyasalar" class="hover:text-red-600">Canlı Piyasalar</a><span>•</span>
+                <a href="/kunye" class="hover:text-red-600">Künye</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const baseMins = {{ prayer.base_mins | tojson }};
+            const order = [
+                {k: 'imsak', name: 'Sabah Ezanı (İmsak)'},
+                {k: 'gunes', name: 'Güneş (Sabah Çıkışı)'},
+                {k: 'ogle', name: 'Öğle Ezanı'},
+                {k: 'ikindi', name: 'İkindi Ezanı'},
+                {k: 'aksam', name: 'Akşam Ezanı (İftar)'},
+                {k: 'yatsi', name: 'Yatsı Ezanı'}
+            ];
+            function fmtM(m) {
+                const h = Math.floor(m / 60) % 24, mm = m % 60;
+                return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+            }
+            function pad(n) { return (n < 10 ? '0' : '') + n; }
+            function tick() {
+                const now = new Date();
+                const curM = now.getHours() * 60 + now.getMinutes();
+                const curS = now.getSeconds();
+                let next = order.find(p => baseMins[p.k] > curM) || order[0];
+                let diffM = baseMins[next.k] - curM;
+                if (diffM <= 0) diffM += 1440;
+                let diffS = 60 - curS;
+                if (diffS === 60) diffS = 0; else diffM -= 1;
+                if (diffM < 0) diffM += 1440;
+                const h = Math.floor(diffM / 60), m = diffM % 60;
+                document.getElementById('np-name').innerText = next.name;
+                document.getElementById('np-time').innerText = fmtM(baseMins[next.k]);
+                document.getElementById('np-countdown').innerText = pad(h) + ':' + pad(m) + ':' + pad(diffS);
+                document.getElementById('np-sub').innerText = (h > 0 ? h + ' saat ' + m + ' dk ' : m + ' dk ') + diffS + ' sn kaldı';
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+
+    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-700 leading-relaxed">🍪 Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-extrabold text-xs cursor-pointer">Tümünü Kabul Et</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function(){ try { if (!localStorage.getItem('ga_cookie_consent')) { var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.remove('hidden'); } } catch(e) {} })();
+        function acceptSiteCookies(mode) {
+            try { localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted'); if (typeof gtag === 'function') { var g = (mode === 'essential') ? 'denied' : 'granted'; gtag('consent', 'update', {'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g, 'analytics_storage': g}); } } catch(e) {}
+            var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.add('hidden');
+        }
+        window.acceptSiteCookies = acceptSiteCookies; window.acceptCookies = acceptSiteCookies;
+    </script>
+</body>
+</html>
