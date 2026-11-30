@@ -19,6 +19,10 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
     <!-- Ultra Hızlı Statik CSS (3.5MB Tailwind CDN Yerine 14KB Gzip) -->
+    {% set _lcp_list = slider_articles if (slider_articles and slider_articles|length > 0) else articles %}
+    {% if _lcp_list and _lcp_list[0].image_path %}
+    <link rel="preload" as="image" href="/images/{{ _lcp_list[0].image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
+    {% endif %}
     <link rel="stylesheet" href="/assets/style.min.css">
     <script src="/assets/lucide.min.js" defer></script>
     <script src="/assets/app.js?v=20261130_2" defer></script>

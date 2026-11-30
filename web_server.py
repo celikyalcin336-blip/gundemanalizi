@@ -2592,6 +2592,27 @@ async def fx_asset_page(request: Request, asset_slug: str):
     return await asyncio.to_thread(_render_market_asset, request, "doviz-kurlari", asset_slug)
 
 
+@app.api_route("/piyasalar/portfoyum", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def portfolio_page(request: Request):
+    """Üyeliksiz yerel cihazda çalışan canlı Altın & Döviz Portföyüm sayfası."""
+    if not _market_engine.get_market_cache().get("gold"):
+        await asyncio.to_thread(_market_engine.refresh_market_cache, False)
+    mdata = _market_engine.get_market_cache()
+    if not mdata or not mdata.get("gold"):
+        mdata = get_market_rates()
+    return templates.TemplateResponse(
+        request=request,
+        name="portfolio.html",
+        context={"market_data": mdata},
+    )
+
+
+@app.api_route("/api/asset-history", methods=["GET", "HEAD"])
+async def asset_history_api(code: str = "KULCEALTIN", price: float = 0.0, unit: str = "TL"):
+    data = await asyncio.to_thread(_market_engine.get_asset_history, code, price, unit)
+    return {"ok": bool(data), "code": code, "history": data}
+
+
 @app.api_route("/piyasalar/{asset_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def crypto_index_asset_page(request: Request, asset_slug: str):
     return await asyncio.to_thread(_render_market_asset, request, "piyasalar", asset_slug)
@@ -2746,20 +2767,40 @@ async def earthquakes_page(request: Request):
     )
 
 _CALC_TOOLS = [
+    {"key": "mevduat", "path": "/hesaplama/mevduat-faizi", "icon": "🏦", "name": "Mevduat Faizi Getirisi Hesaplama",
+     "desc": "Anapara, vade ve güncel stopaj oranıyla 32, 92 ve 365 günlük net mevduat getirisini hesaplayın."},
+    {"key": "kredi", "path": "/hesaplama/kredi-hesaplama", "icon": "💳", "name": "Kredi Taksit ve Ödeme Planı",
+     "desc": "Konut, ihtiyaç ve taşıt kredilerinde aylık taksit, vergiler ve tam ödeme planını görün."},
+    {"key": "kira", "path": "/hesaplama/kira-artisi", "icon": "🏠", "name": "Kira Artış Oranı (TÜFE) Hesaplama",
+     "desc": "Güncel 12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın."},
     {"key": "maas", "path": "/hesaplama/maas", "icon": "💼", "name": "Brüt – Net Maaş Hesaplama",
      "desc": "Brüt maaştan net maaşı ya da istediğiniz net maaş için gereken brütü, 12 ay vergi dilimleriyle birlikte hesaplayın."},
     {"key": "kidem", "path": "/hesaplama/kidem-tazminati", "icon": "📑", "name": "Kıdem ve İhbar Tazminatı Hesaplama",
      "desc": "Giriş-çıkış tarihi ve son maaşınıza göre güncel tavanla net kıdem tazminatınızı ve ihbar sürenizi öğrenin."},
     {"key": "emekli", "path": "/hesaplama/emekli-zammi", "icon": "👴", "name": "Emekli Zammı Hesaplama",
      "desc": "Mevcut emekli maaşınıza zam oranını uygulayarak yeni aylığınızı ve aylık artışı görün."},
-    {"key": "piyasa", "path": "/piyasalar", "icon": "🪙", "name": "Döviz ve Altın Çevirici",
-     "desc": "Canlı dolar, euro, gram ve çeyrek altın kurlarıyla anında çeviri yapın."},
+    {"key": "portfoy", "path": "/piyasalar/portfoyum", "icon": "📊", "name": "Altın & Döviz Portföyüm",
+     "desc": "Üyeliksiz olarak altın ve döviz birikimlerinizin anlık TL değerini ve kâr-zararını takip edin."},
+    {"key": "piyasa", "path": "/piyasalar", "icon": "🪙", "name": "Canlı Piyasalar & Çevirici",
+     "desc": "Anlık altın, döviz, emtia, kripto ve borsa verileriyle hızlı hesaplama yapın."},
 ]
 _CALC_META = {
-    "hub": {"path": "/hesaplama", "title": "Hesaplama Araçları: Maaş, Kıdem Tazminatı, Emekli Zammı",
+    "hub": {"path": "/hesaplama", "title": "Hesaplama Araçları: Mevduat, Kredi, Kira, Maaş ve Tazminat",
             "h1": "Hesaplama Araçları",
-            "lead": "Maaş, kıdem tazminatı, emekli zammı ve döviz-altın hesaplamalarını güncel yasal parametrelerle ücretsiz yapın.",
-            "description": "Ücretsiz brüt-net maaş, kıdem ve ihbar tazminatı, emekli zammı ve döviz-altın hesaplama araçları. Güncel asgari ücret, vergi dilimleri ve kıdem tavanıyla."},
+            "lead": "Mevduat faizi, kredi taksiti, kira artışı, brüt-net maaş, kıdem tazminatı ve emekli zammı hesaplamalarını güncel verilerle ücretsiz yapın.",
+            "description": "Ücretsiz mevduat faizi, kredi ödeme planı, kira artışı, brüt-net maaş, kıdem tazminatı ve emekli zammı hesaplama araçları."},
+    "mevduat": {"path": "/hesaplama/mevduat-faizi", "title": "Mevduat Faizi Getirisi Hesaplama 2026 (Stopaj Dahil)",
+                "h1": "Mevduat Faizi Getirisi Hesaplama 2026",
+                "lead": "Anapara, vade günü ve güncel stopaj kesintisiyle net mevduat kazancınızı ve vade sonu toplamınızı hesaplayın.",
+                "description": "32 günlük, 92 günlük ve yıllık vadeli TL mevduat faizi getirisi hesaplama. Güncel stopaj oranlarıyla brüt ve net kazanç tablosu."},
+    "kredi": {"path": "/hesaplama/kredi-hesaplama", "title": "Kredi Hesaplama 2026 — Aylık Taksit ve Ödeme Planı",
+              "h1": "Kredi Taksit ve Ödeme Planı Hesaplama",
+              "lead": "Konut, ihtiyaç ve taşıt kredileri için KKDF ve BSMV dahil aylık taksit tutarını ve tam amortisman planını görün.",
+              "description": "2026 ihtiyaç, konut ve taşıt kredisi hesaplama aracı. Aylık taksit, toplam faiz, KKDF/BSMV ve ay ay ödeme tablosu."},
+    "kira": {"path": "/hesaplama/kira-artisi", "title": "Kira Artış Oranı (TÜFE) Hesaplama 2026",
+             "h1": "Kira Artış Oranı (TÜFE) Hesaplama",
+             "lead": "Mevcut kira tutarına 12 aylık TÜFE ortalaması veya belirlediğiniz zam oranını uygulayarak yeni kira bedelini hesaplayın.",
+             "description": "TÜFE 12 aylık ortalamasına göre konut ve işyeri kira zam oranı hesaplama. Aylık artış ve yıllık kira tutarı."},
     "maas": {"path": "/hesaplama/maas", "title": "Brüt Net Maaş Hesaplama 2026",
              "h1": "Brüt – Net Maaş Hesaplama 2026",
              "lead": "Güncel asgari ücret, SGK kesintileri ve gelir vergisi dilimleriyle aylık ve yıllık net maaşınızı hesaplayın.",
@@ -2788,19 +2829,31 @@ def _render_calc(request: Request, tool: str):
         },
     )
 
-@app.get("/hesaplama", response_class=HTMLResponse)
+@app.api_route("/hesaplama", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_hub(request: Request):
     return _render_calc(request, "hub")
 
-@app.get("/hesaplama/maas", response_class=HTMLResponse)
+@app.api_route("/hesaplama/mevduat-faizi", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_mevduat(request: Request):
+    return _render_calc(request, "mevduat")
+
+@app.api_route("/hesaplama/kredi-hesaplama", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_kredi(request: Request):
+    return _render_calc(request, "kredi")
+
+@app.api_route("/hesaplama/kira-artisi", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_kira(request: Request):
+    return _render_calc(request, "kira")
+
+@app.api_route("/hesaplama/maas", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_maas(request: Request):
     return _render_calc(request, "maas")
 
-@app.get("/hesaplama/kidem-tazminati", response_class=HTMLResponse)
+@app.api_route("/hesaplama/kidem-tazminati", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_kidem(request: Request):
     return _render_calc(request, "kidem")
 
-@app.get("/hesaplama/emekli-zammi", response_class=HTMLResponse)
+@app.api_route("/hesaplama/emekli-zammi", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_emekli(request: Request):
     return _render_calc(request, "emekli")
 
@@ -3370,6 +3423,7 @@ _STATIC_SITEMAP_PAGES = [
     ("/analiz", "hourly", "0.95", "Gündem Analizi Veri Radarı ve Derin Analiz Dosyaları"),
     ("/son-dakika", "always", "1.0", "Son Dakika Haberleri"),
     ("/piyasalar", "hourly", "0.95", "Canlı Piyasalar — Altın, Döviz & Borsa"),
+    ("/piyasalar/portfoyum", "daily", "0.85", "Üyeliksiz Altın ve Döviz Portföy Takibi"),
     ("/altin-fiyatlari", "hourly", "0.95", "Canlı Altın Fiyatları"),
     ("/doviz-kurlari", "hourly", "0.95", "Canlı Döviz Kurları"),
     ("/namaz-vakitleri", "daily", "0.9", "81 İl Diyanet Namaz Vakitleri"),
@@ -3378,6 +3432,9 @@ _STATIC_SITEMAP_PAGES = [
     ("/super-lig-puan-durumu", "hourly", "0.9", "Trendyol Süper Lig Canlı Puan Durumu ve 34 Haftalık Fikstür"),
     ("/son-depremler", "always", "0.9", "Son Depremler — Canlı Liste ve Harita"),
     ("/hesaplama", "monthly", "0.8", "Hesaplama Araçları"),
+    ("/hesaplama/mevduat-faizi", "monthly", "0.85", "Mevduat Faizi Getirisi Hesaplama"),
+    ("/hesaplama/kredi-hesaplama", "monthly", "0.85", "Kredi Taksit ve Ödeme Planı Hesaplama"),
+    ("/hesaplama/kira-artisi", "monthly", "0.85", "Kira Artış Oranı (TÜFE) Hesaplama"),
     ("/hesaplama/maas", "monthly", "0.8", "Brüt–Net Maaş Hesaplama"),
     ("/hesaplama/kidem-tazminati", "monthly", "0.8", "Kıdem Tazminatı Hesaplama"),
     ("/hesaplama/emekli-zammi", "monthly", "0.8", "Emekli Zammı Hesaplama"),

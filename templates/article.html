@@ -168,6 +168,9 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
     <!-- Ultra Hızlı Statik CSS (3.5MB Tailwind CDN Yerine 14KB Gzip) -->
+    {% if article.image_path %}
+    <link rel="preload" as="image" href="/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
+    {% endif %}
     <link rel="stylesheet" href="/assets/style.min.css">
     <style>
         /* Çok kaynaklı haber/analiz formatı & İmzalı Editör Notu */

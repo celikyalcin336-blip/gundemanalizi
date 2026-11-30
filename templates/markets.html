@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_2">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
     {
@@ -159,9 +159,12 @@
                     <h1 class="ga-h1">{{ h1_title }}</h1>
                     <p class="ga-lead">{{ page_lead }}</p>
                 </div>
-                <div class="ga-live-pill">
-                    <span class="ga-live-dot"></span>
-                    <span>Canlı Veri · <strong id="mkt-updated" class="ga-num">{{ market_data.updated_at }}</strong></span>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div class="ga-live-pill">
+                        <span class="ga-live-dot"></span>
+                        <span>Canlı Veri · <strong id="mkt-updated" class="ga-num">{{ market_data.updated_at }}</strong></span>
+                    </div>
+                    <a href="/piyasalar/portfoyum" class="ga-btn ga-btn-dark">Portföyüm →</a>
                 </div>
             </div>
         </section>

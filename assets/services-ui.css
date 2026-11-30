@@ -609,3 +609,79 @@ body.ga-svc-body {
   .ga-table td:not(:first-child), .ga-table th:not(:first-child) { white-space: nowrap; }
   .ga-table td:first-child { min-width: 112px; max-width: 155px; line-height: 1.3; }
 }
+
+/* SVG Fiyat Trendi Grafiği */
+.ga-chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.ga-chart-svg {
+  width: 100%;
+  height: 210px;
+  display: block;
+}
+.ga-chart-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Portföy Dağılım Çubukları */
+.ga-port-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ga-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+  display: flex;
+}
+.ga-bar-fill {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+/* Deprem Büyüklük Rozeti */
+.ga-mag-badge {
+  display: inline-block;
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Süper Lig Sıralama Şeritleri & 34 Hafta Şeridi */
+.ga-zone-cl { border-left: 3px solid #10b981; }
+.ga-zone-el { border-left: 3px solid #0ea5e9; }
+.ga-zone-conf { border-left: 3px solid #6366f1; }
+.ga-zone-rel { border-left: 3px solid #ef4444; }
+.ga-zone-none { border-left: 3px solid transparent; }
+
+.ga-week-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.ga-week-strip::-webkit-scrollbar { display: none; }
+
+/* Hesaplama Sonuç Koyu Vurgu Kutusu */
+.ga-calc-result-dark {
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 16px;
+}

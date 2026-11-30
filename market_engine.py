@@ -38,6 +38,8 @@ _LAST_DB_SAVE_TS = 0.0
 _INDICES_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
 _YAHOO_CACHE: Dict[str, Any] = {"ts": 0.0, "indices": [], "commodities": [], "stocks": []}
 _CRYPTO_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
+_HISTORY_CACHE: Dict[str, Any] = {"ts": 0.0, "series": {}}
+_DAILY_HISTORY_DB_KEY = "market_daily_history_json"
 
 
 def fmt_tr(val: Any, decimals: int = 2) -> str:
@@ -743,6 +745,7 @@ def refresh_market_cache(force: bool = False) -> Dict[str, Any]:
             try:
                 import database
                 database.set_setting("harem_market_cache_json", json.dumps(payload, ensure_ascii=False))
+                record_daily_snapshot(payload)
                 _LAST_DB_SAVE_TS = now
             except Exception:
                 pass
@@ -761,6 +764,231 @@ def refresh_market_cache(force: bool = False) -> Dict[str, Any]:
 def get_market_cache() -> Dict[str, Any]:
     with _LOCK:
         return MARKET_CACHE["data"]
+
+
+# ---------------------------------------------------------------------------
+# 7 / 30 Günlük Fiyat Trendi + Günlük Kapanış Kaydı (Saf SVG Grafik Beslemesi)
+# ---------------------------------------------------------------------------
+_TR_MONTHS_SHORT = (
+    "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+    "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara",
+)
+_HISTORY_YAHOO_SYMS = (
+    "TRY=X", "EURTRY=X", "GBPTRY=X", "CHFTRY=X", "EURUSD=X",
+    "GC=F", "SI=F", "BZ=F", "XU100.IS", "BTC-USD", "ETH-USD",
+)
+_SNAPSHOT_CODES = {
+    "KULCEALTIN", "ALTIN", "AYAR22", "CEYREK_YENI", "YARIM_YENI", "TEK_YENI",
+    "ATA_YENI", "GUMUSTRY", "ONS", "USDTRY", "EURTRY", "GBPTRY", "CHFTRY",
+    "EURUSD", "BTC", "ETH", "BIST100", "BRENT",
+}
+_GOLD_TL_CODES = {
+    "KULCEALTIN", "ALTIN", "AYAR22", "AYAR14", "CEYREK_YENI",
+    "YARIM_YENI", "TEK_YENI", "ATA_YENI", "ATA5_YENI", "GREMESE_YENI",
+}
+_DIRECT_HISTORY_MAP = {
+    "ONS": "GC=F",
+    "XAGUSD": "SI=F",
+    "USDTRY": "TRY=X",
+    "EURTRY": "EURTRY=X",
+    "GBPTRY": "GBPTRY=X",
+    "CHFTRY": "CHFTRY=X",
+    "EURUSD": "EURUSD=X",
+    "BRENT": "BZ=F",
+    "BIST100": "XU100.IS",
+    "BTC": "BTC-USD",
+    "ETH": "ETH-USD",
+}
+
+
+def record_daily_snapshot(payload: Dict[str, Any]) -> None:
+    """Önemli varlıkların günlük referans değerlerini veritabanında son 60 gün olarak biriktirir."""
+    try:
+        import database
+        day_str = _now_tr().strftime("%Y-%m-%d")
+        raw = database.get_setting(_DAILY_HISTORY_DB_KEY, "")
+        hist = json.loads(raw) if raw else {}
+        if not isinstance(hist, dict):
+            hist = {}
+
+        snap: Dict[str, float] = {}
+        for grp in ("gold", "metals", "fx", "parities", "commodities", "indices"):
+            for it in (payload.get(grp) or []):
+                c = it.get("code")
+                if c in _SNAPSHOT_CODES:
+                    v = _to_float(it.get("sell_num") if "sell_num" in it else it.get("price_num"))
+                    if v > 0:
+                        snap[c] = round(v, 4)
+        for it in (payload.get("crypto") or []):
+            c = it.get("code")
+            if c in _SNAPSHOT_CODES:
+                v = _to_float(it.get("price_usd_num"))
+                if v > 0:
+                    snap[c] = round(v, 4)
+
+        if not snap:
+            return
+        hist[day_str] = snap
+        keys_sorted = sorted(hist.keys())[-60:]
+        trimmed = {k: hist[k] for k in keys_sorted}
+        database.set_setting(_DAILY_HISTORY_DB_KEY, json.dumps(trimmed, ensure_ascii=False))
+    except Exception:
+        pass
+
+
+def _load_db_history() -> Dict[str, Dict[str, float]]:
+    try:
+        import database
+        raw = database.get_setting(_DAILY_HISTORY_DB_KEY, "")
+        parsed = json.loads(raw) if raw else {}
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def _fetch_single_yahoo_history(ysym: str) -> tuple:
+    try:
+        api = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?interval=1d&range=1mo"
+        r = requests.get(api, headers={"User-Agent": _UA}, timeout=5)
+        if r.status_code != 200:
+            return ysym, []
+        res = ((r.json().get("chart") or {}).get("result") or [{}])[0]
+        ts_list = res.get("timestamp") or []
+        closes = (((res.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+        pts = []
+        by_day: Dict[str, float] = {}
+        for ts_v, cl_v in zip(ts_list, closes):
+            if ts_v is None or cl_v is None:
+                continue
+            val = float(cl_v)
+            if val <= 0:
+                continue
+            dt = datetime.fromtimestamp(int(ts_v), tz=_TR_TZ)
+            d_str = dt.strftime("%Y-%m-%d")
+            by_day[d_str] = val
+        for d_str in sorted(by_day.keys()):
+            dt = datetime.strptime(d_str, "%Y-%m-%d")
+            pts.append({
+                "date": d_str,
+                "label": f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]}",
+                "val": by_day[d_str],
+            })
+        return ysym, pts
+    except Exception:
+        return ysym, []
+
+
+def fetch_yahoo_history_map(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+    now = time.time()
+    if not force and _HISTORY_CACHE["series"] and (now - float(_HISTORY_CACHE["ts"])) < 21600:
+        return dict(_HISTORY_CACHE["series"])
+
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+            for sym, pts in ex.map(_fetch_single_yahoo_history, _HISTORY_YAHOO_SYMS):
+                if pts:
+                    out[sym] = pts
+    except Exception:
+        pass
+
+    if out:
+        _HISTORY_CACHE["ts"] = now
+        _HISTORY_CACHE["series"] = out
+        return out
+    return dict(_HISTORY_CACHE.get("series") or {})
+
+
+def get_asset_history(code: str, current_price: float, unit: str = "TL") -> Dict[str, Any]:
+    """Varlığın son 30 günlük gerçek fiyat trend serisini (günlük DB + Yahoo) üretir."""
+    if not current_price or current_price <= 0:
+        return {}
+    hmap = fetch_yahoo_history_map()
+    pts_raw: List[Dict[str, Any]] = []
+    needs_scale = False
+
+    if code in _GOLD_TL_CODES:
+        gc = hmap.get("GC=F") or []
+        usd = hmap.get("TRY=X") or []
+        usd_by_day = {p["date"]: p["val"] for p in usd}
+        fallback_usd = usd[-1]["val"] if usd else 50.8
+        for p in gc:
+            u = usd_by_day.get(p["date"], fallback_usd)
+            pts_raw.append({"date": p["date"], "label": p["label"], "val": p["val"] * u})
+        needs_scale = True
+    elif code == "GUMUSTRY":
+        si = hmap.get("SI=F") or []
+        usd = hmap.get("TRY=X") or []
+        usd_by_day = {p["date"]: p["val"] for p in usd}
+        fallback_usd = usd[-1]["val"] if usd else 50.8
+        for p in si:
+            u = usd_by_day.get(p["date"], fallback_usd)
+            pts_raw.append({"date": p["date"], "label": p["label"], "val": p["val"] * u})
+        needs_scale = True
+    elif code in _DIRECT_HISTORY_MAP:
+        pts_raw = [dict(p) for p in (hmap.get(_DIRECT_HISTORY_MAP[code]) or [])]
+    else:
+        pts_raw = [dict(p) for p in (hmap.get("TRY=X") or [])]
+        needs_scale = True
+
+    if not pts_raw:
+        return {}
+
+    if needs_scale and pts_raw[-1]["val"] > 0:
+        ratio = current_price / pts_raw[-1]["val"]
+        for p in pts_raw:
+            p["val"] = p["val"] * ratio
+
+    db_hist = _load_db_history()
+    by_date: Dict[str, Dict[str, Any]] = {p["date"]: p for p in pts_raw}
+    for d_str, snap in db_hist.items():
+        if isinstance(snap, dict) and code in snap and _to_float(snap[code]) > 0:
+            dt = datetime.strptime(d_str, "%Y-%m-%d")
+            by_date[d_str] = {
+                "date": d_str,
+                "label": f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]}",
+                "val": float(snap[code]),
+            }
+
+    today_dt = _now_tr()
+    today_str = today_dt.strftime("%Y-%m-%d")
+    by_date[today_str] = {
+        "date": today_str,
+        "label": f"{today_dt.day:02d} {_TR_MONTHS_SHORT[today_dt.month - 1]}",
+        "val": float(current_price),
+    }
+
+    sorted_pts = [by_date[k] for k in sorted(by_date.keys())[-30:]]
+    if len(sorted_pts) < 4:
+        return {}
+
+    dec = 4 if current_price < 5 else (0 if current_price >= 10000 else 2)
+    clean_pts = [
+        {"date": p["date"], "label": p["label"], "val": round(float(p["val"]), dec)}
+        for p in sorted_pts
+    ]
+    vals = [p["val"] for p in clean_pts]
+    min_v = min(vals)
+    max_v = max(vals)
+    p7 = clean_pts[-7]["val"] if len(clean_pts) >= 7 else clean_pts[0]["val"]
+    p30 = clean_pts[0]["val"]
+    chg7 = round(((clean_pts[-1]["val"] - p7) / p7) * 100.0, 2) if p7 > 0 else 0.0
+    chg30 = round(((clean_pts[-1]["val"] - p30) / p30) * 100.0, 2) if p30 > 0 else 0.0
+
+    prefix = "$" if unit == "$" else ""
+    suffix = f" {unit}" if unit in ("TL", "Puan") else ""
+    return {
+        "points": clean_pts,
+        "min_val": min_v,
+        "max_val": max_v,
+        "min_str": f"{prefix}{fmt_tr(min_v, dec)}{suffix}",
+        "max_str": f"{prefix}{fmt_tr(max_v, dec)}{suffix}",
+        "change_7d": chg7,
+        "change_30d": chg30,
+        "days": len(clean_pts),
+        "decimals": dec,
+        "unit": unit,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1207,6 +1435,9 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
     if sell_str and sell_str != "-" and meta["unit"] == "TL":
         page_title = f"{meta['short_name']} Ne Kadar? {sell_str} TL — Canlı Alış Satış Fiyatları"
 
+    hist_price = float(live["price_usd_num"]) if "price_usd_num" in live else sell_num
+    history = get_asset_history(code, hist_price, meta.get("unit", "TL"))
+
     return {
         "asset": meta,
         "live": live,
@@ -1232,6 +1463,7 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         "conversions": conversions,
         "pair_item": pair_item,
         "siblings": siblings,
+        "history": history,
         "updated_at": m.get("updated_at") or "Canlı",
         "updated_date": m.get("updated_date") or "",
         "market_time": m.get("market_time") or "",

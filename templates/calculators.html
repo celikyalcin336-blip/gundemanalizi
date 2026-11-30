@@ -6,7 +6,7 @@
     <title>{{ meta.title }} | Gündem Analizi</title>
     <meta name="description" content="{{ meta.description }}">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr{{ meta.path }}">
-    <meta name="robots" content="index, follow, max-snippet:-1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
@@ -14,12 +14,8 @@
     <meta property="og:description" content="{{ meta.description }}">
     <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr{{ meta.path }}">
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ meta.title }} | Gündem Analizi">
-    <meta name="twitter:description" content="{{ meta.description }}">
-    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
 
-        <!-- Google Consent Mode v2 (AdSense & KVKK/GDPR Uyumlu) -->
+    <!-- Google Consent Mode v2 -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -27,10 +23,7 @@
         try { _savedConsent = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
         if (_savedConsent !== 'accepted') {
             gtag('consent', 'default', {
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied',
-                'analytics_storage': 'denied',
+                'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied',
                 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
                 'wait_for_update': 500
             });
@@ -50,15 +43,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
-        .inp { width: 100%; padding: .75rem 1rem; border-radius: .75rem; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; font-weight: 700; }
-        .inp:focus { outline: none; border-color: #dc2626; background: #fff; }
-        .tab.active { background: #dc2626 !important; color: #fff !important; border-color: #dc2626 !important; }
-        .num { font-variant-numeric: tabular-nums; }
-    </style>
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
+        {% if tool == 'hub' %}
+        {"@type": "ListItem", "position": 2, "name": "Hesaplama Araçları", "item": "https://xn--gndemanalizi-dlb.com.tr/hesaplama"}
+        {% else %}
+        {"@type": "ListItem", "position": 2, "name": "Hesaplama Araçları", "item": "https://xn--gndemanalizi-dlb.com.tr/hesaplama"},
+        {"@type": "ListItem", "position": 3, "name": {{ meta.h1 | tojson }}, "item": "https://xn--gndemanalizi-dlb.com.tr{{ meta.path }}"}
+        {% endif %}
+      ]
+    }
+    </script>
     {% if tool != 'hub' %}
     <script type="application/ld+json">
     {
@@ -75,327 +78,446 @@
     </script>
     {% endif %}
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+<body class="ga-svc-body min-h-screen flex flex-col">
 
     <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-3">
-                <img src="/assets/logo-128.png" width="40" height="40" alt="Gündem Analizi" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-xs" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <img src="/assets/logo-128.png" width="38" height="38" alt="Gündem Analizi" class="w-9 h-9 rounded-full border-2 border-red-600" onerror="this.onerror=null;this.src='/assets/logo.png';">
                 <div>
-                    <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Hesaplama Araçları</span>
+                    <span class="text-lg font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Finans &amp; Maaş Araçları</span>
                 </div>
             </a>
             <div class="flex items-center gap-2">
-                <a href="/hesaplama" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-200 transition hidden sm:inline-flex">🧮 Tüm Araçlar</a>
-                <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition shadow-sm">← Ana Sayfa</a>
+                {% if tool != 'hub' %}
+                <a href="/hesaplama" class="ga-btn ga-btn-ghost hidden sm:inline-flex">Tüm Araçlar</a>
+                {% endif %}
+                <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition">← Ana Sayfa</a>
             </div>
         </div>
-        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
             <div class="max-w-6xl mx-auto px-2 sm:px-4">
                 <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
-                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 hover:bg-red-900 text-white transition flex items-center gap-1.5 shrink-0 shadow-xs" style="background-color: #991b1b !important; color: #ffffff !important;">
-                        <span class="w-2 h-2 rounded-full bg-white animate-pulse" style="background-color: #ffffff !important;"></span>
-                        <span style="color: #ffffff !important;">Son Dakika</span>
-                    </a>
-                    <a href="/analiz" class="px-3 py-1 rounded-full bg-white text-red-600 hover:bg-red-50 font-black transition flex items-center gap-1 shrink-0 shadow-xs" style="background-color: #ffffff !important; color: #dc2626 !important;">
-                        <span style="color: #dc2626 !important;">📊 Analiz</span>
-                    </a>
-                    <a href="/?kategori=Gündem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
-                    <a href="/?kategori=Ekonomi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Ekonomi</a>
-                    <a href="/?kategori=Eğitim" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Eğitim</a>
-                    <a href="/?kategori=Otomobil" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Otomobil</a>
-                    <a href="/?kategori=Teknoloji" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Teknoloji</a>
-                    <a href="/?kategori=Sağlık" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
-                    <a href="/?kategori=Spor" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Spor</a>
-                    <a href="/?kategori=Dünya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
-                    <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">📁 Rehberler</a>
-                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
-                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
-                    <a href="/super-lig-puan-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏆 Puan Durumu</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
+                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/piyasalar/portfoyum" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Portföyüm</a>
+                    <a href="/hesaplama" class="px-3 py-1 rounded-full bg-white text-red-600 font-black shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">Hesaplama</a>
+                    <a href="/hesaplama/mevduat-faizi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Mevduat</a>
+                    <a href="/hesaplama/kredi-hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Kredi</a>
+                    <a href="/hesaplama/kira-artisi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Kira</a>
+                    <a href="/hesaplama/maas" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Maaş</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Deprem</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
-        <div class="border-b border-slate-200 pb-6">
-            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3" aria-label="Breadcrumb">
-                <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a><span>/</span>
+    <main class="ga-main">
+        <section class="ga-page-head">
+            <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Ana Sayfa</a><span>/</span>
                 {% if tool == 'hub' %}
-                <span class="text-red-600 font-bold">Hesaplama Araçları</span>
+                <span class="cur">Hesaplama Araçları</span>
                 {% else %}
-                <a href="/hesaplama" class="hover:text-red-600 transition">Hesaplama Araçları</a><span>/</span>
-                <span class="text-red-600 font-bold">{{ meta.h1 }}</span>
+                <a href="/hesaplama">Hesaplama Araçları</a><span>/</span>
+                <span class="cur">{{ meta.h1 }}</span>
                 {% endif %}
             </nav>
-            <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">{{ meta.h1 }}</h1>
-            <p class="text-slate-600 text-xs sm:text-sm mt-1.5">{{ meta.lead }}</p>
-        </div>
+            <div class="ga-head-row">
+                <div>
+                    <h1 class="ga-h1">{{ meta.h1 }}</h1>
+                    <p class="ga-lead">{{ meta.lead }}</p>
+                </div>
+                <div class="ga-live-pill">
+                    <span class="ga-live-dot"></span>
+                    <span>{{ params.year }} Güncel Formüller</span>
+                </div>
+            </div>
+        </section>
 
         {% if tool == 'hub' %}
         <!-- ===================== HUB ===================== -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <section class="ga-grid-2">
             {% for t in tools %}
-            <a href="{{ t.path }}" class="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-red-400 shadow-sm hover:shadow-md transition flex gap-4">
-                <span class="text-4xl">{{ t.icon }}</span>
-                <div>
-                    <h2 class="text-lg font-black text-slate-900 group-hover:text-red-600 transition">{{ t.name }}</h2>
-                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">{{ t.desc }}</p>
-                    <span class="inline-block mt-3 text-xs font-bold text-red-600">Hesapla →</span>
+            <a href="{{ t.path }}" class="ga-kpi-card">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">{{ t.name }}</h2>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">{{ t.desc }}</p>
+                    </div>
+                    <span class="text-2xl shrink-0">{{ t.icon }}</span>
                 </div>
+                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-red-600">Hesapla →</div>
             </a>
             {% endfor %}
         </section>
 
-        <section class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4 text-sm text-slate-700 leading-relaxed">
-            <h2 class="text-xl font-black text-slate-900">Finansal ve Çalışma Hayatı Hesaplama Rehberi</h2>
+        <section class="ga-card ga-card-pad space-y-4 text-sm text-slate-600 leading-relaxed">
+            <h2 class="ga-h2">Finans ve Çalışma Hayatı Hesaplama Rehberi</h2>
             <p>
-                Çalışanların, emeklilerin ve işverenlerin mali haklarını doğru takip edebilmesi için bordro, tazminat ve zam hesaplamalarının yürürlükteki yasal mevzuata uygun formüllerle yapılması gerekir. <strong>Gündem Analizi Hesaplama Araçları</strong>; 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu, 193 sayılı Gelir Vergisi Kanunu ve 4857 sayılı İş Kanunu hükümlerinde yer alan standart hesaplama yöntemlerini esas alır.
+                Bireysel birikim ve bordro kararlarında net rakamları önceden görebilmek için vadeli mevduat stopajı, kredi vergileri (KKDF/BSMV), TÜFE kira artışı, SGK kesintileri ve gelir vergisi dilimlerinin yürürlükteki mevzuata göre doğru uygulanması gerekir. <strong>Gündem Analizi Hesaplama Araçları</strong> tüm hesaplamaları tarayıcınızda anında ve ücretsiz çalıştırır.
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <h3 class="font-extrabold text-slate-900 text-sm">1. Brüt – Net Maaş ve Vergi Dilimleri</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Brüt ücretten %14 SGK işçi primi ve %1 işsizlik sigortası kesintisi düşüldükten sonra kalan tutar gelir vergisi matrahını oluşturur. Yıl içinde biriken kümülatif matrah üst vergi dilimlerine (%15, %20, %27, %35, %40) geçtikçe aylık net ödemeler değişir; asgari ücret vergi istisnası ise her ay vergiden mahsup edilir.
-                    </p>
+        </section>
+
+        {% elif tool == 'mevduat' %}
+        <!-- ===================== MEVDUAT FAİZİ ===================== -->
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <div>
+                    <label for="mv-amount" class="block text-xs font-bold text-slate-600 mb-1.5">Anapara Tutarı (TL)</label>
+                    <input id="mv-amount" type="number" min="0" step="any" class="ga-input ga-num text-base font-bold" value="500000">
                 </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <h3 class="font-extrabold text-slate-900 text-sm">2. Kıdem ve İhbar Tazminatı Esasları</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Aynı işverene bağlı olarak en az 1 tam yıl çalışan işçiler, kanunda belirtilen haklı fesih veya işveren feshi durumlarında her tam yıl için 30 günlük giydirilmiş brüt ücret tutarında kıdem tazminatına hak kazanır. Kıdem tazminatından yalnızca binde 7,59 oranında damga vergisi kesilir; Hazine ve Maliye Bakanlığı tarafından açıklanan kıdem tazminatı tavanı üst sınırı belirler.
-                    </p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setMvAmount(100000)" class="ga-btn ga-btn-ghost">100.000 TL</button>
+                    <button type="button" onclick="setMvAmount(250000)" class="ga-btn ga-btn-ghost">250.000 TL</button>
+                    <button type="button" onclick="setMvAmount(500000)" class="ga-btn ga-btn-ghost">500.000 TL</button>
+                    <button type="button" onclick="setMvAmount(1000000)" class="ga-btn ga-btn-ghost">1.000.000 TL</button>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <h3 class="font-extrabold text-slate-900 text-sm">3. Emekli Aylığı Artışı ve Döviz Çevirici</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        SSK (4A) ve Bağ-Kur (4B) emekli aylıkları Ocak ve Temmuz dönemlerinde 6 aylık TÜFE artış oranına göre, memur emeklisi (4C) aylıkları ise toplu sözleşme zammı ve enflasyon farkına göre güncellenir. Döviz ve altın çevirici aracımız ise serbest piyasa verileriyle anlık karşılıkları hesaplar.
-                    </p>
+                <div class="ga-grid-3">
+                    <div>
+                        <label for="mv-days" class="block text-xs font-bold text-slate-600 mb-1.5">Vade (Gün)</label>
+                        <input id="mv-days" type="number" min="1" max="1095" step="1" class="ga-input ga-num" value="32">
+                    </div>
+                    <div>
+                        <label for="mv-rate" class="block text-xs font-bold text-slate-600 mb-1.5">Yıllık Faiz (%)</label>
+                        <input id="mv-rate" type="number" min="0" max="200" step="0.1" class="ga-input ga-num" value="48">
+                    </div>
+                    <div>
+                        <label for="mv-tax" class="block text-xs font-bold text-slate-600 mb-1.5">Stopaj (%)</label>
+                        <input id="mv-tax" type="number" min="0" max="50" step="0.5" class="ga-input ga-num" value="15">
+                    </div>
                 </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setMvDays(32, 15)" class="ga-btn ga-btn-ghost">32 Gün (%15)</button>
+                    <button type="button" onclick="setMvDays(46, 15)" class="ga-btn ga-btn-ghost">46 Gün (%15)</button>
+                    <button type="button" onclick="setMvDays(92, 15)" class="ga-btn ga-btn-ghost">92 Gün (%15)</button>
+                    <button type="button" onclick="setMvDays(181, 12)" class="ga-btn ga-btn-ghost">181 Gün (%12)</button>
+                    <button type="button" onclick="setMvDays(365, 10)" class="ga-btn ga-btn-ghost">365 Gün (%10)</button>
+                </div>
+            </div>
+
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-calc-result-dark ga-num">
+                    <span class="text-[11px] font-semibold text-slate-300 uppercase block">Net Faiz Kazancı</span>
+                    <strong id="mv-net" class="text-2xl sm:text-3xl font-extrabold mt-1 block">- TL</strong>
+                    <span class="text-xs text-slate-300 mt-1.5 block">Vade Sonu Toplam: <strong id="mv-total" class="text-white">-</strong></span>
+                </div>
+                <div class="ga-grid-2 ga-num text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Brüt Faiz Getirisi</span>
+                        <strong id="mv-gross" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Stopaj Kesintisi</span>
+                        <strong id="mv-stopaj" class="text-base font-bold text-red-700 mt-0.5 block">-</strong>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Formül: (Anapara × Faiz Oranı × Gün) / 36.500. Stopaj oranı bankanızın ve vade diliminizin güncel tebliğine göre değiştirilebilir.
+                </p>
+            </div>
+        </section>
+
+        <section class="ga-card overflow-hidden">
+            <div class="p-4 sm:px-5 border-b border-slate-200">
+                <h2 class="ga-h2">Hazır Anapara Karşılaştırması (<span id="mv-tbl-lbl">32 Gün · %48 Faiz</span>)</h2>
+            </div>
+            <div class="ga-table-wrap">
+                <table class="ga-table">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Anapara</th>
+                            <th class="text-right">Brüt Kazanç</th>
+                            <th class="text-right ga-col-md">Stopaj</th>
+                            <th class="text-right">Net Kazanç</th>
+                            <th class="text-right">Vade Sonu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mv-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        {% elif tool == 'kredi' %}
+        <!-- ===================== KREDİ HESAPLAMA ===================== -->
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <div>
+                    <label for="kr-type" class="block text-xs font-bold text-slate-600 mb-1.5">Kredi Türü (Vergi Oranları Otomatik)</label>
+                    <select id="kr-type" class="ga-select">
+                        <option value="ihtiyac">İhtiyaç Kredisi (%15 KKDF + %15 BSMV)</option>
+                        <option value="konut">Konut Kredisi (Vergiden Muaf: %0)</option>
+                        <option value="tasit">Taşıt Kredisi (%15 KKDF + %15 BSMV)</option>
+                    </select>
+                </div>
+                <div class="ga-grid-2">
+                    <div>
+                        <label for="kr-amount" class="block text-xs font-bold text-slate-600 mb-1.5">Kredi Tutarı (TL)</label>
+                        <input id="kr-amount" type="number" min="1000" step="any" class="ga-input ga-num text-base font-bold" value="250000">
+                    </div>
+                    <div>
+                        <label for="kr-rate" class="block text-xs font-bold text-slate-600 mb-1.5">Aylık Faiz Oranı (%)</label>
+                        <input id="kr-rate" type="number" min="0.01" max="30" step="0.01" class="ga-input ga-num text-base font-bold" value="3.89">
+                    </div>
+                </div>
+                <div>
+                    <label for="kr-months" class="block text-xs font-bold text-slate-600 mb-1.5">Vade (Ay)</label>
+                    <input id="kr-months" type="number" min="1" max="240" step="1" class="ga-input ga-num" value="24">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setKrMonths(12)" class="ga-btn ga-btn-ghost">12 Ay</button>
+                    <button type="button" onclick="setKrMonths(24)" class="ga-btn ga-btn-ghost">24 Ay</button>
+                    <button type="button" onclick="setKrMonths(36)" class="ga-btn ga-btn-ghost">36 Ay</button>
+                    <button type="button" onclick="setKrMonths(60)" class="ga-btn ga-btn-ghost">60 Ay</button>
+                    <button type="button" onclick="setKrMonths(120)" class="ga-btn ga-btn-ghost">120 Ay</button>
+                </div>
+            </div>
+
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-calc-result-dark ga-num">
+                    <span class="text-[11px] font-semibold text-slate-300 uppercase block">Aylık Taksit Tutarı</span>
+                    <strong id="kr-inst" class="text-2xl sm:text-3xl font-extrabold mt-1 block">- TL</strong>
+                    <span class="text-xs text-slate-300 mt-1.5 block">Toplam Geri Ödeme: <strong id="kr-total" class="text-white">-</strong></span>
+                </div>
+                <div class="ga-grid-2 ga-num text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Toplam Faiz + Vergi</span>
+                        <strong id="kr-cost" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Efektif Aylık Oran</span>
+                        <strong id="kr-eff" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ga-card overflow-hidden">
+            <div class="p-4 sm:px-5 border-b border-slate-200">
+                <h2 class="ga-h2">Aylık Kredi Ödeme Planı</h2>
+            </div>
+            <div class="ga-table-wrap">
+                <table class="ga-table">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Taksit</th>
+                            <th class="text-right">Taksit Tutarı</th>
+                            <th class="text-right">Anapara</th>
+                            <th class="text-right ga-col-md">Faiz</th>
+                            <th class="text-right ga-col-lg">KKDF+BSMV</th>
+                            <th class="text-right">Kalan Borç</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kr-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        {% elif tool == 'kira' %}
+        <!-- ===================== KİRA ARTIŞ ORANI ===================== -->
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <div>
+                    <label for="ki-rent" class="block text-xs font-bold text-slate-600 mb-1.5">Mevcut Aylık Kira (TL)</label>
+                    <input id="ki-rent" type="number" min="0" step="any" class="ga-input ga-num text-base font-bold" value="25000">
+                </div>
+                <div>
+                    <label for="ki-rate" class="block text-xs font-bold text-slate-600 mb-1.5">12 Aylık TÜFE / Artış Oranı (%)</label>
+                    <input id="ki-rate" type="number" min="0" max="300" step="0.01" class="ga-input ga-num text-base font-bold" value="35.0">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setKiRate(25)" class="ga-btn ga-btn-ghost">%25</button>
+                    <button type="button" onclick="setKiRate(30)" class="ga-btn ga-btn-ghost">%30</button>
+                    <button type="button" onclick="setKiRate(35)" class="ga-btn ga-btn-ghost">%35</button>
+                    <button type="button" onclick="setKiRate(40)" class="ga-btn ga-btn-ghost">%40</button>
+                    <button type="button" onclick="setKiRate(45)" class="ga-btn ga-btn-ghost">%45</button>
+                </div>
+            </div>
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-calc-result-dark ga-num">
+                    <span class="text-[11px] font-semibold text-slate-300 uppercase block">Yeni Aylık Kira</span>
+                    <strong id="ki-new" class="text-2xl sm:text-3xl font-extrabold mt-1 block">- TL</strong>
+                    <span class="text-xs text-slate-300 mt-1.5 block">Aylık Artış Tutarı: <strong id="ki-diff" class="text-emerald-400">-</strong></span>
+                </div>
+                <div class="ga-grid-2 ga-num text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Yıllık Yeni Kira Toplamı</span>
+                        <strong id="ki-year" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Yıllık Ek Fark</span>
+                        <strong id="ki-ydiff" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Türk Borçlar Kanunu m. 344 uyarınca konut ve çatılı işyeri kiralarında azami yasal artış sınırı TÜİK 12 aylık TÜFE ortalamasıdır.
+                </p>
             </div>
         </section>
 
         {% elif tool == 'maas' %}
         <!-- ===================== MAAŞ ===================== -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <div class="flex gap-2" role="tablist">
-                    <button type="button" id="mode-b2n" class="tab active flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">Brütten Nete</button>
-                    <button type="button" id="mode-n2b" class="tab flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">Netten Brüte</button>
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-seg w-full" role="tablist">
+                    <button type="button" id="mode-b2n" class="ga-seg-btn active flex-1 text-center">Brütten Nete</button>
+                    <button type="button" id="mode-n2b" class="ga-seg-btn flex-1 text-center">Netten Brüte</button>
                 </div>
                 <div>
-                    <label for="m-amount" id="m-label" class="block text-xs font-extrabold text-slate-700 mb-1.5">Aylık Brüt Maaş (TL)</label>
-                    <input id="m-amount" type="number" min="0" step="any" class="inp num" value="{{ '%.2f'|format(params.asgari_brut) }}">
+                    <label for="m-amount" id="m-label" class="block text-xs font-bold text-slate-600 mb-1.5">Aylık Brüt Maaş (TL)</label>
+                    <input id="m-amount" type="number" min="0" step="any" class="ga-input ga-num text-base font-bold" value="{{ '%.2f'|format(params.asgari_brut) }}">
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" class="m-quick px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" data-v="asgari">Asgari Ücret</button>
-                    <button type="button" class="m-quick px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" data-v="50000">50.000</button>
-                    <button type="button" class="m-quick px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" data-v="75000">75.000</button>
-                    <button type="button" class="m-quick px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" data-v="100000">100.000</button>
+                    <button type="button" class="m-quick ga-btn ga-btn-ghost" data-v="asgari">Asgari Ücret</button>
+                    <button type="button" class="m-quick ga-btn ga-btn-ghost" data-v="50000">50.000</button>
+                    <button type="button" class="m-quick ga-btn ga-btn-ghost" data-v="75000">75.000</button>
+                    <button type="button" class="m-quick ga-btn ga-btn-ghost" data-v="100000">100.000</button>
                 </div>
-                <div class="grid grid-cols-2 gap-3 pt-2">
-                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
-                        <span class="text-[10px] font-extrabold text-red-700 uppercase">Ocak Ayı Net</span>
-                        <strong id="r-net1" class="block text-xl font-black text-slate-900 num mt-1">-</strong>
+                <div class="ga-grid-2 ga-num pt-1">
+                    <div class="ga-calc-result-dark">
+                        <span class="text-[10px] font-bold text-slate-300 uppercase">Ocak Ayı Net</span>
+                        <strong id="r-net1" class="block text-xl font-extrabold mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Ocak Ayı Brüt</span>
-                        <strong id="r-brut1" class="block text-xl font-black text-slate-900 num mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Ocak Ayı Brüt</span>
+                        <strong id="r-brut1" class="block text-xl font-extrabold text-slate-900 mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Yıllık Ortalama Net</span>
-                        <strong id="r-avg" class="block text-lg font-black text-slate-900 num mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Yıllık Ortalama Net</span>
+                        <strong id="r-avg" class="block text-base font-extrabold text-slate-900 mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Yıllık Toplam Vergi</span>
-                        <strong id="r-tax" class="block text-lg font-black text-slate-900 num mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Yıllık Toplam Vergi</span>
+                        <strong id="r-tax" class="block text-base font-extrabold text-slate-900 mt-1">-</strong>
                     </div>
                 </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed">Hesaplama {{ params.year }} yılı parametreleriyle, bekâr ve engellilik indirimi olmayan özel sektör çalışanı için yapılır. Asgari ücret gelir ve damga vergisi istisnası uygulanır.</p>
             </div>
-            <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <h2 class="text-lg font-black text-slate-900 mb-3">Aylara Göre Maaş Tablosu</h2>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-xs num">
-                        <thead class="bg-slate-50 text-[10px] font-extrabold text-slate-500 uppercase">
-                            <tr><th class="py-2 px-2 text-left">Ay</th><th class="py-2 px-2 text-right">Brüt</th><th class="py-2 px-2 text-right">SGK+İşsizlik</th><th class="py-2 px-2 text-right">Gelir V.</th><th class="py-2 px-2 text-right">Damga V.</th><th class="py-2 px-2 text-right">Net</th></tr>
+            <div class="ga-card overflow-hidden">
+                <div class="p-4 sm:px-5 border-b border-slate-200">
+                    <h2 class="ga-h2">Aylara Göre Maaş Tablosu</h2>
+                </div>
+                <div class="ga-table-wrap">
+                    <table class="ga-table">
+                        <thead>
+                            <tr><th class="text-left">Ay</th><th class="text-right">Brüt</th><th class="text-right ga-col-md">SGK+İşsizlik</th><th class="text-right ga-col-md">Gelir V.</th><th class="text-right">Net</th></tr>
                         </thead>
-                        <tbody id="m-tbody" class="divide-y divide-slate-100"></tbody>
+                        <tbody id="m-tbody"></tbody>
                     </table>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-3">Yıl içinde kümülatif vergi matrahı arttıkça üst vergi dilimine geçildiği için net maaş ilerleyen aylarda düşebilir.</p>
             </div>
-        </section>
-
-        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
-            <h2 class="text-lg font-black text-slate-900">Brüt Maaştan Net Maaş Nasıl Hesaplanır?</h2>
-            <p>Brüt maaştan önce <strong>%14 SGK işçi payı</strong> ve <strong>%1 işsizlik sigortası işçi payı</strong> düşülür (prime esas kazanç üst sınırı {{ '{:,.2f}'.format(params.sgk_tavan).replace(',', 'X').replace('.', ',').replace('X', '.') }} TL). Kalan tutar gelir vergisi matrahıdır. Gelir vergisi, yıl başından itibaren biriken (kümülatif) matraha göre artan oranlı tarifeyle hesaplanır. Son olarak brüt maaş üzerinden <strong>binde 7,59 damga vergisi</strong> kesilir.</p>
-            <p>2022'den bu yana asgari ücrete denk gelen kısım gelir ve damga vergisinden istisnadır. Bu nedenle her çalışanın vergisinden, asgari ücret üzerinden hesaplanan vergi kadar indirim yapılır.</p>
-            <h3 class="text-base font-black text-slate-900 pt-1">{{ params.year }} Gelir Vergisi Dilimleri (Ücretliler)</h3>
-            <ul class="list-disc pl-5 space-y-1">
-                {% set ns = namespace(prev=0) %}
-                {% for d in params.gv_dilimleri %}
-                <li>{% if d[0] %}{{ '{:,.0f}'.format(ns.prev).replace(',', '.') }} – {{ '{:,.0f}'.format(d[0]).replace(',', '.') }} TL arası{% else %}{{ '{:,.0f}'.format(ns.prev).replace(',', '.') }} TL üzeri{% endif %}: <strong>%{{ (d[1]*100)|round|int }}</strong></li>
-                {% if d[0] %}{% set ns.prev = d[0] %}{% endif %}
-                {% endfor %}
-            </ul>
-            <p class="text-[12px] text-slate-500">{{ params.year }} asgari ücret: brüt {{ '{:,.2f}'.format(params.asgari_brut).replace(',', 'X').replace('.', ',').replace('X', '.') }} TL, net {{ '{:,.2f}'.format(params.asgari_net).replace(',', 'X').replace('.', ',').replace('X', '.') }} TL.</p>
-            <h3 class="text-base font-black text-slate-900 pt-2">Bordro Okuma ve Vergi Dilimi Geçişlerinde Dikkat Edilecek Noktalar</h3>
-            <p>Özel sektörde iş sözleşmesi <strong>“aylık brüt ücret”</strong> üzerinden imzalandığında işverenin ödediği brüt rakam yıl boyunca sabit kalır; ancak çalışanın kümülatif gelir vergisi matrahı %15'lik ilk dilimi aşıp %20 ve %27 dilimlerine geçtiğinde yılın ikinci yarısında ele geçen net tutar kademeli olarak azalır. Buna karşılık iş sözleşmesi <strong>“aylık sabit net ücret”</strong> üzerinden yapılmışsa vergi dilimi farkını işveren üstlenir ve brüt tutar sonbahar aylarında yukarı yönlü güncellenir.</p>
-            <p>Prime esas kazanç üst sınırını (SGK tavanını) aşan yüksek brüt maaşlarda, tavanın üzerindeki kısım üzerinden %14 SGK ve %1 işsizlik primi kesilmez; doğrudan gelir vergisi ve damga vergisi matrahına dahil edilir. İkramiye, prim ve fazla mesai ödemeleri de ödendiği ayın kümülatif matrahına eklenerek vergilendirilir. Konuyla ilgili resmi gelişmeleri <a href="/dosya/asgari-ucret" class="text-red-600 font-bold underline">Asgari Ücret Rehberi</a> sayfamızdan takip edebilirsiniz.</p>
         </section>
 
         {% elif tool == 'kidem' %}
         <!-- ===================== KIDEM ===================== -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <div class="grid grid-cols-2 gap-3">
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-grid-2">
                     <div>
-                        <label for="k-start" class="block text-xs font-extrabold text-slate-700 mb-1.5">İşe Giriş Tarihi</label>
-                        <input id="k-start" type="date" class="inp" value="2020-01-01">
+                        <label for="k-start" class="block text-xs font-bold text-slate-600 mb-1.5">İşe Giriş Tarihi</label>
+                        <input id="k-start" type="date" class="ga-input" value="2020-01-01">
                     </div>
                     <div>
-                        <label for="k-end" class="block text-xs font-extrabold text-slate-700 mb-1.5">İşten Çıkış Tarihi</label>
-                        <input id="k-end" type="date" class="inp" value="{{ today }}">
+                        <label for="k-end" class="block text-xs font-bold text-slate-600 mb-1.5">İşten Çıkış Tarihi</label>
+                        <input id="k-end" type="date" class="ga-input" value="{{ today }}">
                     </div>
                 </div>
                 <div>
-                    <label for="k-brut" class="block text-xs font-extrabold text-slate-700 mb-1.5">Son Aylık Brüt Maaş (TL)</label>
-                    <input id="k-brut" type="number" min="0" step="any" class="inp num" value="50000">
+                    <label for="k-brut" class="block text-xs font-bold text-slate-600 mb-1.5">Son Aylık Brüt Maaş (TL)</label>
+                    <input id="k-brut" type="number" min="0" step="any" class="ga-input ga-num" value="50000">
                 </div>
                 <div>
-                    <label for="k-extra" class="block text-xs font-extrabold text-slate-700 mb-1.5">Düzenli Yan Haklar (aylık brüt: yemek, yol vb.)</label>
-                    <input id="k-extra" type="number" min="0" step="any" class="inp num" value="0">
+                    <label for="k-extra" class="block text-xs font-bold text-slate-600 mb-1.5">Düzenli Yan Haklar (Aylık Brüt)</label>
+                    <input id="k-extra" type="number" min="0" step="any" class="ga-input ga-num" value="0">
                 </div>
                 <div id="k-warn" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold"></div>
             </div>
-            <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <h2 class="text-lg font-black text-slate-900">Sonuç</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
-                        <span class="text-[10px] font-extrabold text-red-700 uppercase">Net Kıdem Tazminatı</span>
-                        <strong id="k-net" class="block text-2xl font-black text-slate-900 num mt-1">-</strong>
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-grid-2 ga-num">
+                    <div class="ga-calc-result-dark">
+                        <span class="text-[10px] font-bold text-slate-300 uppercase">Net Kıdem Tazminatı</span>
+                        <strong id="k-net" class="block text-2xl font-extrabold mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Brüt Kıdem Tazminatı</span>
-                        <strong id="k-gross" class="block text-xl font-black text-slate-900 num mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Brüt Kıdem Tazminatı</span>
+                        <strong id="k-gross" class="block text-xl font-extrabold text-slate-900 mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Çalışma Süresi</span>
-                        <strong id="k-dur" class="block text-base font-black text-slate-900 mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Çalışma Süresi</span>
+                        <strong id="k-dur" class="block text-base font-bold text-slate-900 mt-1">-</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Uygulanan Tavan</span>
-                        <strong id="k-cap" class="block text-base font-black text-slate-900 num mt-1">-</strong>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Uygulanan Tavan</span>
+                        <strong id="k-cap" class="block text-base font-bold text-slate-900 mt-1">-</strong>
                     </div>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-                    <div class="flex justify-between"><span class="font-bold text-slate-700">İhbar süresi</span><strong id="i-weeks">-</strong></div>
-                    <div class="flex justify-between mt-1"><span class="font-bold text-slate-700">Brüt ihbar tazminatı</span><strong id="i-gross" class="num">-</strong></div>
-                    <p class="text-[11px] text-slate-500 mt-2">İhbar tazminatı, işveren bildirim süresine uymadan iş sözleşmesini feshederse ödenir. Kıdem tazminatından farklı olarak gelir vergisine tabidir; kesinti oranı yıllık vergi matrahınıza göre %15–40 arasında değişir.</p>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-slate-600">İhbar Süresi</span><strong id="i-weeks" class="text-slate-900">-</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-600">Brüt İhbar Tazminatı</span><strong id="i-gross" class="ga-num text-slate-900">-</strong></div>
                 </div>
             </div>
-        </section>
-
-        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
-            <h2 class="text-lg font-black text-slate-900">Kıdem Tazminatı Nasıl Hesaplanır?</h2>
-            <p>Aynı işverende <strong>en az 1 yıl</strong> çalışmış ve kanunda sayılan nedenlerle (işveren feshi, emeklilik, askerlik, kadın çalışanın evlilikten itibaren 1 yıl içinde ayrılması, haklı nedenle istifa vb.) işten ayrılan çalışan kıdem tazminatına hak kazanır. Kendi isteğiyle haklı bir neden olmadan istifa eden çalışan genellikle bu hakkı kazanamaz.</p>
-            <p>Her tam çalışma yılı için <strong>30 günlük giydirilmiş brüt ücret</strong> ödenir; yıldan artan süreler orantılı hesaplanır. Giydirilmiş ücrete düzenli ödenen yemek, yol gibi yan haklar da dahildir. Bir yıl için ödenecek tutar yasal <strong>kıdem tazminatı tavanını</strong> aşamaz. Kıdem tazminatından yalnızca binde 7,59 damga vergisi kesilir.</p>
-            <h3 class="text-base font-black text-slate-900 pt-1">Kıdem Tazminatı Tavanları</h3>
-            <ul class="list-disc pl-5 space-y-1">
-                {% for t in params.kidem_tavanlari %}
-                <li>{{ t[0][8:10] }}.{{ t[0][5:7] }}.{{ t[0][:4] }} – {{ t[1][8:10] }}.{{ t[1][5:7] }}.{{ t[1][:4] }}: <strong>{{ '{:,.2f}'.format(t[2]).replace(',', 'X').replace('.', ',').replace('X', '.') }} TL</strong></li>
-                {% endfor %}
-            </ul>
-            <h3 class="text-base font-black text-slate-900 pt-1">İhbar Süreleri</h3>
-            <ul class="list-disc pl-5 space-y-1">
-                <li>6 aydan az çalışma: 2 hafta</li>
-                <li>6 ay – 1,5 yıl: 4 hafta</li>
-                <li>1,5 yıl – 3 yıl: 6 hafta</li>
-                <li>3 yıldan fazla: 8 hafta</li>
-            </ul>
-            <h3 class="text-base font-black text-slate-900 pt-2">Giydirilmiş Brüt Ücret ve SGK İstifa Kodları</h3>
-            <p>Kıdem tazminatı hesabında yalnızca çıplak brüt maaş değil; süreklilik arz eden nakdi ve ayni ödemelerin aylık ortalaması (yemek kartı, servis veya yol yardımı, düzenli ikramiye, yakacak ve konut yardımı) <strong>giydirilmiş brüt ücrete</strong> eklenir. Buna karşılık tek seferlik primler, fazla mesai ücretleri ve yıllık izin ücreti giydirilmiş brüt hesaba katılmaz.</p>
-            <p>SGK'dan 15 yıl sigortalılık ve 3.600 prim günü (8 Eylül 1999 öncesi girişliler) veya 7.000 prim günü / 25 yıl şartlarını tamamlayarak “kıdem tazminatı alabilir” yazısı alan çalışanlar, kendi istekleriyle ayrılsalar dahi tazminat hakkını korur. Güncel tavan kararları ve Yargıtay emsal içtihatları için <a href="/dosya/kidem-tazminati" class="text-red-600 font-bold underline">Kıdem Tazminatı Rehberi</a> sayfamızı inceleyebilirsiniz.</p>
         </section>
 
         {% elif tool == 'emekli' %}
         <!-- ===================== EMEKLİ ===================== -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
                 <div>
-                    <label for="e-current" class="block text-xs font-extrabold text-slate-700 mb-1.5">Şu Anki Aylık Emekli Maaşı (TL)</label>
-                    <input id="e-current" type="number" min="0" step="any" class="inp num" value="20000">
+                    <label for="e-current" class="block text-xs font-bold text-slate-600 mb-1.5">Şu Anki Aylık Emekli Maaşı (TL)</label>
+                    <input id="e-current" type="number" min="0" step="any" class="ga-input ga-num text-base font-bold" value="20000">
                 </div>
                 <div>
-                    <label for="e-rate" class="block text-xs font-extrabold text-slate-700 mb-1.5">Zam Oranı (%)</label>
-                    <input id="e-rate" type="number" min="0" step="any" class="inp num" value="10">
-                    <p class="text-[11px] text-slate-500 mt-1">Açıklanan veya beklenen zam oranını yazın.</p>
+                    <label for="e-rate" class="block text-xs font-bold text-slate-600 mb-1.5">Zam Oranı (%)</label>
+                    <input id="e-rate" type="number" min="0" step="any" class="ga-input ga-num" value="10">
                 </div>
                 <div>
-                    <label for="e-floor" class="block text-xs font-extrabold text-slate-700 mb-1.5">En Düşük Emekli Aylığı (isteğe bağlı, TL)</label>
-                    <input id="e-floor" type="number" min="0" step="any" class="inp num" placeholder="Biliyorsanız yazın">
+                    <label for="e-floor" class="block text-xs font-bold text-slate-600 mb-1.5">En Düşük Emekli Aylığı (İsteğe Bağlı, TL)</label>
+                    <input id="e-floor" type="number" min="0" step="any" class="ga-input ga-num" placeholder="Biliyorsanız yazın">
                 </div>
             </div>
-            <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <h2 class="text-lg font-black text-slate-900">Sonuç</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
-                        <span class="text-[10px] font-extrabold text-red-700 uppercase">Zamlı Maaş</span>
-                        <strong id="e-new" class="block text-2xl font-black text-slate-900 num mt-1">-</strong>
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-calc-result-dark ga-num">
+                    <span class="text-[11px] font-semibold text-slate-300 uppercase block">Zamlı Aylık Maaş</span>
+                    <strong id="e-new" class="text-2xl sm:text-3xl font-extrabold mt-1 block">-</strong>
+                </div>
+                <div class="ga-grid-2 ga-num text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Aylık Artış</span>
+                        <strong id="e-diff" class="text-lg font-extrabold text-emerald-700 mt-0.5 block">-</strong>
                     </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">Aylık Artış</span>
-                        <strong id="e-diff" class="block text-xl font-black text-emerald-700 num mt-1">-</strong>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-[10px] font-extrabold text-slate-500 uppercase">6 Aylık Ek Gelir</span>
-                        <strong id="e-six" class="block text-xl font-black text-slate-900 num mt-1">-</strong>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">6 Aylık Ek Gelir</span>
+                        <strong id="e-six" class="text-lg font-extrabold text-slate-900 mt-0.5 block">-</strong>
                     </div>
                 </div>
                 <p id="e-note" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold"></p>
             </div>
         </section>
-
-        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
-            <h2 class="text-lg font-black text-slate-900">Emekli Zammı Nasıl Belirlenir?</h2>
-            <p><strong>SSK ve Bağ-Kur emeklileri:</strong> Aylıklar her yıl Ocak ve Temmuz aylarında, bir önceki 6 aylık dönemin TÜİK tarafından açıklanan enflasyon (TÜFE) oranında artırılır. Örneğin Ocak zammı, Temmuz–Aralık dönemi enflasyonuna göre belirlenir.</p>
-            <p><strong>Memur emeklileri:</strong> Toplu sözleşmeyle belirlenen zam oranı uygulanır; 6 aylık enflasyon bu oranı aşarsa aradaki fark <em>enflasyon farkı</em> olarak ayrıca eklenir.</p>
-            <p><strong>En düşük emekli aylığı:</strong> Kanunla belirlenen taban tutarın altında aylık alanlara, aradaki fark devlet tarafından tamamlanır. Bu nedenle düşük aylıklarda zam oranı hesaplaması ile ele geçen tutar farklı olabilir. Kesin tutar için e-Devlet'teki SGK aylık bilgilerinizi kontrol edin.</p>
-            <h3 class="text-base font-black text-slate-900 pt-2">Kök Maaş, %4 Ek Ödeme ve Hazine Tamamlaması Nasıl İşler?</h3>
-            <p>5510 sayılı Kanun'un Ek 19. maddesi uyarınca Ocak ve Temmuz zam oranları, banka hesabına yatan tamamlanmış tutara değil emeklinin e-Devlet ekranındaki <strong>gerçek kök aylığına</strong> ve bunun üzerine eklenen <strong>%4 (veya %5) vergi iadesi karşılığı ek ödemeye</strong> uygulanır. Zamlı kök aylık ile ek ödemenin toplamı, Türkiye Büyük Millet Meclisi tarafından belirlenen <em>en düşük emekli aylığı</em> sınırının altında kalırsa Hazine desteği devreye girerek ödemeyi taban aylığa tamamlar; sınırın üzerine çıkarsa hesaplanan yeni tutar kuruşu kuruşuna ödenir.</p>
-            <p>4C (Emekli Sandığı / memur emeklisi) kapsamındaki hak sahiplerinde ise altı aylık enflasyon farkı, önceki dönem toplu sözleşme zammını aşan TÜFE oranı üzerinden kümülatif çarpımla bulunur ve yeni dönem toplu sözleşme artışıyla birleştirilir. Güncel TÜİK enflasyon verileri ve kuruşu kuruşuna maaş tabloları için <a href="/dosya/emekli-ve-memur-zammi" class="text-red-600 font-bold underline">Emekli ve Memur Maaş Zammı Dosyası</a> sayfamıza göz atabilirsiniz.</p>
-        </section>
         {% endif %}
 
-        <section class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-[12px] text-slate-600 leading-relaxed">
-            <strong>Bilgilendirme ve Yasal Uyarı:</strong> Bu sayfadaki hesaplama araçları yürürlükteki SGK, Gelir Vergisi ve İş Kanunu formüllerine dayalı genel bilgilendirme ve simülasyon amaçlıdır; kullanıcılar kendi brüt/net tutarlarını ve oranlarını değiştirebilir. Sonuçlar resmi bordro, SGK tahsis belgesi veya mahkeme bilirkişi hesabı yerine geçmez. Kesin tutar için işvereninize, SGK'ya veya mali müşavirinize danışınız.
-        </section>
         {% if tool != 'hub' %}
-        <section>
-            <h2 class="text-base font-black text-slate-900 mb-3">Diğer Hesaplama Araçları</h2>
+        <section class="ga-card ga-card-pad space-y-3">
+            <h2 class="ga-h2">Diğer Hesaplama Araçları</h2>
             <div class="flex flex-wrap gap-2">
                 {% for t in tools %}{% if t.key != tool %}
-                <a href="{{ t.path }}" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-red-400 text-sm font-bold text-slate-800 transition">{{ t.icon }} {{ t.name }}</a>
+                <a href="{{ t.path }}" class="ga-pill">{{ t.name }}</a>
                 {% endif %}{% endfor %}
             </div>
+            <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 leading-relaxed">
+                Bu sayfadaki hesaplama sonuçları bilgilendirme amaçlıdır ve resmi bordro veya banka sözleşmesi yerine geçmez.
+            </p>
         </section>
         {% endif %}
     </main>
 
-    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-10">
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi • Doğru Haber, Tarafsız Analiz.</span>
-            <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
-                <a href="/piyasalar" class="hover:text-red-600">Canlı Piyasalar</a><span>•</span>
-                <a href="/son-depremler" class="hover:text-red-600">Son Depremler</a><span>•</span>
-                <a href="/hakkimizda" class="hover:text-red-600">Hakkımızda</a><span>•</span>
-                <a href="/kunye" class="hover:text-red-600">Künye</a><span>•</span>
-                <a href="/yayin-ilkeleri" class="hover:text-red-600">Yayın İlkeleri</a><span>•</span>
-                <a href="/gizlilik-politikasi" class="hover:text-red-600">Gizlilik</a><span>•</span>
-                <a href="/cerez-politikasi" class="hover:text-red-600">Çerez Politikası</a><span>•</span>
-                <a href="/iletisim" class="hover:text-red-600">İletişim</a>
+            <span>© 2026 Gündem Analizi · Finans &amp; Hesaplama Araçları</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
+                <a href="/piyasalar/portfoyum" class="hover:text-slate-900">Portföyüm</a>
+                <a href="/son-depremler" class="hover:text-slate-900">Son Depremler</a>
+                <a href="/kunye" class="hover:text-slate-900">Künye</a>
             </div>
         </div>
     </footer>
@@ -405,6 +527,95 @@
         const P = {{ params | tojson }};
         const fmt = n => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' TL';
         const val = id => parseFloat(document.getElementById(id).value) || 0;
+
+        {% if tool == 'mevduat' %}
+        function calcMv() {
+            const amt = val('mv-amount');
+            const days = Math.max(1, val('mv-days'));
+            const rate = val('mv-rate');
+            const taxPct = val('mv-tax');
+            const calcRow = (a) => {
+                const gross = (a * rate * days) / 36500;
+                const stopaj = gross * (taxPct / 100);
+                const net = gross - stopaj;
+                return { a, gross, stopaj, net, total: a + net };
+            };
+            const r = calcRow(amt);
+            document.getElementById('mv-net').innerText = fmt(r.net);
+            document.getElementById('mv-total').innerText = fmt(r.total);
+            document.getElementById('mv-gross').innerText = fmt(r.gross);
+            document.getElementById('mv-stopaj').innerText = fmt(r.stopaj);
+            document.getElementById('mv-tbl-lbl').innerText = days + ' Gün · %' + rate + ' Faiz · %' + taxPct + ' Stopaj';
+            document.getElementById('mv-tbody').innerHTML = [100000, 250000, 500000, 1000000].map(x => {
+                const rr = calcRow(x);
+                return '<tr><td class="font-bold text-slate-900">' + fmt(rr.a) + '</td>' +
+                    '<td class="text-right text-slate-600">' + fmt(rr.gross) + '</td>' +
+                    '<td class="text-right text-red-700 ga-col-md">' + fmt(rr.stopaj) + '</td>' +
+                    '<td class="text-right font-extrabold text-emerald-700">' + fmt(rr.net) + '</td>' +
+                    '<td class="text-right font-extrabold text-slate-900">' + fmt(rr.total) + '</td></tr>';
+            }).join('');
+        }
+        function setMvAmount(a) { document.getElementById('mv-amount').value = a; calcMv(); }
+        function setMvDays(d, t) { document.getElementById('mv-days').value = d; document.getElementById('mv-tax').value = t; calcMv(); }
+        ['mv-amount', 'mv-days', 'mv-rate', 'mv-tax'].forEach(id => document.getElementById(id).addEventListener('input', calcMv));
+        calcMv();
+        {% endif %}
+
+        {% if tool == 'kredi' %}
+        function calcKr() {
+            const kind = document.getElementById('kr-type').value;
+            const principal = Math.max(0, val('kr-amount'));
+            const months = Math.max(1, Math.min(240, Math.round(val('kr-months'))));
+            const baseR = Math.max(0.0001, val('kr-rate') / 100);
+            const taxMult = (kind === 'konut') ? 0.0 : 0.30; // %15 KKDF + %15 BSMV
+            const effR = baseR * (1 + taxMult);
+            const factor = Math.pow(1 + effR, months);
+            const inst = (principal * (effR * factor)) / (factor - 1);
+            const totalPay = inst * months;
+            document.getElementById('kr-inst').innerText = fmt(inst);
+            document.getElementById('kr-total').innerText = fmt(totalPay);
+            document.getElementById('kr-cost').innerText = fmt(Math.max(0, totalPay - principal));
+            document.getElementById('kr-eff').innerText = '%' + (effR * 100).toFixed(2);
+
+            let rem = principal;
+            const rows = [];
+            for (let m = 1; m <= Math.min(months, 60); m++) {
+                const baseInt = rem * baseR;
+                const tax = baseInt * taxMult;
+                const prinPart = Math.max(0, inst - baseInt - tax);
+                rem = Math.max(0, rem - prinPart);
+                rows.push(
+                    '<tr><td class="font-bold text-slate-700">' + m + '. Taksit</td>' +
+                    '<td class="text-right font-extrabold text-slate-900">' + fmt(inst) + '</td>' +
+                    '<td class="text-right text-slate-700">' + fmt(prinPart) + '</td>' +
+                    '<td class="text-right text-slate-500 ga-col-md">' + fmt(baseInt) + '</td>' +
+                    '<td class="text-right text-slate-500 ga-col-lg">' + fmt(tax) + '</td>' +
+                    '<td class="text-right font-semibold text-slate-900">' + fmt(rem) + '</td></tr>'
+                );
+            }
+            document.getElementById('kr-tbody').innerHTML = rows.join('');
+        }
+        function setKrMonths(m) { document.getElementById('kr-months').value = m; calcKr(); }
+        ['kr-type', 'kr-amount', 'kr-rate', 'kr-months'].forEach(id => document.getElementById(id).addEventListener('input', calcKr));
+        document.getElementById('kr-type').addEventListener('change', calcKr);
+        calcKr();
+        {% endif %}
+
+        {% if tool == 'kira' %}
+        function calcKi() {
+            const rent = Math.max(0, val('ki-rent'));
+            const rate = Math.max(0, val('ki-rate'));
+            const nw = rent * (1 + rate / 100);
+            const diff = nw - rent;
+            document.getElementById('ki-new').innerText = fmt(nw);
+            document.getElementById('ki-diff').innerText = '+' + fmt(diff);
+            document.getElementById('ki-year').innerText = fmt(nw * 12);
+            document.getElementById('ki-ydiff').innerText = '+' + fmt(diff * 12);
+        }
+        function setKiRate(r) { document.getElementById('ki-rate').value = r; calcKi(); }
+        ['ki-rent', 'ki-rate'].forEach(id => document.getElementById(id).addEventListener('input', calcKi));
+        calcKi();
+        {% endif %}
 
         {% if tool == 'maas' %}
         function taxOn(amount) {
@@ -454,12 +665,11 @@
             document.getElementById('r-avg').innerText = fmt(totNet / 12);
             document.getElementById('r-tax').innerText = fmt(totTax);
             document.getElementById('m-tbody').innerHTML = rows.map((r, i) =>
-                '<tr><td class="py-2 px-2 font-bold text-slate-700">' + AYLAR[i] + '</td>' +
-                '<td class="py-2 px-2 text-right">' + fmt(r.brut) + '</td>' +
-                '<td class="py-2 px-2 text-right">' + fmt(r.kesinti) + '</td>' +
-                '<td class="py-2 px-2 text-right">' + fmt(r.gv) + '</td>' +
-                '<td class="py-2 px-2 text-right">' + fmt(r.dv) + '</td>' +
-                '<td class="py-2 px-2 text-right font-black text-slate-900">' + fmt(r.net) + '</td></tr>').join('');
+                '<tr><td class="font-bold text-slate-700">' + AYLAR[i] + '</td>' +
+                '<td class="text-right">' + fmt(r.brut) + '</td>' +
+                '<td class="text-right ga-col-md">' + fmt(r.kesinti) + '</td>' +
+                '<td class="text-right ga-col-md">' + fmt(r.gv) + '</td>' +
+                '<td class="text-right font-extrabold text-slate-900">' + fmt(r.net) + '</td></tr>').join('');
         }
         function setMode(m) {
             MODE = m;
@@ -541,52 +751,22 @@
     </script>
     {% endif %}
 
-    <!-- ÇEREZ (COOKIE) VE KVKK ONAY BANDI (Google Consent Mode v2 Uyumlu) -->
-    <!-- KVKK, GDPR & GOOGLE CONSENT MODE V2 UYUMLU ÇEREZ RIZASI BARI -->
     <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-700 leading-relaxed">
-                🍪 <strong>Çerez ve Gizlilik Tercihleri:</strong> Size daha iyi bir haber deneyimi sunmak, site trafiğini analiz etmek ve kişiselleştirilmiş içerik/reklam göstermek için çerezler kullanıyoruz. Detaylar için <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a> ve <a href="/gizlilik-politikasi" class="text-red-600 font-bold underline">KVKK Aydınlatma Metni</a> sayfalarımızı inceleyebilirsiniz.
-            </p>
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition cursor-pointer">
-                    Yalnızca Zorunlu Çerezler
-                </button>
-                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
-                    Tümünü Kabul Et
-                </button>
+            <p class="text-xs text-slate-700 leading-relaxed">Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark">Tümünü Kabul Et</button>
             </div>
         </div>
     </div>
     <script>
-        (function(){
-            try {
-                if (!localStorage.getItem('ga_cookie_consent')) {
-                    var cb = document.getElementById('cookie-banner');
-                    if (cb) cb.classList.remove('hidden');
-                }
-            } catch(e) {}
-        })();
-        function acceptCookies(mode) {
-            try {
-                localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted');
-                localStorage.setItem('cookieConsentMode', mode || 'all');
-                if (typeof gtag === 'function') {
-                    var granted = (mode === 'essential') ? 'denied' : 'granted';
-                    gtag('consent', 'update', {
-                        'ad_storage': granted,
-                        'ad_user_data': granted,
-                        'ad_personalization': granted,
-                        'analytics_storage': granted
-                    });
-                }
-            } catch(e) {}
-            var cb = document.getElementById('cookie-banner');
-            if (cb) cb.classList.add('hidden');
+        (function(){ try { if (!localStorage.getItem('ga_cookie_consent')) { var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.remove('hidden'); } } catch(e) {} })();
+        function acceptSiteCookies(mode) {
+            try { localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted'); if (typeof gtag === 'function') { var g = (mode === 'essential') ? 'denied' : 'granted'; gtag('consent', 'update', {'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g, 'analytics_storage': g}); } } catch(e) {}
+            var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.add('hidden');
         }
-        window.acceptSiteCookies = acceptCookies;
-        window.acceptCookies = acceptCookies;
+        window.acceptSiteCookies = acceptSiteCookies; window.acceptCookies = acceptSiteCookies;
     </script>
-
 </body>
 </html>

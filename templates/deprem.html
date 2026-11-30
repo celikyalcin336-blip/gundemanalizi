@@ -14,12 +14,8 @@
     <meta property="og:description" content="Türkiye'deki son depremler canlı listesi ve haritası. AFAD verileriyle deprem büyüklüğü, derinliği, yeri ve saati.">
     <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr/son-depremler">
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Son Depremler: Canlı Deprem Listesi ve Haritası (AFAD) | Gündem Analizi">
-    <meta name="twitter:description" content="Türkiye'deki son depremler canlı listesi ve haritası. AFAD verileriyle deprem büyüklüğü, derinliği, yeri ve saati.">
-    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
 
-        <!-- Google Consent Mode v2 (AdSense & KVKK/GDPR Uyumlu) -->
+    <!-- Google Consent Mode v2 -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -27,10 +23,7 @@
         try { _savedConsent = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
         if (_savedConsent !== 'accepted') {
             gtag('consent', 'default', {
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied',
-                'analytics_storage': 'denied',
+                'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied',
                 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
                 'wait_for_update': 500
             });
@@ -48,15 +41,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
-        #quake-map { height: 420px; border-radius: 1rem; z-index: 1; }
-        .mag-badge { min-width: 3rem; }
-        .q-filter.active { background: #e11d48 !important; color: #fff !important; border-color: #e11d48 !important; }
+        #quake-map { height: 390px; border-radius: 12px; z-index: 1; }
     </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -74,179 +66,172 @@
       "mainEntity": [
         {"@type": "Question", "name": "Son depremler listesi nereden alınıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Deprem büyüklüğü, derinlik, koordinat ve saat bilgileri birincil olarak AFAD Deprem Dairesi canlı servisinden, erişilemediğinde Kandilli Rasathanesi kaynağından alınır."}},
         {"@type": "Question", "name": "Hangi büyüklükteki depremler hissedilir?", "acceptedAnswer": {"@type": "Answer", "text": "Genellikle 3.0 ve üzeri sığ depremler merkez üssüne yakın bölgelerde hissedilir; 4.0 ve üzeri depremler ise belirgin sarsıntı oluşturur."}},
-        {"@type": "Question", "name": "Deprem haritası ve liste ne kadar günceldir?", "acceptedAnswer": {"@type": "Answer", "text": "Veriler her dakika otomatik yenilenir ve AFAD tarafından yayımlanan son 100 sarsıntı harita ile tabloda anlık gösterilir."}}
+        {"@type": "Question", "name": "Deprem haritası ve liste ne kadar günceldir?", "acceptedAnswer": {"@type": "Answer", "text": "Veriler her dakika otomatik yenilenir ve AFAD tarafından yayımlanan son depremler harita ile tabloda anlık gösterilir."}}
       ]
     }
     </script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+<body class="ga-svc-body min-h-screen flex flex-col">
 
     <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-3">
-                <img src="/assets/logo-128.png" width="40" height="40" alt="Gündem Analizi" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-xs" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <img src="/assets/logo-128.png" width="38" height="38" alt="Gündem Analizi" class="w-9 h-9 rounded-full border-2 border-red-600" onerror="this.onerror=null;this.src='/assets/logo.png';">
                 <div>
-                    <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-lg font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
                     <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Canlı Deprem Takibi</span>
                 </div>
             </a>
-            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition shadow-sm">← Ana Sayfa</a>
+            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition">← Ana Sayfa</a>
         </div>
-        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
             <div class="max-w-6xl mx-auto px-2 sm:px-4">
                 <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
-                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 hover:bg-red-900 text-white transition flex items-center gap-1.5 shrink-0 shadow-xs" style="background-color: #991b1b !important; color: #ffffff !important;">
-                        <span class="w-2 h-2 rounded-full bg-white animate-pulse" style="background-color: #ffffff !important;"></span>
-                        <span style="color: #ffffff !important;">Son Dakika</span>
-                    </a>
-                    <a href="/analiz" class="px-3 py-1 rounded-full bg-white text-red-600 hover:bg-red-50 font-black transition flex items-center gap-1 shrink-0 shadow-xs" style="background-color: #ffffff !important; color: #dc2626 !important;">
-                        <span style="color: #dc2626 !important;">📊 Analiz</span>
-                    </a>
-                    <a href="/?kategori=Gündem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
-                    <a href="/?kategori=Ekonomi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Ekonomi</a>
-                    <a href="/?kategori=Eğitim" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Eğitim</a>
-                    <a href="/?kategori=Otomobil" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Otomobil</a>
-                    <a href="/?kategori=Teknoloji" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Teknoloji</a>
-                    <a href="/?kategori=Sağlık" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
-                    <a href="/?kategori=Spor" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Spor</a>
-                    <a href="/?kategori=Dünya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
-                    <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">📁 Rehberler</a>
-                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
-                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
-                    <a href="/super-lig-puan-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏆 Puan Durumu</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
+                    <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hesaplama</a>
+                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Namaz Vakitleri</a>
+                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Nöbetçi Eczane</a>
+                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hava Durumu</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full bg-white text-red-600 font-black shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">Deprem</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
-        <div class="border-b border-slate-200 pb-6">
-            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3" aria-label="Breadcrumb">
-                <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a><span>/</span>
-                <span class="text-red-600 font-bold">Son Depremler</span>
+    <main class="ga-main">
+        <section class="ga-page-head">
+            <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Ana Sayfa</a><span>/</span>
+                <span class="cur">Son Depremler</span>
             </nav>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="ga-head-row">
                 <div>
-                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">Son Depremler: Canlı Deprem Listesi ve Haritası</h1>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">Türkiye ve çevresinde kaydedilen son depremler. Veriler {{ provider }} kaynağından alınır, sayfa açıkken her dakika kendiliğinden yenilenir.</p>
+                    <h1 class="ga-h1">Son Depremler ve Canlı Harita</h1>
+                    <p class="ga-lead">Türkiye ve yakın çevresinde kaydedilen son sarsıntılar. Veriler {{ provider }} kaynağından alınır ve her dakika güncellenir.</p>
                 </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold self-start">
-                    <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
-                    <span>Son güncelleme: <span id="q-updated">{{ updated_at }}</span></span>
+                <div class="ga-live-pill">
+                    <span class="ga-live-dot"></span>
+                    <span>Canlı Akış · <strong id="q-updated" class="ga-num">{{ updated_at }}</strong></span>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ÖZET KARTLARI -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-bold text-slate-500 uppercase">Listelenen Deprem</span>
-                <strong id="st-count" class="block text-2xl font-black text-slate-900 mt-1">{{ stats.count }}</strong>
+        <!-- ÖZET KPI KARTLARI -->
+        <section class="ga-grid-4 ga-num">
+            <div class="ga-kpi-card">
+                <span class="text-xs font-bold text-slate-500">Listelenen Deprem</span>
+                <strong id="st-count" class="text-2xl font-extrabold text-slate-900">{{ stats.count }}</strong>
             </div>
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-bold text-slate-500 uppercase">En Büyük</span>
-                <strong id="st-max" class="block text-2xl font-black text-rose-600 mt-1">{{ stats.max_mag }}</strong>
-                <span id="st-max-place" class="text-[11px] text-slate-500 line-clamp-1">{{ stats.max_place }}</span>
+            <div class="ga-kpi-card">
+                <span class="text-xs font-bold text-slate-500">En Büyük Sarsıntı</span>
+                <div>
+                    <strong id="st-max" class="text-2xl font-extrabold text-red-600 block">{{ stats.max_mag }}</strong>
+                    <span id="st-max-place" class="text-[11px] text-slate-500 block truncate">{{ stats.max_place }}</span>
+                </div>
             </div>
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-bold text-slate-500 uppercase">3.0 ve Üzeri</span>
-                <strong id="st-m3" class="block text-2xl font-black text-amber-600 mt-1">{{ stats.m3 }}</strong>
+            <div class="ga-kpi-card">
+                <span class="text-xs font-bold text-slate-500">3.0 ve Üzeri</span>
+                <strong id="st-m3" class="text-2xl font-extrabold text-amber-600">{{ stats.m3 }}</strong>
             </div>
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-bold text-slate-500 uppercase">4.0 ve Üzeri</span>
-                <strong id="st-m4" class="block text-2xl font-black text-red-700 mt-1">{{ stats.m4 }}</strong>
+            <div class="ga-kpi-card">
+                <span class="text-xs font-bold text-slate-500">4.0 ve Üzeri</span>
+                <strong id="st-m4" class="text-2xl font-extrabold text-red-700">{{ stats.m4 }}</strong>
             </div>
         </section>
 
         <!-- HARİTA -->
-        <section class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+        <section class="ga-card ga-card-pad space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-lg font-black text-slate-900">🗺️ Deprem Haritası</h2>
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Büyüklük filtresi">
-                    <button type="button" data-min="0" class="q-filter active px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">Tümü</button>
-                    <button type="button" data-min="2" class="q-filter px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">2.0+</button>
-                    <button type="button" data-min="3" class="q-filter px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">3.0+</button>
-                    <button type="button" data-min="4" class="q-filter px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">4.0+</button>
-                </div>
+                <h2 class="ga-h2">Canlı Deprem Haritası</h2>
+                <span class="text-[11px] text-slate-500">Ayrıntı için dairelere dokunun</span>
             </div>
             <div id="quake-map" aria-label="Son depremlerin haritası"></div>
-            <p class="text-[11px] text-slate-500">Daire büyüklüğü ve rengi depremin büyüklüğünü gösterir. Ayrıntı için daireye dokunun.</p>
         </section>
 
-        <!-- LİSTE (sunucuda çizilir: Google ve JavaScript'siz tarayıcılar da görür) -->
-        <section class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-lg font-black text-slate-900 mr-2">📋 Son Depremler Listesi</h2>
-                    <button type="button" onclick="setQRegion('')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Tümü</button>
-                    <button type="button" onclick="setQRegion('marmara')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Marmara</button>
-                    <button type="button" onclick="setQRegion('ege')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Ege</button>
-                    <button type="button" onclick="setQRegion('akdeniz')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Akdeniz</button>
-                    <button type="button" onclick="setQRegion('malatya')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Doğu Anadolu</button>
+        <!-- FİLTRELİ LİSTE TABLOSU -->
+        <section class="ga-card overflow-hidden">
+            <div class="ga-tabs-bar">
+                <div class="ga-tabs-nav" role="group" aria-label="Büyüklük filtresi">
+                    <button type="button" data-min="0" class="ga-tab q-filter active">Tümü</button>
+                    <button type="button" data-min="2" class="ga-tab q-filter">2.0+</button>
+                    <button type="button" data-min="3" class="ga-tab q-filter">3.0+</button>
+                    <button type="button" data-min="4" class="ga-tab q-filter">4.0+</button>
                 </div>
-                <input id="q-search" type="search" placeholder="İl, ilçe veya bölge ara (örn. Malatya)" class="w-full sm:w-72 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-rose-500">
+                <div class="ga-search-box">
+                    <input id="q-search" type="search" placeholder="İl veya bölge ara..." class="ga-input">
+                </div>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 text-[11px] font-extrabold text-slate-500 uppercase">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-500">Bölge:</span>
+                <button type="button" onclick="setQRegion('')" class="ga-pill cursor-pointer">Tümü</button>
+                <button type="button" onclick="setQRegion('marmara')" class="ga-pill cursor-pointer">Marmara</button>
+                <button type="button" onclick="setQRegion('ege')" class="ga-pill cursor-pointer">Ege</button>
+                <button type="button" onclick="setQRegion('akdeniz')" class="ga-pill cursor-pointer">Akdeniz</button>
+                <button type="button" onclick="setQRegion('malatya')" class="ga-pill cursor-pointer">Malatya</button>
+                <button type="button" onclick="setQRegion('erzurum')" class="ga-pill cursor-pointer">Erzurum</button>
+            </div>
+            <div class="ga-table-wrap">
+                <table class="ga-table">
+                    <thead>
                         <tr>
-                            <th class="py-3 px-4">Büyüklük</th>
-                            <th class="py-3 px-4">Yer</th>
-                            <th class="py-3 px-4 whitespace-nowrap">Tarih / Saat</th>
-                            <th class="py-3 px-4">Derinlik</th>
+                            <th class="text-left">Büyüklük</th>
+                            <th class="text-left">Yer</th>
+                            <th class="text-right">Tarih / Saat</th>
+                            <th class="text-right ga-col-md">Derinlik</th>
                         </tr>
                     </thead>
-                    <tbody id="q-tbody" class="divide-y divide-slate-100">
+                    <tbody id="q-tbody">
                         {% for q in quakes %}
-                        <tr data-mag="{{ q.mag }}" data-place="{{ q.place|lower }}">
-                            <td class="py-3 px-4"><span class="mag-badge inline-block text-center px-2 py-1 rounded-lg font-black font-mono text-xs {% if q.mag >= 4 %}bg-red-600 text-white{% elif q.mag >= 3 %}bg-amber-100 text-amber-800 border border-amber-300{% else %}bg-slate-100 text-slate-700 border border-slate-200{% endif %}">{{ '%.1f'|format(q.mag) }}</span></td>
-                            <td class="py-3 px-4 font-semibold text-slate-900">{{ q.place }}</td>
-                            <td class="py-3 px-4 text-slate-600 whitespace-nowrap font-mono text-xs">{{ q.date }} {{ q.time }}</td>
-                            <td class="py-3 px-4 text-slate-600 font-mono text-xs">{{ q.depth }}</td>
+                        <tr>
+                            <td>
+                                <span class="ga-mag-badge {% if q.mag >= 4 %}bg-red-600 text-white{% elif q.mag >= 3 %}bg-amber-100 text-amber-800{% else %}bg-slate-100 text-slate-700{% endif %}">
+                                    {{ '%.1f'|format(q.mag) }}
+                                </span>
+                            </td>
+                            <td class="font-bold text-slate-900">{{ q.place }}</td>
+                            <td class="text-right text-slate-600 text-xs">{{ q.date }} {{ q.time }}</td>
+                            <td class="text-right text-slate-500 text-xs ga-col-md">{{ q.depth }}</td>
                         </tr>
                         {% else %}
-                        <tr><td colspan="4" class="py-6 px-4 text-center text-slate-500 text-sm">Deprem verisine şu an ulaşılamıyor. Lütfen birkaç dakika sonra tekrar deneyin veya afad.gov.tr adresini ziyaret edin.</td></tr>
+                        <tr><td colspan="4" class="py-8 text-center text-slate-500">Deprem verisine şu an ulaşılamıyor. Resmi bilgi için afad.gov.tr adresini ziyaret edin.</td></tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- REHBER İÇERİK -->
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
-                <h2 class="text-lg font-black text-slate-900">Deprem Anında Ne Yapmalı?</h2>
-                <p><strong>Çök – Kapan – Tutun:</strong> Sarsıntı başladığında sağlam bir masa veya mobilyanın yanına çökün, başınızı ve boynunuzu kollarınızla koruyun, sarsıntı geçene kadar tutunun.</p>
-                <p><strong>Uzak durun:</strong> Pencerelerden, camlı bölmelerden, devrilebilecek dolap ve raflardan uzaklaşın. Sarsıntı sırasında merdivenlere koşmayın, asansör kullanmayın.</p>
-                <p><strong>Dışarıdaysanız:</strong> Binalardan, elektrik direklerinden ve duvar diplerinden uzak, açık bir alana geçin.</p>
-                <p><strong>Araçtaysanız:</strong> Aracı güvenli bir yerde durdurun; köprü, üst geçit ve tünel altında beklemeyin. Sarsıntı bitene kadar araçta kalın.</p>
-                <h3 class="text-base font-black text-slate-900 pt-2">Sarsıntıdan Sonra</h3>
-                <p>Gaz, su ve elektrik vanalarını kontrol edin; gaz kokusu varsa kibrit, çakmak ve elektrik düğmesi kullanmayın. Hasarlı binalara girmeyin, artçı sarsıntılara karşı hazırlıklı olun. Acil durumlarda <strong>112</strong>'yi arayın ve yalnızca resmi kurumların (AFAD, valilikler) açıklamalarını takip edin.</p>
-            </article>
-            <article class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
-                <h2 class="text-lg font-black text-slate-900">Deprem Büyüklüğü Ne Anlatır?</h2>
-                <ul class="space-y-2">
-                    <li><strong class="text-slate-900">3.0'ın altı:</strong> Çoğunlukla hissedilmez ya da yalnızca merkezüstüne çok yakın yerlerde hafifçe hissedilir.</li>
-                    <li><strong class="text-amber-700">3.0 – 3.9:</strong> Genellikle hissedilir, hasar beklenmez.</li>
-                    <li><strong class="text-orange-700">4.0 – 4.9:</strong> Belirgin sarsıntı; eşyalar sallanabilir, eski ve dayanıksız yapılarda hafif hasar görülebilir.</li>
-                    <li><strong class="text-red-700">5.0 ve üzeri:</strong> Yapı kalitesine ve derinliğe bağlı olarak hasar oluşturabilir.</li>
-                </ul>
-                <p><strong>Derinlik</strong> de önemlidir: Aynı büyüklükteki sığ bir deprem, derin bir depreme göre yüzeyde genellikle daha güçlü hissedilir.</p>
-                <h3 class="text-base font-black text-slate-900 pt-2">Veri Kaynağı Hakkında</h3>
-                <p>Veriler AFAD Deprem Dairesi'nin kamuya açık servisinden alınır; bu servise ulaşılamadığında Kandilli Rasathanesi verileri gösterilir. Kurumlar ilk açıkladıkları büyüklük ve konum bilgisini sonradan güncelleyebilir. Kesin bilgi için <a href="https://deprem.afad.gov.tr" target="_blank" rel="noopener" class="text-red-600 font-bold hover:underline">deprem.afad.gov.tr</a> adresini esas alın.</p>
-            </article>
+        <!-- REHBER & SSS -->
+        <section class="ga-grid-2">
+            <div class="ga-card ga-card-pad space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <h2 class="ga-h2">Deprem Anında ve Sonrasında</h2>
+                <p><strong class="text-slate-900">Çök – Kapan – Tutun:</strong> Sarsıntı başladığında sağlam bir masa veya koltuğun yanında küçülün, baş ve boynunuzu koruyun. Asansör ve merdivenlerden uzak durun.</p>
+                <p><strong class="text-slate-900">Sarsıntı Sonrası:</strong> Gaz, su ve elektrik vanalarını kontrol edin; hasarlı yapılara girmeyin ve acil durumlarda <strong>112</strong> ile AFAD duyurularını takip edin.</p>
+            </div>
+            <div class="ga-card ga-card-pad">
+                <h2 class="ga-h2 mb-2">Deprem Büyüklüğü ve Kaynak Hakkında</h2>
+                <div class="ga-faq">
+                    <details open>
+                        <summary>Veriler nereden alınıyor?</summary>
+                        <p>AFAD Deprem Dairesi canlı servisinden alınır; erişilemediğinde Kandilli Rasathanesi verileri gösterilir.</p>
+                    </details>
+                    <details>
+                        <summary>Hangi büyüklükler hissedilir?</summary>
+                        <p>3.0 ve üzeri sığ depremler yakın bölgede hissedilir; 4.0 ve üzeri sarsıntılar belirgin şekilde algılanır.</p>
+                    </details>
+                </div>
+            </div>
         </section>
 
         {% if related %}
-        <section class="pt-4 border-t border-slate-200">
-            <h2 class="text-xl font-black text-slate-900 mb-4">Deprem ile İlgili Son Haberler</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section>
+            <h2 class="ga-h2 mb-4">Deprem ile İlgili Son Haberler</h2>
+            <div class="ga-grid-3">
                 {% for a in related %}
-                <a href="/haber/{{ a.slug }}" class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-red-400 shadow-xs transition">
-                    <span class="text-[10px] font-extrabold text-red-600 uppercase">{{ a.category }}</span>
-                    <h3 class="text-sm font-extrabold text-slate-900 line-clamp-2 mt-1">{{ a.title }}</h3>
-                    <span class="text-[11px] text-slate-500">{{ (a.created_at or '')[:16] }}</span>
+                <a href="/haber/{{ a.slug }}" class="ga-card ga-card-pad hover:border-slate-300 transition">
+                    <span class="text-[10px] font-bold text-red-600 uppercase">{{ a.category }}</span>
+                    <h3 class="text-sm font-bold text-slate-900 line-clamp-2 mt-1">{{ a.title }}</h3>
+                    <span class="text-[11px] text-slate-400 mt-2 block">{{ (a.created_at or '')[:16] }}</span>
                 </a>
                 {% endfor %}
             </div>
@@ -254,18 +239,14 @@
         {% endif %}
     </main>
 
-    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-10">
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi • Doğru Haber, Tarafsız Analiz.</span>
-            <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
-                <a href="/piyasalar" class="hover:text-red-600">Canlı Piyasalar</a><span>•</span>
-                <a href="/hesaplama" class="hover:text-red-600">Hesaplama Araçları</a><span>•</span>
-                <a href="/hakkimizda" class="hover:text-red-600">Hakkımızda</a><span>•</span>
-                <a href="/kunye" class="hover:text-red-600">Künye</a><span>•</span>
-                <a href="/yayin-ilkeleri" class="hover:text-red-600">Yayın İlkeleri</a><span>•</span>
-                <a href="/gizlilik-politikasi" class="hover:text-red-600">Gizlilik</a><span>•</span>
-                <a href="/cerez-politikasi" class="hover:text-red-600">Çerez Politikası</a><span>•</span>
-                <a href="/iletisim" class="hover:text-red-600">İletişim</a>
+            <span>© 2026 Gündem Analizi · Son Depremler</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
+                <a href="/nobetci-eczaneler" class="hover:text-slate-900">Nöbetçi Eczaneler</a>
+                <a href="/hesaplama" class="hover:text-slate-900">Hesaplama</a>
+                <a href="/kunye" class="hover:text-slate-900">Künye</a>
             </div>
         </div>
     </footer>
@@ -288,7 +269,7 @@
                 if (!map) {
                     map = L.map('quake-map', { scrollWheelZoom: false }).setView([39.0, 35.2], 5);
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        maxZoom: 12, attribution: '&copy; OpenStreetMap katkıda bulunanlar'
+                        maxZoom: 12, attribution: '&copy; OpenStreetMap'
                     }).addTo(map);
                 }
                 if (layer) layer.remove();
@@ -298,7 +279,7 @@
                     L.circleMarker([q.lat, q.lon], {
                         radius: Math.max(4, q.mag * 3.2), color: color(q.mag), fillColor: color(q.mag),
                         fillOpacity: 0.55, weight: 1.5
-                    }).bindPopup('<strong>' + q.mag.toFixed(1) + '</strong> — ' + esc(q.place) + '<br>' + esc(q.date) + ' ' + esc(q.time) + ' • Derinlik: ' + esc(q.depth)).addTo(layer);
+                    }).bindPopup('<strong>' + q.mag.toFixed(1) + '</strong> — ' + esc(q.place) + '<br>' + esc(q.date) + ' ' + esc(q.time) + ' • ' + esc(q.depth)).addTo(layer);
                 });
             }
 
@@ -306,15 +287,15 @@
                 const rows = visible();
                 const tb = document.getElementById('q-tbody');
                 if (!rows.length) {
-                    tb.innerHTML = '<tr><td colspan="4" class="py-6 px-4 text-center text-slate-500 text-sm">Bu filtreye uyan deprem yok.</td></tr>';
+                    tb.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-slate-500">Bu filtreye uyan deprem yok.</td></tr>';
                     return;
                 }
                 tb.innerHTML = rows.map(q => {
-                    const cls = q.mag >= 4 ? 'bg-red-600 text-white' : (q.mag >= 3 ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-slate-100 text-slate-700 border border-slate-200');
-                    return '<tr><td class="py-3 px-4"><span class="mag-badge inline-block text-center px-2 py-1 rounded-lg font-black font-mono text-xs ' + cls + '">' + q.mag.toFixed(1) + '</span></td>' +
-                        '<td class="py-3 px-4 font-semibold text-slate-900">' + esc(q.place) + '</td>' +
-                        '<td class="py-3 px-4 text-slate-600 whitespace-nowrap font-mono text-xs">' + esc(q.date) + ' ' + esc(q.time) + '</td>' +
-                        '<td class="py-3 px-4 text-slate-600 font-mono text-xs">' + esc(q.depth) + '</td></tr>';
+                    const cls = q.mag >= 4 ? 'bg-red-600 text-white' : (q.mag >= 3 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700');
+                    return '<tr><td><span class="ga-mag-badge ' + cls + '">' + q.mag.toFixed(1) + '</span></td>' +
+                        '<td class="font-bold text-slate-900">' + esc(q.place) + '</td>' +
+                        '<td class="text-right text-slate-600 text-xs">' + esc(q.date) + ' ' + esc(q.time) + '</td>' +
+                        '<td class="text-right text-slate-500 text-xs ga-col-md">' + esc(q.depth) + '</td></tr>';
                 }).join('');
             }
 
@@ -363,52 +344,22 @@
         })();
     </script>
 
-    <!-- ÇEREZ (COOKIE) VE KVKK ONAY BANDI (Google Consent Mode v2 Uyumlu) -->
-    <!-- KVKK, GDPR & GOOGLE CONSENT MODE V2 UYUMLU ÇEREZ RIZASI BARI -->
     <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-700 leading-relaxed">
-                🍪 <strong>Çerez ve Gizlilik Tercihleri:</strong> Size daha iyi bir haber deneyimi sunmak, site trafiğini analiz etmek ve kişiselleştirilmiş içerik/reklam göstermek için çerezler kullanıyoruz. Detaylar için <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a> ve <a href="/gizlilik-politikasi" class="text-red-600 font-bold underline">KVKK Aydınlatma Metni</a> sayfalarımızı inceleyebilirsiniz.
-            </p>
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition cursor-pointer">
-                    Yalnızca Zorunlu Çerezler
-                </button>
-                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
-                    Tümünü Kabul Et
-                </button>
+            <p class="text-xs text-slate-700 leading-relaxed">Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark">Tümünü Kabul Et</button>
             </div>
         </div>
     </div>
     <script>
-        (function(){
-            try {
-                if (!localStorage.getItem('ga_cookie_consent')) {
-                    var cb = document.getElementById('cookie-banner');
-                    if (cb) cb.classList.remove('hidden');
-                }
-            } catch(e) {}
-        })();
-        function acceptCookies(mode) {
-            try {
-                localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted');
-                localStorage.setItem('cookieConsentMode', mode || 'all');
-                if (typeof gtag === 'function') {
-                    var granted = (mode === 'essential') ? 'denied' : 'granted';
-                    gtag('consent', 'update', {
-                        'ad_storage': granted,
-                        'ad_user_data': granted,
-                        'ad_personalization': granted,
-                        'analytics_storage': granted
-                    });
-                }
-            } catch(e) {}
-            var cb = document.getElementById('cookie-banner');
-            if (cb) cb.classList.add('hidden');
+        (function(){ try { if (!localStorage.getItem('ga_cookie_consent')) { var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.remove('hidden'); } } catch(e) {} })();
+        function acceptSiteCookies(mode) {
+            try { localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted'); if (typeof gtag === 'function') { var g = (mode === 'essential') ? 'denied' : 'granted'; gtag('consent', 'update', {'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g, 'analytics_storage': g}); } } catch(e) {}
+            var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.add('hidden');
         }
-        window.acceptSiteCookies = acceptCookies;
-        window.acceptCookies = acceptCookies;
+        window.acceptSiteCookies = acceptSiteCookies; window.acceptCookies = acceptSiteCookies;
     </script>
-
 </body>
 </html>
