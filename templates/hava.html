@@ -221,6 +221,14 @@
             </div>
         </section>
 
+        <!-- 3.5 METEOROLOJİK GÖSTERGELER REHBERİ -->
+        <section class="ga-card ga-card-pad space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h2 class="ga-h2">{{ weather.city.name }} Hava Durumu Verileri ve Meteorolojik Göstergeler Nasıl Okunur?</h2>
+            <p>Canlı meteoroloji panelinde yer alan ölçümler {{ weather.city.name }} il merkezinin coğrafi enlem-boylam ve rakım verilerine göre saatlik atmosfer modellerinden üretilir. Özellikle kıyı illerinde yüksek bağıl nem, kış aylarında sert kuzeyli rüzgârla birleştiğinde termometredeki gerçek sıcaklık ile insan vücudunun algıladığı <strong>hissedilen sıcaklık</strong> arasında belirgin fark doğar.</p>
+            <p><strong>Atmosfer basıncı (hPa)</strong> deniz seviyesinde ortalama 1013 hPa kabul edilir; basıncın hızlı düşmesi alçak basınç cephesini, sağanak yağış ve lodos/poyraz kuvvetlenmesini işaret ederken yüksek basınç açık ve durgun gökyüzüne eşlik eder. Saatlik şeritte mavi yüzdeyle gösterilen <strong>yağış olasılığı</strong> belirtilen saat diliminde yağmur, kar veya sağanak geçişi beklentisini; günlük tablodaki <strong>UV indeksi</strong> ise özellikle ilkbahar-yaz öğle saatlerinde güneşten korunma ihtiyacını yansıtır.</p>
+            <p><strong>Rüzgâr hızı (km/s)</strong> tarımsal ilaçlama, deniz ulaşımı ve uçuş planlamasında kritik eşik kabul edilir; saatte 40 km üzerindeki hamleler fırtına ve ani sıcaklık kırılması doğurabilir. Gece en düşük sıcaklığın <strong>0°C altına</strong> indiği dönemlerde ise ziraî don ve yollarda gizli buzlanma riski arttığından {{ weather.city.name }} 7 günlük tahmin tablosundaki minimum sıcaklık sütununun düzenli takip edilmesi önerilir.</p>
+        </section>
+
         <!-- 4. BÜYÜKŞEHİRLER & 81 İL DİZİNİ -->
         <section class="ga-card ga-card-pad space-y-4">
             <div>

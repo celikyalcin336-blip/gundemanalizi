@@ -1235,6 +1235,9 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
             ("Serbest piyasa gram altın fiyatı ile bankalar neden farklıdır?", "Bankalar mesai dışı saatlerde makası genişletirken serbest piyasa fiziki teslimatlı arz-talebe göre anlık fiyat üretir."),
             ("Gram altın bozdururken alış mı satış mı uygulanır?", "Kuyumcuya gram altın satarken (bozdururken) alış fiyatı, kuyumcudan satın alırken satış fiyatı esas alınır."),
             ("24 ayar gram altın ile has altın arasındaki fark nedir?", "Has altın 999,9 saflıktaki ham referans altını, külçe/gram altın ise 995 veya 999,9 ayar paketli perakende gram ürünü ifade eder."),
+            ("1 gram sertifikalı paketli altın ile kesme altın arasında ne fark vardır?", "Paketli sertifikalı gram altınlar rafineri ambalajı ve seri numarasıyla satılırken kesme altın düşük ambalaj maliyetiyle işlem görür."),
+            ("Banka altın hesabındaki gram altın ile fiziki gram altın birebir aynı mıdır?", "Bankadaki kaydî gram altın 999,9/1000 saflık üzerinden değerlenir, fiziki çekim yapılmak istendiğinde işçilik veya teslimat komisyonu eklenebilir."),
+            ("Ons altın düşerken gram altın neden yükselebilir?", "Gram altın TL hem küresel ons altından hem de Dolar/TL kurundan beslendiği için döviz kurundaki yükseliş onstaki geri çekilmeyi telafi edebilir."),
         ],
     },
     {
@@ -1307,12 +1310,15 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Cumhuriyet (Ata) Altını", "short_name": "Cumhuriyet Altını", "unit": "TL", "icon": "🏛️",
         "search_keyword": "cumhuriyet altını", "qty_label": "Adet",
         "multipliers": [1, 2, 3, 5, 10, 20, 50],
-        "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "7,216 Gram (6,61 gr Has Altın)"), ("Çap", "22 mm (Meskuk / Kenarı Tırtıklı)")],
-        "intro_p": "Cumhuriyet altını (piyasadaki adıyla Ata Lira), 22 ayar saflıkta ve 7,216 gram standart meskuk ağırlıkta basıldığı için 7,00 gramlık Tam Ziynet altınından yaklaşık 0,216 gram daha ağırdır. İçerisinde yaklaşık 6,61 gram saf has altın bulunan Cumhuriyet sikkesi, kulpsuz yapısı ve dar alış-satış makası sayesinde uzun vadeli fiziki altın saklamayı tercih eden yatırımcıların en sık yöneldiği Darphane ürünlerinin başında gelir.",
+        "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "7,216 Gram (6,61 gr Has Altın)"), ("Çap ve Tip", "22 mm · Meskuk (Kenarı Tırtıklı Sikke)"), ("Basım Yetkisi", "T.C. Darphane ve Damga Matbaası")],
+        "intro_p": "Cumhuriyet altını (piyasadaki adıyla Ata Lira), 22 ayar saflıkta ve 7,216 gram standart meskuk ağırlıkta basıldığı için 7,00 gramlık Tam Ziynet altınından yaklaşık 0,216 gram daha ağırdır. İçerisinde yaklaşık 6,61 gram saf has altın bulunan Cumhuriyet sikkesi, Türkiye Büyük Millet Meclisi kararıyla standartları belirlenmiş resmî sikke niteliği taşır. Kulpsuz ve kenarı tırtıklı yapısı, takı işçiliği barındırmaması ve dar alış-satış makası sayesinde uzun vadeli fiziki altın birikimi yapan yatırımcıların öncelikli tercihlerinden biridir.",
         "faqs": [
             ("Cumhuriyet altını neden Tam altından pahalıdır?", "Cumhuriyet altını 7,216 gram iken Tam ziynet altını 7,00 gramdır; aradaki ~0,216 gram fazla altın nedeniyle fiyatı daha yüksektir."),
             ("Ata Lira ile Cumhuriyet altını aynı şey mi?", "Piyasada genellikle meskuk 7,216 gramlık Cumhuriyet Sikkesi için Ata Lira veya Cumhuriyet Altını ifadeleri birlikte kullanılır."),
             ("Kulpsuz olması yatırım için daha mı iyidir?", "Evet, Cumhuriyet altınları genellikle kulpsuz sikke formundadır ve alım-satım makası dar olduğu için uzun vadeli birikimde tercih edilir."),
+            ("Meskuk ile ziynet altını bozdururken değer kaybı oluşur mu?", "Darphane sikkesi olduğu için kulpsuz Cumhuriyet altını, işçiliksiz standart alış kurundan çok düşük makasla nakde çevrilebilir."),
+            ("Yeni tarihli ve eski tarihli Ata altını arasında gramaj farkı var mıdır?", "Hayır, basım yılı ne olursa olsun Darphane damgalı her Cumhuriyet altını 22 ayar ve 7,216 gram standart ağırlıktadır."),
+            ("Cumhuriyet altını alırken neden darphane damgası ve tırtıklı kenar kontrol edilmelidir?", "TBMM kanunuyla sadece T.C. Darphane ve Damga Matbaası Genel Müdürlüğü tarafından basılan bu sikkelerde tırtıklı kenar ve Atatürk portresi özgünlük güvencesi sunar."),
         ],
     },
     {
@@ -1778,9 +1784,9 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         if _asset_group_tag(a) == my_grp
     ]
 
-    page_title = f"{meta['name']} Ne Kadar? Canlı {meta['short_name']} Fiyatı ve Grafik"
+    page_title = f"{meta['short_name']} Fiyatı ve Canlı Grafik"
     if sell_str and sell_str != "-" and meta["unit"] == "TL":
-        page_title = f"{meta['short_name']} Fiyatı: {sell_str} TL — Canlı Grafik ve Analiz"
+        page_title = f"{meta['short_name']} ({sell_str} TL) Canlı Grafik"
 
     if "price_usd_num" in live:
         hist_price = float(live["price_usd_num"])

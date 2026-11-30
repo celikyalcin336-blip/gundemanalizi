@@ -47,6 +47,45 @@ ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
+_VIDEO_TAG_RE = re.compile(r'(<div[^>]*>\s*<video[\s\S]*?</video>\s*</div>|<video[\s\S]*?</video>)', re.I)
+_VIDEO_SRC_RE = re.compile(
+    r'<source[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov|m4v)[^"\']*)["\']|<video[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov|m4v)[^"\']*)["\']',
+    re.I,
+)
+_BRAND_SAFETY_RE = re.compile(
+    r"\b(intihar\w*|cinsel\s+istismar\w*|çocuk\s+istismar\w*|tecavüz\w*|fuhuş\w*|pornograf\w*|"
+    r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
+    r"silahlı\s+saldırı\w*|terör\s+saldırı\w*|bombalı\s+saldırı\w*|katliam\w*|cinayet\w*|"
+    r"vahşet\w*|öldürül\w*|boğazını\s+kes\w*|şehit\s+oldu|şehit\s+düştü)\b",
+    re.I,
+)
+
+
+def _local_video_exists(src_url: str) -> bool:
+    """Yerel /images/*.mp4 dosyalarının geçici diskte gerçekten var olup olmadığını doğrular."""
+    u = (src_url or "").strip()
+    if not u:
+        return False
+    if u.startswith("/images/") or "xn--gndemanalizi-dlb.com.tr/images/" in u:
+        fname = os.path.basename(u.split("?")[0])
+        return bool(fname and os.path.exists(os.path.join(OUTPUT_DIR, fname)))
+    return u.startswith("http://") or u.startswith("https://")
+
+
+def _extract_valid_video_src(html_snippet: str) -> str:
+    m = _VIDEO_SRC_RE.search(html_snippet or "")
+    if not m:
+        return ""
+    src = (m.group(1) or m.group(2) or "").strip()
+    return src if _local_video_exists(src) else ""
+
+
+def _strip_missing_videos(html_text: str) -> str:
+    """Diskte dosyası silinmiş kırık <video> oynatıcılarını makale gövdesinden temizler."""
+    if not html_text or "<video" not in html_text.lower():
+        return html_text or ""
+    return _VIDEO_TAG_RE.sub(lambda m: m.group(0) if _extract_valid_video_src(m.group(0)) else "", html_text)
+
 import subprocess
 import sys
 
@@ -2176,16 +2215,6 @@ async def article_detail(request: Request, slug: str):
         }
         if slug_low in _direct_slug_map:
             return RedirectResponse(url=_direct_slug_map[slug_low], status_code=301)
-        # Silinen veya taşınan eski haber bağlantılarını kırık (404) bırakmak yerine ilgili kategoriye / ana sayfaya 301 yönlendir
-        _cat_map = [
-            ("Ekonomi", ("gumus", "altin", "dolar", "euro", "borsa", "enflasyon", "faiz", "merkez-bankasi", "yatirim", "halka-arz", "temettu", "kripto", "bitcoin", "vergi", "maas", "emekli", "kira", "konut", "ihracat", "ekonomi", "fiyat", "zam")),
-            ("Teknoloji", ("yapay-zeka", "google", "apple", "iphone", "i-os", "i-phone", "samsung", "android", "gta", "oyun", "raiden", "uzay", "siber", "yazilim", "teknoloji", "bilgisayar", "internet", "whatsapp", "instagram")),
-            ("Otomobil", ("otomobil", "elektrikli", "togg", "ford", "peugeot", "renault", "hyundai", "tesla", "byd", "chery", "omoda", "dacia", "tofas", "fiat", "menzil", "suv", "otv")),
-            ("Spor", ("fenerbahce", "galatasaray", "besiktas", "trabzonspor", "super-lig", "sampiyon", "transfer", "derbi", "salah", "lukaku", "mourinho", "okan-buruk", "milli-takim", "basketbol", "voleybol")),
-            ("Sağlık", ("saglik", "hastane", "doktor", "uzmanindan", "beyin", "kalp", "kanser", "beslenme", "uyku", "vitamin", "enfeksiyon", "grip", "bakan-memisoglu")),
-            ("Eğitim", ("meb", "egitim", "sinav", "kpss", "yks", "lgs", "universite", "ogrenci", "okul", "ogretmen", "staj", "burs", "mufredat")),
-            ("Dünya", ("iran", "israil", "gazze", "filistin", "abd", "trump", "rusya", "ukrayna", "zelenski", "almanya", "avrupa", "nato", "kuzey-kore", "cin", "suriye")),
-        ]
         # Bilinmeyen adresler için gerçek 404 (Google "soft 404" saymasın); markalı 404 sayfası gösterilir
         raise StarletteHTTPException(status_code=404)
 
@@ -2286,9 +2315,10 @@ async def article_detail(request: Request, slug: str):
     raw_content = article.get("content", "")
     try:
         if "<video" not in raw_content.lower() and "<video" in (article.get("content_legacy") or "").lower():
-            _vm = re.search(r'(<div[^>]*>\s*<video[\s\S]*?</video>\s*</div>|<video[\s\S]*?</video>)', article.get("content_legacy") or "", re.I)
-            if _vm:
+            _vm = _VIDEO_TAG_RE.search(article.get("content_legacy") or "")
+            if _vm and _extract_valid_video_src(_vm.group(1)):
                 raw_content = _vm.group(1) + "\n" + raw_content
+        raw_content = _strip_missing_videos(raw_content)
     except Exception:
         pass
     # AdSense kalite: eski şablon/dolgu kalıntılarını gösterimde temizle, kısa haberleri Google dizininden çıkar
@@ -2332,16 +2362,10 @@ async def article_detail(request: Request, slug: str):
             threshold=_thin_threshold,
         )
     )
-    # Google AdSense Yayıncı Kısıtlamaları (Marka Güvenliği): intihar, cinsel/çocuk istismarı, tecavüz veya ağır aile içi
-    # ölüm içeren adli haberler yayında ve dizinde kalır; ancak bu sayfalarda reklam kodu (adsbygoogle.js) yüklenmez.
+    # Google AdSense Yayıncı Kısıtlamaları (Marka Güvenliği): intihar, cinsel/çocuk istismarı, tecavüz, terör veya silahlı
+    # şiddet içeren adli haberler yayında ve dizinde (%100 index, follow) kalır; yalnızca bu sayfalarda reklam kodu yüklenmez.
     _brand_safety_blob = f"{slug} {article.get('title') or ''} {article.get('summary') or ''} {_html_mod.unescape(re.sub(r'<[^>]+>', ' ', raw_content or ''))}"
-    is_ads_restricted = bool(
-        re.search(
-            r"\b(intihar\w*|cinsel\s+istismar\w*|çocuk\s+istismar\w*|tecavüz\w*|fuhuş\w*|pornograf\w*|kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik)\b",
-            _brand_safety_blob,
-            re.I,
-        )
-    )
+    is_ads_restricted = bool(_BRAND_SAFETY_RE.search(_brand_safety_blob))
     if is_thin_article or is_ads_restricted:
         ad_mid = ""
 
@@ -2380,11 +2404,11 @@ async def article_detail(request: Request, slug: str):
     except Exception as _vb_e:
         print(f"Değer katmanı atlandı: {_vb_e}")
 
-    # 3. alt başlığın hemen üstüne tek satırlık şık "İlginizi Çekebilir" iç bağlantısı (SEO & Sayfa Görüntüleme Artırıcı)
     # İçerik çeşitlendirme (her haberde aynı 5'li <h3> şablonu yerine ID'ye göre 3 farklı editoryal mizanpaj)
     raw_content = content_quality.diversify_article_layout(raw_content, article_id or 0)
-    if related_articles and len(re.findall(r"<h[23]\b", raw_content, flags=re.I)) >= 2:
-        rel_pick = related_articles[-1]
+    _safe_rel = [r for r in (related_articles or []) if not _BRAND_SAFETY_RE.search(f"{r.get('slug') or ''} {r.get('title') or ''}")]
+    if _safe_rel and len(re.findall(r"<h[23]\b", raw_content, flags=re.I)) >= 2:
+        rel_pick = _safe_rel[-1]
         rel_title_esc = _html_mod.escape(rel_pick.get("title") or "")
         rel_cat_esc = _html_mod.escape(rel_pick.get("category") or "Gündem")
         rel_slug_esc = _html_mod.escape(rel_pick.get("slug") or "")
@@ -2401,12 +2425,6 @@ async def article_detail(request: Request, slug: str):
         if len(h3_positions) >= 2:
             pos_idx = 1 if (article_id or 0) % 2 == 0 or len(h3_positions) == 2 else 2
             pos3 = h3_positions[pos_idx]
-            raw_content = raw_content[:pos3] + inline_box + raw_content[pos3:]
-        elif False and len(h3_positions) >= 3:
-            pass
-        # Inline box placed above
-        elif False and len(h3_positions) >= 99:
-            pos3 = h3_positions[2]
             raw_content = raw_content[:pos3] + inline_box + raw_content[pos3:]
 
     if ad_mid and "</p>" in raw_content:
@@ -2428,17 +2446,11 @@ async def article_detail(request: Request, slug: str):
     category_url_encoded = _up_art.quote(category or "Gündem")
     video_content_url = ""
     try:
-        _vid_m = re.search(
-            r'<source[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']|<video[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']',
-            raw_content or "",
-            re.I,
-        )
-        if _vid_m:
-            _vsrc = (_vid_m.group(1) or _vid_m.group(2) or "").strip()
-            if _vsrc.startswith("/"):
-                video_content_url = f"https://xn--gndemanalizi-dlb.com.tr{_vsrc}"
-            elif _vsrc.startswith("http://") or _vsrc.startswith("https://"):
-                video_content_url = _vsrc
+        _vsrc = _extract_valid_video_src(raw_content or "")
+        if _vsrc.startswith("/"):
+            video_content_url = f"https://xn--gndemanalizi-dlb.com.tr{_vsrc}"
+        elif _vsrc.startswith("http://") or _vsrc.startswith("https://"):
+            video_content_url = _vsrc
     except Exception:
         video_content_url = ""
     resp = templates.TemplateResponse(
@@ -2930,7 +2942,7 @@ _CALC_TOOLS = [
      "desc": "Anlık altın, döviz, emtia, kripto ve borsa verileriyle hızlı hesaplama yapın."},
 ]
 _CALC_META = {
-    "hub": {"path": "/hesaplama", "title": "Hesaplama Araçları: Mevduat, Kredi, Kira, Yakıt/ÖTV, Sınav, Tatil ve Maaş",
+    "hub": {"path": "/hesaplama", "title": "Finans ve Maaş Hesaplama Araçları 2026",
             "h1": "Hesaplama Araçları",
             "lead": "Mevduat faizi, kredi taksiti, kira artışı, yakıt & ÖTV, sınav puanı, 2027 resmî tatiller, brüt-net maaş ve tazminat hesaplamalarını güncel verilerle ücretsiz yapın.",
             "description": "Ücretsiz mevduat faizi, kredi ödeme planı, kira artışı, araç ÖTV, yakıt maliyeti, YKS/LGS/KPSS puanı, 2027 resmî tatiller ve maaş hesaplama araçları."},
@@ -3060,7 +3072,7 @@ async def topic_hub_detail(request: Request, hub_slug: str):
             "hub": hub,
             "all_hubs": list(hubs_map.values()),
             "related_articles": matched,
-            "page_title": hub["title"],
+            "page_title": hub.get("seo_title") or hub["title"],
             "page_desc": hub["meta_desc"],
             "page_path": f"/dosya/{hub['slug']}",
         },
@@ -3341,7 +3353,14 @@ async def robots(request: Request):
         f"Sitemap: {base_url}/news-sitemap.xml",
         "",
     ])
-    return PlainTextResponse(content="\n".join(lines))
+    return PlainTextResponse(
+        content="\n".join(lines),
+        headers={
+            "Cache-Control": "public, max-age=300, s-maxage=300",
+            "CDN-Cache-Control": "max-age=300",
+            "Cloudflare-CDN-Cache-Control": "max-age=300",
+        },
+    )
 
 @app.get("/site-haritasi", response_class=HTMLResponse)
 async def html_sitemap(request: Request):
@@ -3541,20 +3560,14 @@ def _indexable_articles() -> list:
             })
             # Render 512MB RAM koruması: başlık imlası düzeltildikten sonra gövdeyi önbellekte tutma
             combined_v = raw_c + "\n" + legacy_c
-            has_video = ("<video" in combined_v.lower() or ".mp4" in combined_v.lower())
+            _vs = _extract_valid_video_src(combined_v)
+            has_video = bool(_vs)
             video_url = ""
             if has_video:
-                _vm = re.search(
-                    r'<source[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']|<video[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']',
-                    combined_v,
-                    re.I,
-                )
-                if _vm:
-                    _vs = (_vm.group(1) or _vm.group(2) or "").strip()
-                    if _vs.startswith("/"):
-                        video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
-                    elif _vs.startswith("http://") or _vs.startswith("https://"):
-                        video_url = _vs
+                if _vs.startswith("/"):
+                    video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
+                elif _vs.startswith("http://") or _vs.startswith("https://"):
+                    video_url = _vs
             d.pop("content", None)
             d["_has_video"] = has_video
             d["_video_url"] = video_url

@@ -6,18 +6,26 @@
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        (function() {
-            var c = null;
-            try { c = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
-            var g = (c === 'rejected' || c === 'essential') ? 'denied' : 'granted';
+        var _savedConsent = null;
+        try { _savedConsent = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+        if (_savedConsent !== 'accepted') {
             gtag('consent', 'default', {
-                'ad_storage': g,
-                'ad_user_data': g,
-                'ad_personalization': g,
-                'analytics_storage': g,
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'analytics_storage': 'denied',
+                'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
                 'wait_for_update': 500
             });
-        })();
+        }
+        var _g = (_savedConsent === 'rejected' || _savedConsent === 'essential') ? 'denied' : 'granted';
+        gtag('consent', 'default', {
+            'ad_storage': _g,
+            'ad_user_data': _g,
+            'ad_personalization': _g,
+            'analytics_storage': _g,
+            'wait_for_update': 500
+        });
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site Haritası | Gündem Analizi</title>
@@ -141,9 +149,9 @@
                 </h2>
                 <p class="text-xs text-slate-600 mb-4 leading-relaxed">Arama motoru botları ve haber dizinleri için otomatik üretilen canlı XML haritaları:</p>
                 <ul class="space-y-2.5 text-xs font-bold text-slate-700">
-                    <li><a href="/sitemap.xml" target="_blank" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>XML Site Haritası</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">XML ↗</span></a></li>
-                    <li><a href="/news-sitemap.xml" target="_blank" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>Google News Haritası</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">XML ↗</span></a></li>
-                    <li><a href="/rss.xml" target="_blank" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>RSS Canlı Akış</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">RSS ↗</span></a></li>
+                    <li><a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>XML Site Haritası</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">XML ↗</span></a></li>
+                    <li><a href="/news-sitemap.xml" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>Google News Haritası</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">XML ↗</span></a></li>
+                    <li><a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 transition flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80"><span>RSS Canlı Akış</span><span class="text-[10px] text-sky-600 font-mono font-extrabold">RSS ↗</span></a></li>
                 </ul>
             </div>
         </div>

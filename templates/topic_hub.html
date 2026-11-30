@@ -277,5 +277,26 @@
             </div>
         </div>
     </footer>
+
+    <!-- KVKK Çerez Onay Bandı -->
+    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-700 leading-relaxed">
+                Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. Detaylar: <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a>
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark">Tümünü Kabul Et</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function(){ try { if (!localStorage.getItem('ga_cookie_consent')) { var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.remove('hidden'); } } catch(e) {} })();
+        function acceptSiteCookies(mode) {
+            try { localStorage.setItem('ga_cookie_consent', mode === 'essential' ? 'essential' : 'accepted'); if (typeof gtag === 'function') { var g = (mode === 'essential') ? 'denied' : 'granted'; gtag('consent', 'update', {'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g, 'analytics_storage': g}); } } catch(e) {}
+            var cb = document.getElementById('cookie-banner'); if (cb) cb.classList.add('hidden');
+        }
+        window.acceptSiteCookies = acceptSiteCookies; window.acceptCookies = acceptSiteCookies;
+    </script>
 </body>
 </html>

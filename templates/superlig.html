@@ -8,7 +8,7 @@
     {% set leader = (standings[0] if standings|length > 0 else {'team': 'Galatasaray', 'p': 28, 'o': 10, 'av': '+18'}) %}
     {% set runner = (standings[1] if standings|length > 1 else {'team': 'Samsunspor', 'p': 25, 'o': 11, 'av': '+11'}) %}
     {% set third = (standings[2] if standings|length > 2 else {'team': 'Fenerbahçe', 'p': 23, 'o': 10, 'av': '+13'}) %}
-    <title>Trendyol Süper Lig Puan Durumu ve Fikstür ({{ cur_week }}. Hafta Canlı Tablo) | Gündem Analizi</title>
+    <title>Süper Lig Puan Durumu ve Fikstür ({{ cur_week }}. Hafta) | Gündem Analizi</title>
     <meta name="description" content="Canlı Trendyol Süper Lig puan durumu, {{ cur_week }}. hafta maç sonuçları, iç saha ve deplasman sıralaması ile 34 haftalık tam fikstür. 1. {{ leader.team }} ({{ leader.p }} P), 2. {{ runner.team }} ({{ runner.p }} P), 3. {{ third.team }} ({{ third.p }} P).">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/super-lig-puan-durumu">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">

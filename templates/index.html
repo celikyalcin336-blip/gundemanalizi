@@ -253,13 +253,13 @@
             <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-200">
                 {% if weather_data %}
                     {% for w in weather_data %}
-                    {% set w_slug = 'istanbul' if 'İstanbul' in w.city else ('ankara' if 'Ankara' in w.city else 'izmir') %}
-                    <a href="/hava-durumu/{{ w_slug }}" title="{{ w.city }} 7 Günlük Hava Durumu" class="px-2 py-0.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/10 text-[11px] flex items-center gap-1 transition">
+                    {% set w_href = '/hava-durumu' if 'İstanbul' in w.city else ('/hava-durumu/ankara' if 'Ankara' in w.city else '/hava-durumu/izmir') %}
+                    <a href="{{ w_href }}" title="{{ w.city }} 7 Günlük Hava Durumu" class="px-2 py-0.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/10 text-[11px] flex items-center gap-1 transition">
                         <span>{{ w.icon }}</span> <span>{{ w.city }}</span> <span class="text-amber-300 font-bold">{{ w.temp }}</span>
                     </a>
                     {% endfor %}
                 {% else %}
-                    <a href="/hava-durumu/istanbul" class="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">⛅ İstanbul 19°C</a>
+                    <a href="/hava-durumu" class="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">⛅ İstanbul 19°C</a>
                     <a href="/hava-durumu/ankara" class="hidden md:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ Ankara 20°C</a>
                     <a href="/hava-durumu/izmir" class="hidden lg:inline px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[11px]">☀️ İzmir 24°C</a>
                 {% endif %}
@@ -385,22 +385,22 @@
             <!-- Sosyal Medya İkonları (Kusursuz Görünür, Beyaz Kutu Hatası Giderilmiş) -->
             <div class="flex flex-wrap items-center gap-2">
                 <!-- Google News -->
-                <a href="https://news.google.com/search?q=site%3Axn--gndemanalizi-dlb.com.tr&hl=tr&gl=TR&ceid=TR:tr" target="_blank" title="Google News'te Takip Et" aria-label="Google News'te Takip Et"
+                <a href="https://news.google.com/search?q=site%3Axn--gndemanalizi-dlb.com.tr&hl=tr&gl=TR&ceid=TR:tr" target="_blank" rel="noopener noreferrer" title="Google News'te Takip Et" aria-label="Google News'te Takip Et"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-red-500 hover:bg-red-50 transition flex items-center justify-center shadow-xs group">
                     <span class="font-black text-sm text-red-600 group-hover:scale-110 transition">N</span>
                 </a>
                 <!-- Facebook -->
-                <a href="https://www.facebook.com/gundemanalizi" target="_blank" title="Facebook Sayfamız" aria-label="Facebook Sayfamız"
+                <a href="https://www.facebook.com/gundemanalizi" target="_blank" rel="noopener noreferrer" title="Facebook Sayfamız" aria-label="Facebook Sayfamız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#1877F2] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
                 <!-- X (Twitter) -->
-                <a href="https://x.com/gndmanalizi" target="_blank" title="X (Twitter) Hesabımız" aria-label="X Twitter Hesabımız"
+                <a href="https://x.com/gndmanalizi" target="_blank" rel="noopener noreferrer" title="X (Twitter) Hesabımız" aria-label="X Twitter Hesabımız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-black hover:bg-slate-200 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#0f172a] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
                 <!-- WhatsApp -->
-                <a href="https://whatsapp.com/channel/0029VbDjlhj8qIzpKkjeWz08" target="_blank" title="WhatsApp Kanalımız" aria-label="WhatsApp Kanalımız"
+                <a href="https://whatsapp.com/channel/0029VbDjlhj8qIzpKkjeWz08" target="_blank" rel="noopener noreferrer" title="WhatsApp Kanalımız" aria-label="WhatsApp Kanalımız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#25D366] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                 </a>
@@ -410,17 +410,17 @@
                     <svg class="w-4 h-4 fill-[#FF0000] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 </a>
                 <!-- TikTok -->
-                <a href="https://www.tiktok.com/@gundemanalizi" target="_blank" title="TikTok Hesabımız" aria-label="TikTok Hesabımız"
+                <a href="https://www.tiktok.com/@gundemanalizi" target="_blank" rel="noopener noreferrer" title="TikTok Hesabımız" aria-label="TikTok Hesabımız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-black hover:bg-slate-200 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#000000] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-1.01v8.42c0 1.94-.48 3.91-1.57 5.48-1.28 1.83-3.37 2.99-5.61 3.09-2.02.09-4.08-.63-5.59-1.99-1.92-1.74-2.82-4.39-2.45-6.93.36-2.5 2.04-4.66 4.39-5.56.9-.35 1.86-.5 2.82-.48v4.06c-.46-.02-.93.04-1.37.19-1.12.39-1.95 1.4-2.08 2.58-.16 1.48.74 2.92 2.18 3.32 1.25.35 2.68-.08 3.44-1.09.52-.69.75-1.56.74-2.43V.02h.17z"/></svg>
                 </a>
                 <!-- Telegram -->
-                <a href="https://t.me/gundemanalizi" target="_blank" title="Telegram Kanalımız" aria-label="Telegram Kanalımız"
+                <a href="https://t.me/gundemanalizi" target="_blank" rel="noopener noreferrer" title="Telegram Kanalımız" aria-label="Telegram Kanalımız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#0088cc] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.942z"/></svg>
                 </a>
                 <!-- Instagram -->
-                <a href="https://www.instagram.com/gundem_analiz/" target="_blank" title="Instagram Hesabımız" aria-label="Instagram Hesabımız"
+                <a href="https://www.instagram.com/gundem_analiz/" target="_blank" rel="noopener noreferrer" title="Instagram Hesabımız" aria-label="Instagram Hesabımız"
                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 hover:border-pink-500 hover:bg-pink-50 transition flex items-center justify-center shadow-xs group">
                     <svg class="w-4 h-4 fill-[#E4405F] group-hover:scale-110 transition" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
@@ -1542,7 +1542,7 @@
                     <li><a href="/kullanim-sartlari" class="text-slate-700 hover:text-red-600 font-medium transition">Kullanım Şartları</a></li>
                     <li><a href="/cerez-politikasi" class="text-slate-700 hover:text-red-600 font-medium transition">Çerez Politikası</a></li>
                     <li><a href="/site-haritasi" class="text-slate-700 hover:text-red-600 font-medium transition">Site Haritası</a></li>
-                    <li><a href="/news-sitemap.xml" target="_blank" class="text-slate-700 hover:text-red-600 font-medium transition">Google News Haritası</a></li>
+                    <li><a href="/news-sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-red-600 font-medium transition">Google News Haritası</a></li>
                 </ul>
             </div>
             <div>
@@ -1976,7 +1976,7 @@
                 <div id="ih-status" class="hidden p-3 rounded-xl text-xs font-bold text-center"></div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
-                    <a href="https://t.me/gundemanalizi" target="_blank" class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-semibold">
+                    <a href="https://t.me/gundemanalizi" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-semibold">
                         <span>📲 Telegram İhbar Hattı</span>
                     </a>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-end">

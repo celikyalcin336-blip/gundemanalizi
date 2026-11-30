@@ -861,7 +861,7 @@
                         {% if next_article.image_path %}
                         <img width="800" height="450" src="/images/{{ next_article.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ next_article.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         {% else %}
-                        <img width="800" height="450" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-3">
+                        <img width="128" height="128" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-3">
                         {% endif %}
                         <span class="absolute top-2 left-2 bg-red-600 px-2 py-0.5 rounded text-[10px] font-extrabold text-white uppercase shadow-sm">
                             {{ next_article.category }}
@@ -903,7 +903,7 @@
                             {% if rel.image_path %}
                             <img width="800" height="450" src="/images/{{ rel.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ rel.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             {% else %}
-                            <img width="800" height="450" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-4">
+                            <img width="128" height="128" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-4">
                             {% endif %}
                         </div>
                         <div class="p-3 flex-1 flex flex-col justify-between">
@@ -935,11 +935,11 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200 text-xs font-bold">
-                    <a href="https://news.google.com/search?q=site%3Axn--gndemanalizi-dlb.com.tr&hl=tr&gl=TR&ceid=TR:tr" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1.5"><span class="font-black text-red-600">N</span> Google News</a>
-                    <a href="https://whatsapp.com/channel/0029VbDjlhj8qIzpKkjeWz08" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">💬 WhatsApp Kanalı</a>
-                    <a href="https://t.me/gundemanalizi" target="_blank" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white transition">📲 Telegram</a>
-                    <a href="https://www.instagram.com/gundem_analiz/" target="_blank" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white transition">📸 Instagram</a>
-                    <a href="https://www.tiktok.com/@gundemanalizi" target="_blank" class="px-3.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white transition">🎵 TikTok</a>
+                    <a href="https://news.google.com/search?q=site%3Axn--gndemanalizi-dlb.com.tr&hl=tr&gl=TR&ceid=TR:tr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1.5"><span class="font-black text-red-600">N</span> Google News</a>
+                    <a href="https://whatsapp.com/channel/0029VbDjlhj8qIzpKkjeWz08" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">💬 WhatsApp Kanalı</a>
+                    <a href="https://t.me/gundemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white transition">📲 Telegram</a>
+                    <a href="https://www.instagram.com/gundem_analiz/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white transition">📸 Instagram</a>
+                    <a href="https://www.tiktok.com/@gundemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white transition">🎵 TikTok</a>
                     <a href="https://www.youtube.com/@g%C3%BCndemanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white transition">▶️ YouTube</a>
                     <a href="https://www.facebook.com/gundemanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition">📘 Facebook</a>
                     <a href="https://x.com/gndmanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition">🐦 X (Twitter)</a>
@@ -978,7 +978,7 @@
                             {% if trend.image_path %}
                             <img width="800" height="450" src="/images/{{ trend.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ trend.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             {% else %}
-                            <img width="800" height="450" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-1">
+                            <img width="64" height="64" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-1">
                             {% endif %}
                         </div>
 
@@ -1008,7 +1008,7 @@
                             {% if other.image_path %}
                             <img width="800" height="450" src="/images/{{ other.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ other.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             {% else %}
-                            <img width="800" height="450" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-1">
+                            <img width="64" height="64" src="/assets/logo.png" alt="Logo" class="w-full h-full object-contain p-1">
                             {% endif %}
                         </div>
                         <div class="flex-1 min-w-0">
@@ -1038,7 +1038,7 @@
                     <a href="/hakkimizda" class="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition">
                         Biz Kimiz &amp; Vizyonumuz →
                     </a>
-                    <a href="https://t.me/gundemanalizi" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs shadow-md transition">
+                    <a href="https://t.me/gundemanalizi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs shadow-md transition">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i> @gundemanalizi Katıl
                     </a>
                 </div>
