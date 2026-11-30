@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_3">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_4">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
 </head>
 <body class="ga-svc-body min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
@@ -134,15 +134,21 @@
                 {% for d in radar.dossiers %}
                 <article class="ga-card overflow-hidden flex flex-col justify-between">
                     <div>
-                        <a href="/haber/{{ d.slug }}" class="block relative h-48 overflow-hidden bg-slate-100">
+                        <a href="/haber/{{ d.slug }}" class="block relative aspect-[16/10] overflow-hidden bg-slate-100">
                             {% if d.image_path %}
-                            <img width="800" height="450" src="/images/{{ d.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ d.title }}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <img width="800" height="450" src="/images/{{ d.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ d.title }}" loading="lazy" style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                             {% endif %}
+                            {% if d.is_special %}
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold uppercase tracking-wider shadow" style="background-color: #0f172a !important; color: #ffffff !important;">
+                                ✍️ {{ d.slot_label or 'Özel Dosya' }}
+                            </span>
+                            {% else %}
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow">
                                 {{ d.slot_label or 'Gündem Analizi' }}
                             </span>
+                            {% endif %}
                             {% if d.source_count and d.source_count > 1 %}
-                            <span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-slate-900/90 text-white text-[10px] font-bold">
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-slate-900/90 text-white text-[10px] font-bold" style="color: #ffffff !important;">
                                 {{ d.source_count }} kaynak
                             </span>
                             {% endif %}
@@ -167,8 +173,8 @@
                     </div>
 
                     <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-                        <a href="/yayin-ilkeleri" class="font-bold text-slate-600 hover:text-red-600 transition">Haber Masası</a>
-                        <a href="/haber/{{ d.slug }}" class="font-extrabold text-red-600 hover:text-red-700">Analizi Oku →</a>
+                        <a href="{{ d.author_url or '/yayin-ilkeleri' }}" class="font-bold text-slate-600 hover:text-red-600 transition">{{ ('✍️ ' + d.author_name) if d.is_special else (d.author_name or 'Haber Masası') }}</a>
+                        <a href="/haber/{{ d.slug }}" class="font-extrabold text-red-600 hover:text-red-700">{{ 'Dosyayı Oku →' if d.is_special else 'Analizi Oku →' }}</a>
                     </div>
                 </article>
                 {% endfor %}

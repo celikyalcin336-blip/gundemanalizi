@@ -571,8 +571,54 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
         return _RADAR_CACHE["data"]
 
     import database
+    import content_quality
 
     seed_curated_analyses()
+    dossiers = []
+    seen_titles = set()
+    seen_slugs = set()
+
+    # 1) Birincil resmi veriden hazırlanan Yalçın Çelik imzalı Özel Dosyaları vitrinin en başına al
+    try:
+        with database.get_connection() as conn:
+            sp_rows = conn.execute(
+                "SELECT id, slug, title, summary, category, image_path, source, created_at, content "
+                "FROM articles WHERE source = 'Gündem Analizi Özel' "
+                "AND COALESCE(image_path, '') NOT LIKE '%viral_%' "
+                "AND COALESCE(category, '') != 'Analiz' ORDER BY id DESC LIMIT 20"
+            ).fetchall()
+        for r in sp_rows:
+            sp = database._row_to_dict(dict(r))
+            sp_body = sp.get("content") or ""
+            if content_quality.is_thin(sp_body, threshold=150):
+                continue
+            sp_slug = (sp.get("slug") or "").strip()
+            sp_title = (sp.get("title") or "").strip()
+            if not sp_slug or sp_slug in seen_slugs or sp_title.lower() in seen_titles:
+                continue
+            seen_slugs.add(sp_slug)
+            seen_titles.add(sp_title.lower())
+            wc = content_quality.visible_word_count(sp_body)
+            dossiers.append({
+                "id": sp.get("id"),
+                "slug": sp_slug,
+                "title": sp_title,
+                "summary": sp.get("summary") or "",
+                "category": sp.get("category") or "Ekonomi",
+                "image_path": sp.get("image_path"),
+                "source": "Gündem Analizi Özel",
+                "created_at": str(sp.get("created_at") or "")[:16],
+                "reading_time_min": max(4, round(wc / 150)),
+                "slot_label": "Özel Dosya",
+                "source_count": 0,
+                "has_editor_note": True,
+                "author_name": "Yalçın Çelik",
+                "author_url": "/yazar/yalcin-celik",
+                "is_special": True,
+            })
+    except Exception as _sp_e:
+        print(f"Özel dosya vitrin ekleme uyarısı: {_sp_e}")
+
     synth_pool = database.get_articles(limit=30, category="Analiz")
     if not synth_pool or not any((x.get("category") or "").strip() == "Analiz" for x in synth_pool):
         if not globals().get("_BG_ANALIZ_RUNNING"):
@@ -586,8 +632,11 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
                 finally:
                     globals()["_BG_ANALIZ_RUNNING"] = False
             threading.Thread(target=_bg_gen, daemon=True).start()
-    dossiers = []
-    seen_titles = set()
+
+    _tts_num_re = re.compile(
+        r"\bnokta\s+(?:sıfır|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)\b",
+        re.I,
+    )
     for s in (synth_pool or []):
         # Çift güvenlik: Sadece gerçek kategorisi 'Analiz' olan ve rutin bülten/protokol OLMAYAN dosyaları vitrine çıkar
         if (s.get("category") or "").strip() != "Analiz":
@@ -599,11 +648,18 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
         except Exception:
             pass
         _slug_clean = (s.get("slug") or "").replace("-", " ")
-        if _ROUTINE_NOT_ANALYSIS_RE.search(fixed_title) or _CRIME_ACCIDENT_SKIP.search(fixed_title) or _CRIME_ACCIDENT_SKIP.search(_slug_clean):
+        if (
+            _ROUTINE_NOT_ANALYSIS_RE.search(fixed_title)
+            or _CRIME_ACCIDENT_SKIP.search(fixed_title)
+            or _CRIME_ACCIDENT_SKIP.search(_slug_clean)
+            or _tts_num_re.search(fixed_title)
+        ):
             continue
+        s_slug = (s.get("slug") or "").strip()
         t_norm = fixed_title.strip().lower()
-        if t_norm in seen_titles:
+        if not s_slug or s_slug in seen_slugs or t_norm in seen_titles:
             continue
+        seen_slugs.add(s_slug)
         seen_titles.add(t_norm)
         s = {**s, "title": fixed_title}
         c_str = str(s.get("created_at") or "")[:16]
@@ -622,7 +678,7 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
         _ed_note = bool((database.get_setting(f"editor_note_{s.get('id')}", "") or "").strip()) if s.get("id") else False
         dossiers.append({
             "id": s.get("id"),
-            "slug": s.get("slug"),
+            "slug": s_slug,
             "title": s.get("title"),
             "summary": s.get("summary"),
             "category": "Analiz",
@@ -633,6 +689,9 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
             "slot_label": _slot_lbl,
             "source_count": _src_cnt,
             "has_editor_note": _ed_note,
+            "author_name": "Haber Masası",
+            "author_url": "/yayin-ilkeleri",
+            "is_special": False,
         })
 
     result = {
