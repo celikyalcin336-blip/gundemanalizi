@@ -3203,7 +3203,7 @@ def _indexable_articles() -> list:
                 google_slugs = set()
             try:
                 meta = [dict(r) for r in conn.execute(
-                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
+                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content, content_legacy FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
                 ).fetchall()]
             except Exception:
                 meta = [dict(r) for r in conn.execute(
@@ -3215,6 +3215,7 @@ def _indexable_articles() -> list:
             if not slug_val:
                 continue
             raw_c = m.get("content") or ""
+            legacy_c = m.get("content_legacy") or ""
             src_val = (m.get("source") or "").strip()
             cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
             d = database._row_to_dict({
@@ -3230,9 +3231,24 @@ def _indexable_articles() -> list:
                 "content": raw_c,
             })
             # Render 512MB RAM koruması: başlık imlası düzeltildikten sonra gövdeyi önbellekte tutma
-            has_video = ("<video" in raw_c.lower() or ".mp4" in raw_c.lower())
+            combined_v = raw_c + "\n" + legacy_c
+            has_video = ("<video" in combined_v.lower() or ".mp4" in combined_v.lower())
+            video_url = ""
+            if has_video:
+                _vm = re.search(
+                    r'<source[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']|<video[^>]+src=["\']([^"\']+\.(?:mp4|webm|mov)[^"\']*)["\']',
+                    combined_v,
+                    re.I,
+                )
+                if _vm:
+                    _vs = (_vm.group(1) or _vm.group(2) or "").strip()
+                    if _vs.startswith("/"):
+                        video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
+                    elif _vs.startswith("http://") or _vs.startswith("https://"):
+                        video_url = _vs
             d.pop("content", None)
             d["_has_video"] = has_video
+            d["_video_url"] = video_url
             # Sitemap ile sayfa robots etiketi birebir uyumlu olmalı: noindex olan hiçbir haber sitemap'e girmez
             c_day = (d.get("created_at") or "")[:10]
             if cat_norm != "Analiz":
@@ -3408,7 +3424,7 @@ async def video_sitemap(request: Request):
     from xml.sax.saxutils import escape
     idx_articles = await asyncio.to_thread(_indexable_articles)
     base_url = "https://xn--gndemanalizi-dlb.com.tr"
-    vid_articles = [a for a in idx_articles[:200] if a.get("_has_video")]
+    vid_articles = [a for a in idx_articles if a.get("_has_video")]
     if _is_human_browser_request(request):
         rows = [
             {"label": a.get("title", ""), "loc": f"{base_url}/haber/{a['slug']}", "date": (a.get("created_at") or "")[:16], "prio": "0.8"}
@@ -3432,12 +3448,14 @@ async def video_sitemap(request: Request):
         summary_esc = escape((a.get("summary") or a.get("title") or "")[:200])
         img_name = (a.get("image_path") or "").replace("\\", "/").split("/")[-1].split("?")[0]
         img_url = f"{base_url}/images/{img_name}" if img_name else f"{base_url}/assets/logo.png"
+        v_url = (a.get("_video_url") or "").strip()
+        content_loc_tag = f"\n      <video:content_loc>{escape(v_url)}</video:content_loc>" if v_url else ""
         xml.append(f"""  <url>
     <loc>{base_url}/haber/{a["slug"]}</loc>
     <video:video>
-      <video:thumbnail_loc>{img_url}</video:thumbnail_loc>
+      <video:thumbnail_loc>{escape(img_url)}</video:thumbnail_loc>
       <video:title>{title_esc}</video:title>
-      <video:description>{summary_esc}</video:description>
+      <video:description>{summary_esc}</video:description>{content_loc_tag}
       <video:player_loc>{base_url}/haber/{a["slug"]}</video:player_loc>
       <video:publication_date>{raw_dt}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
