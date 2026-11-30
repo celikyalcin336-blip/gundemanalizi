@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "galatasaray-yonetiminde-ayrilik-abdullah-kavukcu-veda-aciklamasiyla-gorevinden-i",
-    "title": "Galatasaray Yönetiminde Ayrılık Abdullah Kavukcu Veda Açıklamasıyla Görevinden İstifa Etti",
-    "summary": "Galatasaray Yönetim Kurulu Üyesi Abdullah Kavukcu, kamuoyuna duyurduğu mesajla sarı-kırmızılı kulüpteki görevinden ayrıldığını bildirdi.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794861546.2741306
-  },
-  {
     "slug": "almanya-baskenti-berlinde-tarihi-siginak-ihale-usuluyle-satista",
     "title": "Almanya Başkenti Berlin'de Tarihi Sığınak İhale Usulüyle Satışta",
     "summary": "Almanya'nın başkenti Berlin'de bulunan İkinci Dünya Savaşı dönemine ait tarihi bir sığınak açık artırma yöntemiyle satışa sunuldu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796012721.1049027
+  },
+  {
+    "slug": "meteorolojiden-kar-ve-saganak-yagis-ile-ruzgar-uyarisi",
+    "title": "Meteorolojiden kar ve sağanak yağış ile rüzgar uyarısı",
+    "summary": "Türkiye genelinde beklenen yağışlı hava dalgasıyla birlikte hava sıcaklıklarında düşüş yaşanacağı bildirildi. Ülke genelinde yarından itibaren kar, sağanak ve kuvvetli rüzgarların etkili olması öngörülüyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796015443.7927256
   }
 ]
