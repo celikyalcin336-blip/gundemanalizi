@@ -3424,7 +3424,7 @@ async def video_sitemap(request: Request):
     from xml.sax.saxutils import escape
     idx_articles = await asyncio.to_thread(_indexable_articles)
     base_url = "https://xn--gndemanalizi-dlb.com.tr"
-    vid_articles = [a for a in idx_articles if a.get("_has_video")]
+    vid_articles = [a for a in idx_articles if a.get("_has_video") and a.get("_video_url")]
     if _is_human_browser_request(request):
         rows = [
             {"label": a.get("title", ""), "loc": f"{base_url}/haber/{a['slug']}", "date": (a.get("created_at") or "")[:16], "prio": "0.8"}
@@ -3444,19 +3444,21 @@ async def video_sitemap(request: Request):
             raw_dt += ":00+03:00"
         elif "+" not in raw_dt and "Z" not in raw_dt:
             raw_dt = raw_dt[:19] + "+03:00"
-        title_esc = escape(a.get("title") or "")
-        summary_esc = escape((a.get("summary") or a.get("title") or "")[:200])
+        raw_t = (a.get("title") or "").strip()
+        if len(raw_t) > 100:
+            raw_t = raw_t[:97].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+        title_esc = escape(raw_t)
+        summary_esc = escape((a.get("summary") or raw_t)[:200])
         img_name = (a.get("image_path") or "").replace("\\", "/").split("/")[-1].split("?")[0]
         img_url = f"{base_url}/images/{img_name}" if img_name else f"{base_url}/assets/logo.png"
         v_url = (a.get("_video_url") or "").strip()
-        content_loc_tag = f"\n      <video:content_loc>{escape(v_url)}</video:content_loc>" if v_url else ""
         xml.append(f"""  <url>
     <loc>{base_url}/haber/{a["slug"]}</loc>
     <video:video>
       <video:thumbnail_loc>{escape(img_url)}</video:thumbnail_loc>
       <video:title>{title_esc}</video:title>
-      <video:description>{summary_esc}</video:description>{content_loc_tag}
-      <video:player_loc>{base_url}/haber/{a["slug"]}</video:player_loc>
+      <video:description>{summary_esc}</video:description>
+      <video:content_loc>{escape(v_url)}</video:content_loc>
       <video:publication_date>{raw_dt}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>

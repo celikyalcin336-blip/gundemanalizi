@@ -138,7 +138,6 @@
           ],
           "uploadDate": "{{ (article.created_at or '')[:10] }}T{{ (article.created_at or '')[11:19] if (article.created_at or '')|length >= 19 else '00:00:00' }}+03:00",
           "contentUrl": {{ video_content_url | tojson }},
-          "embedUrl": "https://xn--gndemanalizi-dlb.com.tr/haber/{{ article.slug }}",
           "inLanguage": "tr-TR"
         }{% endif %}
       ]
