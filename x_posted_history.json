@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "samsung-rcs-destekli-dolandiricilik-onleme-ozelligi-gelistiriyor",
-    "title": "Samsung RCS Destekli Dolandırıcılık Önleme Özelliği Geliştiriyor",
-    "summary": "Samsung, telefon uygulamasının yazılım kodlarında rehberdeki kişileri taklit eden aramaları tespit etmeye yönelik yeni bir mekanizma test ediyor.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794918755.6999228
-  },
-  {
     "slug": "fenerbahce-tarfin-avrupa-sahnesinde-fransiz-rakibini-agirliyor",
     "title": "Fenerbahçe Tarfin Avrupa Sahnesinde Fransız Rakibini Ağırlıyor",
     "summary": "Fenerbahçe Tarfin, Avrupa erkek basketbolunun kulüp düzeyindeki en prestijli organizasyonunda Fransız temsilcisi LDLC Asvel ile karşı karşıya gelecek.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796069873.040818
+  },
+  {
+    "slug": "ford-yeni-mustang-cobra-modelinin-yilan-amblemini-paylasti",
+    "title": "Ford yeni Mustang Cobra modelinin yılan amblemini paylaştı",
+    "summary": "Ford, Mustang Cobra modelinin geri döneceğini duyurmasının ardından yeni araca ait amblemi GT41 tanıtımında gösterdi.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796072595.1092978
   }
 ]
