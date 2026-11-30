@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "almanya-siyasetinde-surpriz-adaylik-tartismasi-ve-parti-hamlesi",
-    "title": "Almanya Siyasetinde Sürpriz Adaylık Tartışması ve Parti Hamlesi",
-    "summary": "Almanya'nın aşırı sağcı partisi AfD, eski milli futbolcu Thomas Berthold'u cumhurbaşkanı adayı göstermeye hazırlanıyor. Parti yönetimi, 62 yaşındaki ismin tüm vatandaşları temsil edebileceğini savunuyor.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794850639.4202352
-  },
-  {
     "slug": "kiliste-karbonmonoksit-zehirlenmesi-faciasi-yasandi",
     "title": "Kilis'te Karbonmonoksit Zehirlenmesi Faciası Yaşandı",
     "summary": "Kilis'te ev içerisinde yakılan mangaldan sızan karbonmonoksit gazından zehirlenen bir kişi hayatını kaybetti, üvey oğlu ise tedavi altına alındı. Olayla ilgili resmi tahkikat sürdürülüyor.",
@@ -3892,5 +3883,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796001834.3884642
+  },
+  {
+    "slug": "ford-racing-yeni-nesil-yaris-otomobili-gt41-modelini-tanitti",
+    "title": "Ford Racing yeni nesil yarış otomobili GT41 modelini tanıttı",
+    "summary": "Ford Racing, markanın yarış mirasını devam ettiren yeni nesil Hypercar sınıfı aracı Ford GT41 modelini tanıttı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796004555.593845
   }
 ]
