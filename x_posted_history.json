@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "senator-cantwellden-bakan-lutnicke-nvidia-cipi-mektubu",
-    "title": "Senatör Cantwell'den Bakan Lutnick'e Nvidia çipi mektubu",
-    "summary": "ABD Senatörü Maria Cantwell, Ticaret Bakanı Howard Lutnick'e hitaben kaleme aldığı mektupta, Nvidia çiplerinin Çin bağlantılı şirketlerin eline geçmesine izin verildiğini iddia etti.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794872440.7472463
-  },
-  {
     "slug": "din-hizmetleri-alan-bilgisi-testi-sinav-sonuclari-icin-geri-sayim",
     "title": "Din Hizmetleri Alan Bilgisi Testi Sınav Sonuçları İçin Geri Sayım",
     "summary": "ÖSYM tarafından düzenlenen 2026 KPSS Din Hizmetleri Alan Bilgisi Testi katılımcıları, ilan edilen resmi takvim doğrultusunda puanların duyurulacağı tarihi bekliyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796023605.528769
+  },
+  {
+    "slug": "aydindaki-bebek-olumu-davasinda-karar-aciklandi",
+    "title": "Aydın'daki bebek ölümü davasında karar açıklandı",
+    "summary": "Aydın'da yirmi yıl önce hayatını kaybeden kız bebeğin ölümüyle ilgili yeniden yargılanan sanık mahkeme tarafından cezalandırıldı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796026326.5136402
   }
 ]
