@@ -154,13 +154,13 @@ _ALWAYS_ACRONYMS = {
     "FETÖ", "CIA", "FBI", "BBC", "CNN", "TRT", "AA", "DHA", "İHA", "ANKA", "RT", "AP", "AFP", "LNG", "LPG",
     "DNA", "RNA", "MR", "BT", "KOAH", "SMA", "AIDS", "HIV", "HPV", "USB", "SSD", "RAM", "GPU", "CPU", "AI",
     "CEO", "CFO", "CTO", "IPO", "ETF", "NFT", "KKTC", "BAE", "Katar",
-    "TÜMBİFED", "TOBB", "TÜSİAD", "MÜSİAD", "TESK", "DİSK",
+    "TÜMBİFED", "TOBB", "TÜSİAD", "MÜSİAD", "TESK", "DİSK", "PAGEV",
 }
 _ACRONYM_ASCII_FIX = {
     "tuik": "TÜİK", "osym": "ÖSYM", "yok": None, "iskur": "İŞKUR", "tubitak": "TÜBİTAK",
     "rtuk": "RTÜK", "dso": "DSÖ", "toki": "TOKİ", "ibb": "İBB", "mit": "MİT",
     "siha": "SİHA", "tiha": "TİHA", "aihm": "AİHM", "feto": "FETÖ", "kdv": "KDV", "otv": "ÖTV", "tufe": "TÜFE",
-    "tumbifed": "TÜMBİFED", "tümbifed": "TÜMBİFED", "tusiad": "TÜSİAD", "musiad": "MÜSİAD", "tobb": "TOBB", "tesk": "TESK",
+    "tumbifed": "TÜMBİFED", "tümbifed": "TÜMBİFED", "tusiad": "TÜSİAD", "musiad": "MÜSİAD", "tobb": "TOBB", "tesk": "TESK", "pagev": "PAGEV",
 }
 # "AB", "BM", "AA", "AP", "BT", "MR", "AI", "RT" gibi çok kısa kısaltmalar küçük yazıldığında Türkçe kelime/ek ile
 # karışabileceği için ("ab" nadir ama "mr", "ai") yalnızca net olanları zorla büyüt:
@@ -385,7 +385,7 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bhalk\s+partisi(['’]\w+)?\b", re.I), lambda m: "Halk Partisi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bişçi\s+partisi(['’]\w+)?\b", re.I), lambda m: "İşçi Partisi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bkim\s+jong[- ]un(['’]\w+)?\b", re.I), lambda m: "Kim Jong-un" + _tr_lower(m.group(1) or "")),
-    (re.compile(r"\bdeportivo\s+la\s+coru[nñ][ao](['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bdeportivo\s+la\s+coru[nñ][ao](['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + ({"'yu": "'yı", "’yu": "’yı", "'ya": "'ya"}.get(_tr_lower(m.group(1) or ""), _tr_lower(m.group(1) or "")))),
     (re.compile(r"\b(savunma|içişleri|dışişleri|adalet|sağlık|ticaret)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: _tr_cap_word(m.group(1)) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
     (re.compile(r"\b(mill[iî]\s+eğitim|hazine\s+ve\s+maliye|çalışma\s+ve\s+sosyal\s+güvenlik|ulaştırma\s+ve\s+altyapı|tarım\s+ve\s+orman|sanayi\s+ve\s+teknoloji|kültür\s+ve\s+turizm|aile\s+ve\s+sosyal\s+hizmetler|gençlik\s+ve\s+spor|enerji\s+ve\s+tabii\s+kaynaklar)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: " ".join("ve" if w.lower() == "ve" else _tr_cap_word(w) for w in m.group(1).split()) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
     (re.compile(r"\bgrand\s+prix(['’]?\w*)\b", re.I), lambda m: "Grand Prix" + _tr_lower(m.group(1) or "")),
@@ -395,6 +395,9 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\b(\d+)\s*hz\b", re.I), r"\1 Hz"),
     (re.compile(r"\b(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\s+Ayı(n[daıuü]*)?\b"), lambda m: f"{m.group(1)} ayı{m.group(2) or ''}"),
     (re.compile(r"(?<=\s)resm[iî]\s+tatil(?:ler)?\b", re.I), lambda m: m.group(0).lower()),
+    (re.compile(r"\bizleme\s+komisyonu((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "İzleme Komisyonu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bön\s+aldığı\s+(erken\s+genel\s+seçim\w*)\b", re.I), r"öne aldığı \1"),
+    (re.compile(r"\bözgür\s+özel(['’]\w+)?\b", re.I), lambda m: "Özgür Özel" + _tr_lower(m.group(1) or "")),
 ]
 
 _INSTITUTION_TAIL_STEMS = {

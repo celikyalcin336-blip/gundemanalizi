@@ -395,6 +395,148 @@ SPECIAL_DOSSIERS: List[Dict] = [
 <p class="text-slate-800 leading-relaxed mb-4">İkinci nokta ise yüksek maaşlı çalışanlarda devreden <strong>SGK prime esas kazanç tavanıdır</strong>. 2026 yılı boyunca aylık brüt asgari ücretin 9 katı olan 297.270,00 TL'nin üzerindeki maaş kısımlarından yüzde 14 SGK ve yüzde 1 işsizlik primi kesilmez; bunun yerine o aşan kısım doğrudan gelir vergisi matrahına ve damga vergisine dahil edilir. Kıdem tazminatı ise gelir vergisinden tamamen muaf olup yalnızca binde 7,59 damga vergisine tabidir; kendi çıkış hesabınızı <a href="/hesaplama/kidem-tazminati" class="text-red-600 font-bold hover:underline">Kıdem Tazminatı Hesaplama</a> sayfamızdan, memur/emekli maaş beklentilerinizi ise <a href="/dosya/emekli-ve-memur-zammi" class="text-red-600 font-bold hover:underline">Emekli ve Memur Zammı Dosyası</a> üzerinden kontrol edebilirsiniz. 2027 yılının kesinleşmiş vergi dilimleri ise Aralık ayının son günlerinde Resmî Gazete'de yayımlanacak yeni Gelir Vergisi Genel Tebliği ile yürürlüğe girecektir.</p>
 <p class="text-slate-800 leading-relaxed mb-4">Üst vergi dilimine geçişi kısmen yavaşlatmak isteyen çalışanlar için 193 sayılı Gelir Vergisi Kanunu'nun 63/3. maddesi kapsamında yasal indirim imkânı da bulunmaktadır. Çalışanın kendisi, eşi veya küçük çocukları için ödediği şahıs sigorta (hayat ve özel sağlık sigortası) primleri, ödendiği ayda elde edilen brüt ücretin yüzde 15'ini ve yıllık bazda asgari ücretin yıllık toplam tutarını aşmamak şartıyla gelir vergisi matrahından doğrudan düşülebilir. Aynı şekilde engellilik indirimi hakkına sahip çalışanlarda da her yıl yeniden değerleme oranında güncellenen tutar kadar aylık matrah indirimi uygulandığı için üst dilimlere geçiş birkaç ay ötelenebilir. Tüm güncel tarife değişiklikleri Resmî Gazete ile eşzamanlı olarak GİB Mevzuat Bilgi Sistemi üzerinden de yayımlanmaktadır.</p>""",
     },
+    {
+        "key": "special_dossier_2026_12_01_kidem_ihbar_2026_2027",
+        "title": "2026–2027 kıdem ve ihbar tazminatı rehberi: 73.729,87 TL tavanla yıl bazlı net ödeme tablosu",
+        "summary": "Hazine ve Maliye Bakanlığı genelgesiyle 1 Temmuz–31 Aralık 2026 dönemi için 73.729,87 TL olarak uygulanan kıdem tazminatı tavanı, 1 ila 20 yıllık net ödeme tablosu, 4857 sayılı Kanun m.17 ihbar süreleri ve 2026 işsizlik ödeneği sınırları tek rehberde.",
+        "category": "Ekonomi",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261201_kidem2026.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2422000/asgari-ucret-2422212.jpg",
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1474000/ekonomifinans-1475428.jpg",
+        ],
+        "tg_bullets": [
+            "2026 II. yarı kıdem tavanı 73.729,87 TL; her yıl için yalnızca binde 7,59 damga vergisi kesiliyor.",
+            "10 yıllık hizmette net kıdem: Asgari ücretle 327.793 TL, 50 bin TL brütle 496.205 TL, tavandan 731.703 TL.",
+            "2026 işsizlik maaşı alt sınırı net 13.111,72 TL, tavanı net 26.223,44 TL olarak uygulanıyor.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">İş sözleşmesinin sona erme biçimine bağlı olarak çalışanların en sık başvurduğu üç temel yasal hak olan kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneği, 2026 yılı ikinci yarısında geçerli güncel parametrelerle netleşti. Hazine ve Maliye Bakanlığı'nın Mali ve Sosyal Haklar Genelgesi ile <strong>1 Temmuz–31 Aralık 2026 dönemi için 73.729,87 TL</strong> olarak belirlenen kıdem tazminatı tavanı ve 33.030,00 TL'lik 2026 brüt asgari ücreti, yıl sonunda işten ayrılacak veya emeklilik dilekçesi verecek milyonlarca 4A ve 4C kapsamındaki çalışanın alacağı net tutarları doğrudan belirliyor.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">2026 Kıdem Tazminatı Tavanı ve Giydirilmiş Brüt Ücret Hesabı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">1475 sayılı İş Kanunu'nun yürürlükteki 14. maddesine göre aynı işverene bağlı olarak en az bir tam yıl çalışan işçi, haklı bir nedenle işten ayrıldığında veya işveren tarafından geçerli neden olmadan işten çıkarıldığında çalıştığı her tam yıl için son 30 günlük giydirilmiş brüt ücreti tutarında kıdem tazminatına hak kazanır. İlk altı aylık dönemde (1 Ocak–30 Haziran 2026) 64.948,77 TL olan yıllık tavan, Temmuz katsayı artışıyla 73.729,87 TL seviyesine yükseldi.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Hesaplamada sıkça gözden kaçan en önemli detay <strong>giydirilmiş brüt ücret</strong> kavramıdır. Kıdem tazminatı yalnızca çıplak brüt maaş üzerinden değil; çalışana düzenli ve süreklilik arz edecek şekilde ödenen ikramiye, yemek yardımı, yol desteği, yakacak/bayram harçlığı gibi para veya para ile ölçülebilen menfaatlerin aylık ortalaması eklenerek hesaplanır. Ancak bu toplam tutar yürürlükteki 73.729,87 TL'lik yıllık tavanı aşarsa her hizmet yılı için ödenecek brüt karşılık tavan rakamla sınırlandırılır (Basın İş Kanunu'na tabi gazeteciler hariç). Kıdem tazminatından gelir vergisi ve SGK primi kesilmez; yalnızca binde 7,59 (%0,759) oranında damga vergisi düşülür.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Hizmet Süresi</th>
+<th class="p-2.5 border border-slate-200">Asgari Ücret (33.030 TL) Net</th>
+<th class="p-2.5 border border-slate-200">50.000 TL Brüt Net</th>
+<th class="p-2.5 border border-slate-200">2026 II. Yarı Tavan (73.729,87 TL) Net</th>
+<th class="p-2.5 border border-slate-200">Tavandan Kesilen Damga (%0,759)</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">1 Yıl</td><td class="p-2.5 border border-slate-200">32.779,30 TL</td><td class="p-2.5 border border-slate-200">49.620,50 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">73.170,26 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">559,61 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">3 Yıl</td><td class="p-2.5 border border-slate-200">98.337,91 TL</td><td class="p-2.5 border border-slate-200">148.861,50 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">219.510,78 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">1.678,83 TL</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-red-600">5 Yıl</td><td class="p-2.5 border border-slate-200 font-semibold">163.896,51 TL</td><td class="p-2.5 border border-slate-200 font-semibold">248.102,50 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">365.851,30 TL</td><td class="p-2.5 border border-slate-200">2.798,05 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">10 Yıl</td><td class="p-2.5 border border-slate-200">327.793,02 TL</td><td class="p-2.5 border border-slate-200">496.205,00 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">731.702,60 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">5.596,10 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">15 Yıl</td><td class="p-2.5 border border-slate-200">491.689,53 TL</td><td class="p-2.5 border border-slate-200">744.307,50 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">1.097.553,90 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">8.394,15 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">20 Yıl</td><td class="p-2.5 border border-slate-200">655.586,05 TL</td><td class="p-2.5 border border-slate-200">992.410,00 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">1.463.405,21 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">11.192,19 TL</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">İhbar Süreleri ve İhbar Tazminatında Vergi Kesintisi</h2>
+<p class="text-slate-800 leading-relaxed mb-4">4857 sayılı İş Kanunu'nun 17. maddesi, belirsiz süreli iş sözleşmelerinin feshinde karşı tarafa önceden yazılı bildirimde bulunulmasını zorunlu kılar. İhbar bildirim süresi kıdem süresine göre 2 hafta (14 gün) ile 8 hafta (56 gün) arasında değişir. Bu sürelere uymadan sözleşmeyi derhâl fesheden taraf, bildirim süresine ait brüt ücret tutarında ihbar tazminatı ödemekle yükümlüdür.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Kıdem tazminatının aksine ihbar tazminatında <strong>yıllık tavan sınırı bulunmaz</strong>; yani çalışanın gerçek giydirilmiş brüt maaşı ne kadar yüksekse ihbar bedeli o tutar üzerinden hesaplanır. Vergi mevzuatı açısından ihbar tazminatı ücret niteliğinde ödeme sayıldığı için SGK primi kesilmez ancak hem çalışanın o ayki kümülatif vergi dilimine göre gelir vergisi (%15 ile %40 arası) hem de binde 7,59 damga vergisi kesilir. Kendi çıkış tarihiniz, giydirilmiş ek ödemeleriniz ve yıl-ay-gün kıst hesabınız için <a href="/hesaplama/kidem-tazminati" class="text-red-600 font-bold hover:underline">Kıdem ve İhbar Tazminatı Hesaplama</a> aracını kullanabilir, vergi dilimi etkisini ise <a href="/hesaplama/maas" class="text-red-600 font-bold hover:underline">Brüt–Net Maaş Hesaplama</a> sayfamızdan kontrol edebilirsiniz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">İşyerindeki Kıdem Süresi</th>
+<th class="p-2.5 border border-slate-200">Yasal İhbar Süresi</th>
+<th class="p-2.5 border border-slate-200">Asgari Ücret (33.030 TL) Brüt İhbar</th>
+<th class="p-2.5 border border-slate-200">50.000 TL Maaşla Brüt İhbar</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">6 aydan az çalışma</td><td class="p-2.5 border border-slate-200">2 Hafta (14 gün)</td><td class="p-2.5 border border-slate-200">15.414,00 TL</td><td class="p-2.5 border border-slate-200">23.333,33 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">6 ay – 1,5 yıl arası</td><td class="p-2.5 border border-slate-200">4 Hafta (28 gün)</td><td class="p-2.5 border border-slate-200">30.828,00 TL</td><td class="p-2.5 border border-slate-200">46.666,67 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">1,5 yıl – 3 yıl arası</td><td class="p-2.5 border border-slate-200">6 Hafta (42 gün)</td><td class="p-2.5 border border-slate-200">46.242,00 TL</td><td class="p-2.5 border border-slate-200">70.000,00 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">3 yıldan fazla çalışma</td><td class="p-2.5 border border-slate-200 font-bold text-red-600">8 Hafta (56 gün)</td><td class="p-2.5 border border-slate-200 font-bold">61.656,00 TL</td><td class="p-2.5 border border-slate-200 font-bold">93.333,33 TL</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">2026 İŞKUR İşsizlik Ödeneği Sınırları ve Ocak 2027 Beklentisi</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Kendi istek ve kusuru dışında işsiz kalan ve son 120 gün hizmet akdine tabi olup son 3 yıl içinde en az 600 gün işsizlik sigortası primi ödemiş çalışanlar İŞKUR üzerinden işsizlik ödeneği alabilir. 4447 sayılı İşsizlik Sigortası Kanunu'nun 50. maddesi uyarınca günlük ödenek, sigortalının son dört aylık prime esas kazanç ortalamasının yüzde 40'ı olarak hesaplanır; ancak çıkan aylık tutar o yıl yürürlükte olan brüt asgari ücretin <strong>yüzde 80'ini</strong> kesinlikle aşamaz. 2026 yılında yalnızca binde 7,59 damga vergisi düşülerek ödenen işsizlik maaşı alt sınırı <strong>net 13.111,72 TL</strong>, üst sınırı ise <strong>net 26.223,44 TL</strong> olarak uygulanıyor. Ödeme süresi 600 gün primi olanlara 180 gün (6 ay), 900 gün primi olanlara 240 gün (8 ay), 1.080 gün primi olanlara ise 300 gün (10 ay) olarak belirleniyor.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">2026 İŞKUR Ödenek Dilimi</th>
+<th class="p-2.5 border border-slate-200">Aylık Brüt Tutar</th>
+<th class="p-2.5 border border-slate-200">Damga Vergisi (%0,759)</th>
+<th class="p-2.5 border border-slate-200">Ele Geçen Aylık Net</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Alt Sınır (Asgari Ücretin %40'ı)</td><td class="p-2.5 border border-slate-200">13.212,00 TL</td><td class="p-2.5 border border-slate-200">100,28 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">13.111,72 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">Üst Sınır (Asgari Ücretin %80'i)</td><td class="p-2.5 border border-slate-200">26.424,00 TL</td><td class="p-2.5 border border-slate-200">200,56 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-emerald-700">26.223,44 TL</td></tr>
+</tbody></table></div>
+
+<p class="text-slate-800 leading-relaxed mb-4">Yılın son ayına girilirken emeklilik veya istifa planı yapan çalışanlar için kritik takvim uyarısı ise Ocak 2027 artışıdır: 1 Ocak 2027 itibarıyla hem memur maaş katsayısına bağlı yeni kıdem tazminatı tavanı hem de 2027 brüt asgari ücreti yürürlüğe girecektir. Kıdem tavanının üzerinde maaş alan çalışanlar açısından iş sözleşmesinin Aralık 2026 yerine Ocak 2027'de sona ermesi her hizmet yılı için ödenecek tavan farkını artırırken, emeklilik dilekçesi takvimi açısından güncel katsayı ve tablo verilerini <a href="/dosya/kidem-tazminati" class="text-red-600 font-bold hover:underline">Kıdem Tazminatı Dosyası</a> ve <a href="/dosya/asgari-ucret" class="text-red-600 font-bold hover:underline">Asgari Ücret Rehberi</a> sayfalarımızdan yakından takip edebilirsiniz.</p>""",
+    },
+    {
+        "key": "special_dossier_2026_12_01_kira_kredi_mevduat_2026",
+        "title": "Kira artışı, konut kredisi ve vadeli mevduat rehberi: 2026 yasal formüller ve vergi maliyet tablosu",
+        "summary": "Türk Borçlar Kanunu m.344 kapsamında 12 aylık TÜFE ortalaması kira zammı kuralı, ihtiyaç ve konut kredilerinde KKDF+BSMV vergi çarpanı tablosu ve 365 gün esasıyla 100 bin ile 1 milyon TL arası net vadeli mevduat getirileri hesaplandı.",
+        "category": "Ekonomi",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261201_kirakredi.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2502000/emlakci-2502243.jpg",
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1752000/emlak-hesaplama-vergi-stok-1753232.jpg",
+        ],
+        "tg_bullets": [
+            "Konut ve çatılı işyeri kira zamlarında tek yasal tavan TBK m.344 uyarınca 12 aylık TÜFE ortalamasıdır.",
+            "İhtiyaç kredisinde faiz üzerine %15 KKDF + %15 BSMV eklenirken konut kredisi vergiden tamamen muaftır.",
+            "%48 basit faiz ve %15 stopajla 500.000 TL'nin 32 günlük net mevduat getirisi 17.884,93 TL olarak hesaplanıyor.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">Yıl sonu bütçe planlaması yapan haneler ve işletmeler için finansal kararların merkezinde üç temel soru yer alıyor: Yenilenecek kira sözleşmelerinde yasal zam sınırı nasıl belirlenir, kredi kullanırken banka tabelasında yazan oranın üzerine hangi vergiler eklenir ve eldeki nakdin vadeli TL mevduatta bırakacağı net kazanç nasıl hesaplanır? Resmî mevzuat, BDDK sınırlamaları ve 365 günlük bankacılık formülleri üç alanı da net matematiksel kurallara bağlıyor.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">TBK m.344 Kira Artış Sınırı ve 5 Yıllık Tespit Davası Kuralı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">6098 sayılı Türk Borçlar Kanunu'nun 344. maddesi uyarınca konut ve çatılı işyeri kira sözleşmelerinde yenilenen kira döneminde uygulanacak zam oranı, bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) <strong>on iki aylık ortalamalara göre değişim oranını</strong> aşamaz. Uygulamada en sık yapılan hata, manşetlerde yer alan son 12 ay sonu yıllık enflasyon oranı ile 12 aylık ortalama TÜFE verisinin birbirine karıştırılmasıdır; TÜİK'in her ayın 3'ü civarında yayımladığı bültendeki on iki aylık ortalama sütunu hukuken geçerli tavan orandır.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Kiracı ile mülk sahibi karşılıklı mutabakatla bu yasal tavanın altında bir artış oranı belirleyebilir; ancak kira sözleşmesinin ilk beş yılı içinde kiracının yazılı rızası olmadan 12 aylık TÜFE ortalamasının üzerinde tek taraflı zam uygulanamaz. Beş yılı dolduran kira sözleşmelerinde ise TBK m.344/3 hükmü devreye girer ve taraflar emsal çevre kiraları, kiralananın durumu ve hakkaniyet kriterleri dikkate alınarak yeni kira bedelinin belirlenmesi amacıyla Sulh Hukuk Mahkemesi'nde kira tespit davası açabilir. Güncel TÜFE oranını girerek kendi yeni kiranızı görmek için <a href="/hesaplama/kira-artisi" class="text-red-600 font-bold hover:underline">Kira Artış Oranı Hesaplama</a> aracını kullanabilirsiniz.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">İhtiyaç ve Konut Kredilerinde KKDF + BSMV Maliyet Farkı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Banka kredilerini kıyaslarken yalnızca ilan edilen aylık akdi faiz oranına bakmak yanıltıcı sonuç verir. Bireysel ihtiyaç ve taşıt kredilerinde taksit içindeki faiz payı üzerinden ayrıca <strong>yüzde 15 Kaynak Kullanımını Destekleme Fonu (KKDF)</strong> ve <strong>yüzde 15 Banka ve Sigorta Muameleleri Vergisi (BSMV)</strong> tahsil edilir. Bu iki vergi nedeniyle tabela faizi aylık yüzde 3,89 olan bir ihtiyaç kredisinde efektif vergili aylık faiz oranı 3,89 × 1,30 = <strong>yüzde 5,057</strong> seviyesine yükselir. Konut finansmanı kapsamındaki konut kredileri ise kanunen her iki vergiden de muaftır.</p>
+<p class="text-slate-800 leading-relaxed mb-4">BDDK düzenlemelerine göre bireysel kredilerde tahsis ücreti (dosya masrafı) kredi anaparasının binde 5'ini (%0,5) geçemez. Sabit faizli konut kredilerinde vadeden önce erken kapama veya toplu ara ödeme yapılması halinde ise kalan anapara üzerinden yasal üst sınır dahilinde (kalan vade 36 ayı aşmıyorsa en fazla yüzde 1, 36 ayı aşıyorsa en fazla yüzde 2) erken ödeme tazminatı uygulanabilir; gelecek dönemlere ait doğmamış faiz yükü ise tamamen silinir. Aşağıdaki tabloda anüite (eşit taksitli) ödeme yöntemiyle hesaplanan örnek geri ödeme maliyetleri yer almaktadır:</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Kredi Türü ve Tutar</th>
+<th class="p-2.5 border border-slate-200">Vade &amp; Akdi Oran</th>
+<th class="p-2.5 border border-slate-200">Vergili Efektif Aylık Oran</th>
+<th class="p-2.5 border border-slate-200">Aylık Taksit</th>
+<th class="p-2.5 border border-slate-200">Toplam Geri Ödeme (Faiz + Vergi)</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">İhtiyaç · 300.000 TL</td><td class="p-2.5 border border-slate-200">12 Ay · %3,89</td><td class="p-2.5 border border-slate-200 font-semibold text-red-600">%5,057 (%30 Vergi)</td><td class="p-2.5 border border-slate-200 font-bold">33.956,52 TL</td><td class="p-2.5 border border-slate-200">407.478,26 TL (107.478,26 TL)</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold">İhtiyaç · 300.000 TL</td><td class="p-2.5 border border-slate-200">24 Ay · %3,89</td><td class="p-2.5 border border-slate-200 font-semibold text-red-600">%5,057 (%30 Vergi)</td><td class="p-2.5 border border-slate-200 font-bold">21.861,98 TL</td><td class="p-2.5 border border-slate-200 font-bold">524.687,46 TL (224.687,46 TL)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Konut · 1.000.000 TL</td><td class="p-2.5 border border-slate-200">60 Ay · %2,89</td><td class="p-2.5 border border-slate-200 text-emerald-700 font-semibold">%2,890 (Vergisiz)</td><td class="p-2.5 border border-slate-200 font-bold">35.285,70 TL</td><td class="p-2.5 border border-slate-200">2.117.142,21 TL (1.117.142,21 TL)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Konut · 1.000.000 TL</td><td class="p-2.5 border border-slate-200">120 Ay · %2,89</td><td class="p-2.5 border border-slate-200 text-emerald-700 font-semibold">%2,890 (Vergisiz)</td><td class="p-2.5 border border-slate-200 font-bold">29.878,54 TL</td><td class="p-2.5 border border-slate-200">3.585.425,00 TL (2.585.425,00 TL)</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">Konut · 2.000.000 TL</td><td class="p-2.5 border border-slate-200">120 Ay · %2,89</td><td class="p-2.5 border border-slate-200 text-emerald-700 font-semibold">%2,890 (Vergisiz)</td><td class="p-2.5 border border-slate-200 font-bold">59.757,08 TL</td><td class="p-2.5 border border-slate-200">7.170.850,00 TL (5.170.850,00 TL)</td></tr>
+</tbody></table></div>
+
+<p class="text-slate-800 leading-relaxed mb-4">Tablodan da görülebileceği üzere konut kredisinde vadeyi 60 aydan 120 aya uzatmak aylık taksiti yalnızca 5.407,16 TL düşürürken toplam faiz yükünü 1.117.142 TL'den 2.585.425 TL'ye çıkarıyor. Farklı tutar ve vade senaryolarını kendi bütçenize göre denemek için <a href="/hesaplama/kredi-hesaplama" class="text-red-600 font-bold hover:underline">Kredi Taksit ve Vergi Hesaplama</a> aracını kullanabilirsiniz.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Vadeli TL Mevduatta 365 Gün Formülü ve Net Kazanç Tablosu</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Türkiye bankacılık standardında vadeli TL mevduatın brüt faiz kazancı <strong>(Anapara × Yıllık Basit Faiz Oranı × Vade Günü) / 36.500</strong> formülüyle bulunur. Vade sonunda hesaba tahakkuk eden brüt getiriden yürürlükteki kısa vadeli TL stopaj oranı olan yüzde 15 gelir vergisi kesintisi banka tarafından doğrudan vergi dairesine yatırılır; mevduat sahibinin ayrıca beyanname vermesi gerekmez. Vade bozulursa çoğu sözleşmede işleyen faiz sıfırlandığı için nakit ihtiyacına göre 32 günlük veya bölünmüş vadeler tercih edilir.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Anapara ve Vade</th>
+<th class="p-2.5 border border-slate-200">%45 Faiz Brüt / Stopaj</th>
+<th class="p-2.5 border border-slate-200">%45 Net Kazanç</th>
+<th class="p-2.5 border border-slate-200">%48 Faiz Brüt / Stopaj</th>
+<th class="p-2.5 border border-slate-200">%48 Net Kazanç</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">100.000 TL · 32 Gün</td><td class="p-2.5 border border-slate-200">3.945,21 / 591,78 TL</td><td class="p-2.5 border border-slate-200 font-bold">3.353,42 TL</td><td class="p-2.5 border border-slate-200">4.208,22 / 631,23 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">3.576,99 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">100.000 TL · 92 Gün</td><td class="p-2.5 border border-slate-200">11.342,47 / 1.701,37 TL</td><td class="p-2.5 border border-slate-200 font-bold">9.641,10 TL</td><td class="p-2.5 border border-slate-200">12.098,63 / 1.814,79 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">10.283,84 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">250.000 TL · 32 Gün</td><td class="p-2.5 border border-slate-200">9.863,01 / 1.479,45 TL</td><td class="p-2.5 border border-slate-200 font-bold">8.383,56 TL</td><td class="p-2.5 border border-slate-200">10.520,55 / 1.578,08 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">8.942,47 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">250.000 TL · 92 Gün</td><td class="p-2.5 border border-slate-200">28.356,16 / 4.253,42 TL</td><td class="p-2.5 border border-slate-200 font-bold">24.102,74 TL</td><td class="p-2.5 border border-slate-200">30.246,58 / 4.536,99 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">25.709,59 TL</td></tr>
+<tr class="border-b border-slate-200 bg-emerald-50/50"><td class="p-2.5 border border-slate-200 font-bold">500.000 TL · 32 Gün</td><td class="p-2.5 border border-slate-200">19.726,03 / 2.958,90 TL</td><td class="p-2.5 border border-slate-200 font-bold">16.767,12 TL</td><td class="p-2.5 border border-slate-200">21.041,10 / 3.156,16 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-emerald-700">17.884,93 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">500.000 TL · 92 Gün</td><td class="p-2.5 border border-slate-200">56.712,33 / 8.506,85 TL</td><td class="p-2.5 border border-slate-200 font-bold">48.205,48 TL</td><td class="p-2.5 border border-slate-200">60.493,15 / 9.073,97 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">51.419,18 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">1.000.000 TL · 32 Gün</td><td class="p-2.5 border border-slate-200">39.452,05 / 5.917,81 TL</td><td class="p-2.5 border border-slate-200 font-bold">33.534,25 TL</td><td class="p-2.5 border border-slate-200">42.082,19 / 6.312,33 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">35.769,86 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">1.000.000 TL · 92 Gün</td><td class="p-2.5 border border-slate-200">113.424,66 / 17.013,70 TL</td><td class="p-2.5 border border-slate-200 font-bold">96.410,96 TL</td><td class="p-2.5 border border-slate-200">120.986,30 / 18.147,95 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-emerald-700">102.838,36 TL</td></tr>
+</tbody></table></div>
+
+<p class="text-slate-800 leading-relaxed mb-4">Kendi vade gün sayınız ve bileşik yenileme tercihinizle net getiriyi görmek için <a href="/hesaplama/mevduat-faizi" class="text-red-600 font-bold hover:underline">Mevduat Faizi Hesaplama</a> aracını kullanabilir; TL mevduat performansını altın, döviz ve BIST 100 getirileriyle karşılaştırmak için <a href="/piyasalar/kiyasla" class="text-red-600 font-bold hover:underline">Yatırım Kıyaslayıcı</a> sayfamızı inceleyebilirsiniz.</p>""",
+    },
 ]
 
 

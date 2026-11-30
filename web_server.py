@@ -62,17 +62,28 @@ _BRAND_SAFETY_RE = re.compile(
     r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybed\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
     r"\d+\s+ölü\b|hayatını\s+kaybeden\s+çocuk\w*|"
     r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
+    r"ebola\w*|salgın\w*[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybet\w*|yaşamını\s+yitir\w*)|"
+    r"(?:yangın\w*|sel\w*|patlama\w*|çökme\w*|göçük\w*)[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybet\w*|yaşamını\s+yitir\w*)|"
     r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
     re.I,
 )
 _INLINE_BOX_EXCLUDE_RE = re.compile(
-    r"\b(hayatını\s+kaybed\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*)\b",
+    r"\b(hayatını\s+kaybed\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*|"
+    r"can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|ebola\w*|cinayet\w*|öldür\w*|vurulan|silahlı\s+saldır\w*)\b",
     re.I,
 )
 _CLICKBAIT_NOINDEX_RE = re.compile(
     r"(?:deprem-mi-oldu|az-once-deprem|nereden-izlenir|canli-izle)",
     re.I,
 )
+
+
+def _is_widget_brand_safe(item: dict) -> bool:
+    """Reklam açık (`ads=True`) sayfalardaki yan/benzer/üst şerit widget'larına hassas başlık sızmasını önler."""
+    if not isinstance(item, dict):
+        return True
+    blob = f"{item.get('slug') or ''} {item.get('title') or ''} {item.get('summary') or ''}"
+    return not (_BRAND_SAFETY_RE.search(blob) or _INLINE_BOX_EXCLUDE_RE.search(blob))
 
 
 def _local_video_exists(src_url: str) -> bool:
@@ -748,6 +759,8 @@ async def health():
     return PlainTextResponse("ok")
 
 templates = Jinja2Templates(directory=TEMPLATES_DIR)
+templates.env.trim_blocks = True
+templates.env.lstrip_blocks = True
 
 # Static CSS served externally with preload for optimal caching and lightweight HTML
 templates.env.globals['site_css'] = ''
@@ -875,7 +888,7 @@ def get_market_rates() -> dict:
 
 
 @app.get("/api/market-rates")
-async def api_market_rates():
+def api_market_rates():
     """Harem Altın canlı altın, döviz, kıymetli madenler, kripto ve endeksleri JSON olarak döner."""
     return JSONResponse(get_market_rates(), headers={"Cache-Control": "public, max-age=15"})
 
@@ -1027,9 +1040,9 @@ async def api_hava_durumu(city: str = "istanbul"):
     return JSONResponse(data)
 
 @app.get("/son-dakika", response_class=HTMLResponse)
-async def page_son_dakika(request: Request, sayfa: int = 1):
+def page_son_dakika(request: Request, sayfa: int = 1):
     """Google Sitelinks ve doğrudan Son Dakika kategorisi açılış sayfası."""
-    return await home(request, kategori="Son Dakika", sayfa=sayfa)
+    return home(request, kategori="Son Dakika", sayfa=sayfa)
 
 _SEARCH_RATE_LIMIT = {}
 
@@ -1050,7 +1063,7 @@ def _check_search_rate_limit(request: Request) -> bool:
     return True
 
 @app.get("/api/search")
-async def api_search(request: Request, q: str = "", limit: int = 8):
+def api_search(request: Request, q: str = "", limit: int = 8):
     """Canlı anlık haber arama API'si (Hız sınırlamalı & DoS korumalı)."""
     if not _check_search_rate_limit(request):
         return JSONResponse({"ok": False, "count": 0, "results": [], "error": "Çok hızlı arama yapıldı."}, status_code=429)
@@ -1147,10 +1160,10 @@ def _refresh_category_widgets_sync() -> dict:
                     _c.execute("UPDATE articles SET title = REPLACE(title, 'Açkladı', 'Açıkladı') WHERE title LIKE '%Açkladı%'")
             except Exception:
                 pass
-        breaking_pool = _clean_vitrin(database.get_articles(limit=40), 16)
-        breaking_news = breaking_pool[:14]
-        side_featured = breaking_pool[14:16] if len(breaking_pool) >= 16 else breaking_pool[1:3]
-        used_ids = {a.get("id") for a in breaking_pool[:16] if a.get("id")}
+        breaking_pool = _clean_vitrin(database.get_articles(limit=48), 24)
+        breaking_news = breaking_pool[:16]
+        side_featured = breaking_pool[16:18] if len(breaking_pool) >= 18 else breaking_pool[1:3]
+        used_ids = {a.get("id") for a in breaking_pool[:18] if a.get("id")}
 
         def _pick_cat_vitrin(cat_name, cap=5):
             pool = _clean_vitrin(database.get_articles(limit=36, category=cat_name), 24)
@@ -1164,7 +1177,7 @@ def _refresh_category_widgets_sync() -> dict:
         data = {
             "breaking_news": breaking_news,
             "side_featured": side_featured,
-            "trending_articles": _clean_vitrin(database.get_trending_articles(limit=24), 10),
+            "trending_articles": _clean_vitrin(database.get_trending_articles(limit=36), 18),
             "gundem_articles": _pick_cat_vitrin("Gündem", 5),
             "auto_articles": _pick_cat_vitrin("Otomobil", 5),
             "tech_articles": _pick_cat_vitrin("Teknoloji", 5),
@@ -1207,7 +1220,7 @@ def get_cached_category_widgets() -> dict:
         return _refresh_category_widgets_sync()
 
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
+def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
     if "page" in request.query_params:
         import urllib.parse
         from fastapi.responses import RedirectResponse
@@ -1302,7 +1315,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
         if len(slider_articles) < 3:
             slider_articles = widgets["breaking_news"]
     else:
-        slider_articles = widgets["breaking_news"][:14] if len(widgets["breaking_news"]) >= 14 else database.get_articles(limit=14)
+        slider_articles = widgets["breaking_news"][:10] if len(widgets["breaking_news"]) >= 10 else database.get_articles(limit=10)
 
     gundem_articles = widgets.get("gundem_articles") or database.get_articles(limit=5, category="Gündem")
     auto_articles = widgets["auto_articles"]
@@ -1316,7 +1329,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
     # alt 24'lü "Tüm Güncel Gelişmeler" ızgarasında 2.-4. kez tekrarlanmasını önle:
     if not norm_kategori and not (q and q.strip()) and page == 1:
         showcase_ids = set()
-        for _grp in (slider_articles[:14], side_featured[:2], gundem_articles[:5], tech_articles[:5], economy_articles[:5], sports_articles[:4], auto_articles[:5]):
+        for _grp in (slider_articles[:10], side_featured[:2], gundem_articles[:5], tech_articles[:5], economy_articles[:5], sports_articles[:4], auto_articles[:5]):
             for _item in (_grp or []):
                 if _item.get("id"):
                     showcase_ids.add(_item["id"])
@@ -1329,9 +1342,10 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
 
     import live_services
     import analysis_engine
-    superlig_data = await asyncio.to_thread(live_services.get_live_superlig)
+    superlig_data = live_services.get_live_superlig()
     istanbul_prayer = live_services.get_cached_prayer_times_nonblocking("istanbul")
     radar_data = analysis_engine.get_agenda_radar_data(widgets)
+    safe_breaking_home = [a for a in breaking_news if _is_widget_brand_safe(a)] or breaking_news
     resp = templates.TemplateResponse(
         request=request,
         name="index.html",
@@ -1347,7 +1361,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
             "sports_articles": sports_articles,
             "health_articles": health_articles,
             "education_articles": education_articles,
-            "breaking_news": breaking_news,
+            "breaking_news": safe_breaking_home,
             "active_category": norm_kategori,
             "search_query": q.strip() if q else "",
             "ad_settings": get_site_ad_settings(),
@@ -1369,7 +1383,7 @@ async def home(request: Request, kategori: str = None, q: str = None, sayfa: int
     return resp
 
 @app.api_route("/kategori/{kategori_adi}", methods=["GET", "HEAD"])
-async def category_page(request: Request, kategori_adi: str, sayfa: int = 1):
+def category_page(request: Request, kategori_adi: str, sayfa: int = 1):
     """Kategori bazlı haber akışı rotası: Tekil canonical URL (/?kategori=...) yapısına 301 yönlendirir."""
     import urllib.parse
     from fastapi.responses import RedirectResponse
@@ -1394,7 +1408,7 @@ def _is_panel_session_valid(tok: str) -> bool:
 # /panel herkese açık adresi güvenlik için kapatıldı; yalnızca gizli yönetim adresi aktiftir.
 @app.get(f"/{PANEL_SECRET_SLUG}", response_class=HTMLResponse)
 @app.get("/yonetim-71453", response_class=HTMLResponse)
-async def admin_panel(request: Request):
+def admin_panel(request: Request):
     is_authed = _is_panel_session_valid(request.cookies.get("ga_panel_auth", ""))
     if is_authed:
         try:
@@ -1505,7 +1519,7 @@ async def panel_fetch_now(request: Request):
     return {"ok": True, "message": "Yeni haber taraması başlatıldı! 15-20 saniye içinde siteye ve Telegram'a düşecek."}
 
 @app.post("/api/panel/publish-breaking")
-async def panel_publish_breaking(
+def panel_publish_breaking(
     request: Request,
     title: str = Form(...),
     summary: str = Form(""),
@@ -1593,7 +1607,7 @@ async def panel_search_articles(request: Request, q: str = "", category: str = "
     return {"ok": True, "articles": rows}
 
 @app.get("/api/panel/article/{article_id}")
-async def panel_get_article(article_id: int, request: Request):
+def panel_get_article(article_id: int, request: Request):
     require_admin_pin(request)
     art = database.get_article_by_id(article_id)
     if not art:
@@ -2206,7 +2220,7 @@ def extract_clean_highlights(content: str, summary: str, title: str) -> list:
     return bullets[:3]
 
 @app.api_route("/haber/{slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def article_detail(request: Request, slug: str):
+def article_detail(request: Request, slug: str):
     cache_key = f"art_{slug}"
     is_human_visit = bool(getattr(request.state, "is_human_visitor", False))
     if request.cookies.get("ga_admin") != "1":
@@ -2380,6 +2394,60 @@ async def article_detail(request: Request, slug: str):
     is_ads_restricted = bool(_BRAND_SAFETY_RE.search(_brand_safety_blob))
     if is_thin_article or is_ads_restricted:
         ad_mid = ""
+    if not is_ads_restricted:
+        _raw_breaking_all = list(breaking_news or [])
+        _safe_breaking = [a for a in _raw_breaking_all if _is_widget_brand_safe(a)]
+        if _safe_breaking:
+            breaking_news = _safe_breaking
+
+        _safe_trending = [a for a in (trending_articles or []) if _is_widget_brand_safe(a)]
+        if len(_safe_trending) < 4:
+            _t_seen = {slug} | {a.get("slug") for a in _safe_trending if a.get("slug")}
+            for _cand in list(real_trending or []) + list(breaking_news or []):
+                _cs = _cand.get("slug")
+                if _cs and _cs not in _t_seen and _is_widget_brand_safe(_cand):
+                    _safe_trending.append(_cand)
+                    _t_seen.add(_cs)
+                    if len(_safe_trending) >= 5:
+                        break
+        trending_articles = _safe_trending[:5]
+
+        _t_slugs = {a.get("slug") for a in trending_articles if a.get("slug")}
+        _safe_other = [
+            a for a in (breaking_news or [])
+            if a.get("slug") != slug and a.get("slug") not in _t_slugs and _is_widget_brand_safe(a)
+        ][:5]
+        if len(_safe_other) < 4:
+            _o_seen = {slug} | {a.get("slug") for a in _safe_other if a.get("slug")}
+            for _cand in (breaking_news or []):
+                _cs = _cand.get("slug")
+                if _cs and _cs not in _o_seen and _is_widget_brand_safe(_cand):
+                    _safe_other.append(_cand)
+                    _o_seen.add(_cs)
+                    if len(_safe_other) >= 5:
+                        break
+        other_articles = _safe_other[:5]
+
+        _safe_related = [a for a in (related_articles or []) if _is_widget_brand_safe(a)]
+        if len(_safe_related) < 4:
+            _r_seen = {slug} | {a.get("slug") for a in _safe_related if a.get("slug")}
+            _ram_idx = [a for a in (_INDEX_CACHE.get("rows") or []) if (a.get("category") or "Gündem") == category][:12]
+            for _cand in list(cat_pool or []) + list(breaking_news or []) + _ram_idx:
+                _cs = _cand.get("slug")
+                if _cs and _cs not in _r_seen and _is_widget_brand_safe(_cand):
+                    _safe_related.append(_cand)
+                    _r_seen.add(_cs)
+                    if len(_safe_related) >= 6:
+                        break
+        related_articles = _safe_related[:6]
+
+        if next_article and not _is_widget_brand_safe(next_article):
+            next_article = next(
+                (a for a in (other_articles + related_articles + breaking_news) if a and a.get("slug") != slug and _is_widget_brand_safe(a)),
+                None,
+            )
+        if prev_article and not _is_widget_brand_safe(prev_article):
+            prev_article = None
 
     # Eski makalelerdeki tekdüze "Gündem Analizi Notu: ..." şablon ara başlığı kaldırılır (başlık çevirme yapılmaz;
     # altındaki paragraf metnin doğal devamı olarak kalır)
@@ -2902,9 +2970,9 @@ async def superlig_redirect():
 
 
 @app.get("/son-depremler", response_class=HTMLResponse)
-async def earthquakes_page(request: Request):
+def earthquakes_page(request: Request):
     """Son Depremler: canlı liste + harita (sunucuda çizilir, Google tarafından okunur)."""
-    quakes = await asyncio.to_thread(get_live_earthquakes, 100)
+    quakes = get_live_earthquakes(100)
     mags = [q.get("mag") or 0 for q in quakes]
     top = max(quakes, key=lambda q: q.get("mag") or 0) if quakes else None
     stats = {
@@ -3102,7 +3170,7 @@ async def about_page(request: Request):
     return templates.TemplateResponse(request=request, name="about.html", context={})
 
 @app.api_route("/analiz", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def analiz_merkezi_page(request: Request):
+def analiz_merkezi_page(request: Request):
     """Gündem Analizi Veri Radarı, Etki Simülatörü ve Derin Analiz Dosyaları Merkezi."""
     import analysis_engine
     widgets = get_cached_category_widgets()
@@ -3122,7 +3190,7 @@ async def kunye_page(request: Request):
     return templates.TemplateResponse(request=request, name="kunye.html", context={})
 
 @app.get("/yazar/yalcin-celik", response_class=HTMLResponse)
-async def author_yalcin_page(request: Request):
+def author_yalcin_page(request: Request):
     import content_quality
     signed = []
     try:
@@ -3212,7 +3280,7 @@ async def api_contact_submit(request: Request):
     return JSONResponse({"ok": True})
 
 @app.get("/api/articles")
-async def api_articles(limit: int = 10):
+def api_articles(limit: int = 10):
     # Arşivin tek istekte kopyalanmasını ve sunucunun yorulmasını önle (X botu 40, bülten 100 kullanır)
     try:
         limit = max(1, min(int(limit), 100))
@@ -3704,7 +3772,7 @@ async def sitemap(request: Request):
 
 
 @app.get("/sitemap-sayfalar.xml")
-async def sitemap_pages():
+def sitemap_pages():
     import urllib.parse
     base_url = "https://xn--gndemanalizi-dlb.com.tr"
     today_iso = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")

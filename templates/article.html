@@ -896,8 +896,8 @@
                     </h3>
                     <a href="{% if article.category == 'Analiz' %}/analiz{% else %}/?kategori={{ article.category | urlencode }}{% endif %}" class="text-xs font-bold text-red-600 hover:underline">Tümünü Gör →</a>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {% for rel in related_articles[:6] %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {% for rel in related_articles[:4] %}
                     <a href="/haber/{{ rel.slug }}" class="group rounded-xl bg-white border border-slate-200 hover:border-red-400 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
                         <div class="h-32 bg-slate-100 overflow-hidden relative">
                             {% if rel.image_path %}
@@ -962,7 +962,7 @@
                 </h3>
 
                 <div class="space-y-3.5">
-                    {% for trend in trending_articles %}
+                    {% for trend in trending_articles[:4] %}
                     <a href="/haber/{{ trend.slug }}" class="group flex items-center gap-3 pb-3 border-b border-brand-border/40 last:border-0 last:pb-0">
                         <!-- Sıralama Rozeti (1..5) -->
                         <div class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-black text-xs shadow-sm
@@ -1002,7 +1002,7 @@
                 </h3>
 
                 <div class="space-y-3">
-                    {% for other in other_articles %}
+                    {% for other in other_articles[:4] %}
                     <a href="/haber/{{ other.slug }}" class="group flex items-start gap-3 pb-3 border-b border-brand-border/40 last:border-0 last:pb-0">
                         <div class="w-14 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200 mt-0.5">
                             {% if other.image_path %}

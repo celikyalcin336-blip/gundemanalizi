@@ -428,10 +428,12 @@ def visible_word_count(content: str) -> int:
 
 
 def _fast_clean_for_word_count(content: str) -> str:
-    """CPU/GIL dostu ultra hızlı kelime sayımı temizleyicisi (difflib içermez, <0.05ms çalışır)."""
+    """CPU/GIL dostu ultra hızlı kelime sayımı temizleyicisi (şablon başlık ve kaynak listesini şişirmeden dışlar)."""
     if not content:
         return ""
     c = re.sub(r"<(?:head|style|script)[^>]*>.*?</(?:head|style|script)>", "", content, flags=re.S | re.I)
+    c = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", c, flags=re.S | re.I)
+    c = re.sub(r'<ul[^>]*class=["\'][^"\']*ga-sources[^"\']*["\'][^>]*>.*?</ul>', " ", c, flags=re.S | re.I)
     c = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: "" if _is_generic(m.group(1)) else m.group(0), c, flags=re.S)
     return c
 
