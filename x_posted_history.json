@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "internetteki-dusuk-faizli-kredi-tuzagi-ankarada-bir-vatandasi-magdur-etti",
-    "title": "İnternetteki Düşük Faizli Kredi Tuzağı Ankara’da Bir Vatandaşı Mağdur Etti",
-    "summary": "Borçlarını kapatmak amacıyla internetteki ilan üzerinden düşük faizli kredi başvurusunda bulunan Süleyman Ünlü, kendilerini banka görevlisi olarak tanıtan dolandırıcıların tuzağına düşürüldü.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794916033.451
-  },
-  {
     "slug": "samsung-rcs-destekli-dolandiricilik-onleme-ozelligi-gelistiriyor",
     "title": "Samsung RCS Destekli Dolandırıcılık Önleme Özelliği Geliştiriyor",
     "summary": "Samsung, telefon uygulamasının yazılım kodlarında rehberdeki kişileri taklit eden aramaları tespit etmeye yönelik yeni bir mekanizma test ediyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796067151.0021262
+  },
+  {
+    "slug": "pagev-baskani-yavuz-eroglundan-plastik-poset-ucreti-icin-enflasyon-artisi",
+    "title": "Pagev başkanı Yavuz Eroğlu'ndan plastik poşet ücreti için enflasyon artışı teklifi",
+    "summary": "Türk Plastik Sanayicileri Araştırma Geliştirme Vakfı Başkanı Yavuz Eroğlu, 2027 yılı plastik poşet ücretleri için enflasyon oranında artış yapılmasını beklediklerini açıkladı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796069873.040818
   }
 ]
