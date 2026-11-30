@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "fed-baskani-warsh-yapay-zekanin-para-politikasina-etkisini-acikladi",
-    "title": "Fed Başkanı Warsh Yapay Zekanın Para Politikasına Etkisini Açıkladı",
-    "summary": "ABD Merkez Bankası Başkanı Kevin Warsh, yapay zeka teknolojisinin para politikasının geleceğini şekillendireceğini belirtti.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794856100.439246
-  },
-  {
     "slug": "apple-yapay-zeka-destekli-saglik-arastirmasi-projesini-baslatti",
     "title": "Apple Yapay Zekâ Destekli Sağlık Araştırması Projesini Başlattı",
     "summary": "Teknoloji devi Apple, kullanıcıların yapay zekâ tabanlı sağlık araçlarıyla etkileşimini incelemek üzere yeni bir araştırma çalışması başlattı.",
@@ -3892,5 +3883,21 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796007277.5009546
+  },
+  {
+    "slug": "barcelona-deplasmanda-deportivo-la-corunoyu-farkli-maglup-etti",
+    "title": "Barcelona deplasmanda Deportivo la Coruno'yu farklı mağlup etti",
+    "status": "skipped",
+    "reason": "Sıradan spor haberi filtrelendi (Sadece derbi ve milli maçlar paylaşılır).",
+    "ts": 1796009979.2543652
+  },
+  {
+    "slug": "ispanyada-erken-genel-secimleri-halk-partisi-kazandi",
+    "title": "İspanya'da erken genel seçimleri Halk partisi kazandı",
+    "summary": "İspanya'daki erken genel seçimlerde zafer kazanan sağ görüşlü Halk Partisi, mecliste çoğunluğu sağlayarak hükümet kurma aşamasına geldi. Sekiz yıllık sol iktidarın sona erdiği seçimde oyların büyük kısmı sayıldı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796010000.0872154
   }
 ]
