@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "isvicre-farkli-galibiyetle-uluslar-b-ligi-grubunu-lider-tamamladi",
-    "title": "İsviçre Farklı Galibiyetle Uluslar B Ligi Grubunu Lider Tamamladı",
-    "summary": "UEFA Uluslar B Ligi 1. Grup son mücadelesinde İsviçre, kendi sahasında karşılaştığı İskoçya’yı sekizinci gruptaki farklı skorla geçerek mağlubiyetsiz zirvede yer aldı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794880616.2501485
-  },
-  {
     "slug": "ekim-ayinda-ikinci-el-cevrim-ici-otomobil-piyasasi-buyudu",
     "title": "Ekim Ayında İkinci El Çevrim İçi Otomobil Piyasası Büyüdü",
     "summary": "Otomotiv sektöründe eylül ayındaki durgunluğun ardından ekim ayında ikinci el çevrim içi araç satışlarında belirgin bir canlanma kaydedildi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796031773.0996487
+  },
+  {
+    "slug": "kilicdaroglundan-dokunulmazlik-ve-kurultay-sureci-aciklamasi",
+    "title": "Kılıçdaroğlu'ndan dokunulmazlık ve kurultay süreci açıklaması",
+    "summary": "CHP Genel Başkanı Kemal Kılıçdaroğlu, Ankara'da parlamento muhabirleriyle bir araya gelerek Özgür Özel'in dokunulmazlığının kaldırılmasını doğru bulmadığını belirtti ve kurultay takvimi için Yargıtay kararını",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796034495.1215768
   }
 ]
