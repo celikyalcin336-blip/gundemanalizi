@@ -58,7 +58,7 @@ _BRAND_SAFETY_RE = re.compile(
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
     r"(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldırı\w*|"
     r"terör\s+örgüt\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
-    r"şehit\s+(?:oldu|düştü)|cesed\w*|ceset\w*|ölü\s+bulundu|"
+    r"şehit\s+(?:oldu|düştü|(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*|komutan\w*|er\b))|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|cesed\w*|ceset\w*|ölü\s+bulundu|"
     r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybed\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
     r"\d+\s+ölü\b|hayatını\s+kaybeden\s+çocuk\w*|"
     r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
@@ -69,6 +69,7 @@ _BRAND_SAFETY_RE = re.compile(
 )
 _INLINE_BOX_EXCLUDE_RE = re.compile(
     r"\b(hayatını\s+kaybed\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*|"
+    r"şehit\s+(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*)|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|"
     r"can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|ebola\w*|cinayet\w*|öldür\w*|vurulan|silahlı\s+saldır\w*)\b",
     re.I,
 )
@@ -1315,7 +1316,26 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
         if len(slider_articles) < 3:
             slider_articles = widgets["breaking_news"]
     else:
-        slider_articles = widgets["breaking_news"][:10] if len(widgets["breaking_news"]) >= 10 else database.get_articles(limit=10)
+        _safe_hero_pool = [a for a in (widgets["breaking_news"] or []) if _is_widget_brand_safe(a)]
+        if len(_safe_hero_pool) < 12:
+            _h_seen = {a.get("id") for a in _safe_hero_pool if a.get("id")}
+            for _cand in database.get_articles(limit=40):
+                if _cand.get("id") and _cand.get("id") not in _h_seen and not main.is_commodity_news(_cand.get("title", "")) and _is_widget_brand_safe(_cand):
+                    _cand.pop("content", None)
+                    _safe_hero_pool.append(_cand)
+                    _h_seen.add(_cand["id"])
+                    if len(_safe_hero_pool) >= 12:
+                        break
+        slider_articles = _safe_hero_pool[:10] if len(_safe_hero_pool) >= 10 else (widgets["breaking_news"][:10] or database.get_articles(limit=10))
+        _sl_ids = {a.get("id") for a in slider_articles if a.get("id")}
+        _safe_side = [a for a in (side_featured or []) if _is_widget_brand_safe(a) and a.get("id") not in _sl_ids]
+        for _cand in _safe_hero_pool:
+            if _cand.get("id") and _cand.get("id") not in _sl_ids and _cand.get("id") not in {x.get("id") for x in _safe_side}:
+                _safe_side.append(_cand)
+            if len(_safe_side) >= 2:
+                break
+        if _safe_side:
+            side_featured = _safe_side[:2]
 
     gundem_articles = widgets.get("gundem_articles") or database.get_articles(limit=5, category="Gündem")
     auto_articles = widgets["auto_articles"]
