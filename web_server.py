@@ -3515,7 +3515,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
     <meta name="robots" content="noindex, follow">
     <title>{title} | Gündem Analizi</title>
     <link rel="icon" type="image/png" href="/assets/logo.png">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261130_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_1">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         body {{ font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }}

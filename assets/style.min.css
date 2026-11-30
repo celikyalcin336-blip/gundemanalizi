@@ -177,3 +177,5 @@
 @media (min-width:1024px){.lg\:block{display:block}}
 
     
+
+nav[aria-label="Ana Kategoriler"]{justify-content:flex-start}nav[aria-label="Ana Kategoriler"]>:first-child{margin-left:auto}nav[aria-label="Ana Kategoriler"]>:last-child{margin-right:auto}
