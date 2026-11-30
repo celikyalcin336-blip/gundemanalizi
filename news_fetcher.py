@@ -1,9 +1,11 @@
+import calendar
 import feedparser
 import hashlib
 import re
 import html
 import requests
 import socket
+import time
 from typing import List, Dict, Optional
 
 # RSS veya harici site isteklerinin asla asili kalmamasini garanti eder
@@ -469,15 +471,16 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                 if not title or not link:
                     continue
 
-                # 36 Saat Tazelik Kalkanı (Sabah 09:00 haberi öğlen/gece yayınlanabilir; günler öncesinin bayat haberi elenir)
+                # 36 Saat Tazelik Kalkanı ve Anlık Haber Tazelik Puanı (UTC doğru saat hesabıyla)
+                age_hours = 4.0
                 if entry.get('published_parsed'):
                     try:
-                        import time
-                        pub_ts = time.mktime(entry.published_parsed)
-                        if time.time() - pub_ts > (36 * 3600):
+                        pub_ts = calendar.timegm(entry.published_parsed)
+                        age_hours = max(0.0, (time.time() - pub_ts) / 3600.0)
+                        if age_hours > 36.0:
                             continue
                     except Exception:
-                        pass
+                        age_hours = 4.0
 
                 # Somut veri/fiyat içermeyen, yalnızca soru sorup duran arama motoru tuzaklarını baştan ele
                 if is_valueless_clickbait(title, summary):
@@ -534,8 +537,16 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                         })
                     continue
 
-                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla
+                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla + anlık tazelik desteği
                 score = calculate_virality_score(title, summary, feed_name)
+                if age_hours <= 2.0:
+                    score += 35
+                elif age_hours <= 6.0:
+                    score += 20
+                elif age_hours > 24.0:
+                    score -= 40
+                elif age_hours > 12.0:
+                    score -= 20
                 # Görseli olan haberlere +10 avantaj puanı
                 if image_url:
                     score += 10

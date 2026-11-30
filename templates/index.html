@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ active_category + ' Haberleri - Gündem Analizi' if active_category else ('Arama: ' + search_query + ' - Gündem Analizi' if search_query else 'Gündem Analizi | Doğru Haber • Tarafsız Analiz') }}</title>
+    <title>{{ (active_category + ' Haberleri - Gündem Analizi' if active_category else ('Arama: ' + search_query + ' - Gündem Analizi' if search_query else 'Gündem Analizi | Doğru Haber • Tarafsız Analiz')) ~ (' (Sayfa ' ~ current_page ~ ')' if current_page and current_page > 1 else '') }}</title>
     
         <!-- Hız & LCP Optimizasyonu: Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,9 +57,9 @@
       });
     </script>
 
-    <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Resmi Standart - Arama ve Zayıf Sayfalarda Devre Dışı) -->
+    <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Resmi Standart - Arama, Sayfalama ve Zayıf Sayfalarda Devre Dışı) -->
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
-    {% if not search_query and articles and articles|length >= 3 %}
+    {% if not search_query and (not current_page or current_page <= 1) and articles and articles|length >= 3 %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
     {% endif %}
 
@@ -86,7 +86,7 @@
     } %}
     {% set _page_meta_desc = _cat_descs.get(active_category, 'Türkiye ve dünyadan son dakika gelişmeleri, ekonomi, siyaset, otomobil, teknoloji, spor ve güncel haberlerin tarafsız analizi.') %}
     <meta name="description" content="{{ _page_meta_desc }}">
-    {% if search_query or not articles or articles|length < 3 %}
+    {% if search_query or (current_page and current_page > 1) or not articles or articles|length < 3 %}
     <meta name="robots" content="noindex, follow">
     {% else %}
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">

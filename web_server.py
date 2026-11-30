@@ -2973,9 +2973,10 @@ async def api_db_status(request: Request):
 
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
-    logo_path = os.path.join(ASSETS_DIR, "logo.png")
+    logo_small = os.path.join(ASSETS_DIR, "logo-128.png")
+    logo_path = logo_small if os.path.exists(logo_small) else os.path.join(ASSETS_DIR, "logo.png")
     if os.path.exists(logo_path):
-        return FileResponse(logo_path, media_type="image/png")
+        return FileResponse(logo_path, media_type="image/png", headers={"Cache-Control": "public, max-age=604800"})
     raise HTTPException(status_code=404)
 
 @app.get("/google51414ee4e22f8aa5.html", response_class=PlainTextResponse)
