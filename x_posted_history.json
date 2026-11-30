@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "apple-yapay-zeka-destekli-saglik-arastirmasi-projesini-baslatti",
-    "title": "Apple Yapay Zekâ Destekli Sağlık Araştırması Projesini Başlattı",
-    "summary": "Teknoloji devi Apple, kullanıcıların yapay zekâ tabanlı sağlık araçlarıyla etkileşimini incelemek üzere yeni bir araştırma çalışması başlattı.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794858823.739173
-  },
-  {
     "slug": "galatasaray-yonetiminde-ayrilik-abdullah-kavukcu-veda-aciklamasiyla-gorevinden-i",
     "title": "Galatasaray Yönetiminde Ayrılık Abdullah Kavukcu Veda Açıklamasıyla Görevinden İstifa Etti",
     "summary": "Galatasaray Yönetim Kurulu Üyesi Abdullah Kavukcu, kamuoyuna duyurduğu mesajla sarı-kırmızılı kulüpteki görevinden ayrıldığını bildirdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796010000.0872154
+  },
+  {
+    "slug": "trabzonspor-goztepe-deplasmaninda-liderlik-hedefiyle-sahaya-cikiyor",
+    "title": "Trabzonspor Göztepe deplasmanında liderlik hedefiyle sahaya çıkıyor",
+    "summary": "Trendyol Süper Lig'in 13. haftasında Göztepe'ye konuk olacak Trabzonspor, İzmir'den galibiyetle ayrılması halinde maç fazlasıyla liderlik koltuğuna oturacak.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796012721.1049027
   }
 ]
