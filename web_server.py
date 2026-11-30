@@ -2483,26 +2483,26 @@ def _render_markets_hub(request: Request, page_mode: str):
 
     meta_map = {
         "all": {
-            "title": "Canlı Altın Fiyatları, Döviz Kurları ve Harem Altın Piyasalar",
-            "h1": "Canlı Altın Fiyatları, Döviz Kurları ve Harem Altın",
-            "desc": "Harem Altın canlı gram altın, çeyrek altın, 22 ayar bilezik, dolar, euro, gümüş, bitcoin ve BIST 100 fiyatları ile çift yönlü kuyumcu çevirici.",
-            "lead": "Doğrudan Harem Altın canlı akışıyla kuyumcu referans alış-satış kurları, kıymetli madenler, kripto ve döviz çevirici.",
+            "title": "Canlı Altın Fiyatları, Döviz Kurları ve Serbest Piyasa",
+            "h1": "Canlı Piyasalar: Altın, Döviz, Borsa ve Kripto",
+            "desc": "Anlık gram altın, çeyrek altın, 22 ayar bilezik, dolar, euro, gümüş, bitcoin ve BIST 100 fiyatları ile çift yönlü piyasa çevirici.",
+            "lead": "Serbest piyasa ve kuyumcu referans alış-satış kurları, kıymetli madenler, küresel endeksler ve anlık hesaplama aracı.",
             "canonical": "https://xn--gndemanalizi-dlb.com.tr/piyasalar",
             "label": "Canlı Piyasalar",
         },
         "gold": {
-            "title": "Canlı Altın Fiyatları — Harem Altın Anlık Gram, Çeyrek, 22 Ayar Bilezik",
-            "h1": "Canlı Altın Fiyatları (Harem Altın)",
-            "desc": "Anlık Harem Altın gram altın, has altın, 22 ayar bilezik, çeyrek, yarım, tam, Cumhuriyet ve gremse altın alış satış fiyatları.",
-            "lead": "Harem Altın anlık kuyumcu verileriyle yeni ve eski tarihli tüm altın ürünlerinin alış, satış, makas ve gün içi değişim tablosu.",
+            "title": "Canlı Altın Fiyatları — Anlık Gram, Çeyrek, 22 Ayar Bilezik",
+            "h1": "Canlı Altın Fiyatları",
+            "desc": "Anlık gram altın, has altın, 22 ayar bilezik, çeyrek, yarım, tam, Cumhuriyet ve gremse altın alış satış fiyatları.",
+            "lead": "Serbest piyasa verileriyle yeni ve eski tarihli tüm altın ürünlerinin anlık alış, satış, makas ve gün içi değişim tablosu.",
             "canonical": "https://xn--gndemanalizi-dlb.com.tr/altin-fiyatlari",
             "label": "Altın Fiyatları",
         },
         "fx": {
-            "title": "Canlı Döviz Kurları — Harem Altın Anlık Dolar, Euro, Sterlin",
-            "h1": "Canlı Döviz Kurları (Harem Altın)",
-            "desc": "Serbest piyasa Harem Altın anlık Amerikan Doları, Euro, İngiliz Sterlini, İsviçre Frangı, Riyal alış satış kurları ve uluslararası pariteler.",
-            "lead": "Harem Altın serbest piyasa akışıyla 13 döviz kuru ve 6 uluslararası paritenin anlık alış-satış tablosu.",
+            "title": "Canlı Döviz Kurları — Anlık Dolar, Euro, Sterlin ve Pariteler",
+            "h1": "Canlı Döviz Kurları",
+            "desc": "Serbest piyasa anlık Amerikan Doları, Euro, İngiliz Sterlini, İsviçre Frangı, Riyal alış satış kurları ve uluslararası pariteler.",
+            "lead": "Serbest piyasa verileriyle majör döviz kurları ve uluslararası paritelerin anlık alış-satış tablosu.",
             "canonical": "https://xn--gndemanalizi-dlb.com.tr/doviz-kurlari",
             "label": "Döviz Kurları",
         },
@@ -3356,9 +3356,9 @@ _STATIC_SITEMAP_PAGES = [
     ("/", "hourly", "1.0", "Ana Sayfa"),
     ("/analiz", "hourly", "0.95", "Gündem Analizi Veri Radarı ve Derin Analiz Dosyaları"),
     ("/son-dakika", "always", "1.0", "Son Dakika Haberleri"),
-    ("/piyasalar", "hourly", "0.95", "Canlı Piyasalar — Harem Altın & Döviz"),
-    ("/altin-fiyatlari", "hourly", "0.95", "Canlı Altın Fiyatları (Harem Altın)"),
-    ("/doviz-kurlari", "hourly", "0.95", "Canlı Döviz Kurları (Harem Altın)"),
+    ("/piyasalar", "hourly", "0.95", "Canlı Piyasalar — Altın, Döviz & Borsa"),
+    ("/altin-fiyatlari", "hourly", "0.95", "Canlı Altın Fiyatları"),
+    ("/doviz-kurlari", "hourly", "0.95", "Canlı Döviz Kurları"),
     ("/namaz-vakitleri", "daily", "0.9", "81 İl Diyanet Namaz Vakitleri"),
     ("/nobetci-eczaneler", "daily", "0.9", "81 İl Canlı Nöbetçi Eczaneler"),
     ("/hava-durumu", "hourly", "0.9", "81 İl 7 Günlük Hava Durumu"),
@@ -3382,7 +3382,7 @@ _STATIC_SITEMAP_PAGES = [
     ("/kullanim-sartlari", "monthly", "0.5", "Kullanım Şartları"),
     ("/cerez-politikasi", "monthly", "0.5", "Çerez Politikası"),
 ] + [
-    (f"/{a['section']}/{a['slug']}", "hourly", "0.85", f"Harem Altın {a['name']}")
+    (f"/{a['section']}/{a['slug']}", "hourly", "0.85", f"Canlı {a['name']}")
     for a in _market_engine.PSEO_ASSETS
 ] + [
     (f"/{srv}/{cs}", "daily", "0.8", f"{cs.capitalize()} {lbl}")

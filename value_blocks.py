@@ -142,9 +142,9 @@ def market_block(text_low: str, market: Optional[Dict]) -> str:
     if not cells:
         return ""
     upd = _e(market.get("updated_at") or "")
-    return _box("📊 Piyasalarda son durum (Harem Altın)", f'<div class="grid grid-cols-3 gap-2">{cells}</div>',
+    return _box("📊 Piyasalarda son durum", f'<div class="grid grid-cols-3 gap-2">{cells}</div>',
                 "/altin-fiyatlari", "Tüm kurlar ve çevirici →",
-                note=f"Harem Altın canlı serbest piyasa verileri{(' • ' + upd + ' itibarıyla') if upd else ''}. Yatırım tavsiyesi değildir.")
+                note=f"Canlı serbest piyasa verileri{(' • ' + upd + ' itibarıyla') if upd else ''}. Yatırım tavsiyesi değildir.")
 
 
 # ---------------------------------------------------------------------------

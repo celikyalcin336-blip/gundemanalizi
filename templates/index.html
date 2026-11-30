@@ -343,7 +343,7 @@
                 {% if market_rates %}
                     {% for r in market_rates %}
                     {% set r_href = '/altin-fiyatlari/gram-altin' if r.key == 'altin' else ('/doviz-kurlari/dolar' if r.key == 'dolar' else ('/doviz-kurlari/euro' if r.key == 'euro' else '/piyasalar/bitcoin')) %}
-                    <a href="{{ r_href }}" title="{{ r.name }}{% if r.buy %} • Alış: {{ r.buy }} / Satış: {{ r.price }} {{ r.unit }}{% endif %} (Harem Altın)" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
+                    <a href="{{ r_href }}" title="{{ r.name }}{% if r.buy %} • Alış: {{ r.buy }} / Satış: {{ r.price }} {{ r.unit }}{% endif %}" class="flex items-center justify-between px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition shadow-sm">
                         <div class="flex items-center gap-2 truncate">
                             <span class="text-base sm:text-lg select-none">{{ r.icon }}</span>
                             <div>
@@ -1467,7 +1467,7 @@
                     </a>
                 </div>
                 <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <a href="/altin-fiyatlari" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 text-xs font-extrabold text-slate-900 hover:text-amber-800 transition">🪙 Harem Altın Fiyatları</a>
+                    <a href="/altin-fiyatlari" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 text-xs font-extrabold text-slate-900 hover:text-amber-800 transition">🪙 Canlı Altın Fiyatları</a>
                     <a href="/doviz-kurlari" class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 hover:border-emerald-400 text-xs font-extrabold text-slate-900 hover:text-emerald-800 transition">💵 Canlı Döviz Kurları</a>
                     <a href="/altin-fiyatlari/22-ayar-bilezik" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">💍 22 Ayar Bilezik Fiyatı</a>
                     <a href="/altin-fiyatlari/ceyrek-altin" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 text-xs font-extrabold text-slate-900 hover:text-red-600 transition">🏅 Çeyrek Altın Fiyatı</a>
@@ -1503,7 +1503,7 @@
                     <li><a href="/?kategori=Otomobil" class="text-slate-700 hover:text-red-600 font-medium transition">Otomobil & Fiyatlar</a></li>
                     <li><a href="/?kategori=Teknoloji" class="text-slate-700 hover:text-red-600 font-medium transition">Teknoloji & Bilim</a></li>
                     <li><a href="/?kategori=Spor" class="text-slate-700 hover:text-red-600 font-medium transition">Spor & Süper Lig</a></li>
-                    <li><a href="/altin-fiyatlari" class="text-slate-700 hover:text-red-600 font-medium transition">Harem Altın Fiyatları</a></li>
+                    <li><a href="/altin-fiyatlari" class="text-slate-700 hover:text-red-600 font-medium transition">Canlı Altın Fiyatları</a></li>
                     <li><a href="/doviz-kurlari" class="text-slate-700 hover:text-red-600 font-medium transition">Canlı Döviz Kurları</a></li>
                     <li><a href="/namaz-vakitleri" class="text-slate-700 hover:text-red-600 font-medium transition">81 İl Namaz Vakitleri</a></li>
                     <li><a href="/nobetci-eczaneler" class="text-slate-700 hover:text-red-600 font-medium transition">81 İl Nöbetçi Eczaneler</a></li>

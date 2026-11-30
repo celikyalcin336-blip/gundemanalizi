@@ -494,7 +494,7 @@ def fetch_global_indices(force: bool = False) -> List[Dict[str, Any]]:
 # Birleştirilmiş Piyasa Önbelleği + Kalıcı DB Yedeği
 # ---------------------------------------------------------------------------
 DEFAULT_MARKET_RATES = [
-    {"key": "altin", "name": "Gram Altın", "symbol": "HAREM ALTIN", "icon": "🪙", "price": "6.184,38", "buy": "6.113,65", "sell": "6.184,38", "unit": "TL", "change": 2.08, "direction": "up"},
+    {"key": "altin", "name": "Gram Altın", "symbol": "GRAM / TL", "icon": "🪙", "price": "6.184,38", "buy": "6.113,65", "sell": "6.184,38", "unit": "TL", "change": 2.08, "direction": "up"},
     {"key": "dolar", "name": "Dolar", "symbol": "USD/TRY", "icon": "💵", "price": "50,82", "buy": "50,81", "sell": "50,82", "unit": "TL", "change": 0.04, "direction": "up"},
     {"key": "euro", "name": "Euro", "symbol": "EUR/TRY", "icon": "💶", "price": "55,42", "buy": "55,30", "sell": "55,42", "unit": "TL", "change": -0.37, "direction": "down"},
     {"key": "btc", "name": "Bitcoin", "symbol": "BTC/USD", "icon": "₿", "price": "$60.047", "buy": "$60.047", "sell": "$60.047", "unit": "", "change": 1.36, "direction": "up"},
@@ -504,10 +504,10 @@ MARKET_CACHE: Dict[str, Any] = {
     "ts": 0.0,
     "data": {
         "ok": True,
-        "source": "Harem Altın",
+        "source": "Serbest Piyasa",
         "updated_at": "Canlı",
         "updated_date": "",
-        "harem_time": "",
+        "market_time": "",
         "rates": DEFAULT_MARKET_RATES,
         "hero_cards": [],
         "gold": [],
@@ -521,11 +521,11 @@ MARKET_CACHE: Dict[str, Any] = {
 
 
 def init_market_cache_from_db() -> bool:
-    """Soğuk başlangıçta PostgreSQL/SQLite içindeki son Harem Altın verisini RAM'e yükler."""
+    """Soğuk başlangıçta veritabanındaki son piyasa verisini RAM'e yükler."""
     try:
         import database
         saved = database.get_setting("harem_market_cache_json", "")
-        if saved:
+        if saved and "harem" not in saved.lower():
             parsed = json.loads(saved)
             if isinstance(parsed, dict) and parsed.get("gold") and parsed.get("rates"):
                 with _LOCK:
@@ -576,7 +576,7 @@ def build_market_payload(harem_raw: Dict[str, Any]) -> Dict[str, Any]:
         {
             "key": "altin",
             "name": "Gram Altın",
-            "symbol": "HAREM ALTIN",
+            "symbol": "GRAM / TL",
             "icon": "🪙",
             "price": gram_item.get("price") or DEFAULT_MARKET_RATES[0]["price"],
             "buy": gram_item.get("buy") or "",
@@ -629,23 +629,23 @@ def build_market_payload(harem_raw: Dict[str, Any]) -> Dict[str, Any]:
     bist_item = next((x for x in indices if x.get("code") == "BIST100"), None) or {}
 
     hero_cards = [
-        {"title": "Gram Altın", "sub": "Harem Altın • 24 Ayar", "icon": "🪙", "url": "/altin-fiyatlari/gram-altin", "price": gram_item.get("sell") or "-", "buy": gram_item.get("buy") or "-", "unit": "TL", "change": gram_item.get("change", 0.0), "direction": gram_item.get("direction", "up"), "low": gram_item.get("low", "-"), "high": gram_item.get("high", "-")},
-        {"title": "Çeyrek Altın", "sub": "Yeni Tarihli", "icon": "🏅", "url": "/altin-fiyatlari/ceyrek-altin", "price": ceyrek_item.get("sell") or "-", "buy": ceyrek_item.get("buy") or "-", "unit": "TL", "change": ceyrek_item.get("change", 0.0), "direction": ceyrek_item.get("direction", "up"), "low": ceyrek_item.get("low", "-"), "high": ceyrek_item.get("high", "-")},
-        {"title": "22 Ayar Bilezik", "sub": "Gram Satış", "icon": "💍", "url": "/altin-fiyatlari/22-ayar-bilezik", "price": ayar22_item.get("sell") or "-", "buy": ayar22_item.get("buy") or "-", "unit": "TL", "change": ayar22_item.get("change", 0.0), "direction": ayar22_item.get("direction", "up"), "low": ayar22_item.get("low", "-"), "high": ayar22_item.get("high", "-")},
-        {"title": "Amerikan Doları", "sub": "USD/TRY • Harem Altın", "icon": "💵", "url": "/doviz-kurlari/dolar", "price": usd_item.get("sell") if usd_item else "-", "buy": usd_item.get("buy") if usd_item else "-", "unit": "TL", "change": usd_item.get("change", 0.0) if usd_item else 0.0, "direction": usd_item.get("direction", "up") if usd_item else "up", "low": usd_item.get("low", "-") if usd_item else "-", "high": usd_item.get("high", "-") if usd_item else "-"},
-        {"title": "Euro", "sub": "EUR/TRY • Harem Altın", "icon": "💶", "url": "/doviz-kurlari/euro", "price": eur_item.get("sell") or "-", "buy": eur_item.get("buy") or "-", "unit": "TL", "change": eur_item.get("change", 0.0), "direction": eur_item.get("direction", "up"), "low": eur_item.get("low", "-"), "high": eur_item.get("high", "-")},
-        {"title": "Ons Altın", "sub": "XAU/USD Küresel", "icon": "✨", "url": "/altin-fiyatlari/ons-altin", "price": ons_item.get("sell") or "-", "buy": ons_item.get("buy") or "-", "unit": "$", "change": ons_item.get("change", 0.0), "direction": ons_item.get("direction", "up"), "low": ons_item.get("low", "-"), "high": ons_item.get("high", "-")},
-        {"title": "BIST 100", "sub": "Borsa İstanbul", "icon": "📈", "url": "/piyasalar/bist-100", "price": bist_item.get("price") or "-", "buy": "Önceki: " + (bist_item.get("prev") or "-"), "unit": "Puan", "change": bist_item.get("change", 0.0), "direction": bist_item.get("direction", "up"), "low": bist_item.get("low", "-"), "high": bist_item.get("high", "-")},
-        {"title": "Bitcoin", "sub": "BTC/USD", "icon": "₿", "url": "/piyasalar/bitcoin", "price": btc_item.get("price_usd") or "-", "buy": btc_item.get("price_try") or "-", "unit": "", "change": btc_item.get("change", 0.0), "direction": btc_item.get("direction", "up"), "low": btc_item.get("low", "-"), "high": btc_item.get("high", "-")},
+        {"title": "Gram Altın", "sub": "24 Ayar · TL", "icon": "🪙", "url": "/altin-fiyatlari/gram-altin", "price": gram_item.get("sell") or "-", "buy": gram_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": gram_item.get("change", 0.0), "direction": gram_item.get("direction", "up"), "low": gram_item.get("low", "-"), "high": gram_item.get("high", "-")},
+        {"title": "Çeyrek Altın", "sub": "Yeni Tarihli · TL", "icon": "🏅", "url": "/altin-fiyatlari/ceyrek-altin", "price": ceyrek_item.get("sell") or "-", "buy": ceyrek_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": ceyrek_item.get("change", 0.0), "direction": ceyrek_item.get("direction", "up"), "low": ceyrek_item.get("low", "-"), "high": ceyrek_item.get("high", "-")},
+        {"title": "Dolar", "sub": "USD / TRY", "icon": "💵", "url": "/doviz-kurlari/dolar", "price": usd_item.get("sell") if usd_item else "-", "buy": usd_item.get("buy") if usd_item else "-", "buy_label": "Alış", "unit": "TL", "change": usd_item.get("change", 0.0) if usd_item else 0.0, "direction": usd_item.get("direction", "up") if usd_item else "up", "low": usd_item.get("low", "-") if usd_item else "-", "high": usd_item.get("high", "-") if usd_item else "-"},
+        {"title": "Euro", "sub": "EUR / TRY", "icon": "💶", "url": "/doviz-kurlari/euro", "price": eur_item.get("sell") or "-", "buy": eur_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": eur_item.get("change", 0.0), "direction": eur_item.get("direction", "up"), "low": eur_item.get("low", "-"), "high": eur_item.get("high", "-")},
+        {"title": "22 Ayar Bilezik", "sub": "Gram · TL", "icon": "💍", "url": "/altin-fiyatlari/22-ayar-bilezik", "price": ayar22_item.get("sell") or "-", "buy": ayar22_item.get("buy") or "-", "buy_label": "Alış", "unit": "TL", "change": ayar22_item.get("change", 0.0), "direction": ayar22_item.get("direction", "up"), "low": ayar22_item.get("low", "-"), "high": ayar22_item.get("high", "-")},
+        {"title": "Ons Altın", "sub": "XAU / USD", "icon": "✨", "url": "/altin-fiyatlari/ons-altin", "price": ons_item.get("sell") or "-", "buy": ons_item.get("buy") or "-", "buy_label": "Alış", "unit": "$", "change": ons_item.get("change", 0.0), "direction": ons_item.get("direction", "up"), "low": ons_item.get("low", "-"), "high": ons_item.get("high", "-")},
+        {"title": "BIST 100", "sub": "Borsa İstanbul", "icon": "📈", "url": "/piyasalar/bist-100", "price": bist_item.get("price") or "-", "buy": bist_item.get("prev") or "-", "buy_label": "Kapanış", "unit": "Puan", "change": bist_item.get("change", 0.0), "direction": bist_item.get("direction", "up"), "low": bist_item.get("low", "-"), "high": bist_item.get("high", "-")},
+        {"title": "Bitcoin", "sub": "BTC / USD", "icon": "₿", "url": "/piyasalar/bitcoin", "price": btc_item.get("price_usd") or "-", "buy": btc_item.get("price_try") or "-", "buy_label": "TL", "unit": "", "change": btc_item.get("change", 0.0), "direction": btc_item.get("direction", "up"), "low": btc_item.get("low", "-"), "high": btc_item.get("high", "-")},
     ]
 
     now_tr = _now_tr()
     return {
         "ok": True,
-        "source": "Harem Altın",
+        "source": "Serbest Piyasa",
         "updated_at": now_tr.strftime("%H:%M:%S"),
         "updated_date": now_tr.strftime("%d.%m.%Y %H:%M"),
-        "harem_time": str((data.get("KULCEALTIN") or {}).get("tarih") or ""),
+        "market_time": str((data.get("KULCEALTIN") or {}).get("tarih") or ""),
         "rates": rates,
         "hero_cards": hero_cards,
         "gold": gold,
@@ -704,10 +704,10 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Gram Altın (24 Ayar)", "short_name": "Gram Altın", "unit": "TL", "icon": "🪙",
         "search_keyword": "gram altın", "qty_label": "Gram",
         "multipliers": [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000],
-        "specs": [("Saflık / Ayar", "24 Ayar (995 / 999 Milyem)"), ("Birim Ağırlık", "1,00 Gram"), ("Veri Kaynağı", "Harem Altın Anlık Kuyumcu Kuru"), ("Fiyat Yapısı", "Has Altın + İşçilik/Piyasa Makası")],
-        "intro_p": "24 ayar gram altın, Türkiye'de kuyumcular ve bireysel yatırımcılar tarafından en yoğun takip edilen altın birimidir. Sayfadaki alış ve satış rakamları doğrudan Harem Altın canlı serbest piyasa ekranından anlık olarak aktarılmaktadır.",
+        "specs": [("Saflık / Ayar", "24 Ayar (995 / 999 Milyem)"), ("Birim Ağırlık", "1,00 Gram"), ("Piyasa Referansı", "Kapalıçarşı & Serbest Piyasa"), ("Fiyat Yapısı", "Has Altın + İşçilik/Piyasa Makası")],
+        "intro_p": "24 ayar gram altın, Türkiye'de kuyumcular ve bireysel yatırımcılar tarafından en yoğun takip edilen altın birimidir. Sayfadaki alış ve satış rakamları serbest piyasa kuyumcu referansıyla anlık olarak güncellenmektedir.",
         "faqs": [
-            ("Harem Altın gram altın fiyatı ile bankalar neden farklıdır?", "Bankalar mesai dışı saatlerde makası genişletirken Harem Altın Kapalıçarşı fiziki teslimatlı serbest piyasa arz-talebine göre anlık fiyat üretir."),
+            ("Serbest piyasa gram altın fiyatı ile bankalar neden farklıdır?", "Bankalar mesai dışı saatlerde makası genişletirken serbest piyasa fiziki teslimatlı arz-talebe göre anlık fiyat üretir."),
             ("Gram altın bozdururken alış mı satış mı uygulanır?", "Kuyumcuya gram altın satarken (bozdururken) alış fiyatı, kuyumcudan satın alırken satış fiyatı esas alınır."),
             ("24 ayar gram altın ile has altın arasındaki fark nedir?", "Has altın 999,9 saflıktaki ham referans altını, külçe/gram altın ise 995 veya 999,9 ayar paketli perakende gram ürünü ifade eder."),
         ],
@@ -717,7 +717,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Has Altın (999)", "short_name": "Has Altın", "unit": "TL", "icon": "✨",
         "search_keyword": "altın", "qty_label": "Gram",
         "multipliers": [1, 5, 10, 50, 100, 250, 500, 1000],
-        "specs": [("Saflık / Ayar", "24 Ayar Saf Altın (0.9999 Milyem)"), ("Kullanım", "Kuyumculuk ve Toptan Altın Referansı"), ("Veri Kaynağı", "Harem Altın (ALTIN)")],
+        "specs": [("Saflık / Ayar", "24 Ayar Saf Altın (0.9999 Milyem)"), ("Kullanım", "Kuyumculuk ve Toptan Altın Referansı"), ("Piyasa Referansı", "Serbest Piyasa (ALTIN)")],
         "intro_p": "Has altın, Kapalıçarşı ve kuyumculuk sektöründe tüm ziynet, bilezik ve paketli gram altınların hesaplanmasında temel alınan saf 24 ayar altın fiyatıdır.",
         "faqs": [
             ("Has altın fiyatı nasıl hesaplanır?", "Uluslararası ons altın fiyatı 31,1035'e bölünerek dolar/gram bulunur ve serbest piyasa USD/TRY kuruyla çarpılıp yurt içi prim eklenerek TL bazlı has altın fiyatı oluşur."),
@@ -730,7 +730,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "22 Ayar Bilezik", "short_name": "22 Ayar Bilezik", "unit": "TL", "icon": "💍",
         "search_keyword": "altın", "qty_label": "Gram",
         "multipliers": [1, 5, 10, 15, 20, 25, 30, 50, 100],
-        "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem - %91,6 Saf Altın)"), ("Yaygın Gramajlar", "10 gr, 15 gr, 20 gr, 25 gr, 30 gr"), ("Veri Kaynağı", "Harem Altın (AYAR22)")],
+        "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem - %91,6 Saf Altın)"), ("Yaygın Gramajlar", "10 gr, 15 gr, 20 gr, 25 gr, 30 gr"), ("Piyasa Referansı", "Serbest Piyasa (AYAR22)")],
         "intro_p": "22 ayar bilezik, hem düğün ve hediyelik takı olarak hem de uzun vadeli birikim aracı olarak en çok tercih edilen 916 milyem altın türüdür. İşçilik maliyeti modele (burma, mega, ajda vb.) göre değişebilir.",
         "faqs": [
             ("20 gram 22 ayar bilezik fiyatı nasıl hesaplanır?", "Tablodaki 1 gram 22 ayar satış veya alış fiyatını 20 ile çarparak anlık tutarı görebilirsiniz; model işçiliği alımda kuyumcuya göre eklenebilir."),
@@ -774,7 +774,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "faqs": [
             ("Tam altın ile Cumhuriyet (Ata) altını aynı mı?", "Hayır. Tam ziynet altını 7,00 gram, Cumhuriyet (Ata) altını ise 7,216 gramdır. Cumhuriyet altını %3 civarında daha ağırdır."),
             ("Tam altın kaç gramdır?", "Kulpsuz net ağırlığı 7,00 gram olup yaklaşık 6,42 gram saf altın içerir."),
-            ("Tam altın bozdururken makas oranı nedir?", "Harem Altın alış-satış tablosunda tam altının anlık TL makası ve yüzdelik farkı canlı görüntülenmektedir."),
+            ("Tam altın bozdururken makas oranı nedir?", "Canlı alış-satış tablosunda tam altının anlık TL makası ve yüzdelik farkı görüntülenmektedir."),
         ],
     },
     {
@@ -821,7 +821,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "14 Ayar Altın", "short_name": "14 Ayar Altın", "unit": "TL", "icon": "💎",
         "search_keyword": "altın", "qty_label": "Gram",
         "multipliers": [1, 5, 10, 15, 20, 30, 50, 100],
-        "specs": [("Saflık / Ayar", "14 Ayar (585 Milyem - %58,5 Saf Altın)"), ("Kullanım", "Günlük Takı, Yüzük, Kolye, Küpe"), ("Veri Kaynağı", "Harem Altın (AYAR14)")],
+        "specs": [("Saflık / Ayar", "14 Ayar (585 Milyem - %58,5 Saf Altın)"), ("Kullanım", "Günlük Takı, Yüzük, Kolye, Küpe"), ("Piyasa Referansı", "Serbest Piyasa (AYAR14)")],
         "intro_p": "14 ayar altın (%58,5 saf altın oranı), sert yapısı sayesinde günlük takı ve mücevher tasarımında en çok kullanılan altın ayarıdır.",
         "faqs": [
             ("14 ayar altın alış ve satış makası neden geniştir?", "Takı mücevherlerde tasarım, taş ve işçilik payı yüksek olduğu için hurda 585 milyem alış fiyatı satış fiyatının altında oluşur."),
@@ -847,7 +847,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Gram Gümüş", "short_name": "Gram Gümüş", "unit": "TL", "icon": "⚪",
         "search_keyword": "gümüş", "qty_label": "Gram",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000],
-        "specs": [("Saflık / Ayar", "999,9 Saf Gümüş"), ("Küresel Referans", "XAG/USD Ons Gümüş"), ("Veri Kaynağı", "Harem Altın (GUMUSTRY)")],
+        "specs": [("Saflık / Ayar", "999,9 Saf Gümüş"), ("Küresel Referans", "XAG/USD Ons Gümüş"), ("Piyasa Referansı", "Serbest Piyasa (GUMUSTRY)")],
         "intro_p": "Gram gümüş, güneş enerjisi ve elektronik sanayisindeki talep artışı nedeniyle son yıllarda yatırımcıların yakından takip ettiği kıymetli madendir.",
         "faqs": [
             ("Gram gümüş nasıl hesaplanır?", "Uluslararası gümüş ons (XAG/USD) fiyatı 31,1035'e bölünerek dolar kuruyla çarpılır ve yurt içi arz-talep makası eklenir."),
@@ -861,12 +861,12 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Amerikan Doları (USD/TRY)", "short_name": "Dolar", "unit": "TL", "icon": "💵",
         "search_keyword": "dolar", "qty_label": "Dolar ($)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000, 100000],
-        "specs": [("ISO Kodu", "USD / TRY"), ("Merkez Bankası", "FED (ABD Merkez Bankası)"), ("Veri Kaynağı", "Harem Altın Serbest Piyasa (USDTRY)")],
-        "intro_p": "Amerikan Doları (USD/TRY) serbest piyasa ve Kapalıçarşı canlı alış-satış kuru doğrudan Harem Altın anlık veri akışından sunulmaktadır.",
+        "specs": [("ISO Kodu", "USD / TRY"), ("Merkez Bankası", "FED (ABD Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (USDTRY)")],
+        "intro_p": "Amerikan Doları (USD/TRY) serbest piyasa ve Kapalıçarşı canlı alış-satış kuru anlık olarak güncellenmektedir.",
         "faqs": [
             ("Dolar alış ve satış kuru arasındaki fark nedir?", "Döviz bürosuna veya bankaya dolar satarken Alış kuru, TL verip dolar satın alırken Satış kuru uygulanır."),
-            ("Harem Altın dolar kuru TCMB kurundan neden farklıdır?", "TCMB gösterge kuru gün içi referanstır; Harem Altın kuru 24 saat serbest piyasa arz-talebine göre anlık güncellenir."),
-            ("100 Dolar ve 1.000 Dolar ne kadar eder?", "Aşağıdaki hazır dönüşüm tablosunda Harem Altın alış ve satış kurlarından anlık TL karşılıkları listelenmiştir."),
+            ("Serbest piyasa dolar kuru TCMB kurundan neden farklıdır?", "TCMB gösterge kuru gün içi referanstır; serbest piyasa kuru 24 saat arz-talebine göre anlık güncellenir."),
+            ("100 Dolar ve 1.000 Dolar ne kadar eder?", "Aşağıdaki hazır dönüşüm tablosunda güncel alış ve satış kurlarından anlık TL karşılıkları listelenmiştir."),
         ],
     },
     {
@@ -874,7 +874,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Euro (EUR/TRY)", "short_name": "Euro", "unit": "TL", "icon": "💶",
         "search_keyword": "euro", "qty_label": "Euro (€)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000],
-        "specs": [("ISO Kodu", "EUR / TRY"), ("Merkez Bankası", "ECB (Avrupa Merkez Bankası)"), ("Veri Kaynağı", "Harem Altın Serbest Piyasa (EURTRY)")],
+        "specs": [("ISO Kodu", "EUR / TRY"), ("Merkez Bankası", "ECB (Avrupa Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (EURTRY)")],
         "intro_p": "Euro (EUR/TRY) serbest piyasa canlı alış ve satış kurları; Türkiye dış ticaretinin ve Avrupa ekonomisinin ana göstergesi olarak anlık güncellenir.",
         "faqs": [
             ("Euro/TL fiyatını neler belirler?", "Yurt içi USD/TRY hareketi ile küresel EUR/USD paritesinin çarpımı Euro/TL kurunun ana yönünü çizer."),
@@ -887,8 +887,8 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "İngiliz Sterlini (GBP/TRY)", "short_name": "Sterlin", "unit": "TL", "icon": "💷",
         "search_keyword": "sterlin", "qty_label": "Sterlin (£)",
         "multipliers": [1, 10, 50, 100, 500, 1000, 5000, 10000],
-        "specs": [("ISO Kodu", "GBP / TRY"), ("Merkez Bankası", "BoE (İngiltere Merkez Bankası)"), ("Veri Kaynağı", "Harem Altın (GBPTRY)")],
-        "intro_p": "İngiliz Sterlini (GBP/TRY), dünyanın en değerli majör rezerv para birimlerinden biri olup Harem Altın canlı serbest piyasa akışından sunulur.",
+        "specs": [("ISO Kodu", "GBP / TRY"), ("Merkez Bankası", "BoE (İngiltere Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (GBPTRY)")],
+        "intro_p": "İngiliz Sterlini (GBP/TRY), dünyanın en değerli majör rezerv para birimlerinden biri olup canlı serbest piyasa akışından sunulur.",
         "faqs": [
             ("1 Sterlin kaç TL ve kaç Dolar eder?", "Sterlin alış-satış TL fiyatını üst kartta, GBP/USD paritesini ise döviz pariteleri tablosunda görebilirsiniz."),
             ("Sterlin neden Dolar ve Euro'dan yüksektir?", "İngiltere ekonomisinin yüksek faiz/finans merkezi yapısı ve sınırlı para arzı birim değerini yüksek tutar."),
@@ -904,7 +904,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "intro_p": "İsviçre Frangı (CHF/TRY), küresel piyasalarda belirsizlik dönemlerinin güvenli liman para birimi olarak kabul edilir.",
         "faqs": [
             ("İsviçre Frangı neden güvenli liman sayılır?", "İsviçre'nin düşük enflasyonu, yüksek finansal istikrarı ve altın destekli güçlü rezervleri frangı korur."),
-            ("CHF/TRY kuru nasıl takip edilir?", "Sayfamız Harem Altın'ın anlık CHF/TRY alış-satış verisiyle her 30 saniyede güncellenir."),
+            ("CHF/TRY kuru nasıl takip edilir?", "Sayfamız anlık CHF/TRY alış-satış serbest piyasa verisiyle her 30 saniyede güncellenir."),
             ("Eski İsviçre Frangı banknotları geçerli mi?", "Bazı eski seri frank banknotları sadece İsviçre Ulusal Bankası gişelerinde değiştirilebilmektedir; alım yaparken güncel 9. seri olmasına dikkat edilmelidir."),
         ],
     },
@@ -926,12 +926,12 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Kanada Doları (CAD/TRY)", "short_name": "Kanada Doları", "unit": "TL", "icon": "🇨🇦",
         "search_keyword": "döviz", "qty_label": "CAD",
         "multipliers": [1, 10, 50, 100, 500, 1000, 5000],
-        "specs": [("ISO Kodu", "CAD / TRY"), ("Merkez Bankası", "Bank of Canada (BoC)"), ("Veri Kaynağı", "Harem Altın (CADTRY)")],
-        "intro_p": "Kanada Doları (CAD/TRY) güncel alış, satış ve gün içi değişim verileri Harem Altın serbest piyasa akışından anlık sağlanır.",
+        "specs": [("ISO Kodu", "CAD / TRY"), ("Merkez Bankası", "Bank of Canada (BoC)"), ("Piyasa Referansı", "Serbest Piyasa (CADTRY)")],
+        "intro_p": "Kanada Doları (CAD/TRY) güncel alış, satış ve gün içi değişim verileri serbest piyasa akışından anlık sağlanır.",
         "faqs": [
             ("Kanada Doları petrol fiyatlarından etkilenir mi?", "Kanada büyük bir enerji ihracatçısı olduğu için Brent petrol fiyatlarındaki yükseliş CAD değerini destekleyebilir."),
             ("1 CAD kaç Amerikan Dolarıdır?", "Güncel parite verisini döviz pariteleri bölümünden ve hesaplayıcıdan takip edebilirsiniz."),
-            ("CAD/TRY bozdurma kuru nereden belirlenir?", "Harem Altın serbest piyasa CADTRY alış kuru üzerinden hesaplanır."),
+            ("CAD/TRY bozdurma kuru nereden belirlenir?", "Serbest piyasa CADTRY alış kuru üzerinden hesaplanır."),
         ],
     },
     {
@@ -939,12 +939,12 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "Avustralya Doları (AUD/TRY)", "short_name": "Avustralya Doları", "unit": "TL", "icon": "🇦🇺",
         "search_keyword": "döviz", "qty_label": "AUD",
         "multipliers": [1, 10, 50, 100, 500, 1000, 5000],
-        "specs": [("ISO Kodu", "AUD / TRY"), ("Merkez Bankası", "Reserve Bank of Australia (RBA)"), ("Veri Kaynağı", "Harem Altın (AUDTRY)")],
-        "intro_p": "Avustralya Doları (AUD/TRY), Asya-Pasifik ticaretinin ve emtia piyasalarının önemli göstergesi olup Harem Altın verileriyle canlı yayınlanır.",
+        "specs": [("ISO Kodu", "AUD / TRY"), ("Merkez Bankası", "Reserve Bank of Australia (RBA)"), ("Piyasa Referansı", "Serbest Piyasa (AUDTRY)")],
+        "intro_p": "Avustralya Doları (AUD/TRY), Asya-Pasifik ticaretinin ve emtia piyasalarının önemli göstergesi olup canlı yayınlanır.",
         "faqs": [
             ("Avustralya Doları neden emtia para birimi sayılır?", "Demir cevheri, kömür ve altın ihracatı nedeniyle AUD küresel emtia döngülerine duyarlıdır."),
             ("AUD/TRY alış satış farkı ne kadardır?", "Üstteki canlı özet kutusundan anlık TL ve yüzdelik makası görebilirsiniz."),
-            ("Avustralya'ya gönderim veya eğitim ödemelerinde hangi kur baz alınır?", "Banka veya transfer aracısı kendi satış kuru ve komisyonunu uygular; buradaki Harem Altın kuru serbest piyasa referansıdır."),
+            ("Avustralya'ya gönderim veya eğitim ödemelerinde hangi kur baz alınır?", "Banka veya transfer aracısı kendi satış kuru ve komisyonunu uygular; buradaki kur serbest piyasa referansıdır."),
         ],
     },
     {
@@ -953,9 +953,9 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "döviz", "qty_label": "JPY",
         "multipliers": [100, 500, 1000, 5000, 10000, 50000, 100000],
         "specs": [("ISO Kodu", "JPY / TRY"), ("Merkez Bankası", "Bank of Japan (BoJ)"), ("Not", "1 JPY bazında fiyatlanır")],
-        "intro_p": "Japon Yeni (JPY/TRY), Asya piyasalarının ve küresel carry-trade işlemlerinin merkezindeki para birimi olup 1 Japon Yeni (100 Yen = 100×) bazında canlı sunulur.",
+        "intro_p": "Japon Yeni (JPY/TRY), Asya piyasalarının ve küresel carry-trade işlemlerinin merkezindeki para birimi olup 1 Japon Yeni bazında canlı sunulur.",
         "faqs": [
-            ("Neden bazı yerlerde 100 Japon Yeni yazıyor?", "1 Japon Yeni küçük değerli olduğu için TCMB tabloyu 100 JPY üzerinden, Harem Altın ise 1 JPY (örn. 0,318 TL) üzerinden gösterir."),
+            ("Neden bazı yerlerde 100 Japon Yeni yazıyor?", "1 Japon Yeni küçük değerli olduğu için TCMB tabloyu 100 JPY üzerinden, serbest piyasa ekranları ise 1 JPY (örn. 0,318 TL) üzerinden gösterir."),
             ("10.000 Japon Yeni kaç TL eder?", "Aşağıdaki dönüşüm tablosunda 10.000 ve 100.000 JPY karşılıkları anlık gösterilmektedir."),
             ("Japon Yeni küresel piyasalarda neden önemlidir?", "Düşük faiz geçmişi ve yüksek likiditesi nedeniyle küresel fon akışlarında önemli bir göstergedir."),
         ],
@@ -965,11 +965,11 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "name": "EUR / USD Paritesi", "short_name": "EUR/USD", "unit": "", "icon": "💱",
         "search_keyword": "euro", "qty_label": "Euro (€)",
         "multipliers": [1, 10, 100, 500, 1000, 5000, 10000],
-        "specs": [("Parite", "1 Euro karşılığı Amerikan Doları"), ("Veri Kaynağı", "Harem Altın (EURUSD)"), ("Önemi", "Dünyanın En Yüksek Hacimli Döviz Paritesi")],
+        "specs": [("Parite", "1 Euro karşılığı Amerikan Doları"), ("Piyasa Referansı", "Küresel Parite (EURUSD)"), ("Önemi", "Dünyanın En Yüksek Hacimli Döviz Paritesi")],
         "intro_p": "EUR/USD paritesi, 1 Euro'nun kaç Amerikan Doları ettiğini gösteren ve dünyanın en yüksek işlem hacmine sahip döviz paritesidir.",
         "faqs": [
             ("EUR/USD paritesi yükselince ne olur?", "Euro, Amerikan Doları karşısında değer kazanmış olur. Örneğin 1,09'dan 1,12'ye çıkması Euro'nun güçlendiğini gösterir."),
-            ("Parite arbitrajında Harem Altın nasıl takip edilir?", "Alış ve satış parite makası, eldeki dövizin doğrudan dolara veya euroya dönüşüm maliyetini gösterir."),
+            ("Parite makası ne ifade eder?", "Alış ve satış parite makası, eldeki dövizin doğrudan dolara veya euroya dönüşüm maliyetini gösterir."),
             ("Fed ve ECB kararları pariteyi nasıl etkiler?", "Fed faiz indirdiğinde veya ECB şahin durduğunda genellikle EUR/USD yukarı yönlü tepki verir."),
         ],
     },
@@ -980,10 +980,10 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "bitcoin", "qty_label": "BTC",
         "multipliers": [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10],
         "specs": [("Ağ", "Bitcoin Blokzinciri"), ("Maksimum Arz", "21.000.000 BTC"), ("İşlem Saatleri", "7 Gün 24 Saat Kesintisiz")],
-        "intro_p": "Bitcoin (BTC), en büyük piyasa değerine sahip kripto varlıktır. Sayfamızda küresel BTC/USD fiyatının yanı sıra Harem Altın USD/TRY kuruyla çarpılmış güncel TL karşılığı sunulur.",
+        "intro_p": "Bitcoin (BTC), en büyük piyasa değerine sahip kripto varlıktır. Sayfamızda küresel BTC/USD fiyatının yanı sıra canlı USD/TRY kuruyla çarpılmış güncel TL karşılığı sunulur.",
         "faqs": [
             ("Bitcoin 7/24 işlem görür mü?", "Evet, geleneksel borsalardan farklı olarak Bitcoin piyasası tatil ve hafta sonu olmadan 7 gün 24 saat açıktır."),
-            ("Bitcoin TL fiyatı nasıl hesaplanır?", "Canlı BTC/USD fiyatı, Harem Altın güncel USD/TRY satış kuru ile çarpılarak bulunur."),
+            ("Bitcoin TL fiyatı nasıl hesaplanır?", "Canlı BTC/USD fiyatı, güncel serbest piyasa USD/TRY satış kuru ile çarpılarak bulunur."),
             ("24 saatlik değişim yüzdesi neye göre hesaplanır?", "Son 24 saatteki işlem fiyatına göre gerçekleşen net yüzde değişimi yansıtır."),
         ],
     },
@@ -996,8 +996,8 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "intro_p": "Ethereum (ETH), akıllı sözleşmeler ve merkeziyetsiz finans ekosisteminin öncü kripto varlığıdır. Anlık USD ve TL değeri canlı olarak yenilenir.",
         "faqs": [
             ("Ethereum ile Bitcoin arasındaki temel fark nedir?", "Bitcoin dijital değer saklama ağı iken Ethereum üzerinde akıllı sözleşmeler ve uygulamalar çalışan programlanabilir bir platformdur."),
-            ("1 ETH kaç TL eder?", "Üst kartta ve aşağıdaki adet tablosunda Harem Altın dolar kuruna göre güncel TL değeri yer alır."),
-            ("ETH/USD verisi nereden çekiliyor?", "Küresel borsalar (Binance Vision / CoinGecko) üzerinden 30 saniyede bir güncellenir."),
+            ("1 ETH kaç TL eder?", "Üst kartta ve aşağıdaki adet tablosunda güncel dolar kuruna göre TL değeri yer alır."),
+            ("ETH/USD verisi ne sıklıkla yenilenir?", "Küresel piyasalardan her 30 saniyede bir güncellenir."),
         ],
     },
     {
@@ -1136,15 +1136,15 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         for a in PSEO_ASSETS
     ]
 
-    page_title = f"{meta['name']} Ne Kadar? Canlı Harem Altın {meta['short_name']} Fiyatı ve Hesaplama"
+    page_title = f"{meta['name']} Ne Kadar? Canlı {meta['short_name']} Fiyatı ve Hesaplama"
     if sell_str and sell_str != "-" and meta["unit"] == "TL":
-        page_title = f"{meta['short_name']} Ne Kadar? {sell_str} TL — Harem Altın Canlı Alış Satış"
+        page_title = f"{meta['short_name']} Ne Kadar? {sell_str} TL — Canlı Alış Satış Fiyatları"
 
     return {
         "asset": meta,
         "live": live,
         "page_title": page_title,
-        "meta_desc": f"Anlık Harem Altın {meta['name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi en düşük/yüksek verileri ve hazır hesaplama tablosu.",
+        "meta_desc": f"Anlık serbest piyasa {meta['name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi en düşük/yüksek verileri ve hazır hesaplama tablosu.",
         "canonical_url": f"https://xn--gndemanalizi-dlb.com.tr/{meta['section']}/{meta['slug']}",
         "buy_str": buy_str,
         "sell_str": sell_str,
@@ -1167,5 +1167,5 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         "siblings": siblings,
         "updated_at": m.get("updated_at") or "Canlı",
         "updated_date": m.get("updated_date") or "",
-        "harem_time": m.get("harem_time") or "",
+        "market_time": m.get("market_time") or "",
     }

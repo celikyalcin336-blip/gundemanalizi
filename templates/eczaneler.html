@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ data.city.name }} Nöbetçi Eczaneler ({{ data.shift_date_tr }}) — Bugün Açık Liste | Gündem Analizi</title>
-    <meta name="description" content="{{ data.city.name }} ilindeki bugünkü ({{ data.shift_date_tr }}) güncel nöbetçi eczaneler listesi ({{ data.count }} eczane). İlçeye göre filtreleyin, tek tıkla yol tarifi alın veya arayın.">
+    <meta name="description" content="{{ data.city.name }} ilindeki bugünkü ({{ data.shift_date_tr }}) güncel nöbetçi eczaneler listesi ({{ data.count }} eczane). İlçeye göre filtreleyin, yol tarifi alın veya telefonla arayın.">
     <link rel="canonical" href="{{ canonical_url }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="icon" type="image/png" href="/assets/logo.png">
@@ -46,12 +46,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }
-        .dist-pill.active { background-color: #059669 !important; color: #ffffff !important; border-color: #059669 !important; }
-    </style>
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_1">
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -70,142 +68,124 @@
       "mainEntity": [
         {"@type": "Question", "name": "{{ data.city.name }} nöbetçi eczaneler saat kaça kadar açık?", "acceptedAnswer": {"@type": "Answer", "text": "Nöbetçi eczaneler hafta içi ve cumartesi günleri 18:30'dan ertesi sabah 08:30'a kadar, pazar ve resmi tatillerde ise 24 saat kesintisiz hizmet verir."}},
         {"@type": "Question", "name": "{{ data.city.name }} ilinde bugün kaç nöbetçi eczane var?", "acceptedAnswer": {"@type": "Answer", "text": "{{ data.shift_date_tr }} nöbet dönemi için {{ data.city.name }} genelinde {{ data.district_total }} ilçede toplam {{ data.count }} nöbetçi eczane listelenmektedir."}},
-        {"@type": "Question", "name": "Resmi e-Devlet TİTCK nöbetçi eczane sorgulaması nasıl yapılır?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfamızda yer alan e-Devlet TİTCK bağlantısı üzerinden Sağlık Bakanlığı resmi nöbetçi eczane sorgulama ekranına tek tıkla ulaşabilirsiniz."}}
+        {"@type": "Question", "name": "Resmi e-Devlet TİTCK nöbetçi eczane sorgulaması nasıl yapılır?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki e-Devlet TİTCK bağlantısı üzerinden Sağlık Bakanlığı resmi nöbetçi eczane sorgulama ekranına doğrudan ulaşabilirsiniz."}}
       ]
     }
     </script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+<body class="ga-svc-body min-h-screen flex flex-col">
 
     <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-3">
-                <img src="/assets/logo-128.png" width="40" height="40" alt="Gündem Analizi" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-xs" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <img src="/assets/logo-128.png" width="38" height="38" alt="Gündem Analizi" class="w-9 h-9 rounded-full border-2 border-red-600" onerror="this.onerror=null;this.src='/assets/logo.png';">
                 <div>
-                    <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">81 İl Canlı Nöbetçi Eczaneler</span>
+                    <span class="text-lg font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">81 İl Nöbetçi Eczaneler</span>
                 </div>
             </a>
-            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition shadow-sm">← Ana Sayfa</a>
+            <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition">← Ana Sayfa</a>
         </div>
-        <div class="w-full bg-red-600 border-t border-red-700 shadow-xs" style="background-color: #dc2626 !important; border-color: #b91c1c !important;">
+        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
             <div class="max-w-6xl mx-auto px-2 sm:px-4">
                 <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
                     <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
-                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
-                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🏅 Altın</a>
-                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🕌 Namaz</a>
-                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full bg-white text-red-600 font-black transition shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">💊 Eczane</a>
-                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌤️ Hava</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🌍 Deprem</a>
-                    <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
+                    <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/altin-fiyatlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Altın</a>
+                    <a href="/doviz-kurlari" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Döviz</a>
+                    <a href="/namaz-vakitleri" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Namaz Vakitleri</a>
+                    <a href="/nobetci-eczaneler" class="px-3 py-1 rounded-full bg-white text-red-600 font-black shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">Nöbetçi Eczane</a>
+                    <a href="/hava-durumu" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Hava Durumu</a>
+                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Deprem</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full space-y-7">
-        <!-- Başlık & Filtreler -->
-        <div class="border-b border-slate-200 pb-6 space-y-4">
-            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500" aria-label="Breadcrumb">
-                <a href="/" class="hover:text-red-600 transition">Ana Sayfa</a><span>/</span>
-                <a href="/nobetci-eczaneler" class="hover:text-red-600 transition">Nöbetçi Eczaneler</a><span>/</span>
-                <span class="text-red-600 font-bold">{{ data.city.name }}</span>
+    <main class="ga-main">
+        <!-- Başlık & Çapraz Servisler -->
+        <section class="ga-page-head">
+            <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Ana Sayfa</a><span>/</span>
+                <a href="/nobetci-eczaneler">Nöbetçi Eczaneler</a><span>/</span>
+                <span class="cur">{{ data.city.name }}</span>
             </nav>
 
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="ga-head-row">
                 <div>
-                    <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">💊 {{ data.city.name }} Nöbetçi Eczaneler</h1>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-1.5">
-                        Nöbet Dönemi: <strong>{{ data.shift_date_tr }}</strong> •
-                        Toplam <strong>{{ data.count }} Nöbetçi Eczane</strong> ({{ data.district_total }} ilçe)
+                    <h1 class="ga-h1">{{ data.city.name }} Nöbetçi Eczaneler</h1>
+                    <p class="ga-lead">
+                        {{ data.shift_date_tr }} nöbet dönemi için {{ data.district_total }} ilçede toplam <strong>{{ data.count }} nöbetçi eczane</strong> listeleniyor.
                     </p>
                 </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold self-start">
-                    <span>{{ data.shift.status_text }}</span>
+                <div class="ga-live-pill">
+                    <span class="ga-live-dot"></span>
+                    <span>{{ "Nöbet Aktif" if data.shift.is_now_open else "Akşam Nöbeti (18:30)" }}</span>
                 </div>
             </div>
 
-            <!-- Şehir İçi Çapraz pSEO Ağı -->
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-extrabold">💊 {{ data.city.name }} Nöbetçi Eczaneler</span>
-                <a href="/namaz-vakitleri/{{ data.city.slug }}" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">🕌 {{ data.city.name }} Namaz Vakitleri →</a>
-                <a href="/hava-durumu/{{ data.city.slug }}" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">🌤️ {{ data.city.name }} Hava Durumu →</a>
-            </div>
-        </div>
-
-        <!-- Mesai Bilgilendirme + İl Seçici & Arama -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-            <div class="lg:col-span-4">
-                <label for="ecz-city" class="block text-[11px] font-extrabold text-slate-600 mb-1">📍 İl Değiştir (81 İl)</label>
-                <select id="ecz-city" onchange="if(this.value) location.href='/nobetci-eczaneler/' + this.value;"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600 cursor-pointer">
-                    {% for c in all_cities %}
-                    <option value="{{ c.slug }}" {{ 'selected' if c.slug == data.city.slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="lg:col-span-4">
-                <label for="ecz-search" class="block text-[11px] font-extrabold text-slate-600 mb-1">🔍 İlçe, Eczane veya Adres Ara</label>
-                <input id="ecz-search" type="search" oninput="filterPharmacies()" placeholder="Örn: Kadıköy, Şifa, Atatürk Cad..."
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600">
-            </div>
-            <div class="lg:col-span-4 text-xs text-slate-600 leading-relaxed bg-blue-50/70 p-3 rounded-xl border border-blue-200">
-                <strong class="text-blue-900 block">⏰ {{ data.shift.hours_text }}</strong>
-                {{ data.shift.info_note }}
+            <div class="ga-cross-bar">
+                <span class="ga-pill active">{{ data.city.name }} Nöbetçi Eczaneler</span>
+                <a href="/namaz-vakitleri/{{ data.city.slug }}" class="ga-pill">{{ data.city.name }} Namaz Vakitleri</a>
+                <a href="/hava-durumu/{{ data.city.slug }}" class="ga-pill">{{ data.city.name }} Hava Durumu</a>
             </div>
         </section>
 
-        <!-- Popüler Büyükşehirler -->
-        <section class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-extrabold text-slate-600">Büyükşehirler:</span>
-            {% for c in metro_cities %}
-            <a href="/nobetci-eczaneler/{{ c.slug }}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition {{ 'bg-emerald-600 text-white border-emerald-600' if c.slug == data.city.slug else 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400' }}">
-                {{ c.name }}
-            </a>
-            {% endfor %}
+        <!-- SADE TEK SATIR FİLTRE ÇUBUĞU (İl + İlçe Select + Arama) -->
+        <section class="ga-card ga-card-pad space-y-3">
+            <div class="ga-toolbar">
+                <div>
+                    <label for="ecz-city" class="block text-xs font-bold text-slate-600 mb-1.5">İl Seçin (81 İl)</label>
+                    <select id="ecz-city" onchange="if(this.value) location.href='/nobetci-eczaneler/' + this.value;" class="ga-select">
+                        {% for c in all_cities %}
+                        <option value="{{ c.slug }}" {{ 'selected' if c.slug == data.city.slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="ecz-district" class="block text-xs font-bold text-slate-600 mb-1.5">İlçe Filtresi</label>
+                    <select id="ecz-district" onchange="filterPharmacies()" class="ga-select">
+                        <option value="">Tüm İlçeler ({{ data.count }})</option>
+                        {% for d in data.district_counts %}
+                        <option value="{{ d.district|lower }}">{{ d.district }} ({{ d.count }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="ecz-search" class="block text-xs font-bold text-slate-600 mb-1.5">Eczane veya Adres Ara</label>
+                    <input id="ecz-search" type="search" oninput="filterPharmacies()" placeholder="Örn: Kadıköy, Şifa, Atatürk Cad..." class="ga-input">
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                <span><strong id="ecz-visible-count" class="text-slate-900">{{ data.count }}</strong> eczane gösteriliyor · {{ data.shift.hours_text }}</span>
+                <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="font-bold text-emerald-700 hover:underline">e-Devlet TİTCK Resmi Sorgulama ↗</a>
+            </div>
         </section>
 
-        <!-- İlçe Filtre Hapları -->
-        {% if data.district_counts %}
-        <section class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="selectDistrict('', this)" id="dp-all" class="dist-pill active px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-700 cursor-pointer transition">
-                Tümü ({{ data.count }})
-            </button>
-            {% for d in data.district_counts %}
-            <button type="button" onclick="selectDistrict('{{ d.district|lower }}', this)" class="dist-pill px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-xs font-bold text-slate-700 cursor-pointer transition">
-                {{ d.district }} ({{ d.count }})
-            </button>
-            {% endfor %}
-        </section>
-        {% endif %}
-
-        <!-- ECZANE KARTLARI (SUNUCU TARAFLI SSR) -->
+        <!-- ECZANE KARTLARI (2 SÜTUNLU ELİT GRID) -->
         {% if data.pharmacies %}
-        <section id="pharm-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section id="pharm-grid" class="ga-grid-2">
             {% for p in data.pharmacies %}
-            <article class="pharm-card p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4"
+            <article class="pharm-card ga-card ga-card-pad flex flex-col justify-between gap-4"
                      data-district="{{ p.district|lower }}" data-search="{{ (p.name + ' ' + p.district + ' ' + p.address)|lower }}">
                 <div class="space-y-2">
-                    <div class="flex items-start justify-between gap-2">
-                        <h2 class="text-base sm:text-lg font-black text-slate-900">{{ p.name }}</h2>
-                        <span class="shrink-0 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
-                            📍 {{ p.district }}
-                        </span>
+                    <div class="flex items-start justify-between gap-3">
+                        <h2 class="text-base font-extrabold text-slate-900 leading-snug">{{ p.name }}</h2>
+                        <span class="ga-tag ga-tag-emerald shrink-0">{{ p.district }}</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ p.address }}</p>
-                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">🕒 {{ p.hours }}</span>
-                        <span class="px-2 py-0.5 rounded {{ 'bg-emerald-100 text-emerald-800' if p.is_now_open else 'bg-blue-100 text-blue-800' }}">{{ p.status }}</span>
-                    </div>
+                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">{{ p.address }}</p>
+                    <p class="text-[11px] font-medium text-slate-400">{{ p.hours }}</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-                    <a href="{{ p.maps_url }}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold transition">
-                        🗺️ Harita / Yol Tarifi
+                <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+                    <a href="{{ p.maps_url }}" target="_blank" rel="noopener" class="ga-btn ga-btn-ghost">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Yol Tarifi</span>
                     </a>
                     {% if p.phone_clean %}
-                    <a href="tel:{{ p.phone_clean }}" class="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition shadow-xs">
-                        📞 {{ p.phone }}
+                    <a href="tel:{{ p.phone_clean }}" class="ga-btn ga-btn-emerald ga-num">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>{{ p.phone }}</span>
                     </a>
                     {% endif %}
                 </div>
@@ -213,81 +193,75 @@
             {% endfor %}
         </section>
         {% else %}
-        <section class="p-8 rounded-2xl bg-white border border-slate-200 text-center space-y-4">
-            <h2 class="text-lg font-black text-slate-900">{{ data.city.name }} Resmi Nöbetçi Eczane Sorgulama</h2>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">Anlık veri kaynağı geçici olarak yanıt vermediğinde güvenlik gereği tahmini liste yayınlamıyoruz. Doğrudan resmi kaynaklardan açık eczaneleri görebilirsiniz:</p>
+        <section class="ga-card ga-card-pad text-center space-y-4">
+            <h2 class="ga-h2">{{ data.city.name }} Resmi Nöbetçi Eczane Sorgulama</h2>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">Güvenliğiniz için yalnızca doğrulanmış güncel listeleri yayınlıyoruz. Doğrudan resmi kaynaklardan açık eczanelere ulaşabilirsiniz:</p>
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🏛️ e-Devlet TİTCK Resmi Liste →</a>
-                <a href="https://www.google.com/maps/search/{{ data.city.name|urlencode }}+n%C3%B6bet%C3%A7i+eczane" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-900 border border-slate-300 text-xs font-extrabold">🗺️ Google Haritalar'da Ara →</a>
+                <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="ga-btn ga-btn-emerald">e-Devlet TİTCK Resmi Liste ↗</a>
+                <a href="https://www.google.com/maps/search/{{ data.city.name|urlencode }}+n%C3%B6bet%C3%A7i+eczane" target="_blank" rel="noopener" class="ga-btn ga-btn-ghost">Google Haritalar'da Ara ↗</a>
             </div>
         </section>
         {% endif %}
 
-        <!-- e-Devlet Doğrulama & 81 İl Dizini -->
-        <section class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="text-xs sm:text-sm text-slate-700">
-                <strong class="text-slate-900 block">🏛️ Sağlık Bakanlığı Resmi Teyit</strong>
-                Nöbete çıkmadan önce eczaneyi telefonla arayarak doğrulamanız veya <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="text-emerald-700 font-bold underline">e-Devlet TİTCK</a> üzerinden teyit etmeniz önerilir.
+        <!-- POPÜLER BÜYÜKŞEHİRLER & 81 İL DİZİNİ -->
+        <section class="ga-card ga-card-pad space-y-4">
+            <div>
+                <h2 class="ga-h2 mb-2">Büyükşehirler</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for c in metro_cities %}
+                    <a href="/nobetci-eczaneler/{{ c.slug }}" class="ga-pill {{ 'active' if c.slug == data.city.slug else '' }}">{{ c.name }}</a>
+                    {% endfor %}
+                </div>
             </div>
-            <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">e-Devlet'te Aç ↗</a>
-        </section>
-
-        <section class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-            <h2 class="text-base sm:text-lg font-black text-slate-900">🗺️ 81 İl Nöbetçi Eczaneler Dizini</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
-                {% for c in all_cities %}
-                <a href="/nobetci-eczaneler/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-emerald-600 text-white border-emerald-600 font-black' if c.slug == data.city.slug else 'bg-slate-50 text-slate-800 border-slate-200 hover:border-emerald-400 font-semibold' }}">
-                    {{ c.plate }} {{ c.name }}
-                </a>
-                {% endfor %}
+            <div class="pt-4 border-t border-slate-100">
+                <h2 class="ga-h2 mb-3">81 İl Nöbetçi Eczaneler Dizini</h2>
+                <div class="ga-city-grid text-xs">
+                    {% for c in all_cities %}
+                    <a href="/nobetci-eczaneler/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-slate-900 text-white border-slate-900 font-bold' if c.slug == data.city.slug else 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 font-medium' }}">
+                        {{ c.plate }} {{ c.name }}
+                    </a>
+                    {% endfor %}
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-600 mt-10">
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi • 81 İl Nöbetçi Eczaneler</span>
-            <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
-                <a href="/nobetci-eczaneler" class="hover:text-red-600">Nöbetçi Eczaneler</a><span>•</span>
-                <a href="/namaz-vakitleri" class="hover:text-red-600">Namaz Vakitleri</a><span>•</span>
-                <a href="/hava-durumu" class="hover:text-red-600">Hava Durumu</a><span>•</span>
-                <a href="/piyasalar" class="hover:text-red-600">Canlı Piyasalar</a><span>•</span>
-                <a href="/kunye" class="hover:text-red-600">Künye</a>
+            <span>© 2026 Gündem Analizi · 81 İl Nöbetçi Eczaneler</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                <a href="/nobetci-eczaneler" class="hover:text-slate-900">Nöbetçi Eczaneler</a>
+                <a href="/namaz-vakitleri" class="hover:text-slate-900">Namaz Vakitleri</a>
+                <a href="/hava-durumu" class="hover:text-slate-900">Hava Durumu</a>
+                <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
+                <a href="/kunye" class="hover:text-slate-900">Künye</a>
             </div>
         </div>
     </footer>
 
     <script>
-        let ACTIVE_DISTRICT = '';
-        function selectDistrict(distLow, btnEl) {
-            ACTIVE_DISTRICT = distLow || '';
-            document.querySelectorAll('.dist-pill').forEach(b => b.classList.remove('active'));
-            if (!ACTIVE_DISTRICT) {
-                const allB = document.getElementById('dp-all');
-                if (allB) allB.classList.add('active');
-            } else if (btnEl) {
-                btnEl.classList.add('active');
-            }
-            filterPharmacies();
-        }
         function filterPharmacies() {
+            const distSel = (document.getElementById('ecz-district').value || '').trim().toLocaleLowerCase('tr');
             const q = (document.getElementById('ecz-search').value || '').trim().toLocaleLowerCase('tr');
+            let vis = 0;
             document.querySelectorAll('.pharm-card').forEach(el => {
                 const d = (el.getAttribute('data-district') || '').toLocaleLowerCase('tr');
                 const hay = (el.getAttribute('data-search') || '').toLocaleLowerCase('tr');
-                const okDist = !ACTIVE_DISTRICT || d === ACTIVE_DISTRICT;
-                const okQ = !q || hay.includes(q);
-                el.style.display = (okDist && okQ) ? '' : 'none';
+                const show = (!distSel || d === distSel) && (!q || hay.includes(q));
+                el.style.display = show ? '' : 'none';
+                if (show) vis++;
             });
+            const cnt = document.getElementById('ecz-visible-count');
+            if (cnt) cnt.innerText = vis;
         }
     </script>
 
     <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-700 leading-relaxed">🍪 Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
+            <p class="text-xs text-slate-700 leading-relaxed">Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a></p>
             <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="acceptSiteCookies('essential')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer">Yalnızca Zorunlu Çerezler</button>
-                <button type="button" onclick="acceptSiteCookies('accepted')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-extrabold text-xs cursor-pointer">Tümünü Kabul Et</button>
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark">Tümünü Kabul Et</button>
             </div>
         </div>
     </div>
