@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "sinema-dunyasinda-james-bond-rolu-icin-robert-pattinson-donemi-basliyor",
-    "title": "Sinema Dünyasında James Bond Rolü İçin Robert Pattinson Dönemi Başlıyor",
-    "summary": "Amazon MGM Studios imzalı yeni James Bond filminde başrolü Robert Pattinson üstlenecek. Projenin arkasındaki dev yapım ekibi ve yönetmen kadrosu sinema sektöründe büyük bir değişimin habercisi oldu.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794905135.2090228
-  },
-  {
     "slug": "ak-partiden-fon-krizi-ve-iklim-zirvesi-aciklamasi",
     "title": "AK Parti'den Fon Krizi ve İklim Zirvesi Açıklaması",
     "summary": "AK Parti Sözcüsü Ömer Çelik, Cumhurbaşkanı Erdoğan başkanlığında toplanan Merkez Yürütme Kurulu toplantısının ardından gündeme dair açıklamalarda bulundu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796056265.6940033
+  },
+  {
+    "slug": "kongo-demokratik-cumhuriyetindeki-ebola-salgininda-can-kaybi-alti-bini-asti",
+    "title": "Kongo Demokratik Cumhuriyeti'ndeki ebola salgınında can kaybı altı bini aştı",
+    "summary": "Kongo Demokratik Cumhuriyeti'nde altı ay önce başlayan ve ülkenin en kötü ebola salgını olarak kayıtlara geçen salgında can kaybı altı bin yirmi beşe ulaştı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796058986.974006
   }
 ]
