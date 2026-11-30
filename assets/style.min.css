@@ -33,27 +33,30 @@
         }
 
         /* 2. Bölüm Başlıkları (A Haber Kırmızı Çizgi Vurgusu) */
-        .flex.items-center h2, section h2, .section-title {
+        .flex.items-center h2:not(.text-white), section h2:not(.text-white), .section-title:not(.text-white) {
             color: #0f172a !important;
             font-weight: 900 !important;
             letter-spacing: -0.02em !important;
         }
 
         /* 3. Haber Başlıkları & Link Hover Durumları (Hover'da A Haber Kırmızısı) */
-        h1, h2, h3, h4,
-        article h2, article h3, article h4,
-        .p-5 h3, .p-4 h3, .p-3 h4, .p-2 h4,
-        .p-5 a, .p-4 a, .p-3 a {
+        h1:not(.text-white), h2:not(.text-white), h3:not(.text-white), h4:not(.text-white),
+        article h2:not(.text-white), article h3:not(.text-white), article h4:not(.text-white),
+        .p-5 h3:not(.text-white), .p-4 h3:not(.text-white), .p-3 h4:not(.text-white), .p-2 h4:not(.text-white),
+        .p-5 a:not(.text-white), .p-4 a:not(.text-white), .p-3 a:not(.text-white) {
             color: #0f172a !important;
             transition: color 0.15s ease-in-out !important;
         }
-        article:hover h2, article:hover h3, article:hover h4,
-        .group:hover h3, .group:hover h4, .group:hover a {
+        article:hover h2:not(.text-white), article:hover h3:not(.text-white), article:hover h4:not(.text-white),
+        .group:hover h3:not(.text-white), .group:hover h4:not(.text-white), .group:hover a:not(.text-white) {
             color: #dc2626 !important;
         }
 
         /* 4. Özet Metinler ve Spotlar (Okunabilir Doğal Koyu Gri, Asla Soluk Değil) */
-        article p, .p-5 p, .p-4 p, .p-3 p {
+        article p:not(.text-white):not(.text-slate-200):not(.text-slate-300),
+        .p-5 p:not(.text-white):not(.text-slate-200):not(.text-slate-300),
+        .p-4 p:not(.text-white):not(.text-slate-200):not(.text-slate-300),
+        .p-3 p:not(.text-white):not(.text-slate-200):not(.text-slate-300) {
             color: #334155 !important;
             line-height: 1.6 !important;
         }
@@ -179,3 +182,4 @@
     
 
 nav[aria-label="Ana Kategoriler"]{justify-content:flex-start}nav[aria-label="Ana Kategoriler"]>:first-child{margin-left:auto}nav[aria-label="Ana Kategoriler"]>:last-child{margin-right:auto}
+a.text-white,button.text-white,a.text-white:hover,button.text-white:hover,.group:hover a.text-white,.bg-slate-900.text-white,.bg-slate-800.text-white,.bg-slate-900 .text-white,.bg-slate-800 .text-white{color:#ffffff !important}

@@ -23,7 +23,7 @@
     {% if _lcp_list and _lcp_list[0].image_path %}
     <link rel="preload" as="image" href="/images/{{ _lcp_list[0].image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_1">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_2">
     <script src="/assets/lucide.min.js" defer></script>
     <script src="/assets/app.js?v=20261130_2" defer></script>
 
@@ -1476,7 +1476,7 @@
                     </a>
                 </div>
                 <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <a href="/piyasalar/kiyasla" class="p-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-extrabold transition">⚖️ 10 Yıllık Yatırım Kıyasla</a>
+                    <a href="/piyasalar/kiyasla" style="color: #ffffff !important;" class="p-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-extrabold transition">⚖️ 10 Yıllık Yatırım Kıyasla</a>
                     <a href="/piyasalar/karne" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-400 text-xs font-extrabold text-slate-900 hover:text-emerald-800 transition">🏆 Canlı Piyasa Karnesi</a>
                     <a href="/piyasalar/portfoyum" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 text-xs font-extrabold text-slate-900 hover:text-amber-800 transition">📊 Altın &amp; Döviz Portföyüm</a>
                     <a href="/altin-fiyatlari" class="p-3 rounded-xl bg-amber-50/50 border border-amber-200 hover:border-amber-400 text-xs font-extrabold text-slate-900 hover:text-amber-800 transition">🪙 Canlı Altın Fiyatları</a>
