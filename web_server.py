@@ -3733,6 +3733,8 @@ _STATIC_SITEMAP_PAGES = [
     ("/dosya/emekli-ve-memur-zammi", "daily", "0.9", "Emekli ve Memur Maaş Zammı Rehberi"),
     ("/dosya/kidem-tazminati", "weekly", "0.85", "Kıdem Tazminatı Rehberi ve Tavan Tutarı"),
     ("/dosya/sinav-takvimi", "daily", "0.85", "ÖSYM ve MEB Sınav Dosyası"),
+    ("/dosya/vergi-ve-harclar-2027", "daily", "0.85", "2027 Vergi, Harç ve YDO (%27,83) Rehberi"),
+    ("/dosya/kira-ve-konut-kredisi", "daily", "0.85", "Kira Artışı, Konut Kredisi ve Mevduat Rehberi"),
     ("/hakkimizda", "monthly", "0.5", "Hakkımızda"),
     ("/kunye", "monthly", "0.5", "Künye (Medya Künyesi)"),
     ("/yayin-ilkeleri", "monthly", "0.5", "Yayın İlkeleri"),

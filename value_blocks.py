@@ -241,12 +241,14 @@ def quake_block(title_low: str, quakes: Optional[List[Dict]]) -> str:
 # 5) Hesaplayıcı
 # ---------------------------------------------------------------------------
 _CALCS = [
+    (re.compile(r"konut kredisi|ihtiyaç kredisi|taşıt kredisi|kredi faiz\w*|taksit.*kredi|kredi.*taksit|kredi hesap"), "/hesaplama/kredi-hesaplama", "/dosya/kira-ve-konut-kredisi", "Kredi taksit ve ödeme planı hesaplama",
+     "Konut, ihtiyaç ve taşıt kredilerinde KKDF/BSMV dahil aylık taksit ve ödeme planını görün.", "Kira ve kredi rehberi →"),
     (re.compile(r"mevduat\w*|vadeli hesap|politika faiz\w*|tcmb.*faiz\w*|faiz oran\w*|stopaj"), "/hesaplama/mevduat-faizi", "/piyasalar/kiyasla", "Mevduat faizi getirisi hesaplama",
      "Anapara, vade ve güncel stopaja göre 32/92/365 günlük net faiz kazancını hesaplayın.", "10Y Yatırım Kıyaslayıcı →"),
-    (re.compile(r"konut kredisi|ihtiyaç kredisi|taşıt kredisi|kredi faiz\w*|taksit.*kredi|kredi.*taksit|kredi hesap"), "/hesaplama/kredi-hesaplama", "/hesaplama", "Kredi taksit ve ödeme planı hesaplama",
-     "Konut, ihtiyaç ve taşıt kredilerinde KKDF/BSMV dahil aylık taksit ve ödeme planını görün.", "Tüm hesaplama araçları →"),
-    (re.compile(r"kira artış\w*|kira zamm\w*|tüfe.*kira|kira.*tüfe|kiracı|ev sahibi.*kira"), "/hesaplama/kira-artisi", "/hesaplama", "Kira artış oranı (TÜFE) hesaplama",
-     "12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın.", "Tüm hesaplama araçları →"),
+    (re.compile(r"kira artış\w*|kira zamm\w*|tüfe.*kira|kira.*tüfe|kiracı|ev sahibi.*kira"), "/hesaplama/kira-artisi", "/dosya/kira-ve-konut-kredisi", "Kira artış oranı (TÜFE) hesaplama",
+     "12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın.", "Kira ve kredi rehberi →"),
+    (re.compile(r"\b(mtv|imei)\b|pasaport harc\w*|ehliyet harc\w*|yeniden değerleme|vergi dilim\w*"), "/hesaplama/maas", "/dosya/vergi-ve-harclar-2027", "Vergi dilimi ve net maaş hesaplama",
+     "GİB 2026–2027 tarife dilimlerinin net maaşınıza etkisini ve resmi harç rehberini görün.", "2027 vergi ve harç dosyası →"),
     (re.compile(r"kıdem tazminat"), "/hesaplama/kidem-tazminati", "/dosya/kidem-tazminati", "Kıdem tazminatı hesaplama",
      "Çalışma sürenize ve brüt maaşınıza göre kıdem tazminatınızı hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
     (re.compile(r"emekli (?:zam|maaş|aylı)|memur zam|memur maaş|\bssk\b|bağ-kur|bağkur"), "/hesaplama/emekli-zammi", "/dosya/emekli-ve-memur-zammi", "Emekli ve memur zammı hesaplama",
@@ -293,6 +295,7 @@ _OFFICIAL = [
     (r"sağlık bakanlığı", "Sağlık Bakanlığı", "https://www.saglik.gov.tr/"),
     (r"\btff\b|türkiye futbol federasyonu", "TFF", "https://www.tff.org/"),
     (r"\bgib\b|gelir idaresi", "Gelir İdaresi Başkanlığı", "https://www.gib.gov.tr/"),
+    (r"\bbtk\b|bilgi teknolojileri ve iletişim kurumu", "BTK", "https://www.btk.gov.tr/"),
     (r"\bkyk\b|kredi ve yurtlar", "GSB / KYK", "https://www.gsb.gov.tr/"),
 ]
 
@@ -307,7 +310,7 @@ def official_block(text_low: str) -> str:
     if not found:
         return ""
     links = " ".join(
-        f'<a href="{_e(u)}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:border-red-400 hover:text-red-600">{_e(n)} ↗</a>'
+        f'<a href="{_e(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:border-red-400 hover:text-red-600">{_e(n)} ↗</a>'
         for n, u in found
     )
     hub_link = "/dosya/sinav-takvimi" if re.search(r"\b(ösym|kpss|yks|lgs|ales|dgs)\b", text_low) else ""

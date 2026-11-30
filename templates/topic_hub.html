@@ -155,6 +155,18 @@
             </a>
             {% endfor %}
         </section>
+
+        <section class="ga-card ga-card-pad mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-600">✍️ Editöryal Araştırma Arşivi</span>
+                <h2 class="ga-h2 mt-0.5">Yalçın Çelik İmzalı Özel Dosyalar ve Analiz Masası</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Birincil resmi kurum verilerinden (TÜİK, GİB, SGK, BTK, Resmî Gazete) hazırlanan tüm derinlemesine özel dosyalara ulaşın.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="/yazar/yalcin-celik" class="ga-btn ga-btn-dark" style="color: #ffffff !important;">✍️ Tüm Özel Dosyalar</a>
+                <a href="/analiz" class="ga-btn ga-btn-ghost">📊 Gündem Analizleri</a>
+            </div>
+        </section>
         {% else %}
         <!-- TEKİL DOSYA -->
         <section class="ga-split-7-5">
@@ -164,7 +176,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h2 class="ga-h2">📌 Yürürlükteki Temel Veriler</h2>
                         {% if hub.official_url %}
-                        <a href="{{ hub.official_url }}" target="_blank" rel="noopener" class="text-xs font-bold text-red-600 hover:underline">Resmi kaynak: {{ hub.official_name }} ↗</a>
+                        <a href="{{ hub.official_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-red-600 hover:underline">Resmi kaynak: {{ hub.official_name }} ↗</a>
                         {% endif %}
                     </div>
                     <div class="divide-y divide-slate-200 text-xs sm:text-sm">

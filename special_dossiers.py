@@ -537,6 +537,123 @@ SPECIAL_DOSSIERS: List[Dict] = [
 
 <p class="text-slate-800 leading-relaxed mb-4">Kendi vade gün sayınız ve bileşik yenileme tercihinizle net getiriyi görmek için <a href="/hesaplama/mevduat-faizi" class="text-red-600 font-bold hover:underline">Mevduat Faizi Hesaplama</a> aracını kullanabilir; TL mevduat performansını altın, döviz ve BIST 100 getirileriyle karşılaştırmak için <a href="/piyasalar/kiyasla" class="text-red-600 font-bold hover:underline">Yatırım Kıyaslayıcı</a> sayfamızı inceleyebilirsiniz.</p>""",
     },
+    {
+        "key": "special_dossier_2026_12_01_otomobil_otv_elektrikli_yakit",
+        "title": "Sıfır otomobil ÖTV piramidi ve elektrikli vs benzinli yakıt maliyeti: 2026–2027 gerçek sahip olma tablosu",
+        "summary": "4760 sayılı ÖTV Kanunu ve 3065 sayılı KDV Kanunu kapsamında elektrikli ve içten yanmalı binek araçlarda verginin vergisi hesabı, 15.000 km yıllık benzin-dizel-LPG-elektrik yakıt maliyeti kıyaslaması ve 197 sayılı MTV Kanunu'na göre 2027 takvim kuralları.",
+        "category": "Otomobil",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261201_otv_yakit.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1560000/ikinci-el-oto-pazari-aa-1560158.jpg",
+        ],
+        "tg_bullets": [
+            "Yüzde 80 ÖTV dilimindeki içten yanmalı araçta KDV'nin ÖTV üzerine eklenmesiyle efektif vergi yükü yüzde 116'ya çıkıyor.",
+            "160 kW altı elektrikli modellerde yüzde 10–40 ÖTV bandı sayesinde anahtar teslim satış bedelinde vergi payı yüzde 24,2–40,5 aralığında kalıyor.",
+            "Yıllık 15.000 km kullanımda evden şarj edilen elektrikli otomobil ile benzinli araç arasındaki yıllık enerji gideri farkı 37.237 TL'ye ulaşıyor.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">Otomobil satın almayı planlayan sürücüler için gerçek bütçe hesabı yalnızca showroom etiket fiyatından ibaret değil; vergisiz matrah üzerine binen Özel Tüketim Vergisi (ÖTV) ile Katma Değer Vergisi'nin (KDV) katmanlı yapısı, yıllık Motorlu Taşıtlar Vergisi (MTV) dilimleri ve aracın kilometrede tükettiği enerji maliyeti toplam sahip olma giderini doğrudan belirliyor. Yürürlükteki vergi kanunları çerçevesinde hem alım aşamasındaki vergi yükünü hem de yıllık 15.000 kilometrelik kullanım maliyetini tek tabloda karşılaştırdık.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">ÖTV Dilimlerine Göre Vergi Piramidi (1.000.000 TL Matrah Örneği)</h2>
+<p class="text-slate-800 leading-relaxed mb-4">4760 sayılı Özel Tüketim Vergisi Kanunu ile 3065 sayılı Katma Değer Vergisi Kanunu birlikte işlediğinde binek otomobillerde <strong>verginin vergisi</strong> mekanizması devreye girer. Önce gümrük/fabrika çıkış değeri olan vergisiz matrah üzerine motor hacmi, motor gücü ve matrah eşiğine göre belirlenen oranda ÖTV eklenir; ardından yüzde 20 oranındaki KDV, çıplak matrahın üzerine değil <em>matrah + ÖTV toplamının</em> tamamı üzerinden hesaplanır. Dolayısıyla anahtar teslim satış fiyatı matematiksel olarak <strong>(Matrah × (1 + ÖTV Oranı)) × 1,20</strong> formülüyle oluşur.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Elektrikli otomobillerde 160 kW motor gücünü aşmayan ve ilgili matrah eşiğinde kalan modeller yüzde 10 veya yüzde 40 ÖTV dilimine girdiği için aynı 1.000.000 TL vergisiz matrahla bayide 1.320.000 TL ila 1.680.000 TL arasında fiyatlanırken; 1600 cc altındaki yaygın içten yanmalı modellerde yüzde 80 ÖTV dilimi nedeniyle satış fiyatı 2.160.000 TL'ye yükseliyor ve tüketicinin ödediği toplam bedelin yüzde 53,7'si doğrudan vergiden oluşuyor.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Araç &amp; ÖTV Dilimi</th>
+<th class="p-2.5 border border-slate-200">ÖTV (1 Mn Matrah)</th>
+<th class="p-2.5 border border-slate-200">KDV (%20 Matrah+ÖTV)</th>
+<th class="p-2.5 border border-slate-200">Efektif Toplam Vergi</th>
+<th class="p-2.5 border border-slate-200">Anahtar Teslim Fiyat (Vergi Payı)</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200 bg-emerald-50/50"><td class="p-2.5 border border-slate-200 font-bold">Elektrikli ≤160 kW Alt (%10)</td><td class="p-2.5 border border-slate-200">100.000 TL</td><td class="p-2.5 border border-slate-200">220.000 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">%32</td><td class="p-2.5 border border-slate-200 font-extrabold">1.320.000 TL (%24,2)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Elektrikli ≤160 kW Üst (%40)</td><td class="p-2.5 border border-slate-200">400.000 TL</td><td class="p-2.5 border border-slate-200">280.000 TL</td><td class="p-2.5 border border-slate-200 font-bold">%68</td><td class="p-2.5 border border-slate-200 font-bold">1.680.000 TL (%40,5)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Elektrikli &gt;160 kW Alt (%50)</td><td class="p-2.5 border border-slate-200">500.000 TL</td><td class="p-2.5 border border-slate-200">300.000 TL</td><td class="p-2.5 border border-slate-200 font-bold">%80</td><td class="p-2.5 border border-slate-200 font-bold">1.800.000 TL (%44,4)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Elektrikli &gt;160 kW Üst (%60)</td><td class="p-2.5 border border-slate-200">600.000 TL</td><td class="p-2.5 border border-slate-200">320.000 TL</td><td class="p-2.5 border border-slate-200 font-bold">%92</td><td class="p-2.5 border border-slate-200 font-bold">1.920.000 TL (%47,9)</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">İçten Yanmalı ≤1600 cc (%80)</td><td class="p-2.5 border border-slate-200">800.000 TL</td><td class="p-2.5 border border-slate-200">360.000 TL</td><td class="p-2.5 border border-slate-200 font-bold text-red-600">%116</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">2.160.000 TL (%53,7)</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">1600–2000 cc (%150)</td><td class="p-2.5 border border-slate-200">1.500.000 TL</td><td class="p-2.5 border border-slate-200">500.000 TL</td><td class="p-2.5 border border-slate-200 font-bold">%200</td><td class="p-2.5 border border-slate-200 font-bold">3.000.000 TL (%66,7)</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">2000 cc Üzeri (%220)</td><td class="p-2.5 border border-slate-200">2.200.000 TL</td><td class="p-2.5 border border-slate-200">640.000 TL</td><td class="p-2.5 border border-slate-200 font-bold text-red-700">%284</td><td class="p-2.5 border border-slate-200 font-extrabold">3.840.000 TL (%74,0)</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">100 km ve Yıllık 15.000 km Yakıt &amp; Şarj Maliyeti Tablosu</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Alım vergisinin ardından araç sahiplerinin aylık bütçesini belirleyen ikinci kalem enerji gideridir. Türkiye'de binek araç sahiplerinin yıllık ortalama 15.000 kilometre yol yaptığı senaryoda, örnek pompa ve şarj tarifeleri esas alınarak (Benzin 46,50 TL/lt, Motorin 47,00 TL/lt, LPG 27,00 TL/lt, hızlı DC şarj 9,50 TL/kWh ve evden konut tarifesiyle şarj 3,00 TL/kWh) yakıt türleri arasındaki net maliyet farkı belirginleşiyor. Kendi aracınızın tüketim değerini ve güncel pompa fiyatınızı girerek yol masrafını ölçmek için <a href="/hesaplama/yakit-otv" class="text-red-600 font-bold hover:underline">Araç Yakıt ve ÖTV Hesaplama</a> aracını kullanabilirsiniz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Enerji Tipi (Örnek Tüketim · Birim Fiyat)</th>
+<th class="p-2.5 border border-slate-200">100 km Maliyeti</th>
+<th class="p-2.5 border border-slate-200">1.000 km Yol</th>
+<th class="p-2.5 border border-slate-200">Yıllık 15.000 km Gideri</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold">Benzinli (6,5 lt/100 km · 46,50 TL)</td><td class="p-2.5 border border-slate-200 font-semibold">302,25 TL</td><td class="p-2.5 border border-slate-200">3.022,50 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">45.337,50 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Dizel (5,5 lt/100 km · 47,00 TL)</td><td class="p-2.5 border border-slate-200 font-semibold">258,50 TL</td><td class="p-2.5 border border-slate-200">2.585,00 TL</td><td class="p-2.5 border border-slate-200 font-bold">38.775,00 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">LPG (8,5 lt/100 km · 27,00 TL)</td><td class="p-2.5 border border-slate-200 font-semibold">229,50 TL</td><td class="p-2.5 border border-slate-200">2.295,00 TL</td><td class="p-2.5 border border-slate-200 font-bold">34.425,00 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Elektrikli · Hızlı DC (18 kWh · 9,50 TL)</td><td class="p-2.5 border border-slate-200 font-semibold">171,00 TL</td><td class="p-2.5 border border-slate-200">1.710,00 TL</td><td class="p-2.5 border border-slate-200 font-bold text-emerald-700">25.650,00 TL</td></tr>
+<tr class="bg-emerald-50/50"><td class="p-2.5 border border-slate-200 font-bold">Elektrikli · Ev Şarjı (18 kWh · 3,00 TL)</td><td class="p-2.5 border border-slate-200 font-bold">54,00 TL</td><td class="p-2.5 border border-slate-200">540,00 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-emerald-700">8.100,00 TL</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">197 Sayılı MTV Kanunu, 2027 Yüzde 27,83 YDO ve Alım-Satım Kuralları</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Araç sahipliğinin yıllık sabit vergi ayağını oluşturan Motorlu Taşıtlar Vergisi (MTV), 197 sayılı Kanun gereğince her yıl <strong>Ocak</strong> ve <strong>Temmuz</strong> aylarında iki eşit taksitte ödenir. 1 Ocak 2018 sonrasında ilk defa tescil edilen otomobillerde yalnızca motor silindir hacmi ve araç yaşı değil, aracın vergisiz taşıt değeri (matrah dilimi) de MTV tutarını belirler. 2027 yılı için açıklanan yüzde 27,83 yeniden değerleme oranı (YDO), Cumhurbaşkanı tarafından kanuni yetki kapsamında indirim yapılmadığı takdirde 1 Ocak 2027 itibarıyla hem MTV cetveline hem trafik cezalarına uygulanacaktır; tüm yeni yıl vergi takvimini <a href="/dosya/vergi-ve-harclar-2027" class="text-red-600 font-bold hover:underline">2027 Vergi ve Harç Dosyası</a> üzerinden izleyebilirsiniz.</p>
+<p class="text-slate-800 leading-relaxed mb-4">İkinci el alım-satım işlemlerinde ise noter devri öncesinde zorunlu trafik sigortası poliçesinin kesilmesi, yürürlükteki TÜVTÜRK periyodik muayene süresinin geçmemiş olması ve vergi/ceza borcunun kapatılmış bulunması zorunludur. Ticaret Bakanlığı yönetmeliği kapsamında 8 yaş veya 160.000 kilometreyi aşmamış araçların ticari işletmelerce satışında ekspertiz raporu ibrazı yasal şart olarak uygulanmaya devam etmektedir.</p>""",
+    },
+    {
+        "key": "special_dossier_2026_12_01_btk_imei_e_devlet_siber_rehber",
+        "title": "Yurt dışı telefon IMEI kaydı, 120+120 gün kuralı ve e-Devlet dijital güvenlik rehberi: BTK 2026–2027 kuralları",
+        "summary": "Bilgi Teknolojileri ve İletişim Kurumu (BTK) yönetmeliğine göre fiziksel SIM ve eSIM için 120+120 gün kayıtsız kullanım süresi, 3 yıl pasaport eşleştirme zorunluluğu, 54.258 TL'den 69.358 TL'ye çıkan IMEI harcında 31 Aralık sınırı ve e-Devlet'te 5 kritik güvenlik kontrolü.",
+        "category": "Teknoloji",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261201_imei_btk.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1482000/bilgisayar-kullanicisi-internet-1482001.jpg",
+        ],
+        "tg_bullets": [
+            "Çift hatlı (SIM + eSIM) yurt dışı telefonlarda her IMEI yuvası için yılda 120+120 toplam 240 gün kullanım hakkı her 1 Ocak'ta yenilenir.",
+            "Pasaportla IMEI kaydında cihaz 3 takvim yılı boyunca yalnızca harcı ödeyen kişinin T.C. kimlik numarasına kayıtlı hatlarla çalışır.",
+            "2026'da 54.258 TL olan IMEI harcını 2027 tarifesine (69.358 TL) kalmadan ödemek için son gün 31 Aralık 2026 mesai bitimidir.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">Yurt dışından akıllı telefon getiren vatandaşlar ile ikinci el cihaz satın alan kullanıcıların en sık karşılaştığı sorunların başında BTK'nın IMEI kayıt kuralları, şebeke kapanma süreleri ve klonlanmış seri numarası riski geliyor. Aynı zamanda dijital dolandırıcılık girişimlerine karşı e-Devlet üzerinden yapılabilecek ücretsiz hat, cihaz ve şirket kısıtlama kontrolleri büyük önem taşıyor. Bilgi Teknolojileri ve İletişim Kurumu'nun (BTK) yürürlükteki yönetmelikleri ışığında 2026–2027 geçiş döneminin tüm kurallarını ve 5 temel dijital güvenlik adımını derledik.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">BTK Yurt Dışı Cihaz Kullanım ve IMEI Kayıt Şartları</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Elektronik Kimlik Bilgisini Haiz Cihazların Kayıt Altına Alınmasına Dair Yönetmelik uyarınca yurt dışından yolcu beraberinde getirilen kayıtsız bir telefonun her bir IMEI yuvası, Türkiye'de ilk kez mobil şebekeden sinyal aldığı tarihten itibaren <strong>120 gün</strong> boyunca açık kalır. Fiziksel SIM yuvasının yanı sıra ikinci bir eSIM veya ikinci fiziksel SIM yuvası bulunan modellerde her iki IMEI numarası birbirinden bağımsız işlediğinden kullanıcı toplamda <strong>240 gün (4+4 ay)</strong> şebeke erişimi elde edebilir. Takvim yılı bittiğinde <strong>1 Ocak</strong> sabahı 120+120 günlük kullanım hakları sistem tarafından yeniden tanımlanır.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Cihazı kalıcı olarak tescil ettirmek isteyen kullanıcılar için ise üç katı yasal şart geçerlidir: Kayıt hakkı <strong>yurda giriş tarihinden itibaren 365 gün</strong> içinde kullanılmalı, bir kişi <strong>3 takvim yılı içinde en fazla 1 adet</strong> cihaz kaydedebilmeli ve tescil edilen telefon, kayıt yılının sonuna kadar geçen süre artı <strong>3 takvim yılı boyunca yalnızca pasaport sahibinin T.C. kimlik numarasına kayıtlı mobil hatlarla</strong> çalıştırılmalıdır. 2026 yılında 54.258 TL olan IMEI kayıt harcı yüzde 27,83 YDO artışı sonrası 2027'de 69.358 TL seviyesine yükseleceğinden, güncel tarife detayları <a href="/dosya/vergi-ve-harclar-2027" class="text-red-600 font-bold hover:underline">2027 Vergi ve Harç Dosyası</a> sayfamızda yer almaktadır.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">BTK Yurt Dışı Cihaz Kuralı</th>
+<th class="p-2.5 border border-slate-200">Yasal Süre / Sınır</th>
+<th class="p-2.5 border border-slate-200">Uygulama Detayı</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Kayıtsız Kullanım Hakkı (Tek IMEI)</td><td class="p-2.5 border border-slate-200 font-bold">120 Gün (4 Ay)</td><td class="p-2.5 border border-slate-200 text-slate-600">Çift IMEI (SIM + eSIM) cihazlarda toplam 240 gün</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Yıllık Sayaç Sıfırlama Tarihi</td><td class="p-2.5 border border-slate-200 font-bold">Her Yıl 1 Ocak</td><td class="p-2.5 border border-slate-200 text-slate-600">Yeni takvim yılında 120+120 gün hakkı yeniden açılır</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Yurt Dışı Giriş Belgesi Süresi</td><td class="p-2.5 border border-slate-200 font-bold">365 Gün</td><td class="p-2.5 border border-slate-200 text-slate-600">Son yurda giriş tarihinden itibaren 1 yıl içinde kayıt yapılabilir</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">IMEI Kayıt Harcı Geçişi (31 Aralık)</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">54.258 TL → 69.358 TL</td><td class="p-2.5 border border-slate-200">2026 tarifesi için ödeme + e-Devlet tescili 31 Aralık'ta bitmelidir</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Kişi Başı Cihaz Sınırı &amp; Hat Kısıtı</td><td class="p-2.5 border border-slate-200 font-bold">3 Takvim Yılı</td><td class="p-2.5 border border-slate-200 text-slate-600">Aynı T.C. üzerine 3 yılda 1 telefon; 3 yıl başka hatla çalışmaz</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">Sinyalsiz Cihaz Kapatma Süresi</td><td class="p-2.5 border border-slate-200 font-bold">1 Kesintisiz Yıl</td><td class="p-2.5 border border-slate-200 text-slate-600">1 yıl hiç sinyal almayan IMEI pasife alınır (e-Devlet'ten açılır)</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">e-Devlet Üzerinden Yapılacak 5 Kritik Dijital Güvenlik Kontrolü</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Kayıtsız veya izinsiz cihaz işlemlerinin ötesinde, kimlik bilgilerinin ele geçirilmesini ve bilginiz dışında işlem açılmasını önlemek için e-Devlet kapısında herkesin birkaç dakikada ücretsiz olarak aktif edebileceği beş koruma kalkanı bulunuyor. Önce Gelir İdaresi Başkanlığı Dijital Vergi Dairesi üzerinden IMEI numarası ve T.C. kimlik numarası eşleştirilerek harç ödemesi yapılıyorsa, mutlaka ardından e-Devlet'teki <strong>BTK IMEI Kaydet</strong> ekranından onay adımı tamamlanmalıdır; tek başına banka dekontu cihazı açmaz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">e-Devlet Hizmeti</th>
+<th class="p-2.5 border border-slate-200">Kurum</th>
+<th class="p-2.5 border border-slate-200">Sağladığı Koruma</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Mobil Hat Sorgulama</td><td class="p-2.5 border border-slate-200">BTK</td><td class="p-2.5 border border-slate-200">Adınıza bilgisi dışında açılmış GSM hatlarını anında tespit edersiniz</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">IMEI Sorgulama</td><td class="p-2.5 border border-slate-200">BTK</td><td class="p-2.5 border border-slate-200">İkinci el telefonun ithalat/pasaport durumunu ve klon uyarısını doğrular</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Ticari Elektronik İleti Yönetimi (İYS)</td><td class="p-2.5 border border-slate-200">Ticaret Bakanlığı</td><td class="p-2.5 border border-slate-200">İstenmeyen SMS ve arama izinlerini tek ekrandan kapatır</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Ortak / Yetkili Olunmasına Kısıt (MERSİS)</td><td class="p-2.5 border border-slate-200">Ticaret Bakanlığı</td><td class="p-2.5 border border-slate-200">Kimlik kopyalanarak adınıza şirket kurulmasını veya müdür atanmasını engeller</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">İki Aşamalı Giriş ve Oturum Geçmişi</td><td class="p-2.5 border border-slate-200">Dijital Dönüşüm</td><td class="p-2.5 border border-slate-200">Şifreniz çalınsa bile SMS/mobil onay olmadan hesaba erişimi bloke eder</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">İkinci El Cihaz Alırken Klon ve Askı Riskine Karşı 3 Adım</h2>
+<p class="text-slate-800 leading-relaxed mb-4">İkinci el telefon satın alırken mutlaka arama ekranına <strong>*#06#</strong> tuşlayıp ekranda çıkan 15 haneli IMEI numarasını kutu/fatura ve <strong>e-Devlet BTK IMEI Sorgulama</strong> sonucuyla birebir karşılaştırın. Ekrandaki marka-model adı elinizdeki cihazla uyuşmuyorsa cihaz klonlanmış veya anakartı değiştirilmiş demektir. Ayrıca yürürlükteki BTK kuralı gereğince <strong>kesintisiz 1 yıl boyunca hiçbir SIM kart sinyali almayan</strong> kayıtlı telefonlar güvenlik gerekçesiyle şebekeye kapatılır; kullanılmayan yedek cihazlar e-Devlet'te son kullanan kişinin başvurusuyla yeniden aktif edilebilir. Gündemdeki teknoloji ve dijital ekonomi gelişmelerinin derinlemesine değerlendirmeleri için <a href="/analiz" class="text-red-600 font-bold hover:underline">Gündem Analizi Özel Dosyaları</a> bölümünü takip edebilirsiniz.</p>""",
+    },
 ]
 
 

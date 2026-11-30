@@ -184,6 +184,94 @@ def get_hubs() -> Dict[str, Dict]:
                 ("Sonuçlara ve sorulara itiraz nasıl yapılır?", "İtiraz süresi ve yöntemi her sınavın başvuru kılavuzunda yazılıdır; başvurular ÖSYM Genel Amaçlı Dilekçe örneği veya ÖSYM elektronik itiraz kanalı üzerinden süresi içinde yapılır."),
             ],
         },
+        "vergi-ve-harclar-2027": {
+            "slug": "vergi-ve-harclar-2027",
+            "icon": "🏛️",
+            "badge": "Vergi & Harç Dosyası",
+            "seo_title": "2027 Vergi, Harç ve YDO (%27,83) Rehberi",
+            "title": "2027 Vergi, Harç ve Yeniden Değerleme (%27,83) Dosyası: Dilimler, MTV ve Takvim",
+            "meta_desc": "599 No.lu VUK Tebliği kapsamında 2027 yüzde 27,83 yeniden değerleme oranı, pasaport, ehliyet, IMEI kayıt ücreti, MTV ve gelir vergisi tarife takvimi.",
+            "lead": "Vergi Usul Kanunu'nun mükerrer 298. maddesi uyarınca Ekim ayı 12 aylık ortalama Yİ-ÜFE artışıyla belirlenen yüzde 27,83 yeniden değerleme oranı, 1 Ocak 2027 itibarıyla pasaport, ehliyet, IMEI harcı, MTV, trafik cezaları ve vergi dilimlerinde yeni tarifeyi şekillendiriyor.",
+            "calc_href": "/hesaplama/maas",
+            "calc_label": "Brüt–Net Maaş ve Vergi Dilimi Hesaplama Aracını Aç",
+            "official_name": "Gelir İdaresi Başkanlığı (GİB)",
+            "official_url": "https://www.gib.gov.tr/",
+            "keywords": [r"yeniden değerleme", r"\bydo\b", r"pasaport harc", r"ehliyet harc", r"\bmtv\b", r"motorlu taşıtlar vergisi", r"\bimei\b", r"gelir vergisi dilim", r"yurt dışı çıkış harc"],
+            "facts": [
+                ("2027 Yeniden Değerleme Oranı (Resmî)", "%27,83 (VUK Genel Tebliği)"),
+                ("10 Yıllık Pasaport Harcı (2026 → 2027)", "13.410,40 TL → 17.142,51 TL"),
+                ("B Sınıfı Ehliyet Harcı (2026 → 2027)", "6.754,60 TL → 8.634,41 TL"),
+                ("Yurt Dışı IMEI Kayıt Harcı (2026 → 2027)", "54.258,00 TL → 69.358,00 TL"),
+                ("Yurt Dışı Çıkış Harcı (2026 → 2027)", "1.250,00 TL → ~1.598,00 TL"),
+                ("2026 Tarife Son İşlem Günü", "31 Aralık 2026 (mesai bitimi)"),
+            ],
+            "sections": [
+                {
+                    "h": "Yeniden Değerleme Oranı Neleri Otomatik Değiştirir?",
+                    "p": [
+                        "213 sayılı Vergi Usul Kanunu'nun mükerrer 298/B maddesi gereğince her yıl Ekim ayında TÜİK tarafından açıklanan son 12 aylık Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) ortalaması, bir sonraki yılın yeniden değerleme oranı (YDO) olarak Resmî Gazete'de ilan edilir. 2027 yılı için bu oran yüzde 27,83 olarak kesinleşmiştir.",
+                        "Pasaport, sürücü belgesi, noter, yargı, tapu ve yurt dışı telefon IMEI harçları ile Motorlu Taşıtlar Vergisi (MTV), trafik idari para cezaları, gelir vergisi dilimleri, yemek/ulaşım istisnaları ve damga vergisi maktu tutarları kanunen YDO çerçevesinde güncellenir. Ancak kanun, Cumhurbaşkanı'na MTV ve harç kalemlerinde bu oranı yüzde 50'ye kadar indirme veya artırma yetkisi tanır; nihai rakamlar Aralık sonunda yayımlanan tebliğlerle kesinlik kazanır.",
+                    ],
+                },
+                {
+                    "h": "Gelir Vergisi Dilimleri ve 31 Aralık Ödeme Eşiği",
+                    "p": [
+                        "Yeniden değerleme oranının çalışanlar lehine işlediği tek alan gelir vergisi dilimleri ile yemek ve yol istisnalarıdır. Ücret gelirlerinde yüzde 15'lik ilk vergi dilimi sınırının 2027 başında yaklaşık yüzde 27,83 yükselmesi, çalışanların üst vergi dilimlerine daha geç girmesini sağlayarak yıl ortasındaki net maaş erimesini yavaşlatır.",
+                        "Pasaport süresini uzatmayı, yeni ehliyet harcı yatırmayı veya yurt dışından getirilen cep telefonunun IMEI kaydını yaptırmayı planlayan vatandaşlar için 31 Aralık 2026 tarihinden önce Dijital Vergi Dairesi üzerinden ödemenin tamamlanması ve e-Devlet/nüfus başvurusunun onaylanması halinde 2026 tarifesi geçerli kabul edilir.",
+                    ],
+                },
+            ],
+            "faqs": [
+                ("Yeniden değerleme oranı tüm vergilere aynı oranda mı yansır?", "Maktu harçlar, cezalar ve gelir vergisi dilimleri doğrudan YDO ile güncellenir; ancak Cumhurbaşkanı MTV ve belirli harç gruplarında kanuni yetkisiyle daha düşük artış belirleyebilir."),
+                ("Yıl bitmeden pasaport veya IMEI harcı yatırılırsa eski tarife geçerli olur mu?", "Harç bedeli 31 Aralık mesai bitimine kadar Dijital Vergi Dairesi veya anlaşmalı bankalara yatırılıp ilgili tescil/başvuru kaydı aynı yıl içinde tamamlanırsa 2026 tarifesi uygulanır."),
+                ("Trafik cezalarında erken ödeme indirimi ne kadardır?", "İdari para cezasının tebliğinden itibaren yasal 15 günlük sürede peşin ödeme yapıldığında toplam ceza tutarı üzerinden yüzde 25 indirim uygulanır."),
+                ("MTV ödemeleri hangi aylarda yapılır?", "Motorlu Taşıtlar Vergisi her yıl Ocak ve Temmuz aylarında iki eşit taksitte tahsil edilir."),
+            ],
+        },
+        "kira-ve-konut-kredisi": {
+            "slug": "kira-ve-konut-kredisi",
+            "icon": "🏠",
+            "badge": "Konut & Finans Dosyası",
+            "seo_title": "Kira Artışı, Konut Kredisi ve Mevduat Rehberi",
+            "title": "Kira Artışı, Konut Kredisi ve Mevduat Dosyası: TBK m.344, KKDF/BSMV ve Net Getiri",
+            "meta_desc": "Türk Borçlar Kanunu 344. maddeye göre yasal kira zammı sınırı, 5 yıllık tespit davası kuralı, konut ve ihtiyaç kredisinde vergi farkları ile vadeli mevduat net getiri rehberi.",
+            "lead": "Konut ve çatılı işyeri kiralarında yenileme zam tavanı TBK m.344 kapsamında yalnızca 12 aylık ortalama TÜFE oranıyla sınırlanırken; kredi ve mevduat tarafında KKDF/BSMV muafiyeti ile stopaj kesintisi gerçek bütçe maliyetini belirler.",
+            "calc_href": "/hesaplama/kira-artisi",
+            "calc_label": "Kira Artış Oranı (TÜFE) Hesaplama Aracını Aç",
+            "official_name": "BDDK & TÜİK",
+            "official_url": "https://www.bddk.org.tr/",
+            "keywords": [r"kira artış", r"kira zamm", r"konut kredisi", r"ihtiyaç kredisi", r"vadeli mevduat", r"mevduat faiz", r"tcmb.*faiz", r"politika faiz", r"kira tespit"],
+            "facts": [
+                ("Yasal Kira Artış Tavanı", "TÜİK 12 Aylık Ortalama TÜFE (TBK m.344)"),
+                ("Kira Tespit Davası Süresi", "5 tam yılını dolduran sözleşmelerde"),
+                ("Konut Kredisi Vergi Yükü", "%0 (KKDF ve BSMV'den kanunen muaf)"),
+                ("İhtiyaç & Taşıt Kredisi Vergisi", "Faiz üzerinden %15 KKDF + %15 BSMV"),
+                ("Bireysel Kredi Tahsis Ücreti", "Kullanılan anaparanın en fazla binde 5'i (%0,5)"),
+                ("TL Vadeli Mevduat Hesap Esası", "365 gün üzerinden günlük basit faiz − stopaj"),
+            ],
+            "sections": [
+                {
+                    "h": "Konut ve İşyeri Kiralarında TBK m.344 Sınırı Nasıl İşler?",
+                    "p": [
+                        "6098 sayılı Türk Borçlar Kanunu'nun 344. maddesi uyarınca tarafların yenilenen kira dönemlerinde kararlaştırabileceği artış oranı, bir önceki kira yılında gerçekleşen tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranını geçemez. Yıllık enflasyon (son 12 ay sonu değişimi) ile 12 aylık ortalama TÜFE iki farklı sütundur ve hukuken esas alınan veri TÜİK bültenindeki on iki aylık ortalamadır.",
+                        "Sözleşmenin ilk beş yılında kiracı düzenli ödeme yaptığı sürece tek taraflı rayiç artışı talep edilemez. Beş yıl tamamlandığında ise mülk sahibi veya kiracı, çevre emsalleri ve kiralananın fiziksel durumu gözetilerek yeni kira bedelinin belirlenmesi amacıyla Sulh Hukuk Mahkemesi'nde kira tespit davası açabilir.",
+                    ],
+                },
+                {
+                    "h": "Konut Kredisi Vergi Muafiyeti ve Vadeli Mevduat Dengesi",
+                    "p": [
+                        "Banka kredisi seçerken ilan edilen aylık akdi faiz oranının yanı sıra vergi yüküne dikkat edilmelidir. Tüketicinin barınma ihtiyacına yönelik konut kredilerinde faiz tutarı üzerinden KKDF ve BSMV alınmaz; buna karşılık bireysel ihtiyaç ve taşıt kredilerinde faiz üzerine yüzde 15 KKDF ve yüzde 15 BSMV bindiği için efektif aylık maliyet banka tabela oranının yüzde 30 üzerine çıkar.",
+                        "Vadeli TL mevduat hesabında ise kazanç 365 gün esas alınarak (Anapara × Faiz × Gün) / 36.500 formülüyle hesaplanır ve vade sonunda banka tarafından vade dilimine göre stopaj düşülerek net tutar hesaba yatırılır. Bütçe kıyaslaması için kredi taksit ve mevduat hesaplama araçlarımızı doğrudan kullanabilirsiniz.",
+                    ],
+                },
+            ],
+            "faqs": [
+                ("Kira artışı için hangi ayın TÜİK verisi kullanılır?", "Kira sözleşmesinin yenilendiği aydan bir önceki aya ait TÜİK bülteni esas alınır; örneğin Aralık ayında yenilenen kontratlarda 3 Aralık'ta açıklanan Kasım TÜFE 12 aylık ortalaması uygulanır."),
+                ("Konut kredisini erken kapatırsam ceza öder miyim?", "Sabit faizli konut kredilerinde kalan vade 36 ayı aşmıyorsa kalan anaparanın en fazla yüzde 1'i, 36 ayı aşıyorsa en fazla yüzde 2'si oranında erken ödeme tazminatı alınabilir; değişken faizli kredilerde ise erken kapama ücreti alınmaz."),
+                ("Kira sözleşmesinde daha düşük zam oranı yazılıysa hangisi geçerlidir?", "Kontratta 12 aylık TÜFE ortalamasının altında sabit bir oran kararlaştırılmışsa sözleşmedeki düşük oran uygulanır; daha yüksek bir oran yazılıysa yasal tavan olan 12 aylık TÜFE ortalaması geçerlidir."),
+                ("Vadeli mevduat vadeden önce bozulursa ne olur?", "Vade tamamlanmadan para çekildiğinde çoğu bankada işleyen faiz sıfırlanır veya vadesiz statüye döner; bu nedenle acil nakit ihtiyacı olan tutarın kısa vadeli bölünmesi önerilir."),
+            ],
+        },
     }
 
 
