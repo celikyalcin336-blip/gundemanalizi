@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "kuresel-piyasalarin-baskisiyla-altin-fiyatlarinda-son-bir-yilin-en-dusuk-seviyes",
-    "title": "Küresel Piyasaların Baskısıyla Altın Fiyatlarında Son Bir Yılın En Düşük Seviyesi",
-    "summary": "Küresel piyasalarda artan tahvil getirileri ve döviz gücü, değerli maden fiyatlarını son bir yılın en düşük seviyesine çekti.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794902412.4754467
-  },
-  {
     "slug": "sinema-dunyasinda-james-bond-rolu-icin-robert-pattinson-donemi-basliyor",
     "title": "Sinema Dünyasında James Bond Rolü İçin Robert Pattinson Dönemi Başlıyor",
     "summary": "Amazon MGM Studios imzalı yeni James Bond filminde başrolü Robert Pattinson üstlenecek. Projenin arkasındaki dev yapım ekibi ve yönetmen kadrosu sinema sektöründe büyük bir değişimin habercisi oldu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796053544.6353168
+  },
+  {
+    "slug": "koc-holdingte-ceo-degisimi-karari-ve-ozgur-akkolun-atamasi",
+    "title": "Koç Holding'te CEO değişimi kararı ve Özgür Akkol'un ataması",
+    "summary": "Koç Holding CEO'su Levent Çakıroğlu'nun emeklilik kararı almasının ardından şirketin yeni CEO'luğuna Özgür Akkol'un getirilmesi kararlaştırıldı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796056265.6940033
   }
 ]

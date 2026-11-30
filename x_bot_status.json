@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-11-30 18:45:44",
+  "last_check": "2026-11-30 19:31:05",
   "result": "posted",
-  "last_post": "2026-11-30 18:45:44",
-  "next_planned": "2026-11-30 19:30:44",
+  "last_post": "2026-11-30 19:31:05",
+  "next_planned": "2026-11-30 20:16:05",
   "runner": "github-actions",
-  "log_tail": "[2026-11-30 15:45:23] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Çin imalat sanayi verileri daralma ... (Birebir slug eşleşmesi: cin-imalat-sanayi-verileri-daralma-sinyali-vermeye-devam-ediyor)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Merkez Bankası Başkanı Karahan'dan ... (Birebir slug eşleşmesi: merkez-bankasi-baskani-karahandan-guclu-turk-lirasi-talebi-ve-rezerv-aciklamasi)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Türk Kızılay Filistin Halkıyla Ulus... (Birebir slug eşleşmesi: turk-kizilay-filistin-halkiyla-uluslararasi-dayanisma-gununde-gazzedeki-yardim)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Spor yazarları Fenerbahçe Erzurumsp... (Ortak varlıklar (greenwood, skriniar, aydin): Fenerbahçe Trendyol Süper Lig'de Er)\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Virallik/Duygu Skoru: 120 | Başlık: OYAK Renault fabrikasında üretilen Dacia Striker modelinin Türkiye fiyatları ortaya çıktı\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796053524.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: OYAK Renault fabrikasında üretilen Dacia Striker modelinin Türkiye fiyatları ortaya çıktı\n"
+  "log_tail": "[2026-11-30 16:30:44] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Virallik/Duygu Skoru: 150 | Başlık: Koç Holding'te CEO değişimi kararı ve Özgür Akkol'un ataması\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796056246.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Koç Holding'te CEO değişimi kararı ve Özgür Akkol'un ataması\n"
 }
