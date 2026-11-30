@@ -1355,7 +1355,7 @@
                 {% if total_pages > 1 %}
                 <div class="flex items-center justify-center gap-2 pt-6">
                     {% if current_page > 1 %}
-                        <a href="?{% if active_category %}kategori={{ active_category }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}sayfa={{ current_page - 1 }}" 
+                        <a href="{% if active_category == 'Son Dakika' %}/son-dakika?sayfa={{ current_page - 1 }}{% else %}/?{% if active_category %}kategori={{ active_category | urlencode }}&{% endif %}{% if search_query %}q={{ search_query | urlencode }}&{% endif %}sayfa={{ current_page - 1 }}{% endif %}" 
                            class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-bold transition flex items-center gap-1 shadow-xs">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i> Önceki
                         </a>
@@ -1364,7 +1364,7 @@
                         Sayfa {{ current_page }} / {{ total_pages }}
                     </span>
                     {% if current_page < total_pages %}
-                        <a href="?{% if active_category %}kategori={{ active_category }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}sayfa={{ current_page + 1 }}" 
+                        <a href="{% if active_category == 'Son Dakika' %}/son-dakika?sayfa={{ current_page + 1 }}{% else %}/?{% if active_category %}kategori={{ active_category | urlencode }}&{% endif %}{% if search_query %}q={{ search_query | urlencode }}&{% endif %}sayfa={{ current_page + 1 }}{% endif %}" 
                            class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-bold transition flex items-center gap-1 shadow-xs">
                             Sonraki <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </a>
@@ -1391,7 +1391,8 @@
         </section>
     {% endif %}
 
-                <!-- 11. 🕌 FAYDALI SERVİSLER & 81 İL REHBERİ (NAMAZ, NÖBETÇİ ECZANELER, DEPREMLER) -->
+        {% if not active_category and not search_query %}
+        <!-- 11. 🕌 FAYDALI SERVİSLER & 81 İL REHBERİ (NAMAZ, NÖBETÇİ ECZANELER, DEPREMLER) -->
         <section class="pt-6 border-t border-slate-200" id="servisler-section">
             <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
@@ -1494,6 +1495,19 @@
                 </div>
             </div>
         </section>
+        {% elif active_category == 'Son Dakika' %}
+        <section class="pt-6 border-t border-slate-200" id="sondakika-editorial-guide">
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Son Dakika Haber Akışı, Doğrulama ve Zaman Damgası Politikası</h2>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Bu sayfada Türkiye ve dünya gündeminden sıcak gelişmeler kronolojik yayın sırasıyla anlık olarak listelenir. Haber merkezimiz hız ile doğruluk dengesini korumak için tek kaynağa dayalı kısa duyuruları doğrudan derin analizmiş gibi sunmaz; birden fazla bağımsız ajans veya resmî kurum açıklamasıyla teyit edilen gelişmeleri <a href="/analiz" class="text-red-600 font-bold hover:underline">Karşılaştırmalı Analiz</a> merkezinde, Resmî Gazete ve TÜİK gibi birincil verilere dayanan uzun soluklu incelemeleri ise <a href="/yazar/yalcin-celik" class="text-red-600 font-bold hover:underline">Yalçın Çelik Özel Dosyaları</a> sayfasında yayımlar.
+                </p>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Yayımlanan her sıcak haberde sayısal veriler, tarih bilgisi ve kurum adları çapraz kontrol süzgecinden geçirilir; hatalı bir bilgi veya resmi düzeltme söz konusu olduğunda ilgili haberin başına saat damgalı editoryal düzeltme notu eklenir. Yayım ilkelerimizi incelemek veya bildirimde bulunmak için <a href="/yayin-ilkeleri" class="text-red-600 font-bold hover:underline">Yayın İlkeleri</a> ile <a href="/iletisim" class="text-red-600 font-bold hover:underline">İletişim ve Düzeltme</a> sayfalarımızı kullanabilirsiniz.
+                </p>
+            </div>
+        </section>
+        {% endif %}
 
     </main>
 

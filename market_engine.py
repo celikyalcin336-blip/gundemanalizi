@@ -1230,7 +1230,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "gram altın", "qty_label": "Gram",
         "multipliers": [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000],
         "specs": [("Saflık / Ayar", "24 Ayar (995 / 999 Milyem)"), ("Birim Ağırlık", "1,00 Gram"), ("Piyasa Referansı", "Kapalıçarşı & Serbest Piyasa"), ("Fiyat Yapısı", "Has Altın + İşçilik/Piyasa Makası")],
-        "intro_p": "24 ayar gram altın (995/999 milyem), Türkiye'de fiziki birikimden banka altın hesaplarına kadar tüm piyasanın ana referans birimidir. Yurt içi gram fiyatı; Londra spot ons altının (XAU/USD) 31,1035 gram sabit katsayısına bölünmesi ve serbest piyasa USD/TRY satış kuruyla çarpılmasının ardından Borsa İstanbul Kıymetli Madenler priminin eklenmesiyle oluşur. Sayfamızdaki alış rakamı kuyumcu bozdurma değerini, satış rakamı ise fiziki alım fiyatını yansıtır.",
+        "intro_p": "24 ayar gram altın (995/999 milyem), Türkiye'de fiziki birikimden banka altın hesaplarına kadar tüm piyasanın ana referans birimidir. Yurt içi gram fiyatı; Londra spot ons altının (XAU/USD) 31,1035 gram sabit katsayısına bölünmesi ve serbest piyasa USD/TRY satış kuruyla çarpılmasının ardından Borsa İstanbul Kıymetli Madenler priminin eklenmesiyle oluşur. Rafineriler tarafından seri numaralı özel güvenlik ambalajıyla üretilen paketli 24 ayar gram altınlar, her kuyumcuda kolayca doğrulanabildiği için nakde çevirmede yüksek güven sağlar. Sayfamızdaki alış rakamı kuyumcu bozdurma değerini, satış rakamı ise fiziki alım fiyatını yansıtır.",
         "faqs": [
             ("Serbest piyasa gram altın fiyatı ile bankalar neden farklıdır?", "Bankalar mesai dışı saatlerde makası genişletirken serbest piyasa fiziki teslimatlı arz-talebe göre anlık fiyat üretir."),
             ("Gram altın bozdururken alış mı satış mı uygulanır?", "Kuyumcuya gram altın satarken (bozdururken) alış fiyatı, kuyumcudan satın alırken satış fiyatı esas alınır."),
@@ -1238,6 +1238,8 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
             ("1 gram sertifikalı paketli altın ile kesme altın arasında ne fark vardır?", "Paketli sertifikalı gram altınlar rafineri ambalajı ve seri numarasıyla satılırken kesme altın düşük ambalaj maliyetiyle işlem görür."),
             ("Banka altın hesabındaki gram altın ile fiziki gram altın birebir aynı mıdır?", "Bankadaki kaydî gram altın 999,9/1000 saflık üzerinden değerlenir, fiziki çekim yapılmak istendiğinde işçilik veya teslimat komisyonu eklenebilir."),
             ("Ons altın düşerken gram altın neden yükselebilir?", "Gram altın TL hem küresel ons altından hem de Dolar/TL kurundan beslendiği için döviz kurundaki yükseliş onstaki geri çekilmeyi telafi edebilir."),
+            ("Paketli 24 ayar gram altının ambalajı açılırsa değer kaybı olur mu?", "Ambalajlı rafineri gram altınlarında güvenlik sertifikası paket üzerinde yer alır; paketin açılması halinde kuyumcu mihenk taşı veya XRF analiziyle ayar kontrolü yapabilir."),
+            ("0,25 gr, 0,50 gr ve 1 gram paketli altınlarda birim maliyet neden değişir?", "Küçük gramajlı (çeyrek veya yarım gram) ürünlerde rafineri basım ve paketleme maliyeti sabit kaldığı için birim gram fiyatı 5 veya 10 gramlık külçelere göre biraz daha yüksektir."),
         ],
     },
     {
@@ -1311,7 +1313,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "cumhuriyet altını", "qty_label": "Adet",
         "multipliers": [1, 2, 3, 5, 10, 20, 50],
         "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "7,216 Gram (6,61 gr Has Altın)"), ("Çap ve Tip", "22 mm · Meskuk (Kenarı Tırtıklı Sikke)"), ("Basım Yetkisi", "T.C. Darphane ve Damga Matbaası")],
-        "intro_p": "Cumhuriyet altını (piyasadaki adıyla Ata Lira), 22 ayar saflıkta ve 7,216 gram standart meskuk ağırlıkta basıldığı için 7,00 gramlık Tam Ziynet altınından yaklaşık 0,216 gram daha ağırdır. İçerisinde yaklaşık 6,61 gram saf has altın bulunan Cumhuriyet sikkesi, Türkiye Büyük Millet Meclisi kararıyla standartları belirlenmiş resmî sikke niteliği taşır. Kulpsuz ve kenarı tırtıklı yapısı, takı işçiliği barındırmaması ve dar alış-satış makası sayesinde uzun vadeli fiziki altın birikimi yapan yatırımcıların öncelikli tercihlerinden biridir.",
+        "intro_p": "Cumhuriyet altını (piyasadaki adıyla Ata Lira), 22 ayar saflıkta ve 7,216 gram standart meskuk ağırlıkta basıldığı için 7,00 gramlık Tam Ziynet altınından yaklaşık 0,216 gram daha ağırdır. İçerisinde yaklaşık 6,61 gram saf has altın bulunan Cumhuriyet sikkesi, 1951 tarihli Türkiye Büyük Millet Meclisi kararıyla boyut, ağırlık ve basım kuralları kanunlaştırılmış resmî sikke niteliği taşır. Kulpsuz ve kenarı tırtıklı yapısı, takı işçiliği barındırmaması, ön yüzünde Atatürk rölyefi ile basım yılının ve arka yüzünde 'Türkiye Cumhuriyeti' yazısının yer almasıyla yüksek likidite sunar; dar alış-satış makası sayesinde uzun vadeli fiziki birikim yapan yatırımcıların öncelikli tercihlerindendir.",
         "faqs": [
             ("Cumhuriyet altını neden Tam altından pahalıdır?", "Cumhuriyet altını 7,216 gram iken Tam ziynet altını 7,00 gramdır; aradaki ~0,216 gram fazla altın nedeniyle fiyatı daha yüksektir."),
             ("Ata Lira ile Cumhuriyet altını aynı şey mi?", "Piyasada genellikle meskuk 7,216 gramlık Cumhuriyet Sikkesi için Ata Lira veya Cumhuriyet Altını ifadeleri birlikte kullanılır."),
@@ -1319,6 +1321,8 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
             ("Meskuk ile ziynet altını bozdururken değer kaybı oluşur mu?", "Darphane sikkesi olduğu için kulpsuz Cumhuriyet altını, işçiliksiz standart alış kurundan çok düşük makasla nakde çevrilebilir."),
             ("Yeni tarihli ve eski tarihli Ata altını arasında gramaj farkı var mıdır?", "Hayır, basım yılı ne olursa olsun Darphane damgalı her Cumhuriyet altını 22 ayar ve 7,216 gram standart ağırlıktadır."),
             ("Cumhuriyet altını alırken neden darphane damgası ve tırtıklı kenar kontrol edilmelidir?", "TBMM kanunuyla sadece T.C. Darphane ve Damga Matbaası Genel Müdürlüğü tarafından basılan bu sikkelerde tırtıklı kenar ve Atatürk portresi özgünlük güvencesi sunar."),
+            ("Reşat ve Hamit altını ile Cumhuriyet altını arasında ne fark vardır?", "Reşat ve Hamit altınları da 22 ayar ve yaklaşık 7,20 gram ağırlığındaki tarihi Osmanlı sikkeleridir; ancak piyasada yeni resmi basımı yalnızca T.C. Darphane Cumhuriyet Sikkesi olarak devam etmektedir."),
+            ("Cumhuriyet altınına takı amaçlı kulp takılırsa fiyatı nasıl etkilenir?", "Standart meskuk Cumhuriyet altınına kuyumcuda kulp takılması durumunda bozdurma esnasında kulp ağırlığı veya kulp sökme işçiliği fiyatlandırmada ayrıca dikkate alınabilir."),
         ],
     },
     {
