@@ -165,6 +165,15 @@ _ACRONYM_ASCII_FIX = {
 _SAFE_LOWER_TO_UPPER_ACR = _ALWAYS_ACRONYMS - {"AA", "AP", "BT", "MR", "AI", "RT", "YÖK", "Katar", "GS"}
 
 
+_NON_ACRONYM_COMMON = {
+    "petrol", "deprem", "dolar", "euro", "altın", "gümüş", "emekli", "memur", "asgari", "ücret",
+    "bakan", "kredi", "faiz", "vergi", "ceza", "okul", "sınav", "sağlık", "ekonomi", "gündem",
+    "dünya", "spor", "futbol", "kadın", "erkek", "çocuk", "bebek", "yerli", "milli", "genel",
+    "özel", "kritik", "büyük", "küçük", "yeni", "eski", "son", "ilk", "hava", "su", "gaz",
+    "enerji", "fiyat", "fiyatı", "zam", "indirim", "yüzer", "durum", "acil", "resmi", "resmî",
+}
+
+
 def restore_acronyms(title: str, source_text: str = "") -> str:
     """Kaynakta büyük geçen veya bilinen kısaltmaları (ABD, FED, TCMB, NATO, KPSS, MG7) başlıkta da büyük yazar."""
     if not title:
@@ -176,7 +185,7 @@ def restore_acronyms(title: str, source_text: str = "") -> str:
         toks = clean_src.split()
         for i, tk in enumerate(toks):
             stem = re.split(r"['’.,:;!?()\"]", tk)[0]
-            if not re.fullmatch(r"[A-ZÇĞİÖŞÜ]{2,6}", stem):
+            if not re.fullmatch(r"[A-ZÇĞİÖŞÜ]{2,6}", stem) or _tr_lower(stem) in _NON_ACRONYM_COMMON:
                 continue
             prev_ok = i > 0 and re.search(r"[a-zçğıöşü]", toks[i - 1])
             next_ok = i + 1 < len(toks) and re.search(r"[a-zçğıöşü]", toks[i + 1])
@@ -187,6 +196,8 @@ def restore_acronyms(title: str, source_text: str = "") -> str:
         w = m.group(1)
         suf = m.group(2) or ""
         lw = _tr_lower(w)
+        if lw in _NON_ACRONYM_COMMON:
+            return m.group(0)
         if lw in _ACRONYM_ASCII_FIX and _ACRONYM_ASCII_FIX[lw]:
             return _ACRONYM_ASCII_FIX[lw] + _tr_lower(suf)
         u = _tr_upper(w)
@@ -212,7 +223,7 @@ _UNAMBIGUOUS_PROPER = {
     "Kahramanmaraş", "Van", "Denizli", "Sakarya", "Tekirdağ", "Muğla", "Eskişehir", "Mardin", "Trabzon",
     "Malatya", "Erzurum", "Ordu", "Afyonkarahisar", "Sivas", "Zonguldak", "Çanakkale", "Osmaniye", "Giresun",
     "Rize", "Edirne", "Bolu", "Düzce", "Yalova", "Hakkari", "Şırnak", "Tunceli", "Bingöl", "Muş", "Bitlis",
-    "Ağrı", "Kars", "Iğdır", "Ardahan", "Artvin", "Gümüşhane", "Bayburt", "athena", "Kıbrıs", "Balkan", "Balkanlar",
+    "Ağrı", "Kars", "Iğdır", "Ardahan", "Artvin", "Gümüşhane", "Bayburt", "Athena", "Kıbrıs", "Balkan", "Balkanlar",
     "Anadolu", "Trakya", "Ege", "Akdeniz", "Karadeniz", "Marmara",
     "Avrupa", "Asya", "Afrika", "Amerika", "Almanya", "Fransa", "İngiltere", "İtalya", "İspanya", "Hollanda",
     "Belçika", "Avusturya", "İsviçre", "İsveç", "Norveç", "Danimarka", "Finlandiya", "Polonya", "Macaristan",
@@ -224,11 +235,11 @@ _UNAMBIGUOUS_PROPER = {
     "Libya", "Tunus", "Cezayir", "Fas", "Sudan", "Somali", "Nijerya", "Azerbaycan", "Gürcistan", "Ermenistan",
     "Kazakistan", "Özbekistan", "Türkmenistan", "Kırgızistan", "Tacikistan", "Afganistan",
     "Krakow", "Okinawa", "Washington", "Moskova", "Brüksel", "Londra", "Paris", "Berlin", "Roma", "Madrid",
-    "Atina", "Sofya", "Varşova", "Budapeşte", "Viyana", "Cenevre", "Zürih", "Amsterdam", "stokholm", "Tahran",
-    "Bağdat", "Şam", "Beyrut", "Kudüs", "Kahire", "Riyad", "Doha", " Bakü", "Tiflis", "Erivan", "Pekin",
+    "Atina", "Sofya", "Varşova", "Budapeşte", "Viyana", "Cenevre", "Zürih", "Amsterdam", "Stockholm", "Tahran",
+    "Bağdat", "Şam", "Beyrut", "Kudüs", "Kahire", "Riyad", "Doha", "Bakü", "Tiflis", "Erivan", "Pekin",
     "Tokyo", "Seul", "Şanghay", "Shenzhen", "Tayvan", "Kırım", "Donbas",
     # Ulus / uyruk / dil adları (TDK kuralı: büyük harfle başlar)
-    "Alman", "Fransız", "İngiliz", "İtalyan", "İspanyol", "Hollandalı", " Rus ", "Rusyalı", "Ukraynalı",
+    "Alman", "Fransız", "İngiliz", "İtalyan", "İspanyol", "Hollandalı", "Rus", "Rusyalı", "Ukraynalı",
     "Çinli", "Japon", "Koreli", "Hintli", "İranlı", "Iraklı", "Suriyeli", "İsrailli", "Filistinli", "Lübnanlı",
     "Ürdünlü", "Mısırlı", "Libyalı", "Yunan", "Bulgar", "Polonyalı", "Macar", "Amerikalı", "Amerikan", "Avrupalı",
     "İngilizce", "Türkçe", "Almanca", "Fransızca", "Arapça", "Rusça",
@@ -242,6 +253,8 @@ _UNAMBIGUOUS_PROPER = {
     "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor", "Göztepe", "Eyüpspor",
     "Konyaspor", "Antalyaspor", "Alanyaspor", "Sivasspor", "Kasımpaşa", "Rizespor", "Gaziantepspor", "Kayserispor",
     "Bodrumspor", "Hatayspor", "Adana", "Bursaspor", "Ankaragücü", "Gençlerbirliği", "Kocaelispor", "Sakaryaspor",
+    "Erzurumspor", "Barcelona", "Manchester", "United", "Brentford", "Slavia", "Prag", "Real", "Madrid",
+    "Belözoğlu", "Kılıçdaroğlu", "Karahan", "Bayraktar", "Tahir", "Elçi", "Kaliforniya",
     "Euroleague", "EuroLeague", "Premier", "Bundesliga", "Serie", "Liga", "Wimbledon", "Wushu",
     "Mourinho", "Jose", "Osimhen", "Icardi", "Immobile", "Skriniar", "Talisca", "Dzeko", "Tadic", "Muslera",
     "Montella", "Ancelotti", "Guardiola", "Mbappe", "Haaland", "Salah", "Ronaldo", "Messi",
@@ -305,6 +318,7 @@ _COMMON_NON_PROPER_LOWER = {
     "iklim", "zirvesi", "zirvesinde", "komisyonu", "oturumu",
     "tatiller", "tatil", "masası", "konferansı", "konferans", "forumu",
     "kongresi", "fuarı", "sempozyumu", "festivali", "resmî",
+    "düzeyinde", "düzeyde", "düzeyi", "düzey", "yüzer", "futbolcular", "futbolcu", "rafinerisinde",
 }
 
 # Çok kelimeli kurumsal / coğrafi özel ad kalıpları (ASCII yazım hataları dahil düzeltilir):
@@ -368,11 +382,14 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bhalk\s+partisi(['’]\w+)?\b", re.I), lambda m: "Halk Partisi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bişçi\s+partisi(['’]\w+)?\b", re.I), lambda m: "İşçi Partisi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bkim\s+jong[- ]un(['’]\w+)?\b", re.I), lambda m: "Kim Jong-un" + _tr_lower(m.group(1) or "")),
-    (re.compile(r"\bdeportivo\s+la\s+coru[nñ]a(['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bdeportivo\s+la\s+coru[nñ][ao](['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\b(savunma|içişleri|dışişleri|adalet|sağlık|ticaret)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: _tr_cap_word(m.group(1)) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
     (re.compile(r"\b(mill[iî]\s+eğitim|hazine\s+ve\s+maliye|çalışma\s+ve\s+sosyal\s+güvenlik|ulaştırma\s+ve\s+altyapı|tarım\s+ve\s+orman|sanayi\s+ve\s+teknoloji|kültür\s+ve\s+turizm|aile\s+ve\s+sosyal\s+hizmetler|gençlik\s+ve\s+spor|enerji\s+ve\s+tabii\s+kaynaklar)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: " ".join("ve" if w.lower() == "ve" else _tr_cap_word(w) for w in m.group(1).split()) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
     (re.compile(r"\bgrand\s+prix(['’]?\w*)\b", re.I), lambda m: "Grand Prix" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bcinayet\s+masası((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Cinayet Masası" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\b[uü]luslararas[ıi]\s+dayan[ıi][şs]ma\s+g[üu]n[üu](['’]\w+)?\b", re.I), lambda m: "Uluslararası Dayanışma Günü" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bbakanlar\s+d[üu]zeyinde\b", re.I), "bakanlar düzeyinde"),
+    (re.compile(r"\b(\d+)\s*hz\b", re.I), r"\1 Hz"),
     (re.compile(r"(?<=\s)resm[iî]\s+tatil(?:ler)?\b", re.I), lambda m: m.group(0).lower()),
 ]
 
@@ -480,7 +497,12 @@ def to_turkish_sentence_case(title: str, source_text: str = "") -> str:
         new_core = None
 
         # 1) Kısaltma / tam büyük kelime / iç büyük harfli marka (ABD, TÜİK, iPhone, YouTube, T-Roc, Java4Shell)
-        if len(stem) > 1 and (
+        if len(stem) > 1 and stem.isupper() and (stem_low in _NON_ACRONYM_COMMON or stem_low in _COMMON_NON_PROPER_LOWER):
+            if not first_word_done or after_punct_break:
+                new_core = _tr_cap_word(stem) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
+            else:
+                new_core = _tr_lower_word(stem) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
+        elif len(stem) > 1 and (
             stem.isupper()
             or sum(1 for c in stem if c.isupper()) >= 2
             or any(ch.isdigit() for ch in stem)

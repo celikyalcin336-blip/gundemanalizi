@@ -57,12 +57,16 @@ _BRAND_SAFETY_RE = re.compile(
     r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasa\s*dışı\s+bahis\w*|"
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
     r"(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldırı\w*|"
-    r"katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
+    r"terör\s+örgüt\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
     r"şehit\s+(?:oldu|düştü)|cesed\w*|ceset\w*|ölü\s+bulundu|"
-    r"bebek\s+ölüm\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
+    r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybed\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
     r"\d+\s+ölü\b|hayatını\s+kaybeden\s+çocuk\w*|"
-    r"saldırı\w*[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
+    r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
     r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
+    re.I,
+)
+_INLINE_BOX_EXCLUDE_RE = re.compile(
+    r"\b(hayatını\s+kaybed\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*)\b",
     re.I,
 )
 _CLICKBAIT_NOINDEX_RE = re.compile(
@@ -2411,7 +2415,11 @@ async def article_detail(request: Request, slug: str):
 
     # İçerik çeşitlendirme (her haberde aynı 5'li <h3> şablonu yerine ID'ye göre 3 farklı editoryal mizanpaj)
     raw_content = content_quality.diversify_article_layout(raw_content, article_id or 0)
-    _safe_rel = [r for r in (related_articles or []) if not _BRAND_SAFETY_RE.search(f"{r.get('slug') or ''} {r.get('title') or ''}")]
+    _safe_rel = [
+        r for r in (related_articles or [])
+        if not _BRAND_SAFETY_RE.search(f"{r.get('slug') or ''} {r.get('title') or ''}")
+        and not _INLINE_BOX_EXCLUDE_RE.search(f"{r.get('slug') or ''} {r.get('title') or ''}")
+    ]
     if _safe_rel and len(re.findall(r"<h[23]\b", raw_content, flags=re.I)) >= 2:
         rel_pick = _safe_rel[-1]
         rel_title_esc = _html_mod.escape(rel_pick.get("title") or "")
