@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "galatasarayin-kolombiyali-savunmacisi-carlos-cuesta-icin-brezilyada-operasyon-ka",
-    "title": "Galatasaray'ın Kolombiyalı Savunmacısı Carlos Cuesta İçin Brezilya'da Operasyon Kararı",
-    "summary": "Galatasaray'ın kiralık olarak gönderdiği Carlos Cuesta, geçirdiği sakatlık ve kulübünün kararları doğrultusunda ameliyat masasına yatacak.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794924201.3631396
-  },
-  {
     "slug": "avrupa-birliginden-pankreas-kanserine-karsi-yeni-ilac-onayi",
     "title": "Avrupa Birliği'nden Pankreas Kanserine Karşı Yeni İlaç Onayı",
     "summary": "Avrupa Birliği Komisyonu, metastatik pankreas kanserinin tedavisinde kullanılacak Daraxonrasib adlı yeni ilaç için pazarlama izni çıkardığını duyurdu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796075315.8689046
+  },
+  {
+    "slug": "amazon-web-services-yapay-zeka-destekli-ofis-uygulamalarini-piyasaya-suruyor",
+    "title": "Amazon Web Services yapay zeka destekli ofis uygulamalarını piyasaya sürüyor",
+    "summary": "Amazon Web Services, Microsoft ve Google'a rakip olarak yapay zeka tabanlı doküman, tablo ve sunum uygulamalarını kullanıma sunuyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796078036.8438067
   }
 ]
