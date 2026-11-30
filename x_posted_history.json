@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "gazzedeki-insani-krizde-hipotermi-tehlikesi-ve-barinma-sorunu",
-    "title": "Gazze'deki İnsani Krizde Hipotermi Tehlikesi ve Barınma Sorunu",
-    "summary": "Dünya Sağlık Örgütü Genel Direktörü Tedros Adhanom Ghebreyesus, Gazze'de bir bebeğin hipotermi nedeniyle yaşamını yitirdiğini belirterek acil yardım çağrısında bulundu.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794894242.7387955
-  },
-  {
     "slug": "sozcu-medya-grubuna-yonelik-operasyon-ve-kayyum-atamasi",
     "title": "Sözcü Medya Grubuna Yönelik Operasyon ve Kayyum Ataması",
     "summary": "Sözcü TV binasına sabah saatlerinde polis ekipleri tarafından operasyon düzenlenirken, Tasarruf Mevduatı Sigorta Fonu kanala kayyum olarak atandı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796045380.8249469
+  },
+  {
+    "slug": "super-lig-ve-tff-1-lig-yayin-ihalesi-sonuclandi",
+    "title": "Süper Lig ve TFF 1. Lig yayın ihalesi sonuçlandı",
+    "summary": "Süper Lig ve TFF 1. Lig müsabakalarının yayın haklarını kapsayan beş sezonluk ihale sonuçlandı. beIN Media Group, açık artırma sürecinin ardından 342 milyon dolarlık teklifle yayın ihalesini kazandı.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796048101.1986742
   }
 ]
