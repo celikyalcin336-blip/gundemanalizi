@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "almanya-baskenti-berlinde-tarihi-siginak-ihale-usuluyle-satista",
-    "title": "Almanya Başkenti Berlin'de Tarihi Sığınak İhale Usulüyle Satışta",
-    "summary": "Almanya'nın başkenti Berlin'de bulunan İkinci Dünya Savaşı dönemine ait tarihi bir sığınak açık artırma yöntemiyle satışa sunuldu.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794864269.5989697
-  },
-  {
     "slug": "minguzzi-adli-vakasi-sorusturmasinda-tehdit-paylasimina-tutuklama-karari",
     "title": "Minguzzi Adli Vakası Soruşturmasında Tehdit Paylaşımına Tutuklama Kararı",
     "summary": "Ahmet Mattia Minguzzi'nin hayatını kaybettiği bıçaklı saldırıyla ilgili sosyal medyada tehdit ve korku yaratma amacıyla paylaşım yapan bir kişi tutuklandı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796015443.7927256
+  },
+  {
+    "slug": "cin-imalat-sanayi-verileri-daralma-sinyali-vermeye-devam-ediyor",
+    "title": "Çin imalat sanayi verileri daralma sinyali vermeye devam ediyor",
+    "summary": "Çin'in resmi imalat sanayii satın alma yöneticileri endeksi kasım ayında 49,4 seviyesine çıkmasına rağmen 50'nin altında kalarak daralma sinyali vermeyi sürdürdü.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796018164.5290697
   }
 ]
