@@ -121,7 +121,12 @@ def market_block(text_low: str, market: Optional[Dict]) -> str:
         return ""
     rates = {r.get("key"): r for r in (market.get("rates") or [])}
     cells = ""
-    for k, lbl in (("dolar", "Dolar/TL"), ("euro", "Euro/TL"), ("altin", "Gram Altın")):
+    targets = (
+        ("dolar", "Dolar/TL", "/doviz-kurlari/dolar"),
+        ("euro", "Euro/TL", "/doviz-kurlari/euro"),
+        ("altin", "Gram Altın", "/altin-fiyatlari/gram-altin"),
+    )
+    for k, lbl, href in targets:
         r = rates.get(k)
         if not r or not r.get("price"):
             continue
@@ -132,18 +137,28 @@ def market_block(text_low: str, market: Optional[Dict]) -> str:
         up = ch >= 0
         buy_line = f'<span class="block text-[10px] text-slate-500 font-mono">Alış: {_e(r.get("buy"))}</span>' if r.get("buy") else ""
         cells += (
-            '<div class="p-3 rounded-xl bg-white border border-slate-200">'
-            f'<span class="block text-[10px] font-extrabold text-slate-500 uppercase">{_e(lbl)}</span>'
+            f'<a href="{_e(href)}" class="block p-3 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition group">'
+            f'<span class="block text-[10px] font-extrabold text-slate-500 uppercase group-hover:text-red-600 transition">{_e(lbl)}</span>'
             f'<strong class="block text-base font-black text-slate-900 font-mono">{_e(r.get("price"))} {_e(r.get("unit") or "")}</strong>'
             f'{buy_line}'
+            f'<div class="flex items-center justify-between gap-1 mt-1">'
             f'<span class="text-[11px] font-bold {"text-emerald-700" if up else "text-red-700"}">{"▲" if up else "▼"} %{_e(abs(round(ch, 2)))}</span>'
-            '</div>'
+            f'<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600">10Y Grafik →</span>'
+            f'</div>'
+            '</a>'
         )
     if not cells:
         return ""
+    actions = (
+        '<div class="flex flex-wrap gap-2 mt-2.5 pt-2.5 border-t border-slate-200">'
+        '<a href="/piyasalar/portfoyum" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-red-400 text-[11px] font-bold text-slate-800 hover:text-red-600 transition">📊 Portföyüm</a>'
+        '<a href="/piyasalar/kiyasla" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-red-400 text-[11px] font-bold text-slate-800 hover:text-red-600 transition">⚖️ 10Y Yatırım Kıyasla</a>'
+        '<a href="/piyasalar/karne" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-red-400 text-[11px] font-bold text-slate-800 hover:text-red-600 transition">🏆 Piyasa Karnesi</a>'
+        '</div>'
+    )
     upd = _e(market.get("updated_at") or "")
-    return _box("📊 Piyasalarda son durum", f'<div class="grid grid-cols-3 gap-2">{cells}</div>',
-                "/altin-fiyatlari", "Tüm kurlar ve çevirici →",
+    return _box("📊 Piyasalarda son durum", f'<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">{cells}</div>{actions}',
+                "/piyasalar", "Canlı Piyasalar →",
                 note=f"Canlı serbest piyasa verileri{(' • ' + upd + ' itibarıyla') if upd else ''}. Yatırım tavsiyesi değildir.")
 
 
@@ -226,17 +241,29 @@ def quake_block(title_low: str, quakes: Optional[List[Dict]]) -> str:
 # 5) Hesaplayıcı
 # ---------------------------------------------------------------------------
 _CALCS = [
+    (re.compile(r"mevduat\w*|vadeli hesap|politika faiz\w*|tcmb.*faiz\w*|faiz oran\w*|stopaj"), "/hesaplama/mevduat-faizi", "/piyasalar/kiyasla", "Mevduat faizi getirisi hesaplama",
+     "Anapara, vade ve güncel stopaja göre 32/92/365 günlük net faiz kazancını hesaplayın.", "10Y Yatırım Kıyaslayıcı →"),
+    (re.compile(r"konut kredisi|ihtiyaç kredisi|taşıt kredisi|kredi faiz\w*|taksit.*kredi|kredi.*taksit|kredi hesap"), "/hesaplama/kredi-hesaplama", "/hesaplama", "Kredi taksit ve ödeme planı hesaplama",
+     "Konut, ihtiyaç ve taşıt kredilerinde KKDF/BSMV dahil aylık taksit ve ödeme planını görün.", "Tüm hesaplama araçları →"),
+    (re.compile(r"kira artış\w*|kira zamm\w*|tüfe.*kira|kira.*tüfe|kiracı|ev sahibi.*kira"), "/hesaplama/kira-artisi", "/hesaplama", "Kira artış oranı (TÜFE) hesaplama",
+     "12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın.", "Tüm hesaplama araçları →"),
     (re.compile(r"kıdem tazminat"), "/hesaplama/kidem-tazminati", "/dosya/kidem-tazminati", "Kıdem tazminatı hesaplama",
-     "Çalışma sürenize ve brüt maaşınıza göre kıdem tazminatınızı hesaplayın."),
+     "Çalışma sürenize ve brüt maaşınıza göre kıdem tazminatınızı hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
     (re.compile(r"emekli (?:zam|maaş|aylı)|memur zam|memur maaş|ssk|bağ-kur|bağkur"), "/hesaplama/emekli-zammi", "/dosya/emekli-ve-memur-zammi", "Emekli ve memur zammı hesaplama",
-     "Mevcut maaşınıza ve zam oranına göre yeni maaşınızı hesaplayın."),
+     "Mevcut maaşınıza ve zam oranına göre yeni maaşınızı hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
     (re.compile(r"asgari ücret|net maaş|brüt maaş|maaş hesap|bordro"), "/hesaplama/maas", "/dosya/asgari-ucret", "Maaş hesaplama (brütten nete)",
-     "Brüt maaşınızdan net ele geçen tutarı, kesintileriyle birlikte hesaplayın."),
+     "Brüt maaşınızdan net ele geçen tutarı, kesintileriyle birlikte hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
+    (re.compile(r"akaryakıt|benzin.*fiyat|motorin.*fiyat|mazot|otogaz|\blpg\b|sıfır araç|\bötv\b.*araç|otomobil fiyat"), "/hesaplama/yakit-otv", "/hesaplama", "Yakıt maliyeti ve araç ÖTV hesaplama",
+     "Yolculuk yakıt tüketimini ve sıfır otomobillerde ÖTV + KDV dahil anahtar teslim tutarı hesaplayın.", "Tüm hesaplama araçları →"),
+    (re.compile(r"\byks\b|\btyt\b|\bayt\b|\blgs\b|\bkpss\b|ösym.*puan|puan hesap"), "/hesaplama/sinav-puani", "/dosya/sinav-takvimi", "YKS / LGS / KPSS puan ve geri sayım",
+     "Doğru-yanlış sayınıza göre netinizi ve tahmini sınav puanınızı hesaplayın.", "Sınav dosyası ve kronoloji →"),
+    (re.compile(r"resmî tatil|resmi tatil|bayram tatil|ramazan bayramı|kurban bayramı|yıllık izin|kaç gün tatil"), "/hesaplama/resmi-tatiller", "/hesaplama", "2027 resmî tatiller ve izin planlayıcı",
+     "2027 bayram tatillerini, uzun tatil fırsatlarını ve iki tarih arası net iş gününü hesaplayın.", "Tüm hesaplama araçları →"),
 ]
 
 
 def calculator_block(text_low: str) -> str:
-    for rx, href, hub_href, label, desc in _CALCS:
+    for rx, href, hub_href, label, desc, hub_txt in _CALCS:
         if rx.search(text_low):
             inner = (
                 '<a href="' + _e(href) + '" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-red-400 transition">'
@@ -244,7 +271,7 @@ def calculator_block(text_low: str) -> str:
                 f'<span class="text-xs text-slate-600">{_e(desc)}</span></span>'
                 '<span class="shrink-0 px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Hesapla →</span></a>'
             )
-            return _box("🧮 Kendi hesabınızı yapın", inner, hub_href, "Kapsamlı rehber ve kronoloji →")
+            return _box("🧮 Kendi hesabınızı yapın", inner, hub_href, hub_txt)
     return ""
 
 

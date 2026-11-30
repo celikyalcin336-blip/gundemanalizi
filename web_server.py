@@ -2607,6 +2607,36 @@ async def portfolio_page(request: Request):
     )
 
 
+@app.api_route("/piyasalar/kiyasla", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def compare_investments_page(request: Request, range: str = "5y", codes: str = ""):
+    """10 Yıllık Yatırım Kıyaslayıcı: Geçmişte ne kadar kazandırırdı?"""
+    code_list = [c.strip() for c in codes.split(",") if c.strip()] if codes else None
+    bundle = await asyncio.to_thread(_market_engine.get_compare_bundle, code_list, range or "5y")
+    return templates.TemplateResponse(
+        request=request,
+        name="compare.html",
+        context={"bundle": bundle},
+    )
+
+
+@app.api_route("/api/piyasalar/kiyasla", methods=["GET", "HEAD"])
+async def compare_investments_api(range: str = "5y", codes: str = ""):
+    code_list = [c.strip() for c in codes.split(",") if c.strip()] if codes else None
+    bundle = await asyncio.to_thread(_market_engine.get_compare_bundle, code_list, range or "5y")
+    return {"ok": bool(bundle and bundle.get("items")), "bundle": bundle}
+
+
+@app.api_route("/piyasalar/karne", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def market_scorecard_page(request: Request):
+    """Canlı Piyasa Karnesi: Haftanın, ayın ve yılın en çok kazandıranları ve kaybedenleri."""
+    scorecard = await asyncio.to_thread(_market_engine.get_market_scorecard, False)
+    return templates.TemplateResponse(
+        request=request,
+        name="scorecard.html",
+        context={"scorecard": scorecard},
+    )
+
+
 @app.api_route("/api/asset-history", methods=["GET", "HEAD"])
 async def asset_history_api(
     code: str = "KULCEALTIN",
@@ -2808,22 +2838,32 @@ _CALC_TOOLS = [
      "desc": "Konut, ihtiyaç ve taşıt kredilerinde aylık taksit, vergiler ve tam ödeme planını görün."},
     {"key": "kira", "path": "/hesaplama/kira-artisi", "icon": "🏠", "name": "Kira Artış Oranı (TÜFE) Hesaplama",
      "desc": "Güncel 12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın."},
+    {"key": "yakit_otv", "path": "/hesaplama/yakit-otv", "icon": "⛽", "name": "Yakıt Maliyeti & Araç ÖTV Hesaplama",
+     "desc": "Şehirlerarası yolculuk yakıt maliyetini ve sıfır araçlarda ÖTV + KDV dahil anahtar teslim fiyatını hesaplayın."},
+    {"key": "sinav", "path": "/hesaplama/sinav-puani", "icon": "🎓", "name": "YKS / LGS / KPSS Puan & Geri Sayım",
+     "desc": "Doğru ve yanlış sayınızdan netinizi ve tahmini sınav puanınızı hesaplayın, sınav geri sayımını takip edin."},
+    {"key": "tatil", "path": "/hesaplama/resmi-tatiller", "icon": "🗓️", "name": "2027 Resmî Tatiller & İzin Planlayıcı",
+     "desc": "2027 bayram tatillerini, köprü izin fırsatlarını ve iki tarih arası net iş günü sayısını hesaplayın."},
     {"key": "maas", "path": "/hesaplama/maas", "icon": "💼", "name": "Brüt – Net Maaş Hesaplama",
      "desc": "Brüt maaştan net maaşı ya da istediğiniz net maaş için gereken brütü, 12 ay vergi dilimleriyle birlikte hesaplayın."},
     {"key": "kidem", "path": "/hesaplama/kidem-tazminati", "icon": "📑", "name": "Kıdem ve İhbar Tazminatı Hesaplama",
      "desc": "Giriş-çıkış tarihi ve son maaşınıza göre güncel tavanla net kıdem tazminatınızı ve ihbar sürenizi öğrenin."},
     {"key": "emekli", "path": "/hesaplama/emekli-zammi", "icon": "👴", "name": "Emekli Zammı Hesaplama",
      "desc": "Mevcut emekli maaşınıza zam oranını uygulayarak yeni aylığınızı ve aylık artışı görün."},
+    {"key": "kiyasla", "path": "/piyasalar/kiyasla", "icon": "⚖️", "name": "10 Yıllık Yatırım Kıyaslayıcı",
+     "desc": "Altın, Dolar, Euro, BIST 100, Bitcoin ve BIST hisselerinin 10 yıllık gerçek getirisini TL bazında kıyaslayın."},
+    {"key": "karne", "path": "/piyasalar/karne", "icon": "🏆", "name": "Canlı Piyasa Karnesi",
+     "desc": "27 varlığın 1G, 1H, 1A, YBB ve 1Y getiri liderlik tablosunu inceleyin."},
     {"key": "portfoy", "path": "/piyasalar/portfoyum", "icon": "📊", "name": "Altın & Döviz Portföyüm",
      "desc": "Üyeliksiz olarak altın ve döviz birikimlerinizin anlık TL değerini ve kâr-zararını takip edin."},
     {"key": "piyasa", "path": "/piyasalar", "icon": "🪙", "name": "Canlı Piyasalar & Çevirici",
      "desc": "Anlık altın, döviz, emtia, kripto ve borsa verileriyle hızlı hesaplama yapın."},
 ]
 _CALC_META = {
-    "hub": {"path": "/hesaplama", "title": "Hesaplama Araçları: Mevduat, Kredi, Kira, Maaş ve Tazminat",
+    "hub": {"path": "/hesaplama", "title": "Hesaplama Araçları: Mevduat, Kredi, Kira, Yakıt/ÖTV, Sınav, Tatil ve Maaş",
             "h1": "Hesaplama Araçları",
-            "lead": "Mevduat faizi, kredi taksiti, kira artışı, brüt-net maaş, kıdem tazminatı ve emekli zammı hesaplamalarını güncel verilerle ücretsiz yapın.",
-            "description": "Ücretsiz mevduat faizi, kredi ödeme planı, kira artışı, brüt-net maaş, kıdem tazminatı ve emekli zammı hesaplama araçları."},
+            "lead": "Mevduat faizi, kredi taksiti, kira artışı, yakıt & ÖTV, sınav puanı, 2027 resmî tatiller, brüt-net maaş ve tazminat hesaplamalarını güncel verilerle ücretsiz yapın.",
+            "description": "Ücretsiz mevduat faizi, kredi ödeme planı, kira artışı, araç ÖTV, yakıt maliyeti, YKS/LGS/KPSS puanı, 2027 resmî tatiller ve maaş hesaplama araçları."},
     "mevduat": {"path": "/hesaplama/mevduat-faizi", "title": "Mevduat Faizi Getirisi Hesaplama 2026 (Stopaj Dahil)",
                 "h1": "Mevduat Faizi Getirisi Hesaplama 2026",
                 "lead": "Anapara, vade günü ve güncel stopaj kesintisiyle net mevduat kazancınızı ve vade sonu toplamınızı hesaplayın.",
@@ -2836,6 +2876,18 @@ _CALC_META = {
              "h1": "Kira Artış Oranı (TÜFE) Hesaplama",
              "lead": "Mevcut kira tutarına 12 aylık TÜFE ortalaması veya belirlediğiniz zam oranını uygulayarak yeni kira bedelini hesaplayın.",
              "description": "TÜFE 12 aylık ortalamasına göre konut ve işyeri kira zam oranı hesaplama. Aylık artış ve yıllık kira tutarı."},
+    "yakit_otv": {"path": "/hesaplama/yakit-otv", "title": "Yakıt Maliyeti & Sıfır Araç ÖTV Hesaplama",
+                  "h1": "Yakıt Maliyeti & Araç ÖTV Hesaplama",
+                  "lead": "Mesafe ve tüketime göre benzin, motorin, LPG veya elektrikli yolculuk maliyetini; matraha göre sıfır araç ÖTV + KDV fiyatını hesaplayın.",
+                  "description": "Şehirlerarası araç yakıt masrafı hesaplama ve sıfır otomobil ÖTV + KDV anahtar teslim fiyat hesaplayıcı."},
+    "sinav": {"path": "/hesaplama/sinav-puani", "title": "YKS, LGS ve KPSS Net-Puan Hesaplama & Geri Sayım",
+              "h1": "YKS / LGS / KPSS Net ve Puan Hesaplama",
+              "lead": "Doğru ve yanlış sayılarınızdan netinizi ve tahmini sınav puanınızı hesaplayın; hedef sınav tarihinize kalan günü takip edin.",
+              "description": "Ücretsiz YKS (TYT+AYT), LGS ve KPSS net hesaplama, tahmini yerleştirme puanı ve kişisel sınav geri sayım aracı."},
+    "tatil": {"path": "/hesaplama/resmi-tatiller", "title": "2027 Resmî Tatiller, İzin Planlayıcı ve İş Günü Hesaplama",
+              "h1": "2027 Resmî Tatiller & İzin Planlayıcı",
+              "lead": "2027 Ramazan ve Kurban Bayramı tatil tarihlerini, az izinle uzun tatil köprülerini ve iki tarih arası net iş günü sayısını hesaplayın.",
+              "description": "2027 yılı Türkiye resmî tatil takvimi, bayram tatili izin birleştirme ipuçları ve iki tarih arası net iş günü hesaplayıcı."},
     "maas": {"path": "/hesaplama/maas", "title": "Brüt Net Maaş Hesaplama 2026",
              "h1": "Brüt – Net Maaş Hesaplama 2026",
              "lead": "Güncel asgari ücret, SGK kesintileri ve gelir vergisi dilimleriyle aylık ve yıllık net maaşınızı hesaplayın.",
@@ -2879,6 +2931,18 @@ async def calc_kredi(request: Request):
 @app.api_route("/hesaplama/kira-artisi", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_kira(request: Request):
     return _render_calc(request, "kira")
+
+@app.api_route("/hesaplama/yakit-otv", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_yakit_otv(request: Request):
+    return _render_calc(request, "yakit_otv")
+
+@app.api_route("/hesaplama/sinav-puani", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_sinav(request: Request):
+    return _render_calc(request, "sinav")
+
+@app.api_route("/hesaplama/resmi-tatiller", methods=["GET", "HEAD"], response_class=HTMLResponse)
+async def calc_tatil(request: Request):
+    return _render_calc(request, "tatil")
 
 @app.api_route("/hesaplama/maas", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def calc_maas(request: Request):
@@ -3459,6 +3523,8 @@ _STATIC_SITEMAP_PAGES = [
     ("/son-dakika", "always", "1.0", "Son Dakika Haberleri"),
     ("/piyasalar", "hourly", "0.95", "Canlı Piyasalar — Altın, Döviz & Borsa"),
     ("/piyasalar/portfoyum", "daily", "0.85", "Üyeliksiz Altın ve Döviz Portföy Takibi"),
+    ("/piyasalar/kiyasla", "daily", "0.9", "10 Yıllık Yatırım Kıyaslayıcı — Geçmişte Ne Kadar Kazandırırdı?"),
+    ("/piyasalar/karne", "hourly", "0.9", "Canlı Piyasa Karnesi — Haftanın, Ayın ve Yılın Kazananları"),
     ("/altin-fiyatlari", "hourly", "0.95", "Canlı Altın Fiyatları"),
     ("/doviz-kurlari", "hourly", "0.95", "Canlı Döviz Kurları"),
     ("/namaz-vakitleri", "daily", "0.9", "81 İl Diyanet Namaz Vakitleri"),
@@ -3470,6 +3536,9 @@ _STATIC_SITEMAP_PAGES = [
     ("/hesaplama/mevduat-faizi", "monthly", "0.85", "Mevduat Faizi Getirisi Hesaplama"),
     ("/hesaplama/kredi-hesaplama", "monthly", "0.85", "Kredi Taksit ve Ödeme Planı Hesaplama"),
     ("/hesaplama/kira-artisi", "monthly", "0.85", "Kira Artış Oranı (TÜFE) Hesaplama"),
+    ("/hesaplama/yakit-otv", "monthly", "0.85", "Araç Yakıt Maliyeti ve Sıfır Araç ÖTV Hesaplama"),
+    ("/hesaplama/sinav-puani", "monthly", "0.85", "YKS, LGS ve KPSS Net-Puan Hesaplama ve Geri Sayım"),
+    ("/hesaplama/resmi-tatiller", "monthly", "0.85", "2027 Resmî Tatiller, İzin Planlayıcı ve İş Günü Hesaplama"),
     ("/hesaplama/maas", "monthly", "0.8", "Brüt–Net Maaş Hesaplama"),
     ("/hesaplama/kidem-tazminati", "monthly", "0.8", "Kıdem Tazminatı Hesaplama"),
     ("/hesaplama/emekli-zammi", "monthly", "0.8", "Emekli Zammı Hesaplama"),

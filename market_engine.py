@@ -1653,3 +1653,472 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         "updated_date": m.get("updated_date") or "",
         "market_time": m.get("market_time") or "",
     }
+
+
+# ---------------------------------------------------------------------------
+# 10 Yıllık Yatırım Kıyaslayıcı & Canlı Piyasa Karnesi Motorları
+# ---------------------------------------------------------------------------
+_EXTRA_HIST_CACHE: Dict[str, Dict[str, Any]] = {}
+_EXTRA_HIST_LOCK = threading.Lock()
+_SCORECARD_CACHE: Dict[str, Any] = {"ts": 0.0, "ttl": 3600, "data": None}
+_SCORECARD_LOCK = threading.Lock()
+_SCORECARD_DB_KEY = "market_scorecard_cache_json"
+
+COMPARE_RANGES = ("1a", "3a", "6a", "ybb", "1y", "3y", "5y", "10y")
+
+COMPARE_CATALOG: List[Dict[str, Any]] = [
+    {"code": "KULCEALTIN", "name": "Gram Altın", "short": "Gram Altın", "group": "Altın", "color": "#d97706", "url": "/altin-fiyatlari/gram-altin", "default": True, "kind": "gold_tl", "ysym": "GC=F"},
+    {"code": "USDTRY", "name": "Amerikan Doları", "short": "Dolar (USD)", "group": "Döviz", "color": "#16a34a", "url": "/doviz-kurlari/dolar", "default": True, "kind": "direct", "ysym": "TRY=X"},
+    {"code": "EURTRY", "name": "Euro", "short": "Euro (EUR)", "group": "Döviz", "color": "#2563eb", "url": "/doviz-kurlari/euro", "default": True, "kind": "direct", "ysym": "EURTRY=X"},
+    {"code": "BIST100", "name": "BIST 100 Endeksi", "short": "BIST 100", "group": "Borsa", "color": "#dc2626", "url": "/piyasalar/bist-100", "default": True, "kind": "direct", "ysym": "XU100.IS"},
+    {"code": "BTC_TL", "name": "Bitcoin (TL)", "short": "Bitcoin (TL)", "group": "Kripto", "color": "#7c3aed", "url": "/piyasalar/bitcoin", "default": True, "kind": "usd_to_tl", "ysym": "BTC-USD"},
+    {"code": "GUMUSTRY", "name": "Gram Gümüş (TL)", "short": "Gram Gümüş", "group": "Emtia", "color": "#64748b", "url": "/altin-fiyatlari/gram-gumus", "default": False, "kind": "silver_tl", "ysym": "SI=F"},
+    {"code": "ETH_TL", "name": "Ethereum (TL)", "short": "Ethereum (TL)", "group": "Kripto", "color": "#0891b2", "url": "/piyasalar/ethereum", "default": False, "kind": "usd_to_tl", "ysym": "ETH-USD"},
+    {"code": "GBPTRY", "name": "İngiliz Sterlini", "short": "Sterlin (GBP)", "group": "Döviz", "color": "#0d9488", "url": "/doviz-kurlari/sterlin", "default": False, "kind": "direct", "ysym": "GBPTRY=X"},
+    {"code": "SP500_TL", "name": "S&P 500 (TL Bazlı)", "short": "S&P 500 (TL)", "group": "Küresel", "color": "#db2777", "url": "/piyasalar", "default": False, "kind": "usd_to_tl", "ysym": "^GSPC"},
+    {"code": "THYAO", "name": "Türk Hava Yolları", "short": "THYAO", "group": "BIST", "color": "#ea580c", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "THYAO.IS"},
+    {"code": "ASELS", "name": "Aselsan", "short": "ASELS", "group": "BIST", "color": "#0284c7", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "ASELS.IS"},
+    {"code": "GARAN", "name": "Garanti BBVA", "short": "GARAN", "group": "BIST", "color": "#15803d", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "GARAN.IS"},
+    {"code": "TUPRS", "name": "Tüpraş", "short": "TUPRS", "group": "BIST", "color": "#b91c1c", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "TUPRS.IS"},
+    {"code": "BIMAS", "name": "BİM Mağazalar", "short": "BIMAS", "group": "BIST", "color": "#4f46e5", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "BIMAS.IS"},
+    {"code": "KCHOL", "name": "Koç Holding", "short": "KCHOL", "group": "BIST", "color": "#9333ea", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "KCHOL.IS"},
+]
+_COMPARE_META_MAP: Dict[str, Dict[str, Any]] = {x["code"]: x for x in COMPARE_CATALOG}
+
+
+def _get_symbol_series(ysym: str, pool: str = "daily", hmap: Optional[Dict[str, List[Dict[str, Any]]]] = None) -> List[Dict[str, Any]]:
+    p_key = pool if pool in _POOL_PARAMS else "daily"
+    if hmap is None:
+        hmap = fetch_yahoo_history_pool(p_key)
+    if ysym in hmap and hmap[ysym]:
+        return [dict(p) for p in hmap[ysym]]
+    cache_key = f"{p_key}:{ysym}"
+    now = time.time()
+    with _EXTRA_HIST_LOCK:
+        hit = _EXTRA_HIST_CACHE.get(cache_key)
+        if hit and hit.get("pts") and (now - float(hit.get("ts") or 0.0)) < 21600:
+            return [dict(p) for p in hit["pts"]]
+    rng, interval = _POOL_PARAMS[p_key]
+    _, pts = _fetch_single_yahoo_history(ysym, rng, interval)
+    if pts:
+        with _EXTRA_HIST_LOCK:
+            _EXTRA_HIST_CACHE[cache_key] = {"ts": now, "pts": pts}
+        return [dict(p) for p in pts]
+    with _EXTRA_HIST_LOCK:
+        hit = _EXTRA_HIST_CACHE.get(cache_key)
+        return [dict(p) for p in (hit.get("pts") if hit else [])]
+
+
+def _live_price_tl_map(mdata: Dict[str, Any]) -> Dict[str, float]:
+    out: Dict[str, float] = {}
+    for grp in ("gold", "metals", "fx", "parities"):
+        for it in (mdata.get(grp) or []):
+            v = _to_float(it.get("sell_num") or it.get("price_num"))
+            if v > 0 and it.get("code"):
+                out[it["code"]] = v
+    usd_try = out.get("USDTRY") or 50.8
+    for it in (mdata.get("crypto") or []):
+        c = it.get("code")
+        v_tl = _to_float(it.get("price_try_num")) or (_to_float(it.get("price_usd_num")) * usd_try)
+        if c and v_tl > 0:
+            out[f"{c}_TL"] = v_tl
+            out[c] = _to_float(it.get("price_usd_num"))
+    for grp in ("indices", "commodities", "stocks"):
+        for it in (mdata.get(grp) or []):
+            c = it.get("code")
+            v = _to_float(it.get("price_num"))
+            if not c or v <= 0:
+                continue
+            if it.get("unit") == "$":
+                out[f"{c}_TL"] = v * usd_try
+                out[c] = v
+            else:
+                out[c] = v
+    return out
+
+
+def _convert_series_to_tl(
+    meta: Dict[str, Any],
+    base_pts: List[Dict[str, Any]],
+    usd_pts: List[Dict[str, Any]],
+    live_tl: float,
+) -> List[Dict[str, Any]]:
+    if not base_pts:
+        return []
+    kind = meta.get("kind") or "direct"
+    if kind in ("gold_tl", "silver_tl", "usd_to_tl"):
+        usd_by_date = {p["date"]: float(p["val"]) for p in usd_pts if float(p.get("val") or 0) > 0}
+        usd_by_wk = {p.get("wk"): float(p["val"]) for p in usd_pts if p.get("wk") and float(p.get("val") or 0) > 0}
+        usd_dates = sorted(usd_by_date.keys())
+        fallback_usd = usd_pts[-1]["val"] if usd_pts else 50.8
+        last_u = fallback_usd
+        usd_cursor = 0
+        out: List[Dict[str, Any]] = []
+        for p in base_pts:
+            d = p["date"]
+            u = usd_by_date.get(d) or usd_by_wk.get(p.get("wk"))
+            if not u and usd_dates:
+                while usd_cursor < len(usd_dates) and usd_dates[usd_cursor] <= d:
+                    last_u = usd_by_date[usd_dates[usd_cursor]]
+                    usd_cursor += 1
+                u = last_u
+            u = u or fallback_usd
+            out.append({
+                "date": d,
+                "label": p["label"],
+                "val": float(p["val"]) * float(u),
+            })
+        if live_tl > 0 and out and out[-1]["val"] > 0 and kind in ("gold_tl", "silver_tl"):
+            ratio = live_tl / out[-1]["val"]
+            for p in out:
+                p["val"] *= ratio
+    else:
+        out = [{"date": p["date"], "label": p["label"], "val": float(p["val"])} for p in base_pts if float(p.get("val") or 0) > 0]
+
+    if out and live_tl > 0:
+        today_str = _now_tr().strftime("%Y-%m-%d")
+        lbl = f"{_TR_MONTHS_SHORT[_now_tr().month - 1]} {_now_tr().year}"
+        if out[-1]["date"] == today_str:
+            out[-1]["val"] = live_tl
+        else:
+            out.append({"date": today_str, "label": lbl, "val": live_tl})
+    return out
+
+
+def _range_cutoff_date(range_key: str) -> str:
+    now = _now_tr()
+    if range_key == "ybb":
+        return f"{now.year}-01-01"
+    days_map = {"1a": 31, "3a": 92, "6a": 183, "1y": 366, "3y": 1096, "5y": 1827, "10y": 3655}
+    delta = days_map.get(range_key, 1827)
+    return (now - timedelta(days=delta)).strftime("%Y-%m-%d")
+
+
+def get_compare_bundle(codes: Optional[List[str]] = None, range_key: str = "5y") -> Dict[str, Any]:
+    """Seçilen yatırım araçlarının TL bazlı geçmiş performansını ortak zaman ekseninde kıyaslar."""
+    rk = (range_key or "5y").lower()
+    if rk not in COMPARE_RANGES:
+        rk = "5y"
+    pool = "weekly" if rk in ("3y", "5y", "10y") else "daily"
+
+    wanted: List[str] = []
+    for c in (codes or []):
+        cu = str(c or "").strip().upper()
+        if cu in _COMPARE_META_MAP and cu not in wanted:
+            wanted.append(cu)
+        if len(wanted) >= 6:
+            break
+    if not wanted:
+        wanted = [x["code"] for x in COMPARE_CATALOG if x.get("default")]
+
+    mdata = get_market_cache()
+    if not mdata or not mdata.get("gold"):
+        refresh_market_cache(force=False)
+        mdata = get_market_cache()
+    live_map = _live_price_tl_map(mdata)
+
+    hmap = fetch_yahoo_history_pool(pool)
+    usd_pts = hmap.get("TRY=X") or _get_symbol_series("TRY=X", pool, hmap)
+
+    extra_syms = [
+        _COMPARE_META_MAP[c]["ysym"]
+        for c in wanted
+        if _COMPARE_META_MAP[c]["ysym"] not in hmap
+    ]
+    if extra_syms:
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                list(ex.map(lambda s: _get_symbol_series(s, pool, hmap), extra_syms))
+        except Exception:
+            pass
+
+    cutoff = _range_cutoff_date(rk)
+    series_by_code: Dict[str, List[Dict[str, Any]]] = {}
+    for code in wanted:
+        meta = _COMPARE_META_MAP[code]
+        raw_pts = _get_symbol_series(meta["ysym"], pool, hmap)
+        tl_pts = _convert_series_to_tl(meta, raw_pts, usd_pts, live_map.get(code, 0.0))
+        sliced = [p for p in tl_pts if p["date"] >= cutoff]
+        if len(sliced) < 3:
+            sliced = tl_pts[-min(len(tl_pts), 12):]
+        if len(sliced) >= 2:
+            series_by_code[code] = sliced
+
+    if not series_by_code:
+        return {"range": rk, "pool": pool, "aligned_dates": [], "aligned_labels": [], "items": [], "catalog": COMPARE_CATALOG}
+
+    common_start = max(pts[0]["date"] for pts in series_by_code.values())
+    all_dates_set = set()
+    for pts in series_by_code.values():
+        for p in pts:
+            if p["date"] >= common_start:
+                all_dates_set.add(p["date"])
+    aligned_dates = sorted(all_dates_set)
+    if len(aligned_dates) < 2:
+        aligned_dates = sorted({p["date"] for pts in series_by_code.values() for p in pts})
+
+    # Ortak eksen etiketleri
+    aligned_labels: List[str] = []
+    for d in aligned_dates:
+        try:
+            dt = datetime.strptime(d, "%Y-%m-%d")
+            if pool == "weekly":
+                aligned_labels.append(f"{_TR_MONTHS_SHORT[dt.month - 1]} {dt.year}")
+            else:
+                aligned_labels.append(f"{dt.day:02d} {_TR_MONTHS_SHORT[dt.month - 1]} {str(dt.year)[2:]}")
+        except Exception:
+            aligned_labels.append(d)
+
+    items: List[Dict[str, Any]] = []
+    for code, pts in series_by_code.items():
+        meta = _COMPARE_META_MAP[code]
+        by_d = {p["date"]: float(p["val"]) for p in pts}
+        raw_vals: List[float] = []
+        last_val = float(pts[0]["val"])
+        for d in aligned_dates:
+            if d in by_d:
+                last_val = by_d[d]
+            else:
+                # common_start öncesi değer varsa ilk uygun noktayı yakala
+                for p in pts:
+                    if p["date"] <= d:
+                        last_val = float(p["val"])
+                    else:
+                        break
+            raw_vals.append(round(last_val, 4))
+
+        start_v = raw_vals[0] if raw_vals[0] > 0 else 1.0
+        end_v = raw_vals[-1]
+        norm_vals = [round((v / start_v) * 100.0, 2) for v in raw_vals]
+        ret_pct = round(((end_v - start_v) / start_v) * 100.0, 2)
+        mult = round(end_v / start_v, 2)
+
+        try:
+            d0 = datetime.strptime(aligned_dates[0], "%Y-%m-%d")
+            d1 = datetime.strptime(aligned_dates[-1], "%Y-%m-%d")
+            span_days = max(1, (d1 - d0).days)
+        except Exception:
+            span_days = 1
+        cagr_pct = round(((end_v / start_v) ** (365.25 / span_days) - 1.0) * 100.0, 1) if span_days >= 300 and end_v > 0 else None
+
+        dec_p = 2 if end_v < 1000 else 0
+        items.append({
+            "code": code,
+            "name": meta["name"],
+            "short": meta["short"],
+            "group": meta["group"],
+            "color": meta["color"],
+            "url": meta["url"],
+            "start_price": round(start_v, 4),
+            "end_price": round(end_v, 4),
+            "start_price_str": fmt_tr(start_v, 2 if start_v < 1000 else 0) + " TL",
+            "end_price_str": fmt_tr(end_v, dec_p) + " TL",
+            "return_pct": ret_pct,
+            "multiplier": mult,
+            "cagr_pct": cagr_pct,
+            "norm_vals": norm_vals,
+            "raw_vals": raw_vals,
+        })
+
+    items.sort(key=lambda x: x["return_pct"], reverse=True)
+    for idx, it in enumerate(items, 1):
+        it["rank"] = idx
+
+    return {
+        "range": rk,
+        "pool": pool,
+        "start_date": aligned_dates[0] if aligned_dates else "",
+        "end_date": aligned_dates[-1] if aligned_dates else "",
+        "start_label": aligned_labels[0] if aligned_labels else "",
+        "end_label": aligned_labels[-1] if aligned_labels else "",
+        "aligned_dates": aligned_dates,
+        "aligned_labels": aligned_labels,
+        "items": items,
+        "selected_codes": [it["code"] for it in items],
+        "catalog": COMPARE_CATALOG,
+        "updated_at": mdata.get("updated_at") or "Canlı",
+    }
+
+
+def _pct_from_lookback(pts: List[Dict[str, Any]], live_v: float, target_date: str) -> Optional[float]:
+    if not pts or live_v <= 0:
+        return None
+    ref = None
+    for p in pts:
+        if p["date"] <= target_date:
+            ref = float(p["val"])
+        else:
+            break
+    if ref is None:
+        # En erken nokta hedef tarihten biraz sonraysa (ör. YBB ilk işlem günü)
+        for p in pts:
+            if p["date"] >= target_date:
+                ref = float(p["val"])
+                break
+    if not ref or ref <= 0:
+        return None
+    return round(((live_v - ref) / ref) * 100.0, 2)
+
+
+def get_market_scorecard(force: bool = False) -> Dict[str, Any]:
+    """27 varlığın 1G, 1H, 1A, YBB, 1Y performansını ve 52H bant konumunu hesaplar (1 saat önbellek + DB yedek)."""
+    now = time.time()
+    with _SCORECARD_LOCK:
+        if not force and _SCORECARD_CACHE.get("data") and (now - float(_SCORECARD_CACHE.get("ts") or 0.0)) < int(_SCORECARD_CACHE.get("ttl") or 3600):
+            return _SCORECARD_CACHE["data"]
+
+    if not force:
+        try:
+            import database
+            saved = database.get_setting(_SCORECARD_DB_KEY, "")
+            if saved:
+                parsed = json.loads(saved)
+                if isinstance(parsed, dict) and parsed.get("rows") and (now - float(parsed.get("_ts") or 0.0)) < 3600:
+                    with _SCORECARD_LOCK:
+                        _SCORECARD_CACHE["data"] = parsed
+                        _SCORECARD_CACHE["ts"] = float(parsed.get("_ts") or now)
+                    return parsed
+        except Exception:
+            pass
+
+    mdata = get_market_cache()
+    if not mdata or not mdata.get("gold"):
+        refresh_market_cache(force=False)
+        mdata = get_market_cache()
+
+    hmap = fetch_yahoo_history_pool("daily")
+    usd_pts = hmap.get("TRY=X") or []
+
+    # Eksik BIST hisseleri ve küresel endeksler için tek seferde paralel geçmiş çek
+    scorecard_syms = [
+        "^GSPC", "^IXIC", "^GDAXI",
+        "THYAO.IS", "ASELS.IS", "GARAN.IS", "AKBNK.IS", "ISCTR.IS", "EREGL.IS",
+        "TUPRS.IS", "KCHOL.IS", "BIMAS.IS", "SAHOL.IS", "SISE.IS", "FROTO.IS",
+    ]
+    missing = [s for s in scorecard_syms if s not in hmap]
+    if missing:
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+                list(ex.map(lambda s: _get_symbol_series(s, "daily", hmap), missing))
+        except Exception:
+            pass
+
+    live_by_code: Dict[str, Dict[str, Any]] = {}
+    for grp in ("gold", "metals", "fx", "parities", "commodities", "indices", "stocks", "crypto"):
+        for it in (mdata.get(grp) or []):
+            if it.get("code"):
+                live_by_code[it["code"]] = dict(it)
+
+    now_tr = _now_tr()
+    d_w1 = (now_tr - timedelta(days=7)).strftime("%Y-%m-%d")
+    d_m1 = (now_tr - timedelta(days=30)).strftime("%Y-%m-%d")
+    d_ytd = f"{now_tr.year}-01-01"
+    d_y1 = (now_tr - timedelta(days=365)).strftime("%Y-%m-%d")
+
+    specs = [
+        ("KULCEALTIN", "Gram Altın", "Altın & Emtia", "🪙", "/altin-fiyatlari/gram-altin", "TL", "gold_tl", "GC=F"),
+        ("CEYREK_YENI", "Çeyrek Altın", "Altın & Emtia", "🏅", "/altin-fiyatlari/ceyrek-altin", "TL", "gold_tl", "GC=F"),
+        ("ONS", "Ons Altın", "Altın & Emtia", "🪙", "/altin-fiyatlari/ons-altin", "$", "direct", "GC=F"),
+        ("GUMUSTRY", "Gram Gümüş", "Altın & Emtia", "⚪", "/altin-fiyatlari/gram-gumus", "TL", "silver_tl", "SI=F"),
+        ("BRENT", "Brent Petrol", "Altın & Emtia", "🛢️", "/piyasalar/brent-petrol", "$", "direct", "BZ=F"),
+        ("USDTRY", "Dolar / TL", "Döviz", "💵", "/doviz-kurlari/dolar", "TL", "direct", "TRY=X"),
+        ("EURTRY", "Euro / TL", "Döviz", "💶", "/doviz-kurlari/euro", "TL", "direct", "EURTRY=X"),
+        ("GBPTRY", "Sterlin / TL", "Döviz", "💷", "/doviz-kurlari/sterlin", "TL", "direct", "GBPTRY=X"),
+        ("CHFTRY", "İsviçre Frangı", "Döviz", "🇨🇭", "/doviz-kurlari/isvicre-frangi", "TL", "direct", "CHFTRY=X"),
+        ("BIST100", "BIST 100", "Endeks & Kripto", "📈", "/piyasalar/bist-100", "Puan", "direct", "XU100.IS"),
+        ("SP500", "S&P 500", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^GSPC"),
+        ("NASDAQ", "NASDAQ", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^IXIC"),
+        ("DAX", "DAX 40", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^GDAXI"),
+        ("BTC", "Bitcoin", "Endeks & Kripto", "₿", "/piyasalar/bitcoin", "$", "direct", "BTC-USD"),
+        ("ETH", "Ethereum", "Endeks & Kripto", "♦", "/piyasalar/ethereum", "$", "direct", "ETH-USD"),
+    ] + [
+        (code, name, "BIST Hisseleri", icon, "/piyasalar", "TL", "direct", ysym)
+        for ysym, code, name, icon, _u, _d, _url in _BIST_STOCK_DEFS
+    ]
+
+    rows: List[Dict[str, Any]] = []
+    for code, name, cat, icon, url, unit, kind, ysym in specs:
+        it = live_by_code.get(code)
+        if not it:
+            continue
+        if "price_usd_num" in it:
+            live_v = _to_float(it.get("price_usd_num"))
+            price_str = it.get("price_usd") or "-"
+        elif "sell_num" in it:
+            live_v = _to_float(it.get("sell_num"))
+            price_str = f"{it.get('sell') or it.get('price') or '-'} {unit}".strip() if unit == "TL" else f"${it.get('sell') or '-'}"
+        else:
+            live_v = _to_float(it.get("price_num"))
+            price_str = f"{it.get('price') or '-'} {unit}".strip() if unit in ("TL", "Puan") else str(it.get("price") or "-")
+
+        if live_v <= 0:
+            continue
+
+        raw_pts = _get_symbol_series(ysym, "daily", hmap)
+        if kind in ("gold_tl", "silver_tl") and raw_pts:
+            pts = _convert_series_to_tl({"kind": kind}, raw_pts, usd_pts, live_v)
+        else:
+            pts = [{"date": p["date"], "val": float(p["val"])} for p in raw_pts if float(p.get("val") or 0) > 0]
+
+        d1 = round(_to_float(it.get("change")), 2)
+        w1 = _pct_from_lookback(pts, live_v, d_w1)
+        m1 = _pct_from_lookback(pts, live_v, d_m1)
+        ytd = _pct_from_lookback(pts, live_v, d_ytd)
+        y1 = _pct_from_lookback(pts, live_v, d_y1)
+
+        pts_52 = [float(p["val"]) for p in pts if p["date"] >= d_y1] or [live_v]
+        pts_52.append(live_v)
+        lo52 = min(pts_52)
+        hi52 = max(pts_52)
+        pos52 = int(round(((live_v - lo52) / (hi52 - lo52)) * 100)) if hi52 > lo52 else 50
+        pos52 = max(0, min(100, pos52))
+        dec = 4 if live_v < 10 else (0 if live_v >= 10000 else 2)
+
+        rows.append({
+            "code": code,
+            "name": name,
+            "category": cat,
+            "icon": icon,
+            "url": url,
+            "unit": unit,
+            "price_num": live_v,
+            "price": price_str,
+            "d1": d1,
+            "w1": w1,
+            "m1": m1,
+            "ytd": ytd,
+            "y1": y1,
+            "lo52_str": fmt_tr(lo52, dec),
+            "hi52_str": fmt_tr(hi52, dec),
+            "pos52": pos52,
+        })
+
+    leaders: Dict[str, Dict[str, List[Dict[str, Any]]]] = {}
+    for pk in ("d1", "w1", "m1", "ytd", "y1"):
+        valid = [r for r in rows if r.get(pk) is not None]
+        sorted_desc = sorted(valid, key=lambda x: x[pk], reverse=True)
+        sorted_asc = sorted(valid, key=lambda x: x[pk])
+        leaders[pk] = {
+            "gainers": sorted_desc[:5],
+            "losers": sorted_asc[:5],
+        }
+
+    result = {
+        "_ts": now,
+        "updated_at": mdata.get("updated_at") or now_tr.strftime("%H:%M:%S"),
+        "updated_date": mdata.get("updated_date") or now_tr.strftime("%d.%m.%Y %H:%M"),
+        "count": len(rows),
+        "rows": rows,
+        "leaders": leaders,
+    }
+    if rows:
+        with _SCORECARD_LOCK:
+            _SCORECARD_CACHE["data"] = result
+            _SCORECARD_CACHE["ts"] = now
+        try:
+            import database
+            database.set_setting(_SCORECARD_DB_KEY, json.dumps(result, ensure_ascii=False))
+        except Exception:
+            pass
+    return result
+

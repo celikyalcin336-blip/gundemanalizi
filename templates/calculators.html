@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.min.css">
-    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
 
     <script type="application/ld+json">
     {
@@ -101,13 +101,17 @@
                 <nav aria-label="Ana Kategoriler" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
                     <a href="/son-dakika" class="px-3 py-1 rounded-full bg-red-800 text-white shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">Son Dakika</a>
                     <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasalar</a>
+                    <a href="/piyasalar/kiyasla" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">10Y Kıyasla</a>
+                    <a href="/piyasalar/karne" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Piyasa Karnesi</a>
                     <a href="/piyasalar/portfoyum" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Portföyüm</a>
                     <a href="/hesaplama" class="px-3 py-1 rounded-full bg-white text-red-600 font-black shrink-0" style="background-color: #ffffff !important; color: #dc2626 !important;">Hesaplama</a>
                     <a href="/hesaplama/mevduat-faizi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Mevduat</a>
                     <a href="/hesaplama/kredi-hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Kredi</a>
                     <a href="/hesaplama/kira-artisi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Kira</a>
+                    <a href="/hesaplama/yakit-otv" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Yakıt/ÖTV</a>
+                    <a href="/hesaplama/sinav-puani" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sınav</a>
+                    <a href="/hesaplama/resmi-tatiller" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Tatiller</a>
                     <a href="/hesaplama/maas" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Maaş</a>
-                    <a href="/son-depremler" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Deprem</a>
                 </nav>
             </div>
         </div>
@@ -493,6 +497,265 @@
                 <p id="e-note" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold"></p>
             </div>
         </section>
+
+        {% elif tool == 'yakit_otv' %}
+        <!-- ===================== YAKIT & ARAÇ ÖTV ===================== -->
+        <section class="ga-card ga-card-pad space-y-4">
+            <div class="ga-seg">
+                <button type="button" id="yo-tab-fuel" onclick="setYoTab('fuel')" class="ga-seg-btn active">⛽ Yakıt &amp; Yolculuk Maliyeti</button>
+                <button type="button" id="yo-tab-otv" onclick="setYoTab('otv')" class="ga-seg-btn">🚗 Sıfır Araç ÖTV + KDV</button>
+            </div>
+
+            <div id="yo-panel-fuel" class="ga-split-7-5 pt-2">
+                <div class="space-y-4">
+                    <div class="ga-grid-2">
+                        <div>
+                            <label for="yo-dist" class="block text-xs font-bold text-slate-600 mb-1.5">Mesafe (km)</label>
+                            <input id="yo-dist" type="number" min="1" step="1" class="ga-input ga-num text-base font-bold" value="450">
+                        </div>
+                        <div>
+                            <label for="yo-cons" class="block text-xs font-bold text-slate-600 mb-1.5">Ortalama Tüketim (100 km / Lt veya kWh)</label>
+                            <input id="yo-cons" type="number" min="0.5" step="0.1" class="ga-input ga-num text-base font-bold" value="{{ params.yakit_varsayilan.tuketim_100km }}">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setYoDist(450)" class="ga-btn ga-btn-ghost">İstanbul–Ankara (450 km)</button>
+                        <button type="button" onclick="setYoDist(480)" class="ga-btn ga-btn-ghost">İstanbul–İzmir (480 km)</button>
+                        <button type="button" onclick="setYoDist(700)" class="ga-btn ga-btn-ghost">İstanbul–Antalya (700 km)</button>
+                        <button type="button" onclick="setYoDist(1000)" class="ga-btn ga-btn-ghost">1.000 km</button>
+                    </div>
+                    <div class="ga-grid-2">
+                        <div>
+                            <label for="yo-price" class="block text-xs font-bold text-slate-600 mb-1.5">Yakıt Birim Fiyatı (TL / Lt veya kWh)</label>
+                            <input id="yo-price" type="number" min="0.1" step="0.01" class="ga-input ga-num" value="{{ params.yakit_varsayilan.benzin_lt }}">
+                        </div>
+                        <div>
+                            <label for="yo-ppl" class="block text-xs font-bold text-slate-600 mb-1.5">Kişi Sayısı (Paylaşım için)</label>
+                            <input id="yo-ppl" type="number" min="1" max="9" step="1" class="ga-input ga-num" value="1">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setYoPrice({{ params.yakit_varsayilan.benzin_lt }}, 6.5)" class="ga-btn ga-btn-ghost">Benzin ({{ params.yakit_varsayilan.benzin_lt }} TL)</button>
+                        <button type="button" onclick="setYoPrice({{ params.yakit_varsayilan.motorin_lt }}, 5.8)" class="ga-btn ga-btn-ghost">Motorin ({{ params.yakit_varsayilan.motorin_lt }} TL)</button>
+                        <button type="button" onclick="setYoPrice({{ params.yakit_varsayilan.lpg_lt }}, 8.5)" class="ga-btn ga-btn-ghost">LPG ({{ params.yakit_varsayilan.lpg_lt }} TL)</button>
+                        <button type="button" onclick="setYoPrice({{ params.yakit_varsayilan.elektrik_kwh }}, 18.0)" class="ga-btn ga-btn-ghost">Elektrik DC ({{ params.yakit_varsayilan.elektrik_kwh }} TL/kWh)</button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="ga-calc-result-dark ga-num">
+                        <span class="text-[11px] font-semibold text-slate-300 uppercase block">Toplam Yolculuk Maliyeti</span>
+                        <strong id="yo-total" class="text-2xl sm:text-3xl font-extrabold mt-1 block">- TL</strong>
+                        <span class="text-xs text-slate-300 mt-1.5 block">Kişi Başı: <strong id="yo-per-person" class="text-white">-</strong></span>
+                    </div>
+                    <div class="ga-grid-2 ga-num text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Kilometre Başı Maliyet</span>
+                            <strong id="yo-per-km" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Toplam Tüketim</span>
+                            <strong id="yo-liters" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="yo-panel-otv" class="hidden ga-split-7-5 pt-2">
+                <div class="space-y-4">
+                    <div>
+                        <label for="otv-base" class="block text-xs font-bold text-slate-600 mb-1.5">Aracın Vergisiz (Matrah) Fiyatı (TL)</label>
+                        <input id="otv-base" type="number" min="10000" step="1000" class="ga-input ga-num text-base font-bold" value="850000">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setOtvBase(600000)" class="ga-btn ga-btn-ghost">600.000 TL</button>
+                        <button type="button" onclick="setOtvBase(850000)" class="ga-btn ga-btn-ghost">850.000 TL</button>
+                        <button type="button" onclick="setOtvBase(1200000)" class="ga-btn ga-btn-ghost">1.200.000 TL</button>
+                        <button type="button" onclick="setOtvBase(2000000)" class="ga-btn ga-btn-ghost">2.000.000 TL</button>
+                    </div>
+                    <div class="ga-grid-2">
+                        <div>
+                            <label for="otv-preset" class="block text-xs font-bold text-slate-600 mb-1.5">ÖTV Dilimi Seçin</label>
+                            <select id="otv-preset" class="ga-select">
+                                {% for d in params.otv_dilimleri %}
+                                <option value="{{ d.rate }}" {{ 'selected' if d.rate == 80 else '' }}>{{ d.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label for="otv-rate" class="block text-xs font-bold text-slate-600 mb-1.5">ÖTV Oranı (%) · KDV %{{ params.kdv_orani }}</label>
+                            <input id="otv-rate" type="number" min="0" max="400" step="1" class="ga-input ga-num" value="80">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="ga-calc-result-dark ga-num">
+                        <span class="text-[11px] font-semibold text-slate-300 uppercase block">ÖTV + KDV Dahil Satış Fiyatı</span>
+                        <strong id="otv-final" class="text-2xl sm:text-3xl font-extrabold mt-1 block">- TL</strong>
+                        <span class="text-xs text-slate-300 mt-1.5 block">Toplam Vergi Yükü: <strong id="otv-tax-pct" class="text-amber-300">-</strong></span>
+                    </div>
+                    <div class="ga-grid-2 ga-num text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">ÖTV Tutarı</span>
+                            <strong id="otv-amt" class="text-base font-bold text-red-700 mt-0.5 block">-</strong>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">KDV Tutarı (%{{ params.kdv_orani }})</span>
+                            <strong id="kdv-amt" class="text-base font-bold text-red-700 mt-0.5 block">-</strong>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">Formül: ÖTV = Matrah × ÖTV Oranı; KDV = (Matrah + ÖTV) × %{{ params.kdv_orani }}. Tescil ve MTV hariçtir.</p>
+                </div>
+            </div>
+        </section>
+
+        {% elif tool == 'sinav' %}
+        <!-- ===================== SINAV PUANI & GERİ SAYIM ===================== -->
+        <section class="ga-card ga-card-pad space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="ga-seg">
+                    <button type="button" id="sn-tab-yks" onclick="setSnTab('yks')" class="ga-seg-btn active">YKS (TYT + AYT)</button>
+                    <button type="button" id="sn-tab-lgs" onclick="setSnTab('lgs')" class="ga-seg-btn">LGS</button>
+                    <button type="button" id="sn-tab-kpss" onclick="setSnTab('kpss')" class="ga-seg-btn">KPSS (GY + GK)</button>
+                </div>
+                <a href="/dosya/sinav-takvimi" class="ga-btn ga-btn-ghost">📁 ÖSYM &amp; MEB Sınav Dosyası →</a>
+            </div>
+
+            <div class="ga-split-7-5 pt-2">
+                <div id="sn-inputs" class="space-y-4">
+                    <!-- YKS -->
+                    <div id="sn-form-yks" class="space-y-3">
+                        <div class="grid grid-cols-3 gap-2 items-center text-xs font-bold text-slate-500"><span>Ders</span><span class="text-center">Doğru</span><span class="text-center">Yanlış</span></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">TYT Türkçe (40)</span><input id="yks-tr-d" type="number" min="0" max="40" value="30" class="ga-input ga-num text-center"><input id="yks-tr-y" type="number" min="0" max="40" value="5" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">TYT Sosyal (20)</span><input id="yks-so-d" type="number" min="0" max="20" value="15" class="ga-input ga-num text-center"><input id="yks-so-y" type="number" min="0" max="20" value="2" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">TYT Matematik (40)</span><input id="yks-ma-d" type="number" min="0" max="40" value="26" class="ga-input ga-num text-center"><input id="yks-ma-y" type="number" min="0" max="40" value="4" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">TYT Fen (20)</span><input id="yks-fe-d" type="number" min="0" max="20" value="14" class="ga-input ga-num text-center"><input id="yks-fe-y" type="number" min="0" max="20" value="2" class="ga-input ga-num text-center"></div>
+                        <div class="pt-2 border-t border-slate-100 ga-grid-2">
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">AYT Toplam Net (0–80)</label><input id="yks-ayt-net" type="number" min="0" max="80" step="0.25" value="45" class="ga-input ga-num"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">OBP Diploma Notu (50–100)</label><input id="yks-obp" type="number" min="50" max="100" step="0.1" value="85" class="ga-input ga-num"></div>
+                        </div>
+                    </div>
+
+                    <!-- LGS -->
+                    <div id="sn-form-lgs" class="hidden space-y-3">
+                        <div class="grid grid-cols-3 gap-2 items-center text-xs font-bold text-slate-500"><span>Ders (3 Yanlış = 1 Doğru)</span><span class="text-center">Doğru</span><span class="text-center">Yanlış</span></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">Türkçe (20 · 4x)</span><input id="lgs-tr-d" type="number" min="0" max="20" value="17" class="ga-input ga-num text-center"><input id="lgs-tr-y" type="number" min="0" max="20" value="2" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">Matematik (20 · 4x)</span><input id="lgs-ma-d" type="number" min="0" max="20" value="15" class="ga-input ga-num text-center"><input id="lgs-ma-y" type="number" min="0" max="20" value="3" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">Fen Bilimleri (20 · 4x)</span><input id="lgs-fe-d" type="number" min="0" max="20" value="16" class="ga-input ga-num text-center"><input id="lgs-fe-y" type="number" min="0" max="20" value="2" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">İnkılap / Din / İng. (30 · 1x)</span><input id="lgs-ar-d" type="number" min="0" max="30" value="27" class="ga-input ga-num text-center"><input id="lgs-ar-y" type="number" min="0" max="30" value="2" class="ga-input ga-num text-center"></div>
+                    </div>
+
+                    <!-- KPSS -->
+                    <div id="sn-form-kpss" class="hidden space-y-3">
+                        <div class="grid grid-cols-3 gap-2 items-center text-xs font-bold text-slate-500"><span>Test (4 Yanlış = 1 Doğru)</span><span class="text-center">Doğru</span><span class="text-center">Yanlış</span></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">Genel Yetenek (60)</span><input id="kpss-gy-d" type="number" min="0" max="60" value="44" class="ga-input ga-num text-center"><input id="kpss-gy-y" type="number" min="0" max="60" value="6" class="ga-input ga-num text-center"></div>
+                        <div class="grid grid-cols-3 gap-2 items-center"><span class="text-xs font-bold">Genel Kültür (60)</span><input id="kpss-gk-d" type="number" min="0" max="60" value="42" class="ga-input ga-num text-center"><input id="kpss-gk-y" type="number" min="0" max="60" value="8" class="ga-input ga-num text-center"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="ga-calc-result-dark ga-num">
+                        <span id="sn-res-lbl" class="text-[11px] font-semibold text-slate-300 uppercase block">Tahmini Yerleştirme Puanı</span>
+                        <strong id="sn-score" class="text-2xl sm:text-3xl font-extrabold mt-1 block">-</strong>
+                        <span class="text-xs text-slate-300 mt-1.5 block">Toplam Net: <strong id="sn-net" class="text-white">-</strong></span>
+                    </div>
+                    <div class="ga-grid-2 ga-num text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Ham Puan</span>
+                            <strong id="sn-raw" class="text-base font-bold text-slate-900 mt-0.5 block">-</strong>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Ek Katkı / Detay</span>
+                            <strong id="sn-extra" class="text-base font-bold text-emerald-700 mt-0.5 block">-</strong>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-slate-800">⏳ Kişisel Sınav Geri Sayımı</span>
+                            <strong id="sn-days-left" class="text-red-600 ga-num">-</strong>
+                        </div>
+                        <input id="sn-target-date" type="date" class="ga-input text-xs" value="2027-06-19">
+                        <p class="text-[10px] text-slate-500">Kılavuzdaki kesin sınav tarihinizi girdiğinizde cihazınızda hatırlanır. Resmi tarihler için osym.gov.tr ve meb.gov.tr esas alınmalıdır.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {% elif tool == 'tatil' %}
+        <!-- ===================== 2027 RESMÎ TATİLLER & İZİN PLANLAYICI ===================== -->
+        <section class="ga-split-7-5">
+            <div class="ga-card ga-card-pad space-y-4">
+                <h2 class="ga-h2">İki Tarih Arası Net İş Günü Hesaplayıcı</h2>
+                <div class="ga-grid-2">
+                    <div>
+                        <label for="tl-start" class="block text-xs font-bold text-slate-600 mb-1.5">İzin / Dönem Başlangıcı</label>
+                        <input id="tl-start" type="date" class="ga-input" value="2027-03-08">
+                    </div>
+                    <div>
+                        <label for="tl-end" class="block text-xs font-bold text-slate-600 mb-1.5">İzin / Dönem Bitişi</label>
+                        <input id="tl-end" type="date" class="ga-input" value="2027-03-14">
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setTlPreset('2027-03-06','2027-03-14')" class="ga-btn ga-btn-ghost">Ramazan 9 Gün Planı</button>
+                    <button type="button" onclick="setTlPreset('2027-05-15','2027-05-23')" class="ga-btn ga-btn-ghost">Kurban 9 Gün Planı</button>
+                    <button type="button" onclick="setTlPreset('2027-07-15','2027-07-18')" class="ga-btn ga-btn-ghost">15 Temmuz Köprüsü</button>
+                </div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input id="tl-sat-work" type="checkbox" class="rounded"> Cumartesi günleri iş günü sayılsın (6 gün çalışma)
+                </label>
+            </div>
+
+            <div class="ga-card ga-card-pad space-y-4">
+                <div class="ga-calc-result-dark ga-num">
+                    <span class="text-[11px] font-semibold text-slate-300 uppercase block">Gereken Yıllık İzin / İş Günü</span>
+                    <strong id="tl-workdays" class="text-2xl sm:text-3xl font-extrabold mt-1 block">-</strong>
+                    <span class="text-xs text-slate-300 mt-1.5 block">Toplam Kesintisiz Tatil: <strong id="tl-totaldays" class="text-amber-300">-</strong></span>
+                </div>
+                <div class="ga-grid-2 ga-num text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Sıradaki Resmî Tatil</span>
+                        <strong id="tl-next-name" class="text-sm font-bold text-slate-900 mt-0.5 block">-</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-500 block">Kalan Süre</span>
+                        <strong id="tl-next-days" class="text-base font-extrabold text-red-600 mt-0.5 block">-</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ga-card overflow-hidden">
+            <div class="p-4 sm:px-5 border-b border-slate-200 flex items-center justify-between gap-2">
+                <h2 class="ga-h2">2027 Yılı Resmî Tatiller ve Uzun Tatil Fırsatları</h2>
+                <span class="text-xs text-slate-500">2429 sayılı Kanun + Diyanet Takvimi</span>
+            </div>
+            <div class="ga-table-wrap">
+                <table class="ga-table">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Bayram / Tatil Adı</th>
+                            <th class="text-left">Tarih</th>
+                            <th class="text-left ga-col-md">Gün</th>
+                            <th class="text-right">Süre</th>
+                            <th class="text-left ga-col-lg">İzin Birleştirme İpucu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for h in params.resmi_tatiller_2027 %}
+                        <tr>
+                            <td class="font-bold text-slate-900">{{ h.name }}</td>
+                            <td class="text-slate-700">{{ h.date }}{% if h.end != h.date %} – {{ h.end }}{% endif %}</td>
+                            <td class="text-slate-500 ga-col-md">{{ h.weekday }}</td>
+                            <td class="text-right font-extrabold text-slate-900">{{ h.days }} gün</td>
+                            <td class="text-xs text-emerald-700 font-semibold ga-col-lg">{{ h.tip }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
         {% endif %}
 
         {% if tool != 'hub' %}
@@ -747,6 +1010,170 @@
         }
         ['e-current', 'e-rate', 'e-floor'].forEach(id => document.getElementById(id).addEventListener('input', calc));
         calc();
+        {% endif %}
+
+        {% if tool == 'yakit_otv' %}
+        function setYoTab(tab) {
+            document.getElementById('yo-panel-fuel').classList.toggle('hidden', tab !== 'fuel');
+            document.getElementById('yo-panel-otv').classList.toggle('hidden', tab !== 'otv');
+            document.getElementById('yo-tab-fuel').classList.toggle('active', tab === 'fuel');
+            document.getElementById('yo-tab-otv').classList.toggle('active', tab === 'otv');
+        }
+        function calcYo() {
+            const dist = Math.max(1, val('yo-dist'));
+            const cons = Math.max(0.1, val('yo-cons'));
+            const price = Math.max(0, val('yo-price'));
+            const ppl = Math.max(1, Math.round(val('yo-ppl')));
+            const liters = (dist / 100) * cons;
+            const total = liters * price;
+            document.getElementById('yo-total').innerText = fmt(total);
+            document.getElementById('yo-per-person').innerText = fmt(total / ppl);
+            document.getElementById('yo-per-km').innerText = fmt(total / dist) + '/km';
+            document.getElementById('yo-liters').innerText = liters.toFixed(1).replace('.', ',') + ' Lt / kWh';
+        }
+        function calcOtv() {
+            const base = Math.max(0, val('otv-base'));
+            const otvR = Math.max(0, val('otv-rate')) / 100;
+            const kdvR = (P.kdv_orani || 20) / 100;
+            const otvAmt = base * otvR;
+            const kdvAmt = (base + otvAmt) * kdvR;
+            const fin = base + otvAmt + kdvAmt;
+            const taxPct = fin > 0 ? ((otvAmt + kdvAmt) / fin) * 100 : 0;
+            document.getElementById('otv-final').innerText = fmt(fin);
+            document.getElementById('otv-amt').innerText = fmt(otvAmt);
+            document.getElementById('kdv-amt').innerText = fmt(kdvAmt);
+            document.getElementById('otv-tax-pct').innerText = 'Satış fiyatının %' + taxPct.toFixed(1).replace('.', ',');
+        }
+        function setYoDist(d) { document.getElementById('yo-dist').value = d; calcYo(); }
+        function setYoPrice(p, c) { document.getElementById('yo-price').value = p; document.getElementById('yo-cons').value = c; calcYo(); }
+        function setOtvBase(b) { document.getElementById('otv-base').value = b; calcOtv(); }
+        document.getElementById('otv-preset').addEventListener('change', e => {
+            document.getElementById('otv-rate').value = e.target.value;
+            calcOtv();
+        });
+        ['yo-dist', 'yo-cons', 'yo-price', 'yo-ppl'].forEach(id => document.getElementById(id).addEventListener('input', calcYo));
+        ['otv-base', 'otv-rate'].forEach(id => document.getElementById(id).addEventListener('input', calcOtv));
+        calcYo(); calcOtv();
+        {% endif %}
+
+        {% if tool == 'sinav' %}
+        let snMode = 'yks';
+        function setSnTab(t) {
+            snMode = t;
+            ['yks', 'lgs', 'kpss'].forEach(k => {
+                document.getElementById('sn-form-' + k).classList.toggle('hidden', k !== t);
+                document.getElementById('sn-tab-' + k).classList.toggle('active', k === t);
+            });
+            calcSn();
+        }
+        const net4 = (d, y) => Math.max(0, d - y / 4);
+        const net3 = (d, y) => Math.max(0, d - y / 3);
+        function calcSn() {
+            let raw = 0, finalScore = 0, totalNet = 0, extraTxt = '-';
+            if (snMode === 'yks') {
+                const tytNet = net4(val('yks-tr-d'), val('yks-tr-y')) + net4(val('yks-so-d'), val('yks-so-y')) + net4(val('yks-ma-d'), val('yks-ma-y')) + net4(val('yks-fe-d'), val('yks-fe-y'));
+                const aytNet = Math.max(0, Math.min(80, val('yks-ayt-net')));
+                const obp = Math.max(50, Math.min(100, val('yks-obp')));
+                const obpAdd = obp * 0.6;
+                const tytScore = Math.min(500, 100 + tytNet * 3.33);
+                raw = aytNet > 0 ? Math.min(500, 100 + tytNet * 1.33 + aytNet * 3.0) : tytScore;
+                finalScore = Math.min(560, raw + obpAdd);
+                totalNet = tytNet + aytNet;
+                extraTxt = 'OBP +' + obpAdd.toFixed(1) + ' puan';
+                document.getElementById('sn-res-lbl').innerText = aytNet > 0 ? 'Tahmini AYT Yerleştirme Puanı' : 'Tahmini TYT Yerleştirme Puanı';
+            } else if (snMode === 'lgs') {
+                const nTr = net3(val('lgs-tr-d'), val('lgs-tr-y'));
+                const nMa = net3(val('lgs-ma-d'), val('lgs-ma-y'));
+                const nFe = net3(val('lgs-fe-d'), val('lgs-fe-y'));
+                const nAr = net3(val('lgs-ar-d'), val('lgs-ar-y'));
+                totalNet = nTr + nMa + nFe + nAr;
+                const wMax = 20 * 4 + 20 * 4 + 20 * 4 + 30 * 1;
+                const wGot = nTr * 4 + nMa * 4 + nFe * 4 + nAr * 1;
+                raw = Math.min(500, 194 + (wGot / wMax) * 306);
+                finalScore = raw;
+                extraTxt = '90 Soruda ' + totalNet.toFixed(2).replace('.', ',') + ' Net';
+                document.getElementById('sn-res-lbl').innerText = 'Tahmini LGS Merkezi Sınav Puanı';
+            } else {
+                const nGy = net4(val('kpss-gy-d'), val('kpss-gy-y'));
+                const nGk = net4(val('kpss-gk-d'), val('kpss-gk-y'));
+                totalNet = nGy + nGk;
+                raw = Math.min(100, 40 + (totalNet / 120) * 60);
+                finalScore = raw;
+                extraTxt = 'GY ' + nGy.toFixed(2) + ' · GK ' + nGk.toFixed(2);
+                document.getElementById('sn-res-lbl').innerText = 'Tahmini KPSS P3 Puanı';
+            }
+            document.getElementById('sn-score').innerText = finalScore.toFixed(2).replace('.', ',') + ' Puan';
+            document.getElementById('sn-raw').innerText = raw.toFixed(2).replace('.', ',') + ' Puan';
+            document.getElementById('sn-net').innerText = totalNet.toFixed(2).replace('.', ',') + ' Net';
+            document.getElementById('sn-extra').innerText = extraTxt;
+        }
+        function updateSnCountdown() {
+            const inp = document.getElementById('sn-target-date');
+            if (!inp || !inp.value) return;
+            try { localStorage.setItem('ga_exam_target_date', inp.value); } catch(e) {}
+            const now = new Date(); now.setHours(0,0,0,0);
+            const tgt = new Date(inp.value + 'T00:00:00');
+            const diff = Math.ceil((tgt - now) / 86400000);
+            document.getElementById('sn-days-left').innerText = diff > 0 ? (diff + ' Gün Kaldı') : (diff === 0 ? 'Bugün!' : 'Tarih Geçti');
+        }
+        try {
+            const sv = localStorage.getItem('ga_exam_target_date');
+            if (sv) document.getElementById('sn-target-date').value = sv;
+        } catch(e) {}
+        document.getElementById('sn-inputs').querySelectorAll('input').forEach(el => el.addEventListener('input', calcSn));
+        document.getElementById('sn-target-date').addEventListener('change', updateSnCountdown);
+        calcSn(); updateSnCountdown();
+        {% endif %}
+
+        {% if tool == 'tatil' %}
+        const FULL_HOL = new Set(P.resmi_tatil_gunleri_2027 || []);
+        const HALF_HOL = new Set(P.resmi_tatil_yarim_2027 || []);
+        function setTlPreset(s, e) {
+            document.getElementById('tl-start').value = s;
+            document.getElementById('tl-end').value = e;
+            calcTl();
+        }
+        function calcTl() {
+            const sStr = document.getElementById('tl-start').value;
+            const eStr = document.getElementById('tl-end').value;
+            const satWork = document.getElementById('tl-sat-work').checked;
+            if (!sStr || !eStr || eStr < sStr) {
+                document.getElementById('tl-workdays').innerText = '-';
+                document.getElementById('tl-totaldays').innerText = '-';
+                return;
+            }
+            const cur = new Date(sStr + 'T12:00:00');
+            const end = new Date(eStr + 'T12:00:00');
+            let totalDays = 0, workDays = 0;
+            while (cur <= end && totalDays < 730) {
+                totalDays++;
+                const iso = cur.toISOString().slice(0, 10);
+                const dow = cur.getDay(); // 0=Paz, 6=Cmt
+                const isWeekend = (dow === 0) || (!satWork && dow === 6);
+                if (!isWeekend && !FULL_HOL.has(iso)) {
+                    workDays += HALF_HOL.has(iso) ? 0.5 : 1.0;
+                }
+                cur.setDate(cur.getDate() + 1);
+            }
+            document.getElementById('tl-workdays').innerText = workDays.toString().replace('.', ',') + ' İş Günü';
+            document.getElementById('tl-totaldays').innerText = totalDays + ' Gün Tatil';
+        }
+        function renderNextHoliday() {
+            const today = new Date(); today.setHours(0,0,0,0);
+            const list = P.resmi_tatiller_2027 || [];
+            let nextH = null;
+            for (const h of list) {
+                const d = new Date(h.date + 'T00:00:00');
+                if (d >= today) { nextH = { h, d }; break; }
+            }
+            if (nextH) {
+                const diff = Math.ceil((nextH.d - today) / 86400000);
+                document.getElementById('tl-next-name').innerText = nextH.h.name;
+                document.getElementById('tl-next-days').innerText = diff + ' Gün (' + nextH.h.date + ')';
+            }
+        }
+        ['tl-start', 'tl-end', 'tl-sat-work'].forEach(id => document.getElementById(id).addEventListener('change', calcTl));
+        calcTl(); renderNextHoliday();
         {% endif %}
     </script>
     {% endif %}
