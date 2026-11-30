@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "ekim-ayinda-ikinci-el-cevrim-ici-otomobil-piyasasi-buyudu",
-    "title": "Ekim Ayında İkinci El Çevrim İçi Otomobil Piyasası Büyüdü",
-    "summary": "Otomotiv sektöründe eylül ayındaki durgunluğun ardından ekim ayında ikinci el çevrim içi araç satışlarında belirgin bir canlanma kaydedildi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794883340.2568855
-  },
-  {
     "slug": "cleveland-fed-baskani-hammack-siki-para-politikasi-vurgusu-yapti",
     "title": "Cleveland Fed Başkanı Hammack Sıkı Para Politikası Vurgusu Yaptı",
     "summary": "Cleveland Fed Başkanı Beth Hammack, ekonominin ek sıkılaşmaya dayanıklı olduğunu savunarak para politikasında kararlı bir duruş sergilenmesi gerektiğini bildirdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796034495.1215768
+  },
+  {
+    "slug": "tvr-griffith-lotus-is-birligiyle-2028-yilinda-yollara-cikmaya-hazirlaniyor",
+    "title": "TVR Griffith Lotus iş birliğiyle 2028 yılında yollara çıkmaya hazırlanıyor",
+    "summary": "İngiliz otomobil üreticisi TVR, ertelenen Griffith modelini Lotus'un İngiltere'deki tesislerinde üretmek üzere MOTV Group yönetiminde yeniden yapılandırdı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796037216.5142884
   }
 ]
