@@ -2034,7 +2034,10 @@ async def submit_ihbar(
         raise HTTPException(status_code=429, detail="Çok fazla ihbar gönderildi. Lütfen 15 dakika sonra tekrar deneyin.")
     if not message or len(message.strip()) < 5 or len(message) > 3000:
         raise HTTPException(status_code=400, detail="Lütfen ihbar detayını yazın (5-3000 karakter).")
-    cl = int(request.headers.get("content-length") or 0)
+    try:
+        cl = int(request.headers.get("content-length") or 0)
+    except (TypeError, ValueError):
+        cl = 0
     if cl > 16 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Dosya boyutu en fazla 15 MB olabilir.")
     recent_ihbar.append(now_ts)

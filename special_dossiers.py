@@ -315,6 +315,86 @@ SPECIAL_DOSSIERS: List[Dict] = [
 <p class="text-slate-800 leading-relaxed mb-4">İşçi ve işverenler arasında sıkça tartışma konusu olan izin hesabında belirleyici hüküm 4857 sayılı İş Kanunu'nun 56. maddesidir. Kanuna göre yıllık ücretli izin günlerinin hesabında izin süresine rastlayan ulusal bayram, hafta tatili ve genel tatil günleri izin süresinden sayılmaz. Buna göre hafta sonu dahil 9 günlük bayram köprüsü için dilekçe veren bir çalışanın yıllık izin hakkından yalnızca fiilî iş günü olan 1,5 veya 2 gün düşülebilir; hafta tatilleri ve resmî bayram günleri işverence izin bakiyesinden kesilemez.</p>
 <p class="text-slate-800 leading-relaxed mb-4">Öte yandan 4857 sayılı Kanun'un 47. maddesi uyarınca ulusal bayram ve genel tatil günlerinde çalışmayan işçiye o günün ücreti tam ödenirken, tatil yapmayarak işyerinde mesai yapan işçiye çalıştığı her gün için ayrıca bir günlük ilave ücret (toplam iki günlük yevmiye) ödenir. Yarım gün olan arife saatlerinde saat 13.00'ten sonra sürdürülen çalışmalar için de yarım günlük ek tatil ücreti bordroya yansıtılır. Güncel maaş bordrosu ve kesinti hesaplamalarınızı <a href="/hesaplama/maas" class="text-red-600 font-semibold hover:underline">Brüt–Net Maaş Hesaplama</a> sayfamızdan kontrol edebilirsiniz.</p>""",
     },
+    {
+        "key": "special_dossier_2026_11_30_gelir_vergisi_2027",
+        "title": "2026–2027 gelir vergisi dilimleri ve maaş kesinti rehberi: Yüzde 27,83 yeniden değerleme oranıyla yeni tablo",
+        "summary": "GİB 332 Seri No.lu Gelir Vergisi Genel Tebliği ile uygulanan 2026 yılı vergi tarifesi, 50 bin ile 150 bin TL arası brüt maaşların yıl içi net düşüş tablosu ve 599 Sıra No.lu Tebliğdeki yüzde 27,83 yeniden değerleme oranına göre 2027 dilim hesabı netleşti.",
+        "category": "Ekonomi",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261130_vergi2027.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1720000/vergi-cari-acik-aa-1720571.jpg",
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1984000/ekonomi-1984115.jpg",
+        ],
+        "tg_bullets": [
+            "GİB 332 No.lu Tebliğ ile 2026 ücret tarifesi 190.000 TL (%15), 400.000 TL (%20) ve 1.500.000 TL (%27) sınırlarıyla uygulanıyor.",
+            "75.000 TL brüt maaşta Ocak neti 58.080 TL iken Aralık neti 51.834 TL'ye geriliyor; yıl içi vergi dilimi farkı 6.246 TL'yi buluyor.",
+            "193 sayılı GVK Mükerrer m.123 ve %27,83 YDO formülüne göre 2027 ilk dilimi 240.000 TL bandına taşınacak.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">Yılın son ayına girilirken milyonlarca ücretli çalışan ve serbest meslek erbabı için en belirleyici mali parametre, yıl başından itibaren kümülatif gelir arttıkça maaştan kesilen oranı yükselten gelir vergisi tarifesidir. Hazine ve Maliye Bakanlığı Gelir İdaresi Başkanlığı (GİB) tarafından yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği kapsamında 2026 boyunca uygulanan dilim sınırları yılın ikinci yarısında üst dilime geçen çalışanların net gelirinde belirgin düşüş yaratırken, Resmî Gazete'de ilan edilen 599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği'ndeki <strong>yüzde 27,83 yeniden değerleme oranı (YDO)</strong> 2027 yılı tarife hesabının yasal çerçevesini de ortaya koydu.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">2026 Yılı Resmî Gelir Vergisi Dilimleri: Ücret ve Ücret Dışı Ayrımı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">193 sayılı Gelir Vergisi Kanunu'nun 103. maddesi uyarınca vergi tarifesi tek tip değildir; ücretli çalışanlar (4A ve 4C bordrolu personel) ile ücret dışı kazanç elde edenler (ticari kazanç, serbest meslek ve kira geliri sahipleri) üçüncü basamakta farklı sınırlara tabidir. Her iki grupta da ilk dilim yüzde 15 oranıyla 190.000 TL'ye, ikinci dilim yüzde 20 oranıyla 400.000 TL'ye kadar uzanmaktadır.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Asıl koruyucu fark üçüncü dilim olan yüzde 27 basamağında ortaya çıkar: Ücret gelirlerinde yüzde 27 oranı <strong>1.500.000 TL</strong> kümülatif vergi matrahına kadar korunurken, ücret dışı gelirlerde bu sınır <strong>1.000.000 TL</strong> seviyesinde kesilir. Dördüncü dilim olan yüzde 35 oranı ise her iki gelir türünde 5.300.000 TL üst sınırına kadar uygulanır.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Vergi Dilimi Oranı</th>
+<th class="p-2.5 border border-slate-200">2026 Ücret Gelirleri Sınırı</th>
+<th class="p-2.5 border border-slate-200">2026 Ücret Dışı Gelirler Sınırı</th>
+<th class="p-2.5 border border-slate-200">Önceki Dilim Sabit Vergisi (Ücret)</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-extrabold text-emerald-700">%15</td><td class="p-2.5 border border-slate-200 font-semibold">190.000 TL'ye kadar</td><td class="p-2.5 border border-slate-200">190.000 TL'ye kadar</td><td class="p-2.5 border border-slate-200 text-slate-600">—</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-extrabold text-slate-900">%20</td><td class="p-2.5 border border-slate-200 font-semibold">400.000 TL'nin 190.000 TL'si için</td><td class="p-2.5 border border-slate-200">400.000 TL'nin 190.000 TL'si için</td><td class="p-2.5 border border-slate-200">28.500 TL</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">%27</td><td class="p-2.5 border border-slate-200 font-bold">1.500.000 TL'nin 400.000 TL'si için</td><td class="p-2.5 border border-slate-200 font-semibold">1.000.000 TL'nin 400.000 TL'si için</td><td class="p-2.5 border border-slate-200 font-bold">70.500 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-extrabold text-slate-900">%35</td><td class="p-2.5 border border-slate-200 font-semibold">5.300.000 TL'nin 1.500.000 TL'si için</td><td class="p-2.5 border border-slate-200">5.300.000 TL'nin 1.000.000 TL'si için</td><td class="p-2.5 border border-slate-200">367.500 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-extrabold text-slate-900">%40</td><td class="p-2.5 border border-slate-200 font-semibold">5.300.000 TL'den fazlası</td><td class="p-2.5 border border-slate-200">5.300.000 TL'den fazlası</td><td class="p-2.5 border border-slate-200">1.697.500 TL</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Brüt Maaşa Göre 12 Aylık Vergi Dilimi ve Net Maaş Erimesi</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Bordro hesabında gelir vergisi matrahı doğrudan brüt maaş üzerinden değil; brüt maaştan yüzde 14 SGK işçi primi ve yüzde 1 işsizlik sigortası işçi payı (toplam yüzde 15) düşüldükten sonra kalan tutar üzerinden hesaplanır. Ayrıca 193 sayılı Kanun'un 23/18. maddesi gereğince her çalışanın bordrosundan, o ayki brüt asgari ücrete (33.030,00 TL) karşılık gelen gelir vergisi ve damga vergisi tutarı istisna olarak düşülür. Asgari ücretli çalışan yılın hiçbir ayında vergi dilimi kaynaklı net kayıp yaşamazken, asgari ücretin üzerindeki maaşlarda kümülatif matrah dilim eşiklerini aştıkça eldeki net tutar düşer.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Kendi brüt veya net maaşınızın ay ay nasıl değiştiğini doğrudan test etmek için <a href="/hesaplama/maas" class="text-red-600 font-bold hover:underline">Brüt–Net Maaş Hesaplama</a> aracını kullanabilir; yıl sonu asgari ücret ve SGK tavan parametrelerini ise <a href="/dosya/asgari-ucret" class="text-red-600 font-bold hover:underline">Asgari Ücret Rehberi</a> sayfamızdan inceleyebilirsiniz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Aylık Sabit Brüt Maaş</th>
+<th class="p-2.5 border border-slate-200">Ocak Net Maaş</th>
+<th class="p-2.5 border border-slate-200">Aralık Net Maaş</th>
+<th class="p-2.5 border border-slate-200">Ocak–Aralık Net Farkı</th>
+<th class="p-2.5 border border-slate-200">%20 Dilime Giriş</th>
+<th class="p-2.5 border border-slate-200">%27 Dilime Giriş</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">50.000 TL</td><td class="p-2.5 border border-slate-200">40.207,52 TL</td><td class="p-2.5 border border-slate-200">36.511,30 TL</td><td class="p-2.5 border border-slate-200 font-bold text-red-600">-3.696,23 TL</td><td class="p-2.5 border border-slate-200">Mayıs</td><td class="p-2.5 border border-slate-200">Ekim</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">75.000 TL</td><td class="p-2.5 border border-slate-200">58.080,27 TL</td><td class="p-2.5 border border-slate-200 font-bold">51.834,05 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">-6.246,23 TL</td><td class="p-2.5 border border-slate-200 font-semibold">Mart</td><td class="p-2.5 border border-slate-200 font-semibold">Temmuz</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">100.000 TL</td><td class="p-2.5 border border-slate-200">75.953,02 TL</td><td class="p-2.5 border border-slate-200">67.156,80 TL</td><td class="p-2.5 border border-slate-200 font-bold text-red-600">-8.796,23 TL</td><td class="p-2.5 border border-slate-200">Mart</td><td class="p-2.5 border border-slate-200">Mayıs</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">150.000 TL</td><td class="p-2.5 border border-slate-200">111.698,52 TL</td><td class="p-2.5 border border-slate-200">95.402,30 TL</td><td class="p-2.5 border border-slate-200 font-bold text-red-600">-16.296,23 TL</td><td class="p-2.5 border border-slate-200">Şubat</td><td class="p-2.5 border border-slate-200">Nisan</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Yüzde 27,83 YDO ile 2027 Vergi Dilimleri Yasal Hesabı Nasıl Çıkıyor?</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Gelir Vergisi Kanunu'nun Mükerrer 123. maddesi, tarife basamaklarının her yıl yeniden değerleme oranında artırılmasını ve hesabın ardından yüzde 5'i aşmayan kesirlerin dikkate alınmamasını (uygulamada genellikle 10.000 TL'nin katlarına yuvarlama yapılmasını) düzenler. Kanun ayrıca Cumhurbaşkanı'na bu suretle tespit edilen maktu hadleri yarısına kadar artırma veya yarısına kadar indirme yetkisi tanır. Bu yetki kullanılmadan doğrudan yüzde 27,83 YDO formülü uygulandığında 2027 yılı ücret dilimleri aşağıdaki bandı işaret ediyor:</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Tarife Basamağı</th>
+<th class="p-2.5 border border-slate-200">2026 Resmî Sınır</th>
+<th class="p-2.5 border border-slate-200">%27,83 YDO Ham Çarpım</th>
+<th class="p-2.5 border border-slate-200">GVK Mük. m.123 Yuvarlama Öngörüsü</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">1. Dilim (%15 Üst Sınırı)</td><td class="p-2.5 border border-slate-200">190.000 TL</td><td class="p-2.5 border border-slate-200">242.877 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">~240.000 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">2. Dilim (%20 Üst Sınırı)</td><td class="p-2.5 border border-slate-200">400.000 TL</td><td class="p-2.5 border border-slate-200">511.320 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">~510.000 TL</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">3. Dilim (%27 Üst Sınırı · Ücret Dışı)</td><td class="p-2.5 border border-slate-200">1.000.000 TL</td><td class="p-2.5 border border-slate-200">1.278.300 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">~1.280.000 TL</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">3. Dilim (%27 Üst Sınırı · Ücret)</td><td class="p-2.5 border border-slate-200 font-bold">1.500.000 TL</td><td class="p-2.5 border border-slate-200 font-bold">1.917.450 TL</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">~1.920.000 TL</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">4. Dilim (%35 Üst Sınırı)</td><td class="p-2.5 border border-slate-200">5.300.000 TL</td><td class="p-2.5 border border-slate-200">6.774.990 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">~6.770.000 TL</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Aynı Dönemde Yıl Sonu İş Değişikliği ve SGK Tavanı Nasıl İşliyor?</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Çalışanların yıl içinde sık gözden kaçırdığı iki önemli nokta vardır. İlki <strong>işveren değişikliğidir</strong>: 160 Sıra No.lu Gelir Vergisi Genel Tebliği'ne göre aynı takvim yılı içinde başka bir özel sektör işverenine geçildiğinde, çalışan yeni işverenden kümülatif matrahının birleştirilmesini talep etmedikçe yeni işyerindeki bordro ilk dilimden (%15) başlar; ancak yıl sonunda birden fazla işverenden elde edilen ücret toplamı ikinci veya dördüncü dilimdeki beyan sınırını aşarsa yıllık gelir vergisi beyannamesi verilmesi zorunlu hale gelir.</p>
+<p class="text-slate-800 leading-relaxed mb-4">İkinci nokta ise yüksek maaşlı çalışanlarda devreden <strong>SGK prime esas kazanç tavanıdır</strong>. 2026 yılı boyunca aylık brüt asgari ücretin 9 katı olan 297.270,00 TL'nin üzerindeki maaş kısımlarından yüzde 14 SGK ve yüzde 1 işsizlik primi kesilmez; bunun yerine o aşan kısım doğrudan gelir vergisi matrahına ve damga vergisine dahil edilir. Kıdem tazminatı ise gelir vergisinden tamamen muaf olup yalnızca binde 7,59 damga vergisine tabidir; kendi çıkış hesabınızı <a href="/hesaplama/kidem-tazminati" class="text-red-600 font-bold hover:underline">Kıdem Tazminatı Hesaplama</a> sayfamızdan, memur/emekli maaş beklentilerinizi ise <a href="/dosya/emekli-ve-memur-zammi" class="text-red-600 font-bold hover:underline">Emekli ve Memur Zammı Dosyası</a> üzerinden kontrol edebilirsiniz. 2027 yılının kesinleşmiş vergi dilimleri ise Aralık ayının son günlerinde Resmî Gazete'de yayımlanacak yeni Gelir Vergisi Genel Tebliği ile yürürlüğe girecektir.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Üst vergi dilimine geçişi kısmen yavaşlatmak isteyen çalışanlar için 193 sayılı Gelir Vergisi Kanunu'nun 63/3. maddesi kapsamında yasal indirim imkânı da bulunmaktadır. Çalışanın kendisi, eşi veya küçük çocukları için ödediği şahıs sigorta (hayat ve özel sağlık sigortası) primleri, ödendiği ayda elde edilen brüt ücretin yüzde 15'ini ve yıllık bazda asgari ücretin yıllık toplam tutarını aşmamak şartıyla gelir vergisi matrahından doğrudan düşülebilir. Aynı şekilde engellilik indirimi hakkına sahip çalışanlarda da her yıl yeniden değerleme oranında güncellenen tutar kadar aylık matrah indirimi uygulandığı için üst dilimlere geçiş birkaç ay ötelenebilir. Tüm güncel tarife değişiklikleri Resmî Gazete ile eşzamanlı olarak GİB Mevzuat Bilgi Sistemi üzerinden de yayımlanmaktadır.</p>""",
+    },
 ]
 
 
