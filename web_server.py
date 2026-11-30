@@ -53,10 +53,20 @@ _VIDEO_SRC_RE = re.compile(
     re.I,
 )
 _BRAND_SAFETY_RE = re.compile(
-    r"\b(intihar\w*|cinsel\s+istismar\w*|çocuk\s+istismar\w*|tecavüz\w*|fuhuş\w*|pornograf\w*|"
+    r"\b(intihar\w*|canına\s+kıydı|cinsel\s+(?:istismar|taciz)\w*|çocuk\s+istismar\w*|istismar\s+rapor\w*|"
+    r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasa\s*dışı\s+bahis\w*|"
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
-    r"silahlı\s+saldırı\w*|terör\s+saldırı\w*|bombalı\s+saldırı\w*|katliam\w*|cinayet\w*|"
-    r"vahşet\w*|öldürül\w*|boğazını\s+kes\w*|şehit\s+oldu|şehit\s+düştü)\b",
+    r"(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldırı\w*|"
+    r"katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
+    r"şehit\s+(?:oldu|düştü)|cesed\w*|ceset\w*|ölü\s+bulundu|"
+    r"bebek\s+ölüm\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
+    r"\d+\s+ölü\b|hayatını\s+kaybeden\s+çocuk\w*|"
+    r"saldırı\w*[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
+    r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
+    re.I,
+)
+_CLICKBAIT_NOINDEX_RE = re.compile(
+    r"(?:deprem-mi-oldu|az-once-deprem|nereden-izlenir|canli-izle)",
     re.I,
 )
 
@@ -2302,11 +2312,6 @@ async def article_detail(request: Request, slug: str):
     health_articles = widgets.get("health_articles") or []
     education_articles = widgets.get("education_articles") or []
 
-    # Tahmini okuma süresi (140 kelime/dk)
-    text_content = f"{article.get('title', '')} {article.get('summary', '')} {article.get('content', '')}"
-    word_count = len(text_content.split())
-    reading_time_min = max(1, round(word_count / 140))
-
     # Kesilmeyen tam özet maddeleri
     highlights = summary_highlights(article.get("content", ""), article.get("summary", ""), article.get("title", ""))
 
@@ -2353,7 +2358,7 @@ async def article_detail(request: Request, slug: str):
                 _is_scaled_batch = not bool(_gh)
         except Exception:
             _is_scaled_batch = True
-    is_thin_article = _is_scaled_batch or (
+    is_thin_article = _is_scaled_batch or bool(_CLICKBAIT_NOINDEX_RE.search(slug)) or (
         (category != "Analiz")
         and content_quality.is_thin_article(
             raw_content,
@@ -2443,6 +2448,7 @@ async def article_detail(request: Request, slug: str):
     clean_src = content_quality.clean_source_name(article.get("source"))
     import urllib.parse as _up_art
     visible_wc = content_quality.visible_word_count(raw_content)
+    reading_time_min = max(1, round(visible_wc / 140))
     category_url_encoded = _up_art.quote(category or "Gündem")
     video_content_url = ""
     try:
@@ -2503,7 +2509,7 @@ def _render_markets_hub(request: Request, page_mode: str):
 
     meta_map = {
         "all": {
-            "title": "Canlı Altın Fiyatları, Döviz Kurları ve Serbest Piyasa",
+            "title": "Canlı Altın, Döviz ve Serbest Piyasa",
             "h1": "Canlı Piyasalar: Altın, Döviz, Borsa ve Kripto",
             "desc": "Anlık gram altın, çeyrek altın, 22 ayar bilezik, dolar, euro, gümüş, bitcoin ve BIST 100 fiyatları ile çift yönlü piyasa çevirici.",
             "lead": "Serbest piyasa ve kuyumcu referans alış-satış kurları, kıymetli madenler, küresel endeksler ve anlık hesaplama aracı.",
@@ -2511,7 +2517,7 @@ def _render_markets_hub(request: Request, page_mode: str):
             "label": "Canlı Piyasalar",
         },
         "gold": {
-            "title": "Canlı Altın Fiyatları — Anlık Gram, Çeyrek, 22 Ayar Bilezik",
+            "title": "Canlı Altın Fiyatları: Gram, Çeyrek, 22 Ayar",
             "h1": "Canlı Altın Fiyatları",
             "desc": "Anlık gram altın, has altın, 22 ayar bilezik, çeyrek, yarım, tam, Cumhuriyet ve gremse altın alış satış fiyatları.",
             "lead": "Serbest piyasa verileriyle yeni ve eski tarihli tüm altın ürünlerinin anlık alış, satış, makas ve gün içi değişim tablosu.",
@@ -2519,7 +2525,7 @@ def _render_markets_hub(request: Request, page_mode: str):
             "label": "Altın Fiyatları",
         },
         "fx": {
-            "title": "Canlı Döviz Kurları — Anlık Dolar, Euro, Sterlin ve Pariteler",
+            "title": "Canlı Döviz Kurları: Dolar, Euro ve Sterlin",
             "h1": "Canlı Döviz Kurları",
             "desc": "Serbest piyasa anlık Amerikan Doları, Euro, İngiliz Sterlini, İsviçre Frangı, Riyal alış satış kurları ve uluslararası pariteler.",
             "lead": "Serbest piyasa verileriyle majör döviz kurları ve uluslararası paritelerin anlık alış-satış tablosu.",
@@ -2966,7 +2972,7 @@ _CALC_META = {
               "h1": "YKS / LGS / KPSS Net ve Puan Hesaplama",
               "lead": "Doğru ve yanlış sayılarınızdan netinizi ve tahmini sınav puanınızı hesaplayın; hedef sınav tarihinize kalan günü takip edin.",
               "description": "Ücretsiz YKS (TYT+AYT), LGS ve KPSS net hesaplama, tahmini yerleştirme puanı ve kişisel sınav geri sayım aracı."},
-    "tatil": {"path": "/hesaplama/resmi-tatiller", "title": "2027 Resmî Tatiller, İzin Planlayıcı ve İş Günü Hesaplama",
+    "tatil": {"path": "/hesaplama/resmi-tatiller", "title": "2027 Resmî Tatiller ve İzin Planlayıcı",
               "h1": "2027 Resmî Tatiller & İzin Planlayıcı",
               "lead": "2027 Ramazan ve Kurban Bayramı tatil tarihlerini, az izinle uzun tatil köprülerini ve iki tarih arası net iş günü sayısını hesaplayın.",
               "description": "2027 yılı Türkiye resmî tatil takvimi, bayram tatili izin birleştirme ipuçları ve iki tarih arası net iş günü hesaplayıcı."},
@@ -3572,6 +3578,8 @@ def _indexable_articles() -> list:
             d["_has_video"] = has_video
             d["_video_url"] = video_url
             # Sitemap ile sayfa robots etiketi birebir uyumlu olmalı: noindex olan hiçbir haber sitemap'e girmez
+            if _CLICKBAIT_NOINDEX_RE.search(slug_val):
+                continue
             c_day = (d.get("created_at") or "")[:10]
             if cat_norm != "Analiz":
                 if (

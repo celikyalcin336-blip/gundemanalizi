@@ -29,8 +29,12 @@ _STOPWORDS = {
 }
 
 _CRIME_ACCIDENT_SKIP = re.compile(
-    r"\b(feci\s+kaza|trafik\s+kazas|zincirleme\s+kaza|şarampole|devrildi|bıçakla|silahlı\s+kavga|"
-    r"cinayet|intihar|boğul|yangında\s+can|yumruklu|hırsızlık|kuyumcu)\b",
+    r"\b(feci\s+kaza\w*|trafik\s+kazas\w*|zincirleme\s+kaza\w*|şarampole|devrildi|bıçakl\w*|"
+    r"silahlı\s+(?:kavga|saldırı)\w*|terör\s+saldırı\w*|bombalı\s+saldırı\w*|katliam\w*|"
+    r"cinayet\w*|intihar\w*|boğul\w*|yangında\s+can|yumruklu\s+saldırı\w*|hırsızlık\w*|kuyumcu\s+soygun\w*|"
+    r"öldürül\w*|öldürdü\w*|bebek\s+ölüm\w*|şüpheli\s+ölüm\w*|firari\s+hükümlü\w*|"
+    r"cinsel\s+(?:istismar|taciz)\w*|çocuk\s+istismar\w*|tecavüz\w*|fuhuş\w*|uyuşturucu\w*|yasa\s*dışı\s+bahis\w*|"
+    r"şehit\s+(?:oldu|düştü))\b",
     re.I,
 )
 
@@ -594,7 +598,8 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
             fixed_title = fact_guard.to_turkish_sentence_case(fixed_title, f"{fixed_title}. {s.get('summary') or ''}")
         except Exception:
             pass
-        if _ROUTINE_NOT_ANALYSIS_RE.search(fixed_title):
+        _slug_clean = (s.get("slug") or "").replace("-", " ")
+        if _ROUTINE_NOT_ANALYSIS_RE.search(fixed_title) or _CRIME_ACCIDENT_SKIP.search(fixed_title) or _CRIME_ACCIDENT_SKIP.search(_slug_clean):
             continue
         t_norm = fixed_title.strip().lower()
         if t_norm in seen_titles:

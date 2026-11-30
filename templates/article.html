@@ -518,14 +518,14 @@
                     <a href="/analiz" class="px-3 py-1 rounded-full bg-white hover:bg-red-50 text-red-600 font-black transition flex items-center gap-1 shrink-0 shadow-xs" style="background-color: #ffffff !important; color: #dc2626 !important;">
                         <span style="color: #dc2626 !important;">📊 Analiz</span>
                     </a>
-                    <a href="/?kategori=Gündem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
+                    <a href="/?kategori=G%C3%BCndem" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Gündem</a>
                     <a href="/?kategori=Ekonomi" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Ekonomi</a>
-                    <a href="/?kategori=Eğitim" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Eğitim</a>
+                    <a href="/?kategori=E%C4%9Fitim" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Eğitim</a>
                     <a href="/?kategori=Otomobil" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Otomobil</a>
                     <a href="/?kategori=Teknoloji" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Teknoloji</a>
-                    <a href="/?kategori=Sağlık" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
+                    <a href="/?kategori=Sa%C4%9Fl%C4%B1k" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Sağlık</a>
                     <a href="/?kategori=Spor" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Spor</a>
-                    <a href="/?kategori=Dünya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
+                    <a href="/?kategori=D%C3%BCnya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">Dünya</a>
                     <a href="/dosya" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">📁 Rehberler</a>
                     <a href="/hesaplama" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🧮 Hesaplama</a>
                     <a href="/piyasalar" class="px-3 py-1 rounded-full hover:bg-red-700 text-white transition shrink-0" style="color: #ffffff !important;">🪙 Piyasalar</a>
@@ -894,7 +894,7 @@
                         <span class="w-2.5 h-2.5 rounded-sm bg-red-600"></span>
                         {{ article.category }} Kategorisinden Benzer Haberler
                     </h3>
-                    <a href="{% if article.category == 'Analiz' %}/analiz{% else %}/?kategori={{ article.category }}{% endif %}" class="text-xs font-bold text-red-600 hover:underline">Tümünü Gör →</a>
+                    <a href="{% if article.category == 'Analiz' %}/analiz{% else %}/?kategori={{ article.category | urlencode }}{% endif %}" class="text-xs font-bold text-red-600 hover:underline">Tümünü Gör →</a>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {% for rel in related_articles[:6] %}

@@ -303,6 +303,8 @@ _COMMON_NON_PROPER_LOWER = {
     "dijital", "teknoloji", "otomobil", "araç", "model", "modeli", "şirket", "şirketi", "banka", "bankası",
     "kredi", "faiz", "vergi", "ceza", "yasası", "kanunu", "yönetmelik", "tebliğ", "genelge",
     "iklim", "zirvesi", "zirvesinde", "komisyonu", "oturumu",
+    "tatiller", "tatil", "masası", "konferansı", "konferans", "forumu",
+    "kongresi", "fuarı", "sempozyumu", "festivali", "resmî",
 }
 
 # Çok kelimeli kurumsal / coğrafi özel ad kalıpları (ASCII yazım hataları dahil düzeltilir):
@@ -367,8 +369,11 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bişçi\s+partisi(['’]\w+)?\b", re.I), lambda m: "İşçi Partisi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bkim\s+jong[- ]un(['’]\w+)?\b", re.I), lambda m: "Kim Jong-un" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bdeportivo\s+la\s+coru[nñ]a(['’]\w+)?\b", re.I), lambda m: "Deportivo La Coruna" + _tr_lower(m.group(1) or "")),
-    (re.compile(r"\b(savunma|içişleri|dışişleri|adalet|sağlık|ticaret)\s+bakanlığı(['’]\w+)?\b", re.I), lambda m: _tr_cap_word(m.group(1)) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
-    (re.compile(r"\b(mill[iî]\s+eğitim|hazine\s+ve\s+maliye|çalışma\s+ve\s+sosyal\s+güvenlik|ulaştırma\s+ve\s+altyapı|tarım\s+ve\s+orman|sanayi\s+ve\s+teknoloji|kültür\s+ve\s+turizm|aile\s+ve\s+sosyal\s+hizmetler|gençlik\s+ve\s+spor|enerji\s+ve\s+tabii\s+kaynaklar)\s+bakanlığı(['’]\w+)?\b", re.I), lambda m: " ".join("ve" if w.lower() == "ve" else _tr_cap_word(w) for w in m.group(1).split()) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
+    (re.compile(r"\b(savunma|içişleri|dışişleri|adalet|sağlık|ticaret)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: _tr_cap_word(m.group(1)) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
+    (re.compile(r"\b(mill[iî]\s+eğitim|hazine\s+ve\s+maliye|çalışma\s+ve\s+sosyal\s+güvenlik|ulaştırma\s+ve\s+altyapı|tarım\s+ve\s+orman|sanayi\s+ve\s+teknoloji|kültür\s+ve\s+turizm|aile\s+ve\s+sosyal\s+hizmetler|gençlik\s+ve\s+spor|enerji\s+ve\s+tabii\s+kaynaklar)\s+bakanlığı((?:['’]\w+)|(?:n(?:dan|den|da|de|na|ne|nın|nin|nı|ni)))?\b", re.I), lambda m: " ".join("ve" if w.lower() == "ve" else _tr_cap_word(w) for w in m.group(1).split()) + " Bakanlığı" + _tr_lower(m.group(2) or "")),
+    (re.compile(r"\bgrand\s+prix(['’]?\w*)\b", re.I), lambda m: "Grand Prix" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bcinayet\s+masası((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Cinayet Masası" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"(?<=\s)resm[iî]\s+tatil(?:ler)?\b", re.I), lambda m: m.group(0).lower()),
 ]
 
 _INSTITUTION_TAIL_STEMS = {

@@ -51,18 +51,6 @@ _BRAND_SAFETY_SUBS = [
     (re.compile(r"Çocuk\s+İstismarı\s+Materyali\s+Bulundurmak\s+Suçlamasıyla\s+Yakalandı", re.I), "Yürütülen Federal Soruşturma Kapsamında Gözaltına Alındı"),
     (re.compile(r"çocuk\s+istismarı\s+materyali(?:\s+bulundurmak)?", re.I), "yasa dışı dijital materyal"),
     (re.compile(r"Fuhuş\s+ağında\s+977\s+milyonluk\s+trafik", re.I), "Yasa Dışı Şebeke Operasyonunda 977 Milyon Liralık Para Trafiği"),
-    (re.compile(r"\bFuhuş\s+Ağında\b", re.I), "Yasa Dışı Şebeke Ağında"),
-    (re.compile(r"\bfuhuş\s+ağında\b", re.I), "yasa dışı şebeke ağında"),
-    (re.compile(r"\bfuhuş\b", re.I), "yasa dışı organizasyon"),
-    (re.compile(r"canlı\s+bahis\s+dolandırıcılığı", re.I), "spor veri altyapısına siber müdahale"),
-    (re.compile(r"Canlı\s+Bahis\s+Dolandırıcılığı", re.I), "Spor Veri Altyapısına Siber Müdahale"),
-    (re.compile(r"Yasa\s+Dışı\s+Bahis\s+ve\s+Spor\s+Suçları\s+Bürosu", re.I), "Siber ve Spor Suçları Bürosu"),
-    (re.compile(r"\bcanlı\s+bahis\b", re.I), "canlı spor veri"),
-    (re.compile(r"\bdijital\s+bahis\b", re.I), "dijital spor veri"),
-    (re.compile(r"\byasal\s+bahis\s+platformlarına\b", re.I), "yasal spor veri platformlarına"),
-    (re.compile(r"\bbahis\s+şirketlerinin\b", re.I), "veri şirketlerinin"),
-    (re.compile(r"\bbahis\s+şirketlerini\b", re.I), "veri şirketlerini"),
-    (re.compile(r"\bbahisler\s+oynadığı\b", re.I), "işlemler yaptığı"),
     (re.compile(r"\bAskeri\s+Unutlar\b"), "Askeri Unsurlar"),
     (re.compile(r"\baskeri\s+unutlar\b", re.I), "askeri unsurlar"),
     (re.compile(r"\breflekimlerinin\b", re.I), "reflekslerinin"),
@@ -74,13 +62,8 @@ _BRAND_SAFETY_SUBS = [
     (re.compile(r"Perakende\s+Zincirlerinde\s+Kasım\s+Dönemi\s+Ankastre\s+ve\s+Beyaz\s+Eşya\s+Kampanyaları", re.I), "BİM 1-7 Kasım Aktüel Ürünler Kataloğu: Kumtel Cam Ankastre Set"),
     (re.compile(r"Afyonkarahisar\s+Katliamında\s+Kan\s+Donduran\s+İtiraf:\s+Planlı\s+Cinayetlerin", re.I), "Afyonkarahisar'daki Adli Soruşturmada Çarpıcı İtiraf: Planlı Olayların"),
     (re.compile(r"\bKan\s+Donduran\b", re.I), "Çarpıcı"),
-    # Çift kelime ("Adli Vaka Vakası", "Asayiş Olayı Olayı") üretmemesi için önce birleşik tamlamalar eşleşir;
-    # "vuruldu", "katil" gibi bağlam dışı anlam bozan tekil fiil/sıfat değiştirmeleri yapılmaz.
-    (re.compile(r"\bCinayet\s+Vakası\b", re.I), "Adli Olay"),
-    (re.compile(r"\bCinayet\s+Vakas(\w+)", re.I), r"Adli Olay\1"),
-    (re.compile(r"\bCinayet\s+Olayı\b", re.I), "Adli Olay"),
-    (re.compile(r"\bCinayet\s+Olay(\w+)", re.I), r"Adli Olay\1"),
-    (re.compile(r"\bCinayet\s+Soruşturmas(\w*)", re.I), r"Adli Soruşturmas\1"),
+    # Çift kelime ("Adli Vaka Vakası", "Asayiş Olayı Olayı") artıklarını temizler;
+    # kör kelime ikamesi ("Cinayet -> Adli Vaka") yapılmaz.
     (re.compile(r"\badli\s+vaka\s+vakası\b", re.I), "adli vaka"),
     (re.compile(r"\badli\s+vaka\s+vakas(\w+)", re.I), r"adli vakas\1"),
     (re.compile(r"\basayiş\s+olayı\s+olayı\b", re.I), "asayiş olayı"),
@@ -479,33 +462,10 @@ def is_thin_article(
     threshold: int = 200,
 ) -> bool:
     """
-    Sayfadaki gerçek editoryal metni (Başlık + Spot Özet + Gövde) birlikte değerlendirir;
-    kısa gövde tabanını (<130 kelime) ve gövdeyle çifte sayım korumasını uygular.
+    Başlık veya spot özetle şişirme yapmadan, yalnızca sayfadaki gerçek görünür
+    gövde metninin (`ga-multi` için >=200, tek kaynak için >=220 kelime) eşiğini denetler.
     """
-    body_wc = _body_word_count(content)
-    if body_wc < 130:
-        return True
-    if body_wc >= threshold:
-        return False
-
-    body_norm = _norm(_fast_clean_for_word_count(content)).lower()
-    extra_wc = 0
-
-    t_clean = _norm(title)
-    t_low = t_clean.lower()
-    if len(t_clean.split()) >= 2 and t_low[:40] not in body_norm:
-        extra_wc += len(t_clean.split())
-
-    s_clean = clean_summary_text(summary or "")
-    s_low = s_clean.lower()
-    if (
-        len(s_clean.split()) >= 2
-        and s_low != t_low
-        and s_low[:50] not in body_norm
-    ):
-        extra_wc += len(s_clean.split())
-
-    return (body_wc + extra_wc) < threshold
+    return _body_word_count(content) < threshold
 
 
 def diversify_article_layout(content: str, article_id: int = 0) -> str:
