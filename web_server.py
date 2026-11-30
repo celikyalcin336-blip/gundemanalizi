@@ -3436,7 +3436,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
     <meta name="robots" content="noindex, follow">
     <title>{title} | Gündem Analizi</title>
     <link rel="icon" type="image/png" href="/assets/logo.png">
-    <link rel="stylesheet" href="/assets/style.min.css">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261130_5">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         body {{ font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }}
@@ -3465,7 +3465,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
                 <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mt-1">Protokol Uyumluluğu</div>
             </div>
         </div>
-        <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-md">
+        <div class="rounded-2xl bg-white border border-slate-200 overflow-x-auto shadow-md">
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-slate-200 bg-slate-800 text-[11px] font-extrabold text-white uppercase tracking-wider">
