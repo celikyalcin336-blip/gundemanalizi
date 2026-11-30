@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "volkswagen-bolgesel-ticari-arac-hamlesiyle-tempest-modelini-duyurdu",
-    "title": "Volkswagen Bölgesel Ticari Araç Hamlesiyle Tempest Modelini Duyurdu",
-    "summary": "Volkswagen Caminhões e Ônibus, kırk beş yıl sonra Güney Amerika pazarına özel olarak geliştirdiği yeni ticari modelini tanıttı. Çin tesislerinde üretilecek olan araç, farklı gövde alternatifleriyle pazara sunulacak.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794913310.8997622
-  },
-  {
     "slug": "internetteki-dusuk-faizli-kredi-tuzagi-ankarada-bir-vatandasi-magdur-etti",
     "title": "İnternetteki Düşük Faizli Kredi Tuzağı Ankara’da Bir Vatandaşı Mağdur Etti",
     "summary": "Borçlarını kapatmak amacıyla internetteki ilan üzerinden düşük faizli kredi başvurusunda bulunan Süleyman Ünlü, kendilerini banka görevlisi olarak tanıtan dolandırıcıların tuzağına düşürüldü.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796064429.9580302
+  },
+  {
+    "slug": "spor-yazarlari-fenerbahce-erzurumspor-fk-galibiyetini-ve-emre-belozoglu",
+    "title": "Spor yazarları Fenerbahçe Erzurumspor FK galibiyetini ve Emre Belözoğlu tercihlerini değerlendirdi",
+    "summary": "Fenerbahçe, Erzurumspor FK karşısında ikinci yarıda Oğuz Aydın, Skriniar ve Greenwood'un golleriyle galibiyete ulaştı.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796067151.0021262
   }
 ]
