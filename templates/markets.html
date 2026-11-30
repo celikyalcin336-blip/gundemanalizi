@@ -245,9 +245,9 @@
                     </thead>
                     <tbody id="tbody-altin">
                         {% for item in market_data.gold %}
-                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                        <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }}">
                             <td>
-                                {% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}
+                                {% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a><span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}
                             </td>
                             <td class="text-right font-semibold text-slate-700">{{ item.buy }} <span class="text-[11px] text-slate-400">{{ item.unit }}</span></td>
                             <td class="text-right font-extrabold text-slate-900">{{ item.sell }} <span class="text-[11px] text-slate-500">{{ item.unit }}</span></td>
@@ -275,10 +275,10 @@
                     </thead>
                     <tbody id="tbody-doviz">
                         {% for item in market_data.fx + market_data.parities %}
-                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }} {{ item.short|lower }}">
+                        <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }} {{ item.short|lower }}">
                             <td>
-                                {% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}
-                                <span class="text-[11px] text-slate-400 ml-1.5">{{ item.short }}</span>
+                                {% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}
+                                <span class="text-[11px] text-slate-400 ml-1.5">{{ item.short }}</span>{% if item.url %}<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% endif %}
                             </td>
                             <td class="text-right font-semibold text-slate-700">{{ item.buy }} <span class="text-[11px] text-slate-400">{{ item.unit }}</span></td>
                             <td class="text-right font-extrabold text-slate-900">{{ item.sell }} <span class="text-[11px] text-slate-500">{{ item.unit }}</span></td>
@@ -305,8 +305,8 @@
                     </thead>
                     <tbody id="tbody-emtia-metals">
                         {% for item in market_data.metals %}
-                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
+                        <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a><span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
                             <td class="text-right font-semibold text-slate-700">{{ item.buy }} {{ item.unit }}</td>
                             <td class="text-right font-extrabold text-slate-900">{{ item.sell }} {{ item.unit }}</td>
                             <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
@@ -328,8 +328,8 @@
                         </thead>
                         <tbody id="tbody-emtia-comm">
                             {% for item in (market_data.commodities or []) %}
-                            <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                                <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
+                            <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                                <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a><span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
                                 <td class="text-right font-extrabold text-slate-900">{{ item.price }}</td>
                                 <td class="text-right text-slate-500 ga-col-md">{{ item.prev }}</td>
                                 <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
@@ -355,8 +355,8 @@
                     </thead>
                     <tbody id="tbody-kripto">
                         {% for item in market_data.crypto %}
-                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %} <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span></td>
+                        <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %} <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span>{% if item.url %}<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% endif %}</td>
                             <td class="text-right font-extrabold text-slate-900">{{ item.price_usd }}</td>
                             <td class="text-right font-semibold text-slate-700">{{ item.price_try }}</td>
                             <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
@@ -381,8 +381,8 @@
                     </thead>
                     <tbody id="tbody-borsa-idx">
                         {% for item in market_data.indices %}
-                        <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 hover:text-red-600 transition">{{ item.name }}</a>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
+                        <tr class="mkt-row group {{ 'cursor-pointer hover:bg-slate-50' if item.url else '' }}" {% if item.url %}data-href="{{ item.url }}"{% endif %} data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                            <td>{% if item.url %}<a href="{{ item.url }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a><span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>{% else %}<span class="font-bold text-slate-900">{{ item.name }}</span>{% endif %}</td>
                             <td class="text-right font-extrabold text-slate-900">{{ item.price }} {% if item.unit %}<span class="text-[11px] text-slate-500">{{ item.unit }}</span>{% endif %}</td>
                             <td class="text-right text-slate-500 ga-col-md">{{ item.prev }}</td>
                             <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
@@ -404,8 +404,12 @@
                         </thead>
                         <tbody id="tbody-borsa-stocks">
                             {% for item in (market_data.stocks or []) %}
-                            <tr class="mkt-row" data-name="{{ item.name|lower }} {{ item.code|lower }}">
-                                <td><span class="font-bold text-slate-900">{{ item.name }}</span> <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span></td>
+                            <tr class="mkt-row group cursor-pointer hover:bg-slate-50" data-href="{{ item.url or ('/piyasalar/' ~ item.code|lower) }}" data-name="{{ item.name|lower }} {{ item.code|lower }}">
+                                <td>
+                                    <a href="{{ item.url or ('/piyasalar/' ~ item.code|lower) }}" class="font-bold text-slate-900 group-hover:text-red-600 transition">{{ item.name }}</a>
+                                    <span class="text-[11px] text-slate-400 ml-1">{{ item.code }}</span>
+                                    <span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>
+                                </td>
                                 <td class="text-right font-extrabold text-slate-900">{{ item.price }} <span class="text-[11px] text-slate-500">{{ item.unit }}</span></td>
                                 <td class="text-right text-slate-500 ga-col-md">{{ item.prev }} {{ item.unit }}</td>
                                 <td class="text-right text-slate-500 text-xs ga-col-md">{{ item.low }} – {{ item.high }}</td>
@@ -656,10 +660,13 @@
             const bidAskRow = (item, showSpread, isFx) => {
                 const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                 const arr = item.direction === 'up' ? '▲' : '▼';
-                const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
-                    + (isFx ? '<span class="text-[11px] text-slate-400 ml-1.5">' + esc(item.short || item.code) + '</span>' : '');
+                const badge = item.url ? '<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>' : '';
+                const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 group-hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
+                    + (isFx ? '<span class="text-[11px] text-slate-400 ml-1.5">' + esc(item.short || item.code) + '</span>' : '') + badge;
                 const spCell = showSpread ? '<td class="text-right text-slate-500 ga-col-lg">' + esc(item.spread) + ' ' + esc(item.unit) + ' <span class="text-[11px]">(%' + item.spread_pct + ')</span></td>' : '';
-                return '<tr class="mkt-row" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                const hrefAttr = item.url ? (' data-href="' + esc(item.url) + '"') : '';
+                const rowCls = item.url ? 'mkt-row group cursor-pointer hover:bg-slate-50' : 'mkt-row';
+                return '<tr class="' + rowCls + '"' + hrefAttr + ' data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
                     '<td>' + nameHtml + '</td>' +
                     '<td class="text-right font-semibold text-slate-700">' + esc(item.buy) + ' <span class="text-[11px] text-slate-400">' + esc(item.unit) + '</span></td>' +
                     '<td class="text-right font-extrabold text-slate-900">' + esc(item.sell) + ' <span class="text-[11px] text-slate-500">' + esc(item.unit) + '</span></td>' +
@@ -670,11 +677,15 @@
             const yahooRow = (item, showCode, showUnitOnPrice) => {
                 const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                 const arr = item.direction === 'up' ? '▲' : '▼';
-                const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
-                    + (showCode ? ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>' : '');
+                const uHref = item.url || (showCode ? ('/piyasalar/' + String(item.code || '').toLowerCase()) : '');
+                const badge = uHref ? '<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>' : '';
+                const nameHtml = (uHref ? '<a href="' + esc(uHref) + '" class="font-bold text-slate-900 group-hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
+                    + (showCode ? ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>' : '') + badge;
                 const unitHtml = (showUnitOnPrice && item.unit) ? ' <span class="text-[11px] text-slate-500">' + esc(item.unit) + '</span>' : '';
                 const prevUnit = (showCode && item.unit) ? (' ' + esc(item.unit)) : '';
-                return '<tr class="mkt-row" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                const hrefAttr = uHref ? (' data-href="' + esc(uHref) + '"') : '';
+                const rowCls = uHref ? 'mkt-row group cursor-pointer hover:bg-slate-50' : 'mkt-row';
+                return '<tr class="' + rowCls + '"' + hrefAttr + ' data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
                     '<td>' + nameHtml + '</td>' +
                     '<td class="text-right font-extrabold text-slate-900">' + esc(item.price) + unitHtml + '</td>' +
                     '<td class="text-right text-slate-500 ga-col-md">' + esc(item.prev) + prevUnit + '</td>' +
@@ -691,9 +702,12 @@
                 document.getElementById('tbody-kripto').innerHTML = data.crypto.map(item => {
                     const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                     const arr = item.direction === 'up' ? '▲' : '▼';
-                    const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
-                        + ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>';
-                    return '<tr class="mkt-row" data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
+                    const badge = item.url ? '<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>' : '';
+                    const nameHtml = (item.url ? '<a href="' + esc(item.url) + '" class="font-bold text-slate-900 group-hover:text-red-600 transition">' + esc(item.name) + '</a>' : '<span class="font-bold text-slate-900">' + esc(item.name) + '</span>')
+                        + ' <span class="text-[11px] text-slate-400 ml-1">' + esc(item.code) + '</span>' + badge;
+                    const hrefAttr = item.url ? (' data-href="' + esc(item.url) + '"') : '';
+                    const rowCls = item.url ? 'mkt-row group cursor-pointer hover:bg-slate-50' : 'mkt-row';
+                    return '<tr class="' + rowCls + '"' + hrefAttr + ' data-name="' + esc((item.name + ' ' + item.code).toLowerCase()) + '">' +
                         '<td>' + nameHtml + '</td>' +
                         '<td class="text-right font-extrabold text-slate-900">' + esc(item.price_usd) + '</td>' +
                         '<td class="text-right font-semibold text-slate-700">' + esc(item.price_try) + '</td>' +
@@ -750,6 +764,13 @@
         })();
         recalcMarkets();
         setInterval(refreshLiveMarkets, 30000);
+        document.addEventListener('click', function (ev) {
+            if (ev.target.closest('a, button, input, select')) return;
+            const tr = ev.target.closest('tr[data-href]');
+            if (tr && tr.getAttribute('data-href')) {
+                window.location.href = tr.getAttribute('data-href');
+            }
+        });
     </script>
 
     <!-- KVKK Çerez Bandı -->

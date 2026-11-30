@@ -363,6 +363,14 @@ _CRYPTO_META = [
 _CRYPTO_URLS = {
     "BTC": "/piyasalar/bitcoin",
     "ETH": "/piyasalar/ethereum",
+    "BNB": "/piyasalar/bnb",
+    "SOL": "/piyasalar/solana",
+    "XRP": "/piyasalar/ripple-xrp",
+    "DOGE": "/piyasalar/dogecoin",
+    "ADA": "/piyasalar/cardano",
+    "AVAX": "/piyasalar/avalanche",
+    "TRX": "/piyasalar/tron",
+    "LINK": "/piyasalar/chainlink",
 }
 
 
@@ -453,33 +461,33 @@ def fetch_crypto_rates(usd_try: float) -> List[Dict[str, Any]]:
 
 _INDEX_DEFS = [
     ("XU100.IS", "BIST100", "BIST 100 Endeksi", "📈", "Puan", 2, "/piyasalar/bist-100"),
-    ("XU030.IS", "BIST30", "BIST 30 Endeksi", "📈", "Puan", 2, ""),
-    ("^GSPC", "SP500", "S&P 500 (ABD)", "🏛️", "Puan", 2, ""),
-    ("^IXIC", "NASDAQ", "NASDAQ Composite", "🏛️", "Puan", 2, ""),
-    ("^GDAXI", "DAX", "DAX (Almanya)", "🏛️", "Puan", 2, ""),
-    ("DX-Y.NYB", "DXY", "Dolar Endeksi (DXY)", "🌐", "", 2, ""),
+    ("XU030.IS", "BIST30", "BIST 30 Endeksi", "📈", "Puan", 2, "/piyasalar/bist-30"),
+    ("^GSPC", "SP500", "S&P 500 (ABD)", "🏛️", "Puan", 2, "/piyasalar/sp-500"),
+    ("^IXIC", "NASDAQ", "NASDAQ Composite", "🏛️", "Puan", 2, "/piyasalar/nasdaq"),
+    ("^GDAXI", "DAX", "DAX (Almanya)", "🏛️", "Puan", 2, "/piyasalar/dax"),
+    ("DX-Y.NYB", "DXY", "Dolar Endeksi (DXY)", "🌐", "", 2, "/piyasalar/dolar-endeksi"),
 ]
 
 _COMMODITY_DEFS = [
     ("BZ=F", "BRENT", "Brent Petrol (Varil)", "🛢️", "$", 2, "/piyasalar/brent-petrol"),
-    ("CL=F", "WTI", "Ham Petrol (WTI)", "🛢️", "$", 2, ""),
-    ("HG=F", "COPPER", "Bakır (Vadeli)", "🧱", "$", 2, ""),
-    ("NG=F", "NATGAS", "Doğalgaz (Vadeli)", "🔥", "$", 2, ""),
+    ("CL=F", "WTI", "Ham Petrol (WTI)", "🛢️", "$", 2, "/piyasalar/ham-petrol"),
+    ("HG=F", "COPPER", "Bakır (Vadeli)", "🧱", "$", 2, "/piyasalar/bakir"),
+    ("NG=F", "NATGAS", "Doğalgaz (Vadeli)", "🔥", "$", 2, "/piyasalar/dogalgaz"),
 ]
 
 _BIST_STOCK_DEFS = [
-    ("THYAO.IS", "THYAO", "Türk Hava Yolları", "✈️", "TL", 2, ""),
-    ("ASELS.IS", "ASELS", "Aselsan", "🛡️", "TL", 2, ""),
-    ("GARAN.IS", "GARAN", "Garanti BBVA", "🏦", "TL", 2, ""),
-    ("AKBNK.IS", "AKBNK", "Akbank", "🏦", "TL", 2, ""),
-    ("ISCTR.IS", "ISCTR", "İş Bankası (C)", "🏦", "TL", 2, ""),
-    ("EREGL.IS", "EREGL", "Ereğli Demir Çelik", "🏭", "TL", 2, ""),
-    ("TUPRS.IS", "TUPRS", "Tüpraş", "⛽", "TL", 2, ""),
-    ("KCHOL.IS", "KCHOL", "Koç Holding", "🏢", "TL", 2, ""),
-    ("BIMAS.IS", "BIMAS", "BİM Mağazalar", "🛒", "TL", 2, ""),
-    ("SAHOL.IS", "SAHOL", "Sabancı Holding", "🏢", "TL", 2, ""),
-    ("SISE.IS", "SISE", "Şişecam", "🏭", "TL", 2, ""),
-    ("FROTO.IS", "FROTO", "Ford Otosan", "🚗", "TL", 2, ""),
+    ("THYAO.IS", "THYAO", "Türk Hava Yolları", "✈️", "TL", 2, "/piyasalar/thyao"),
+    ("ASELS.IS", "ASELS", "Aselsan", "🛡️", "TL", 2, "/piyasalar/asels"),
+    ("GARAN.IS", "GARAN", "Garanti BBVA", "🏦", "TL", 2, "/piyasalar/garan"),
+    ("AKBNK.IS", "AKBNK", "Akbank", "🏦", "TL", 2, "/piyasalar/akbnk"),
+    ("ISCTR.IS", "ISCTR", "İş Bankası (C)", "🏦", "TL", 2, "/piyasalar/isctr"),
+    ("EREGL.IS", "EREGL", "Ereğli Demir Çelik", "🏭", "TL", 2, "/piyasalar/eregl"),
+    ("TUPRS.IS", "TUPRS", "Tüpraş", "⛽", "TL", 2, "/piyasalar/tuprs"),
+    ("KCHOL.IS", "KCHOL", "Koç Holding", "🏢", "TL", 2, "/piyasalar/kchol"),
+    ("BIMAS.IS", "BIMAS", "BİM Mağazalar", "🛒", "TL", 2, "/piyasalar/bimas"),
+    ("SAHOL.IS", "SAHOL", "Sabancı Holding", "🏢", "TL", 2, "/piyasalar/sahol"),
+    ("SISE.IS", "SISE", "Şişecam", "🏭", "TL", 2, "/piyasalar/sise"),
+    ("FROTO.IS", "FROTO", "Ford Otosan", "🚗", "TL", 2, "/piyasalar/froto"),
 ]
 
 
@@ -800,10 +808,39 @@ _DIRECT_HISTORY_MAP = {
     "CHFTRY": "CHFTRY=X",
     "EURUSD": "EURUSD=X",
     "BRENT": "BZ=F",
+    "WTI": "CL=F",
+    "COPPER": "HG=F",
+    "NATGAS": "NG=F",
     "BIST100": "XU100.IS",
+    "BIST30": "XU030.IS",
+    "SP500": "^GSPC",
+    "NASDAQ": "^IXIC",
+    "DAX": "^GDAXI",
+    "DXY": "DX-Y.NYB",
     "BTC": "BTC-USD",
     "ETH": "ETH-USD",
+    "BNB": "BNB-USD",
+    "SOL": "SOL-USD",
+    "XRP": "XRP-USD",
+    "DOGE": "DOGE-USD",
+    "ADA": "ADA-USD",
+    "AVAX": "AVAX-USD",
+    "TRX": "TRX-USD",
+    "LINK": "LINK-USD",
+    "THYAO": "THYAO.IS",
+    "ASELS": "ASELS.IS",
+    "GARAN": "GARAN.IS",
+    "AKBNK": "AKBNK.IS",
+    "ISCTR": "ISCTR.IS",
+    "EREGL": "EREGL.IS",
+    "TUPRS": "TUPRS.IS",
+    "KCHOL": "KCHOL.IS",
+    "BIMAS": "BIMAS.IS",
+    "SAHOL": "SAHOL.IS",
+    "SISE": "SISE.IS",
+    "FROTO": "FROTO.IS",
 }
+_CRYPTO_CODES_24_7 = {"BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "AVAX", "TRX", "LINK"}
 
 
 def record_daily_snapshot(payload: Dict[str, Any]) -> None:
@@ -1018,7 +1055,7 @@ def get_asset_history(
             })
         needs_scale = True
     elif code in _DIRECT_HISTORY_MAP:
-        pts_raw = [dict(p) for p in (hmap.get(_DIRECT_HISTORY_MAP[code]) or [])]
+        pts_raw = _get_symbol_series(_DIRECT_HISTORY_MAP[code], pool, hmap)
     else:
         pts_raw = [dict(p) for p in (hmap.get("TRY=X") or [])]
         needs_scale = True
@@ -1099,7 +1136,7 @@ def get_asset_history(
         ma50_all = [None for _ in vals_all]
         ma200_all = [None for _ in vals_all]
 
-    is_24_7 = code in ("BTC", "ETH")
+    is_24_7 = code in _CRYPTO_CODES_24_7
     if rk in ("1g", "1h"):
         start_i = max(0, len(all_pts) - 120)
     elif rk == "ybb":
@@ -1510,9 +1547,123 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
     },
 ]
 
+_EXTRA_INDEX_COMMODITY_ASSETS: List[Dict[str, Any]] = [
+    {"section": "piyasalar", "slug": "bist-30", "code": "BIST30", "pair_code": "BIST100", "name": "BIST 30 Endeksi", "short_name": "BIST 30", "unit": "Puan", "icon": "📈", "search_keyword": "borsa", "qty_label": "Endeks", "multipliers": [],
+     "specs": [("Borsa", "Borsa İstanbul (XU030)"), ("Kapsam", "En Yüksek Hacimli 30 Şirket"), ("İşlem Saatleri", "Hafta İçi 10:00 – 18:10 (TSİ)")],
+     "intro_p": "BIST 30 (XU030), Borsa İstanbul'da piyasa değeri ve işlem hacmi en yüksek 30 büyük şirketin performansını izleyen ana gösterge endeksidir.",
+     "faqs": [("BIST 30 ile BIST 100 farkı nedir?", "BIST 30 en likit 30 hisseyi, BIST 100 ise BIST 30 dahil en büyük 100 şirketi kapsar."), ("VİOP kontratları hangi endeksi baz alır?", "Borsa İstanbul Vadeli İşlem ve Opsiyon Piyasası'nda endeks vadeli işlemleri BIST 30 üzerine kuruludur.")]},
+    {"section": "piyasalar", "slug": "sp-500", "code": "SP500", "pair_code": "NASDAQ", "name": "S&P 500 Endeksi (ABD)", "short_name": "S&P 500", "unit": "Puan", "icon": "🏛️", "search_keyword": "abd borsaları", "qty_label": "Endeks", "multipliers": [],
+     "specs": [("Borsa", "NYSE / NASDAQ (^GSPC)"), ("Kapsam", "ABD'nin En Büyük 500 Halka Açık Şirketi"), ("Referans", "Küresel Hisse Senedi Gösterge Endeksi")],
+     "intro_p": "S&P 500, ABD borsalarında işlem gören en büyük 500 şirketin piyasa değerine göre ağırlıklandırılmış küresel gösterge hisse senedi endeksidir.",
+     "faqs": [("S&P 500 neden dünya piyasalarını etkiler?", "Teknoloji, finans, sağlık ve sanayi devlerini barındırdığı için küresel risk iştahının ana göstergesidir."), ("Türkiye saatiyle kaçta açılır?", "ABD borsaları yaz/kış saatine göre genellikle TSİ 16:30 veya 17:30'da açılır.")]},
+    {"section": "piyasalar", "slug": "nasdaq", "code": "NASDAQ", "pair_code": "SP500", "name": "NASDAQ Composite (ABD Teknoloji)", "short_name": "NASDAQ", "unit": "Puan", "icon": "🏛️", "search_keyword": "teknoloji", "qty_label": "Endeks", "multipliers": [],
+     "specs": [("Borsa", "NASDAQ (^IXIC)"), ("Ağırlık", "Teknoloji, Yapay Zeka ve Yarı İletkenler"), ("İşlem", "TSİ Akşam Seansı")],
+     "intro_p": "NASDAQ Composite, başta büyük teknoloji ve yapay zeka şirketleri olmak üzere binlerce büyüme odaklı şirketin performansını ölçen ABD teknoloji endeksidir.",
+     "faqs": [("NASDAQ neden faiz kararlarına duyarlıdır?", "Büyüme ve teknoloji hisselerinin değerlemeleri uzun vadeli nakit akışına dayandığından Fed faiz beklentilerine hızlı tepki verir."), ("NASDAQ ve S&P 500 arasındaki fark nedir?", "NASDAQ teknoloji ağırlıklı iken S&P 500 tüm sektörlere dengeli dağılır.")]},
+    {"section": "piyasalar", "slug": "dax", "code": "DAX", "pair_code": "EURUSD", "name": "DAX 40 Endeksi (Almanya)", "short_name": "DAX 40", "unit": "Puan", "icon": "🏛️", "search_keyword": "avrupa", "qty_label": "Endeks", "multipliers": [],
+     "specs": [("Borsa", "Frankfurt Menkul Kıymetler Borsası (^GDAXI)"), ("Kapsam", "Almanya'nın En Büyük 40 Şirketi"), ("Para Birimi", "Euro")],
+     "intro_p": "DAX 40, Frankfurt Borsası'nda işlem gören Almanya'nın sanayi, otomotiv, finans ve teknoloji alanındaki en büyük 40 şirketini ölçen Avrupa gösterge endeksidir.",
+     "faqs": [("DAX endeksi neden Türkiye ekonomisiyle yakından izlenir?", "Almanya Türkiye'nin en büyük ihracat pazarı olduğu için DAX ve Euro bölgesi sanayi verileri ihracat beklentilerini doğrudan etkiler."), ("DAX ne zaman işlem görür?", "Frankfurt Xetra seansı Avrupa saatine göre hafta içi 09:00–17:30 arasında işler.")]},
+    {"section": "piyasalar", "slug": "dolar-endeksi", "code": "DXY", "pair_code": "USDTRY", "name": "Dolar Endeksi (DXY)", "short_name": "DXY Endeksi", "unit": "", "icon": "🌐", "search_keyword": "dolar", "qty_label": "Endeks", "multipliers": [],
+     "specs": [("Sembol", "ICE U.S. Dollar Index (DX-Y.NYB)"), ("Sepet", "EUR (%57,6), JPY, GBP, CAD, SEK, CHF"), ("Anlam", "ABD Dolarının Küresel Gücü")],
+     "intro_p": "Dolar Endeksi (DXY), Amerikan Dolarının Euro, Japon Yeni ve Sterlin başta olmak üzere altı büyük gelişmiş ülke para birimi karşısındaki küresel değerini gösterir.",
+     "faqs": [("DXY yükselince altın ve gelişen ülke paraları nasıl etkilenir?", "Küresel dolar güçlendiğinde genellikle ons altın, Euro ve gelişen ülke para birimleri üzerinde baskı oluşur."), ("DXY neden 100 civarında konuşulur?", "Endeksin başlangıç taban değeri 100 kabul edilir; 100 üzeri doların baz döneme göre güçlü olduğunu ifade eder.")]},
+    {"section": "piyasalar", "slug": "ham-petrol", "code": "WTI", "pair_code": "BRENT", "name": "Ham Petrol (WTI / Varil)", "short_name": "Ham Petrol WTI", "unit": "$", "icon": "🛢️", "search_keyword": "petrol", "qty_label": "Varil", "multipliers": [1, 10, 50, 100, 500],
+     "specs": [("Sembol", "NYMEX WTI Crude (CL=F)"), ("Birim", "1 Varil (158,99 Litre)"), ("Bölge", "ABD Teksas Referansı")],
+     "intro_p": "West Texas Intermediate (WTI), ABD enerji piyasasının ana ham petrol referans fiyatıdır ve küresel Brent petrol fiyatıyla paralel hareket eder.",
+     "faqs": [("WTI ile Brent arasındaki fark neden oluşur?", "Lojistik, kükürt oranı ve taşıma maliyetleri nedeniyle Brent genellikle WTI'dan birkaç dolar farklı işlem görür."), ("WTI yükselişi enerji maliyetlerini etkiler mi?", "Evet, küresel petrol dengesi üzerinde doğrudan etkilidir.")]},
+    {"section": "piyasalar", "slug": "bakir", "code": "COPPER", "pair_code": "ONS", "name": "Bakır (Vadeli İşlem)", "short_name": "Bakır", "unit": "$", "icon": "🧱", "search_keyword": "emtia", "qty_label": "Lb", "multipliers": [1, 10, 100, 500, 1000],
+     "specs": [("Sembol", "COMEX Copper (HG=F)"), ("Kullanım", "Elektrik, İnşaat, Yenilenebilir Enerji"), ("Ekonomik Rol", "Küresel Büyüme Göstergesi")],
+     "intro_p": "Bakır, sanayi üretimi, elektrik şebekeleri ve elektrikli araç batarya altyapısında kritik rol oynadığı için küresel ekonomik büyümenin öncü göstergesi kabul edilir.",
+     "faqs": [("Bakıra neden 'Doktor Bakır' denir?", "Sanayi ve inşaat talebine duyarlılığı sayesinde ekonomik yavaşlama ve toparlanma sinyallerini önceden vermesiyle bilinir."), ("Bakır fiyatı neden dolar bazındadır?", "Uluslararası emtia borsalarında vadeli kontratlar ABD Doları cinsinden fiyatlanır.")]},
+    {"section": "piyasalar", "slug": "dogalgaz", "code": "NATGAS", "pair_code": "BRENT", "name": "Doğalgaz (Vadeli / MMBtu)", "short_name": "Doğalgaz", "unit": "$", "icon": "🔥", "search_keyword": "doğalgaz", "qty_label": "MMBtu", "multipliers": [1, 10, 100, 500, 1000],
+     "specs": [("Sembol", "Henry Hub Natural Gas (NG=F)"), ("Birim", "MMBtu (ABD Doları)"), ("Etkenler", "Kış Talebi, LNG İhracatı, Stoklar")],
+     "intro_p": "Henry Hub Doğalgaz vadeli fiyatı, küresel enerji maliyetleri ve LNG piyasaları açısından temel gösterge olarak izlenir.",
+     "faqs": [("Doğalgaz fiyatları kış aylarında neden sert dalgalanır?", "Isınma ve elektrik santrali tüketiminin mevsimsel artışına ve yeraltı stok seviyelerine bağlı olarak volatilite yükselir."), ("Doğalgaz birimi MMBtu nedir?", "1 milyon İngiliz Isı Birimini (British Thermal Unit) ifade eden uluslararası enerji fiyatlama birimidir.")]},
+]
+
+_CRYPTO_EXTRA_SPECS = [
+    ("bnb", "BNB", "BNB (Binance Coin)", "BNB", "◈"),
+    ("solana", "SOL", "Solana (SOL)", "Solana", "◎"),
+    ("ripple-xrp", "XRP", "Ripple (XRP)", "XRP", "✕"),
+    ("dogecoin", "DOGE", "Dogecoin (DOGE)", "Dogecoin", "Ð"),
+    ("cardano", "ADA", "Cardano (ADA)", "Cardano", "₳"),
+    ("avalanche", "AVAX", "Avalanche (AVAX)", "Avalanche", "▲"),
+    ("tron", "TRX", "TRON (TRX)", "TRON", "◈"),
+    ("chainlink", "LINK", "Chainlink (LINK)", "Chainlink", "⬡"),
+]
+_EXTRA_CRYPTO_ASSETS: List[Dict[str, Any]] = [
+    {
+        "section": "piyasalar", "slug": c_slug, "code": c_code, "pair_code": "BTC",
+        "name": f"{c_name} Fiyatı", "short_name": c_short, "unit": "$", "icon": c_icon,
+        "search_keyword": "kripto", "qty_label": c_code, "multipliers": [1, 5, 10, 25, 50, 100, 500],
+        "specs": [("Kod", f"{c_code} / USD & TL"), ("Piyasa", "7/24 Küresel Spot Kripto"), ("Referans", "Binance Vision + Canlı USD/TRY")],
+        "intro_p": f"{c_name} güncel USD fiyatı, canlı USD/TRY kuruyla çarpılmış TL karşılığı ve 10 yıla kadar teknik fiyat grafiği bu sayfada anlık izlenebilir.",
+        "faqs": [
+            (f"{c_short} TL fiyatı nasıl hesaplanır?", f"Canlı {c_code}/USD spot fiyatı serbest piyasa USD/TRY kuruyla çarpılarak anlık TL değeri üretilir."),
+            (f"{c_short} 7/24 işlem görür mü?", "Evet, kripto para piyasaları hafta sonu ve resmî tatiller dahil kesintisiz 7 gün 24 saat açıktır."),
+            ("Grafikteki 1G–10Y dönemleri nasıl okunur?", "Üstteki dönem butonlarıyla gün içinden 10 yıllık haftalık trende kadar alan veya mum grafik açabilirsiniz."),
+        ],
+    }
+    for c_slug, c_code, c_name, c_short, c_icon in _CRYPTO_EXTRA_SPECS
+]
+
+_BIST_STOCK_PROFILES = [
+    ("THYAO", "Türk Hava Yolları", "Ulaştırma & Havacılık", "✈️"),
+    ("ASELS", "Aselsan", "Savunma Sanayii & Elektronik", "🛡️"),
+    ("GARAN", "Garanti BBVA", "Bankacılık & Finans", "🏦"),
+    ("AKBNK", "Akbank", "Bankacılık & Finans", "🏦"),
+    ("ISCTR", "İş Bankası (C)", "Bankacılık & Finans", "🏦"),
+    ("EREGL", "Ereğli Demir Çelik", "Metal & Sanayi", "🏭"),
+    ("TUPRS", "Tüpraş", "Enerji & Rafineri", "⛽"),
+    ("KCHOL", "Koç Holding", "Holding & Yatırım", "🏢"),
+    ("BIMAS", "BİM Mağazalar", "Perakende Ticaret", "🛒"),
+    ("SAHOL", "Sabancı Holding", "Holding & Yatırım", "🏢"),
+    ("SISE", "Şişecam", "Cam & Sanayi", "🏭"),
+    ("FROTO", "Ford Otosan", "Otomotiv & İhracat", "🚗"),
+]
+_EXTRA_BIST_ASSETS: List[Dict[str, Any]] = [
+    {
+        "section": "piyasalar", "slug": st_code.lower(), "code": st_code, "pair_code": "BIST100",
+        "name": f"{st_name} ({st_code}) Hisse", "short_name": f"{st_name} ({st_code})", "unit": "TL", "icon": st_icon,
+        "search_keyword": st_name.split()[0].lower(), "qty_label": "Lot",
+        "multipliers": [1, 10, 50, 100, 250, 500, 1000],
+        "specs": [("Borsa Kodu", f"{st_code} · Borsa İstanbul (BIST)"), ("Sektör", st_sector), ("İşlem Saatleri", "Hafta İçi 10:00 – 18:10 (TSİ)"), ("Not", "1 Lot = 1 Adet Hisse · 15 dk gecikmeli")],
+        "intro_p": f"{st_name} ({st_code}) hisse senedi güncel fiyatı, önceki kapanış farkı, gün içi en düşük/yüksek bandı ve 1 günden 10 yıla kadar MA50/MA200 teknik grafiğiyle canlı takip edilir.",
+        "faqs": [
+            (f"{st_code} hissesi hangi saatlerde işlem görür?", "Borsa İstanbul pay piyasasında sürekli işlem seansı hafta içi TSİ 10:00'da açılır, 18:00'de kapanır; 18:01–18:05 kapanış fiyatıyla gün tamamlanır."),
+            (f"1 lot {st_code} hissesi kaç adettir?", "Borsa İstanbul'da 1 lot tam olarak 1 adet hisse senedine karşılık gelir; aşağıdaki dönüşüm tablosundan lot değerlerini görebilirsiniz."),
+            (f"{st_code} 50 günlük ve 200 günlük ortalama ne gösterir?", "Grafik üzerindeki MA50 kısa/orta vadeli trendi, MA200 ise uzun vadeli ana yönü izlemek için kullanılan teknik göstergelerdir."),
+        ],
+    }
+    for st_code, st_name, st_sector, st_icon in _BIST_STOCK_PROFILES
+]
+
+PSEO_ASSETS.extend(_EXTRA_INDEX_COMMODITY_ASSETS + _EXTRA_CRYPTO_ASSETS + _EXTRA_BIST_ASSETS)
+
 PSEO_BY_KEY: Dict[str, Dict[str, Any]] = {
     f"{a['section']}/{a['slug']}": a for a in PSEO_ASSETS
 }
+
+_BIST_STOCK_CODE_SET = {x[1] for x in _BIST_STOCK_DEFS}
+_INDEX_CODE_SET = {x[1] for x in _INDEX_DEFS}
+_COMMODITY_CODE_SET = {x[1] for x in _COMMODITY_DEFS}
+
+
+def _asset_group_tag(asset: Dict[str, Any]) -> str:
+    sec = asset.get("section") or ""
+    c = asset.get("code") or ""
+    if sec == "altin-fiyatlari":
+        return "gold"
+    if sec == "doviz-kurlari":
+        return "fx"
+    if c in _BIST_STOCK_CODE_SET or c in ("BIST100", "BIST30") or c in _INDEX_CODE_SET:
+        return "bist"
+    if c in _CRYPTO_CODES_24_7:
+        return "crypto"
+    if c in _COMMODITY_CODE_SET:
+        return "commodity"
+    return "other"
 
 
 def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
@@ -1541,6 +1692,7 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
 
     # Normalleştirilmiş aktif fiyat alanları (altın/döviz/kripto/endeks ortak arayüzü)
     if "buy_num" in live and "sell_num" in live:
+        price_mode = "bid_ask"
         buy_num = float(live["buy_num"])
         sell_num = float(live["sell_num"])
         buy_str = live["buy"]
@@ -1555,6 +1707,7 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         try_per_unit_buy = buy_num * usd_try if is_usd_priced else (buy_num if not is_parity else 0.0)
         try_per_unit_sell = sell_num * usd_try if is_usd_priced else (sell_num if not is_parity else 0.0)
     elif "price_usd_num" in live:  # Kripto
+        price_mode = "crypto"
         buy_num = float(live["price_try_num"])
         sell_num = float(live["price_try_num"])
         buy_str = live["price_usd"]
@@ -1566,7 +1719,8 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         high_str = live.get("high") or "-"
         try_per_unit_buy = buy_num
         try_per_unit_sell = sell_num
-    else:  # Endeks / Emtia
+    else:  # Borsa Hissesi / Endeks / Emtia
+        price_mode = "market"
         p_num = float(live["price_num"])
         buy_num = p_num * usd_try if meta["unit"] == "$" else p_num
         sell_num = buy_num
@@ -1606,6 +1760,7 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
             })
 
     pair_item = by_code.get(meta.get("pair_code") or "")
+    my_grp = _asset_group_tag(meta)
     siblings = [
         {
             "name": a["short_name"],
@@ -1614,18 +1769,26 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
             "active": (a["slug"] == meta["slug"] and a["section"] == meta["section"]),
         }
         for a in PSEO_ASSETS
+        if _asset_group_tag(a) == my_grp
     ]
 
-    page_title = f"{meta['name']} Ne Kadar? Canlı {meta['short_name']} Fiyatı ve Hesaplama"
+    page_title = f"{meta['name']} Ne Kadar? Canlı {meta['short_name']} Fiyatı ve Grafik"
     if sell_str and sell_str != "-" and meta["unit"] == "TL":
-        page_title = f"{meta['short_name']} Ne Kadar? {sell_str} TL — Canlı Alış Satış Fiyatları"
+        page_title = f"{meta['short_name']} Fiyatı: {sell_str} TL — Canlı Grafik ve Analiz"
 
-    hist_price = float(live["price_usd_num"]) if "price_usd_num" in live else sell_num
+    if "price_usd_num" in live:
+        hist_price = float(live["price_usd_num"])
+    elif "price_num" in live:
+        hist_price = float(live["price_num"])
+    else:
+        hist_price = sell_num
     history = get_asset_history(code, hist_price, meta.get("unit", "TL"), range_key="1y")
 
     return {
         "asset": meta,
         "live": live,
+        "price_mode": price_mode,
+        "group_tag": my_grp,
         "page_title": page_title,
         "meta_desc": f"Anlık serbest piyasa {meta['name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi en düşük/yüksek verileri ve hazır hesaplama tablosu.",
         "canonical_url": f"https://xn--gndemanalizi-dlb.com.tr/{meta['section']}/{meta['slug']}",
@@ -1662,7 +1825,7 @@ _EXTRA_HIST_CACHE: Dict[str, Dict[str, Any]] = {}
 _EXTRA_HIST_LOCK = threading.Lock()
 _SCORECARD_CACHE: Dict[str, Any] = {"ts": 0.0, "ttl": 3600, "data": None}
 _SCORECARD_LOCK = threading.Lock()
-_SCORECARD_DB_KEY = "market_scorecard_cache_json"
+_SCORECARD_DB_KEY = "market_scorecard_cache_v2_json"
 
 COMPARE_RANGES = ("1a", "3a", "6a", "ybb", "1y", "3y", "5y", "10y")
 
@@ -1675,13 +1838,13 @@ COMPARE_CATALOG: List[Dict[str, Any]] = [
     {"code": "GUMUSTRY", "name": "Gram Gümüş (TL)", "short": "Gram Gümüş", "group": "Emtia", "color": "#64748b", "url": "/altin-fiyatlari/gram-gumus", "default": False, "kind": "silver_tl", "ysym": "SI=F"},
     {"code": "ETH_TL", "name": "Ethereum (TL)", "short": "Ethereum (TL)", "group": "Kripto", "color": "#0891b2", "url": "/piyasalar/ethereum", "default": False, "kind": "usd_to_tl", "ysym": "ETH-USD"},
     {"code": "GBPTRY", "name": "İngiliz Sterlini", "short": "Sterlin (GBP)", "group": "Döviz", "color": "#0d9488", "url": "/doviz-kurlari/sterlin", "default": False, "kind": "direct", "ysym": "GBPTRY=X"},
-    {"code": "SP500_TL", "name": "S&P 500 (TL Bazlı)", "short": "S&P 500 (TL)", "group": "Küresel", "color": "#db2777", "url": "/piyasalar", "default": False, "kind": "usd_to_tl", "ysym": "^GSPC"},
-    {"code": "THYAO", "name": "Türk Hava Yolları", "short": "THYAO", "group": "BIST", "color": "#ea580c", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "THYAO.IS"},
-    {"code": "ASELS", "name": "Aselsan", "short": "ASELS", "group": "BIST", "color": "#0284c7", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "ASELS.IS"},
-    {"code": "GARAN", "name": "Garanti BBVA", "short": "GARAN", "group": "BIST", "color": "#15803d", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "GARAN.IS"},
-    {"code": "TUPRS", "name": "Tüpraş", "short": "TUPRS", "group": "BIST", "color": "#b91c1c", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "TUPRS.IS"},
-    {"code": "BIMAS", "name": "BİM Mağazalar", "short": "BIMAS", "group": "BIST", "color": "#4f46e5", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "BIMAS.IS"},
-    {"code": "KCHOL", "name": "Koç Holding", "short": "KCHOL", "group": "BIST", "color": "#9333ea", "url": "/piyasalar", "default": False, "kind": "direct", "ysym": "KCHOL.IS"},
+    {"code": "SP500_TL", "name": "S&P 500 (TL Bazlı)", "short": "S&P 500 (TL)", "group": "Küresel", "color": "#db2777", "url": "/piyasalar/sp-500", "default": False, "kind": "usd_to_tl", "ysym": "^GSPC"},
+    {"code": "THYAO", "name": "Türk Hava Yolları", "short": "THYAO", "group": "BIST", "color": "#ea580c", "url": "/piyasalar/thyao", "default": False, "kind": "direct", "ysym": "THYAO.IS"},
+    {"code": "ASELS", "name": "Aselsan", "short": "ASELS", "group": "BIST", "color": "#0284c7", "url": "/piyasalar/asels", "default": False, "kind": "direct", "ysym": "ASELS.IS"},
+    {"code": "GARAN", "name": "Garanti BBVA", "short": "GARAN", "group": "BIST", "color": "#15803d", "url": "/piyasalar/garan", "default": False, "kind": "direct", "ysym": "GARAN.IS"},
+    {"code": "TUPRS", "name": "Tüpraş", "short": "TUPRS", "group": "BIST", "color": "#b91c1c", "url": "/piyasalar/tuprs", "default": False, "kind": "direct", "ysym": "TUPRS.IS"},
+    {"code": "BIMAS", "name": "BİM Mağazalar", "short": "BIMAS", "group": "BIST", "color": "#4f46e5", "url": "/piyasalar/bimas", "default": False, "kind": "direct", "ysym": "BIMAS.IS"},
+    {"code": "KCHOL", "name": "Koç Holding", "short": "KCHOL", "group": "BIST", "color": "#9333ea", "url": "/piyasalar/kchol", "default": False, "kind": "direct", "ysym": "KCHOL.IS"},
 ]
 _COMPARE_META_MAP: Dict[str, Dict[str, Any]] = {x["code"]: x for x in COMPARE_CATALOG}
 
@@ -1692,11 +1855,13 @@ def _get_symbol_series(ysym: str, pool: str = "daily", hmap: Optional[Dict[str, 
         hmap = fetch_yahoo_history_pool(p_key)
     if ysym in hmap and hmap[ysym]:
         return [dict(p) for p in hmap[ysym]]
+    ttl_map = {"intraday": 300, "hourly": 900, "daily": 21600, "weekly": 21600}
+    ttl = ttl_map.get(p_key, 21600)
     cache_key = f"{p_key}:{ysym}"
     now = time.time()
     with _EXTRA_HIST_LOCK:
         hit = _EXTRA_HIST_CACHE.get(cache_key)
-        if hit and hit.get("pts") and (now - float(hit.get("ts") or 0.0)) < 21600:
+        if hit and hit.get("pts") and (now - float(hit.get("ts") or 0.0)) < ttl:
             return [dict(p) for p in hit["pts"]]
     rng, interval = _POOL_PARAMS[p_key]
     _, pts = _fetch_single_yahoo_history(ysym, rng, interval)
@@ -2026,14 +2191,14 @@ def get_market_scorecard(force: bool = False) -> Dict[str, Any]:
         ("GBPTRY", "Sterlin / TL", "Döviz", "💷", "/doviz-kurlari/sterlin", "TL", "direct", "GBPTRY=X"),
         ("CHFTRY", "İsviçre Frangı", "Döviz", "🇨🇭", "/doviz-kurlari/isvicre-frangi", "TL", "direct", "CHFTRY=X"),
         ("BIST100", "BIST 100", "Endeks & Kripto", "📈", "/piyasalar/bist-100", "Puan", "direct", "XU100.IS"),
-        ("SP500", "S&P 500", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^GSPC"),
-        ("NASDAQ", "NASDAQ", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^IXIC"),
-        ("DAX", "DAX 40", "Endeks & Kripto", "🏛️", "/piyasalar", "Puan", "direct", "^GDAXI"),
+        ("SP500", "S&P 500", "Endeks & Kripto", "🏛️", "/piyasalar/sp-500", "Puan", "direct", "^GSPC"),
+        ("NASDAQ", "NASDAQ", "Endeks & Kripto", "🏛️", "/piyasalar/nasdaq", "Puan", "direct", "^IXIC"),
+        ("DAX", "DAX 40", "Endeks & Kripto", "🏛️", "/piyasalar/dax", "Puan", "direct", "^GDAXI"),
         ("BTC", "Bitcoin", "Endeks & Kripto", "₿", "/piyasalar/bitcoin", "$", "direct", "BTC-USD"),
         ("ETH", "Ethereum", "Endeks & Kripto", "♦", "/piyasalar/ethereum", "$", "direct", "ETH-USD"),
     ] + [
-        (code, name, "BIST Hisseleri", icon, "/piyasalar", "TL", "direct", ysym)
-        for ysym, code, name, icon, _u, _d, _url in _BIST_STOCK_DEFS
+        (code, name, "BIST Hisseleri", icon, st_url or f"/piyasalar/{code.lower()}", "TL", "direct", ysym)
+        for ysym, code, name, icon, _u, _d, st_url in _BIST_STOCK_DEFS
     ]
 
     rows: List[Dict[str, Any]] = []
