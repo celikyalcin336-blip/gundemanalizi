@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "cleveland-fed-baskani-hammack-siki-para-politikasi-vurgusu-yapti",
-    "title": "Cleveland Fed Başkanı Hammack Sıkı Para Politikası Vurgusu Yaptı",
-    "summary": "Cleveland Fed Başkanı Beth Hammack, ekonominin ek sıkılaşmaya dayanıklı olduğunu savunarak para politikasında kararlı bir duruş sergilenmesi gerektiğini bildirdi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794886064.8645532
-  },
-  {
     "slug": "oppo-reno-17-ve-17-pro-modelleri-cin-piyasasinda-tanitildi",
     "title": "Oppo Reno 17 ve 17 Pro Modelleri Çin Piyasasında Tanıtıldı",
     "summary": "Oppo, Çin pazarında gerçekleştirdiği resmi etkinlikte Reno 17 ve Reno 17 Pro akıllı telefon serisini görücüye çıkardı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796037216.5142884
+  },
+  {
+    "slug": "icisleri-bakanligi-duyurdu-aranan-sekiz-kisi-turkiyeye-iade-edildi",
+    "title": "İçişleri Bakanlığı duyurdu: Aranan sekiz kişi Türkiye'ye iade edildi",
+    "summary": "İçişleri bakanlığının açıklamasına göre, haklarında arama kararı bulunan toplam sekiz kişi Gürcistan'dan türkiye'ye getirildi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796039937.8733714
   }
 ]
