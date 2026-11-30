@@ -249,7 +249,7 @@ _CALCS = [
      "12 aylık TÜFE ortalamasına göre yeni aylık ve yıllık kira bedelinizi hesaplayın.", "Tüm hesaplama araçları →"),
     (re.compile(r"kıdem tazminat"), "/hesaplama/kidem-tazminati", "/dosya/kidem-tazminati", "Kıdem tazminatı hesaplama",
      "Çalışma sürenize ve brüt maaşınıza göre kıdem tazminatınızı hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
-    (re.compile(r"emekli (?:zam|maaş|aylı)|memur zam|memur maaş|ssk|bağ-kur|bağkur"), "/hesaplama/emekli-zammi", "/dosya/emekli-ve-memur-zammi", "Emekli ve memur zammı hesaplama",
+    (re.compile(r"emekli (?:zam|maaş|aylı)|memur zam|memur maaş|\bssk\b|bağ-kur|bağkur"), "/hesaplama/emekli-zammi", "/dosya/emekli-ve-memur-zammi", "Emekli ve memur zammı hesaplama",
      "Mevcut maaşınıza ve zam oranına göre yeni maaşınızı hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
     (re.compile(r"asgari ücret|net maaş|brüt maaş|maaş hesap|bordro"), "/hesaplama/maas", "/dosya/asgari-ucret", "Maaş hesaplama (brütten nete)",
      "Brüt maaşınızdan net ele geçen tutarı, kesintileriyle birlikte hesaplayın.", "Kapsamlı rehber ve kronoloji →"),
@@ -280,10 +280,10 @@ def calculator_block(text_low: str) -> str:
 # ---------------------------------------------------------------------------
 _OFFICIAL = [
     (r"resmi gazete", "Resmî Gazete", "https://www.resmigazete.gov.tr/"),
-    (r"ösym|kpss|yks|ales|dgs|yds", "ÖSYM", "https://www.osym.gov.tr/"),
+    (r"\b(ösym|kpss|yks|ales|dgs|yds)\b", "ÖSYM", "https://www.osym.gov.tr/"),
     (r"\bmeb\b|milli eğitim bakanlığı|\blgs\b", "Millî Eğitim Bakanlığı", "https://www.meb.gov.tr/"),
     (r"\bsgk\b|sosyal güvenlik kurumu", "SGK", "https://www.sgk.gov.tr/"),
-    (r"tüik|türkiye istatistik kurumu", "TÜİK", "https://www.tuik.gov.tr/"),
+    (r"\btüik\b|türkiye istatistik kurumu", "TÜİK", "https://www.tuik.gov.tr/"),
     (r"\btcmb\b|merkez bankası", "TCMB", "https://www.tcmb.gov.tr/"),
     (r"\bafad\b", "AFAD", "https://www.afad.gov.tr/"),
     (r"\bkap\b|kamuyu aydınlatma platformu", "KAP", "https://www.kap.org.tr/"),

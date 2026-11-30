@@ -61,9 +61,10 @@
       });
     </script>
 
-    <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Resmi Standart - Arama, Sayfalama ve Zayıf Sayfalarda Devre Dışı) -->
+    <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Resmi Standart - Arama, Sayfalama, Parametreli Kategori ve Zayıf Sayfalarda Devre Dışı) -->
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
-    {% if not search_query and (not current_page or current_page <= 1) and articles and articles|length >= 3 %}
+    {% set is_param_listing = search_query or (active_category and active_category != 'Son Dakika') or (current_page and current_page > 1) or not articles or articles|length < 3 %}
+    {% if not is_param_listing %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
     {% endif %}
 
@@ -90,7 +91,7 @@
     } %}
     {% set _page_meta_desc = _cat_descs.get(active_category, 'Türkiye ve dünyadan son dakika gelişmeleri, ekonomi, siyaset, otomobil, teknoloji, spor ve güncel haberlerin tarafsız analizi.') %}
     <meta name="description" content="{{ _page_meta_desc }}">
-    {% if search_query or (current_page and current_page > 1) or not articles or articles|length < 3 %}
+    {% if is_param_listing %}
     <meta name="robots" content="noindex, follow">
     {% else %}
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">

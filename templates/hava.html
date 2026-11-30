@@ -6,7 +6,7 @@
     <title>{{ weather.city.name }} Hava Durumu — Anlık, Saatlik ve 7 Günlük Tahmin | Gündem Analizi</title>
     <meta name="description" content="{{ weather.city.name }} hava durumu canlı: Şu an {{ weather.current.temp }}°C ({{ weather.current.label }}). 24 saatlik ve 7 günlük {{ weather.city.name }} hava tahmini, yağış ihtimali, rüzgar ve nem bilgileri.">
     <link rel="canonical" href="{{ canonical_url }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    {% if is_indexable %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% else %}<meta name="robots" content="noindex, follow">{% endif %}
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
@@ -40,7 +40,9 @@
         });
     </script>
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
+    {% if is_indexable %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
+    {% endif %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,8 +105,12 @@
         <section class="ga-page-head">
             <nav class="ga-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Ana Sayfa</a><span>/</span>
+                {% if is_city_page %}
                 <a href="/hava-durumu">Hava Durumu</a><span>/</span>
                 <span class="cur">{{ weather.city.name }}</span>
+                {% else %}
+                <span class="cur">Hava Durumu</span>
+                {% endif %}
             </nav>
 
             <div class="ga-head-row">
@@ -114,7 +120,7 @@
                 </div>
                 <div class="w-full md:w-56">
                     <label for="hw-city" class="sr-only">İl Seç</label>
-                    <select id="hw-city" onchange="if(this.value) location.href='/hava-durumu/' + this.value;" class="ga-select">
+                    <select id="hw-city" onchange="if(this.value) location.href=(this.value === 'istanbul' ? '/hava-durumu' : '/hava-durumu/' + this.value);" class="ga-select">
                         {% for c in all_cities %}
                         <option value="{{ c.slug }}" {{ 'selected' if c.slug == weather.city.slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
                         {% endfor %}
@@ -124,8 +130,8 @@
 
             <div class="ga-cross-bar">
                 <span class="ga-pill active">{{ weather.city.name }} Hava Durumu</span>
-                <a href="/namaz-vakitleri/{{ weather.city.slug }}" class="ga-pill">{{ weather.city.name }} Namaz Vakitleri</a>
-                <a href="/nobetci-eczaneler/{{ weather.city.slug }}" class="ga-pill">{{ weather.city.name }} Nöbetçi Eczaneler</a>
+                <a href="{{ '/namaz-vakitleri' if weather.city.slug == 'istanbul' else '/namaz-vakitleri/' ~ weather.city.slug }}" class="ga-pill">{{ weather.city.name }} Namaz Vakitleri</a>
+                <a href="{{ '/nobetci-eczaneler' if weather.city.slug == 'istanbul' else '/nobetci-eczaneler/' ~ weather.city.slug }}" class="ga-pill">{{ weather.city.name }} Nöbetçi Eczaneler</a>
             </div>
         </section>
 
@@ -221,7 +227,7 @@
                 <h2 class="ga-h2 mb-2">Popüler İller</h2>
                 <div class="flex flex-wrap gap-2">
                     {% for c in metro_cities %}
-                    <a href="/hava-durumu/{{ c.slug }}" class="ga-pill {{ 'active' if c.slug == weather.city.slug else '' }}">{{ c.name }}</a>
+                    <a href="{{ '/hava-durumu' if c.slug == 'istanbul' else '/hava-durumu/' ~ c.slug }}" class="ga-pill {{ 'active' if c.slug == weather.city.slug else '' }}">{{ c.name }}</a>
                     {% endfor %}
                 </div>
             </div>
@@ -229,7 +235,7 @@
                 <h2 class="ga-h2 mb-3">81 İl Hava Durumu Dizini</h2>
                 <div class="ga-city-grid text-xs">
                     {% for c in all_cities %}
-                    <a href="/hava-durumu/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-slate-900 text-white border-slate-900 font-bold' if c.slug == weather.city.slug else 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 font-medium' }}">
+                    <a href="{{ '/hava-durumu' if c.slug == 'istanbul' else '/hava-durumu/' ~ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-slate-900 text-white border-slate-900 font-bold' if c.slug == weather.city.slug else 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 font-medium' }}">
                         {{ c.plate }} {{ c.name }}
                     </a>
                     {% endfor %}

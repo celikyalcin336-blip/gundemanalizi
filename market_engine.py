@@ -1213,8 +1213,14 @@ def get_asset_history(
     }
 
 
+CORE_INDEXABLE_ASSET_SLUGS = frozenset({
+    "gram-altin", "ceyrek-altin", "cumhuriyet-altini", "ons-altin", "gram-gumus",
+    "dolar", "euro", "sterlin",
+    "bist-100", "brent-petrol", "bitcoin", "ethereum",
+})
+
 # ---------------------------------------------------------------------------
-# 25 Tekil Varlık pSEO Kataloğu (/altin-fiyatlari/{slug}, /doviz-kurlari/{slug}, /piyasalar/{slug})
+# Tekil Varlık pSEO Kataloğu (/altin-fiyatlari/{slug}, /doviz-kurlari/{slug}, /piyasalar/{slug})
 # ---------------------------------------------------------------------------
 PSEO_ASSETS: List[Dict[str, Any]] = [
     # --- 12 ALTIN & MADEN ---
@@ -1224,7 +1230,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "gram altın", "qty_label": "Gram",
         "multipliers": [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000],
         "specs": [("Saflık / Ayar", "24 Ayar (995 / 999 Milyem)"), ("Birim Ağırlık", "1,00 Gram"), ("Piyasa Referansı", "Kapalıçarşı & Serbest Piyasa"), ("Fiyat Yapısı", "Has Altın + İşçilik/Piyasa Makası")],
-        "intro_p": "24 ayar gram altın, Türkiye'de kuyumcular ve bireysel yatırımcılar tarafından en yoğun takip edilen altın birimidir. Sayfadaki alış ve satış rakamları serbest piyasa kuyumcu referansıyla anlık olarak güncellenmektedir.",
+        "intro_p": "24 ayar gram altın (995/999 milyem), Türkiye'de fiziki birikimden banka altın hesaplarına kadar tüm piyasanın ana referans birimidir. Yurt içi gram fiyatı; Londra spot ons altının (XAU/USD) 31,1035 gram sabit katsayısına bölünmesi ve serbest piyasa USD/TRY satış kuruyla çarpılmasının ardından Borsa İstanbul Kıymetli Madenler priminin eklenmesiyle oluşur. Sayfamızdaki alış rakamı kuyumcu bozdurma değerini, satış rakamı ise fiziki alım fiyatını yansıtır.",
         "faqs": [
             ("Serbest piyasa gram altın fiyatı ile bankalar neden farklıdır?", "Bankalar mesai dışı saatlerde makası genişletirken serbest piyasa fiziki teslimatlı arz-talebe göre anlık fiyat üretir."),
             ("Gram altın bozdururken alış mı satış mı uygulanır?", "Kuyumcuya gram altın satarken (bozdururken) alış fiyatı, kuyumcudan satın alırken satış fiyatı esas alınır."),
@@ -1263,7 +1269,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "çeyrek altın", "qty_label": "Adet",
         "multipliers": [1, 2, 3, 5, 10, 20, 50, 100],
         "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "1,75 Gram (1,605 gr Has Altın)"), ("Çap", "18 mm (Kulpsuz)"), ("Basım", "T.C. Darphane ve Damga Matbaası")],
-        "intro_p": "Çeyrek altın, 1,75 gram ağırlığında ve 22 ayar saflığında T.C. Darphane tarafından basılan en yaygın birikim ve hediyelik altındır. Sayfamızda hem yeni tarihli hem eski tarihli çeyrek altın alış-satış kurları canlı yer alır.",
+        "intro_p": "Çeyrek altın, T.C. Darphane ve Damga Matbaası tarafından 22 ayar (0,916 milyem) saflıkta ve kulpsuz 1,75 gram brüt ağırlıkta basılan klasik yatırım ve hediyelik ziynet altınıdır. İçerisinde yaklaşık 1,605 gram saf has altın barındıran çeyrek altın, piyasada basım yılına göre yeni ve eski tarihli olarak fiyatlanır; ancak iki tarih arasında gramaj, ayar ve eritme değeri açısından hiçbir fark bulunmaz. Küçük ölçekli fiziki birikimde likiditesi en yüksek altın türlerinden biridir.",
         "faqs": [
             ("Yeni çeyrek ile eski çeyrek altın arasındaki fark nedir?", "Altın miktarı ve ayarı tamamen aynıdır (1,75 gr 22 ayar). Yalnızca üzerinde içinde bulunulan yılın tarihi yazanlar 'yeni', önceki yıllar 'eski' olarak fiyatlanır."),
             ("Bozdururken yeni ve eski çeyrek arasında fark var mı?", "Alış fiyatında çoğu kuyumcuda yeni ile eski arasında çok küçük veya sıfır fark bulunur; yatırımcılar uzun vadede eski çeyreği tercih edebilmektedir."),
@@ -1302,7 +1308,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "cumhuriyet altını", "qty_label": "Adet",
         "multipliers": [1, 2, 3, 5, 10, 20, 50],
         "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "7,216 Gram (6,61 gr Has Altın)"), ("Çap", "22 mm (Meskuk / Kenarı Tırtıklı)")],
-        "intro_p": "Cumhuriyet altını (Ata Lira), 7,216 gram ağırlığı ile Tam Ziynet altından daha ağır olan, T.C. Darphane basımı en düşük makaslı fiziki yatırım altınlarından biridir.",
+        "intro_p": "Cumhuriyet altını (piyasadaki adıyla Ata Lira), 22 ayar saflıkta ve 7,216 gram standart meskuk ağırlıkta basıldığı için 7,00 gramlık Tam Ziynet altınından yaklaşık 0,216 gram daha ağırdır. İçerisinde yaklaşık 6,61 gram saf has altın bulunan Cumhuriyet sikkesi, kulpsuz yapısı ve dar alış-satış makası sayesinde uzun vadeli fiziki altın saklamayı tercih eden yatırımcıların en sık yöneldiği Darphane ürünlerinin başında gelir.",
         "faqs": [
             ("Cumhuriyet altını neden Tam altından pahalıdır?", "Cumhuriyet altını 7,216 gram iken Tam ziynet altını 7,00 gramdır; aradaki ~0,216 gram fazla altın nedeniyle fiyatı daha yüksektir."),
             ("Ata Lira ile Cumhuriyet altını aynı şey mi?", "Piyasada genellikle meskuk 7,216 gramlık Cumhuriyet Sikkesi için Ata Lira veya Cumhuriyet Altını ifadeleri birlikte kullanılır."),
@@ -1354,7 +1360,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "ons altın", "qty_label": "Ons",
         "multipliers": [1, 2, 5, 10, 25, 50, 100],
         "specs": [("Ağırlık Birimi", "1 Troy Ons = 31,1034768 Gram"), ("Fiyat Birimi", "Amerikan Doları ($ / XAU)"), ("Etkileyenler", "Fed Faiz Kararları, ABD Enflasyonu, DXY")],
-        "intro_p": "Ons altın (XAU/USD), Londra ve New York emtia borsalarında 31,1035 gram saf altın için belirlenen küresel referans fiyattır.",
+        "intro_p": "Ons altın (XAU/USD), uluslararası Londra (LBMA) ve New York (COMEX) emtia piyasalarında 1 troy ons yani 31,1034768 gram saf altının Amerikan Doları cinsinden küresel referans fiyatını gösterir. Küresel altın fiyatının yönü ağırlıklı olarak ABD Merkez Bankası (Fed) faiz patikası, ABD reel tahvil getirileri, Dolar Endeksi (DXY) ve merkez bankalarının rezerv talebiyle şekillenir; Türkiye'deki tüm TL altın fiyatları da doğrudan bu küresel verinin kur ile çarpımından türetilir.",
         "faqs": [
             ("1 ons altın kaç gramdır?", "1 troy ons tam olarak 31,1034768 gram saf altına eşittir."),
             ("Ons altın Türkiye'deki gram altını nasıl etkiler?", "Gram altın TL fiyatı, Ons Altın dolar fiyatı ile Dolar/TL kurunun çarpımına paralel hareket eder."),
@@ -1367,7 +1373,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "gümüş", "qty_label": "Gram",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000],
         "specs": [("Saflık / Ayar", "999,9 Saf Gümüş"), ("Küresel Referans", "XAG/USD Ons Gümüş"), ("Piyasa Referansı", "Serbest Piyasa (GUMUSTRY)")],
-        "intro_p": "Gram gümüş, güneş enerjisi ve elektronik sanayisindeki talep artışı nedeniyle son yıllarda yatırımcıların yakından takip ettiği kıymetli madendir.",
+        "intro_p": "999,9 saflıktaki gram gümüş, bir yandan enflasyondan korunma amaçlı kıymetli maden talebine diğer yandan güneş panelleri, elektrikli araçlar ve yarı iletken üretimi gibi endüstriyel tüketim döngülerine duyarlı çift karakterli bir varlıktır. Yurt içi gram gümüş TL fiyatı, küresel XAG/USD ons fiyatının 31,1035'e bölünerek serbest piyasa USD/TRY kuruyla çarpılmasıyla hesaplanır; altın-gümüş rasyosu yatırımcıların görece ucuzluk takibinde önemli bir gösterge sunar.",
         "faqs": [
             ("Gram gümüş nasıl hesaplanır?", "Uluslararası gümüş ons (XAG/USD) fiyatı 31,1035'e bölünerek dolar kuruyla çarpılır ve yurt içi arz-talep makası eklenir."),
             ("Altın/Gümüş rasyosu ne anlama gelir?", "1 ons altın almak için kaç ons gümüş gerektiğini gösterir; rasyo düştüğünde gümüş altından daha hızlı değer kazanmış olur."),
@@ -1381,7 +1387,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "dolar", "qty_label": "Dolar ($)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000, 100000],
         "specs": [("ISO Kodu", "USD / TRY"), ("Merkez Bankası", "FED (ABD Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (USDTRY)")],
-        "intro_p": "Amerikan Doları (USD/TRY) serbest piyasa ve Kapalıçarşı canlı alış-satış kuru anlık olarak güncellenmektedir.",
+        "intro_p": "Amerikan Doları (USD/TRY), Türkiye'de enerji ithalatı, dış ticaret kontratları ve yerel fiyatlama davranışları açısından temel döviz kurudur. Sayfamızda sunulan serbest piyasa alış ve satış kotasyonları, TCMB'nin iş günleri saat 15:30'da ilan ettiği gösterge kurdan farklı olarak 24 saat küresel döviz piyasası ve Kapalıçarşı arz-talebiyle anlık oluşur. Bankalar mesai dışında makası açabildiği için fiziki veya dijital işlemlerde alış-satış farkı yakından takip edilmelidir.",
         "faqs": [
             ("Dolar alış ve satış kuru arasındaki fark nedir?", "Döviz bürosuna veya bankaya dolar satarken Alış kuru, TL verip dolar satın alırken Satış kuru uygulanır."),
             ("Serbest piyasa dolar kuru TCMB kurundan neden farklıdır?", "TCMB gösterge kuru gün içi referanstır; serbest piyasa kuru 24 saat arz-talebine göre anlık güncellenir."),
@@ -1394,7 +1400,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "euro", "qty_label": "Euro (€)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000],
         "specs": [("ISO Kodu", "EUR / TRY"), ("Merkez Bankası", "ECB (Avrupa Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (EURTRY)")],
-        "intro_p": "Euro (EUR/TRY) serbest piyasa canlı alış ve satış kurları; Türkiye dış ticaretinin ve Avrupa ekonomisinin ana göstergesi olarak anlık güncellenir.",
+        "intro_p": "Euro (EUR/TRY), Türkiye'nin en büyük ihracat pazarı olan Avrupa Birliği ile ticaret hacmi nedeniyle reel sektör ve bireysel tasarruflarda Dolar ile birlikte ana döviz göstergesidir. Euro/TL kuru yalnızca yurt içi USD/TRY hareketine değil, aynı anda Avrupa Merkez Bankası (ECB) ve Fed faiz beklentilerinin belirlediği küresel EUR/USD paritesine de bağlıdır; EUR/USD yükseldikçe Euro, Dolar karşısında ve TL bazında görece güç kazanır.",
         "faqs": [
             ("Euro/TL fiyatını neler belirler?", "Yurt içi USD/TRY hareketi ile küresel EUR/USD paritesinin çarpımı Euro/TL kurunun ana yönünü çizer."),
             ("EUR/USD paritesi yükselirse Euro/TL ne olur?", "Dolar/TL sabit kalırken EUR/USD paritesi yükselirse Euro/TL kuru da yukarı yönlü hareket eder."),
@@ -1407,7 +1413,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "sterlin", "qty_label": "Sterlin (£)",
         "multipliers": [1, 10, 50, 100, 500, 1000, 5000, 10000],
         "specs": [("ISO Kodu", "GBP / TRY"), ("Merkez Bankası", "BoE (İngiltere Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (GBPTRY)")],
-        "intro_p": "İngiliz Sterlini (GBP/TRY), dünyanın en değerli majör rezerv para birimlerinden biri olup canlı serbest piyasa akışından sunulur.",
+        "intro_p": "İngiliz Sterlini (GBP/TRY), Londra küresel finans merkezinin ve İngiltere Merkez Bankası (BoE) para politikasının etkisiyle majör para birimleri içinde birim değeri en yüksek rezerv paralardan biridir. Türkiye ile Birleşik Krallık arasındaki sanayi, otomotiv ve hizmet ticareti nedeniyle yakından izlenen GBP/TRY kotasyonu, yurt içi USD/TRY kuru ile uluslararası GBP/USD çapraz paritesinin eşanlı çarpımına göre serbest piyasada anlık fiyatlanır.",
         "faqs": [
             ("1 Sterlin kaç TL ve kaç Dolar eder?", "Sterlin alış-satış TL fiyatını üst kartta, GBP/USD paritesini ise döviz pariteleri tablosunda görebilirsiniz."),
             ("Sterlin neden Dolar ve Euro'dan yüksektir?", "İngiltere ekonomisinin yüksek faiz/finans merkezi yapısı ve sınırlı para arzı birim değerini yüksek tutar."),
@@ -1499,7 +1505,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "bitcoin", "qty_label": "BTC",
         "multipliers": [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10],
         "specs": [("Ağ", "Bitcoin Blokzinciri"), ("Maksimum Arz", "21.000.000 BTC"), ("İşlem Saatleri", "7 Gün 24 Saat Kesintisiz")],
-        "intro_p": "Bitcoin (BTC), en büyük piyasa değerine sahip kripto varlıktır. Sayfamızda küresel BTC/USD fiyatının yanı sıra canlı USD/TRY kuruyla çarpılmış güncel TL karşılığı sunulur.",
+        "intro_p": "Bitcoin (BTC), en fazla 21 milyon adetle sınırlandırılmış arz yapısı ve yaklaşık dört yılda bir gerçekleşen blok ödülü yarılanması (halving) mekanizmasıyla kripto varlık piyasasının yönünü belirleyen lider dijital varlıktır. Hafta sonu ve resmî tatiller dahil 7 gün 24 saat kesintisiz işlem gören küresel BTC/USD spot fiyatının güncel serbest piyasa USD/TRY kuruyla çarpımı, Türkiye'deki yatırımcılar için anlık Bitcoin TL karşılığını oluşturur.",
         "faqs": [
             ("Bitcoin 7/24 işlem görür mü?", "Evet, geleneksel borsalardan farklı olarak Bitcoin piyasası tatil ve hafta sonu olmadan 7 gün 24 saat açıktır."),
             ("Bitcoin TL fiyatı nasıl hesaplanır?", "Canlı BTC/USD fiyatı, güncel serbest piyasa USD/TRY satış kuru ile çarpılarak bulunur."),
@@ -1512,7 +1518,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "kripto", "qty_label": "ETH",
         "multipliers": [0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50],
         "specs": [("Ağ", "Ethereum (ERC-20 / Proof of Stake)"), ("Kullanım", "Akıllı Sözleşmeler, DeFi, NFT"), ("İşlem Saatleri", "7/24")],
-        "intro_p": "Ethereum (ETH), akıllı sözleşmeler ve merkeziyetsiz finans ekosisteminin öncü kripto varlığıdır. Anlık USD ve TL değeri canlı olarak yenilenir.",
+        "intro_p": "Ethereum (ETH), üzerinde akıllı sözleşmelerin, merkeziyetsiz finans (DeFi) protokollerinin ve tokenleştirilmiş gerçek dünya varlıklarının çalıştığı en büyük programlanabilir blokzincir ağıdır. Hisse İspatı (Proof of Stake) mutabakat yapısına geçişiyle birlikte ağ ücretlerinin bir kısmının yakılması arz dinamiklerini doğrudan etkiler. Sayfada küresel spot ETH/USD fiyatı ve serbest piyasa USD/TRY kuruyla hesaplanan anlık TL karşılığı eşzamanlı olarak yer alır.",
         "faqs": [
             ("Ethereum ile Bitcoin arasındaki temel fark nedir?", "Bitcoin dijital değer saklama ağı iken Ethereum üzerinde akıllı sözleşmeler ve uygulamalar çalışan programlanabilir bir platformdur."),
             ("1 ETH kaç TL eder?", "Üst kartta ve aşağıdaki adet tablosunda güncel dolar kuruna göre TL değeri yer alır."),
@@ -1525,7 +1531,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "borsa", "qty_label": "Endeks",
         "multipliers": [],
         "specs": [("Borsa", "Borsa İstanbul A.Ş. (XU100)"), ("İşlem Saatleri", "Hafta İçi 10:00 – 18:10 (TSİ)"), ("Kapsam", "En Yüksek Piyasa Değerli 100 Şirket")],
-        "intro_p": "BIST 100 (XU100), Borsa İstanbul Yıldız Pazar'da işlem gören en büyük ve işlem hacmi en yüksek 100 şirketin performansını ölçen ana borsa endeksidir.",
+        "intro_p": "BIST 100 Endeksi (XU100), Borsa İstanbul Yıldız Pazar'da işlem gören piyasa değeri ve fiili dolaşım likiditesi en yüksek 100 şirketin bileşik performansını ölçen ana borsa göstergesidir. Bankacılık, holding, havacılık, savunma ve sanayi hisselerinin ağırlığını taşıyan endeks; hafta içi TSİ 10:00–18:10 seans saatlerinde fiyatlanır ve TCMB faiz kararları, enflasyon muhasebesi, bilançolar ile yabancı fon girişlerine duyarlıdır.",
         "faqs": [
             ("BIST 100 saat kaçta açılır ve kapanır?", "Sürekli işlem seansı TSİ 10:00'da başlar, 18:00'de kapanır; 18:01-18:05 arası kapanış fiyatı belirlenir."),
             ("BIST 100 endeksini en çok hangi faktörler etkiler?", "TCMB politika faizi, enflasyon beklentileri, şirket bilançoları ve yabancı yatırımcı girişleri temel belirleyicilerdir."),
@@ -1538,7 +1544,7 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "akaryakıt", "qty_label": "Varil",
         "multipliers": [1, 10, 50, 100, 500, 1000],
         "specs": [("Sembol", "ICE Brent (BZ=F)"), ("Birim", "1 Varil (158,99 Litre) Ham Petrol"), ("Türkiye Etkisi", "Benzin, Motorin ve LPG Pompa Fiyatları")],
-        "intro_p": "Brent petrol fiyatı, Türkiye'de benzin, motorin ve akaryakıt pompa fiyatlarının belirlenmesinde dolar kuruyla birlikte iki ana maliyet unsurundan biridir.",
+        "intro_p": "Brent ham petrol (ICE BZ=F), Kuzey Denizi ve uluslararası deniz taşımacılığı için belirlenen 1 varil (158,99 litre) ham petrolün küresel referans fiyatıdır. Türkiye'de rafineri çıkışlı benzin, motorin ve LPG pompa fiyatları Akdeniz ürün piyasası (CIF) fiyatları ile günlük USD/TRY kuru baz alınarak hesaplandığı için Brent petrol varil fiyatındaki değişimler enflasyon beklentilerini ve akaryakıt maliyetlerini doğrudan etkiler.",
         "faqs": [
             ("Brent petrol düşünce Türkiye'de akaryakıt neden hemen düşmez?", "Türkiye pompa fiyatları Akdeniz ürün piyasası CIF fiyatları + Dolar/TL + ÖTV/KDV bileşimiyle belirlenir; dolar yükselirse Brent düşüşü dengelenebilir."),
             ("1 varil Brent petrol kaç litredir?", "1 standart petrol varili yaklaşık 158,99 litre ham petrole karşılık gelir."),

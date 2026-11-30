@@ -82,21 +82,65 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
+        {% if page_mode == 'gold' %}
         {
           "@type": "Question",
-          "name": "Canlı altın ve döviz fiyatları ne sıklıkla güncellenir?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki altın, döviz, kıymetli maden ve kripto verileri serbest piyasa akışından alınarak her 30 saniyede bir otomatik yenilenir."}
+          "name": "Gram altın fiyatı hangi formülle hesaplanır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Türkiye'deki 24 ayar gram altın fiyatı, uluslararası ons altın (XAU/USD) değerinin 31,1035 grama bölünüp serbest piyasa USD/TRY kuruyla çarpılması ve yurt içi fiziki piyasa priminin eklenmesiyle oluşur."}
         },
         {
           "@type": "Question",
-          "name": "Altın ve döviz işlemlerinde Alış ve Satış ne anlama gelir?",
+          "name": "Yeni tarihli ile eski tarihli çeyrek, yarım ve tam altın arasında değer farkı var mı?",
+          "acceptedAnswer": {"@type": "Answer", "text": "T.C. Darphane basımı yeni ve eski tarihli ürünlerin ayarı (22 ayar / 916 milyem) ve gramajı (çeyrek 1,75 g, yarım 3,50 g, tam 7,00 g) birebir aynıdır; tek fark üzerindeki basım yılıdır."}
+        },
+        {
+          "@type": "Question",
+          "name": "Cumhuriyet (Ata) altını ile Tam Ziynet altını neden farklı fiyatlanır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Tam Ziynet altını 7,00 gram ağırlığındayken Cumhuriyet (Ata) altını 7,216 gramdır. Aradaki yaklaşık 0,216 gram fazla has altın nedeniyle Cumhuriyet altını daha yüksek fiyatlanır."}
+        },
+        {
+          "@type": "Question",
+          "name": "22 ayar bilezik bozdururken makas neden yüksek görünür?",
+          "acceptedAnswer": {"@type": "Answer", "text": "22 ayar bilezikte satın alırken model işçiliği ödenir; kuyumcuya geri satarken yalnızca 916 milyem saf altın karşılığı olan hurda alış kuru uygulanır."}
+        }
+        {% elif page_mode == 'fx' %}
+        {
+          "@type": "Question",
+          "name": "Serbest piyasa döviz kuru ile TCMB gösterge kuru neden farklıdır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "TCMB her iş günü saat 15:30'da gösterge niteliğinde tek referans kur ilan eder. Serbest piyasa ve Kapalıçarşı kurları ise küresel likidite ve yurt içi arz-talebe göre anlık değişir."}
+        },
+        {
+          "@type": "Question",
+          "name": "Bankalarda hafta sonu ve mesai dışında döviz makası neden açılır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Bankalararası döviz piyasası kapalı olduğunda kurumlar ani kur oynaklığı riskini sınırlamak için alış ve satış arasındaki spread (makas) aralığını genişletir."}
+        },
+        {
+          "@type": "Question",
+          "name": "EUR/USD paritesi Euro/TL kurunu nasıl etkiler?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Euro/TL fiyatı pratikte USD/TRY kuru ile EUR/USD paritesinin çarpımına yakındır. Dolar/TL sabitken EUR/USD yükselirse Euro/TL kuru da yukarı gider."}
+        },
+        {
+          "@type": "Question",
+          "name": "Döviz alımında kambiyo vergisi (BSMV) uygulanıyor mu?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Banka ve yetkili müesseseler üzerinden yapılan döviz satış işlemlerinde yürürlükteki mevzuata göre binde 2 (%0,2) oranında Banka ve Sigorta Muameleleri Vergisi (BSMV) yansıtılmaktadır."}
+        }
+        {% else %}
+        {
+          "@type": "Question",
+          "name": "Canlı altın, döviz, kripto ve borsa verileri ne sıklıkla güncellenir?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki serbest piyasa altın, döviz, kıymetli maden ve kripto verileri 30 saniyede bir otomatik yenilenir; Borsa İstanbul pay ve endeks verileri ise yasal kural gereği 15 dakika gecikmeli yayınlanır."}
+        },
+        {
+          "@type": "Question",
+          "name": "Alış ve Satış (Makas) arasındaki fark nedir?",
           "acceptedAnswer": {"@type": "Answer", "text": "Satış fiyatı kuyumcu veya döviz bürosundan satın alırken ödeyeceğiniz tutarı, Alış fiyatı ise elinizdeki altın veya dövizi bozdururken alacağınız tutarı gösterir."}
         },
         {
           "@type": "Question",
-          "name": "Serbest piyasa altın kuru ile banka kurları neden farklıdır?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Bankalar özellikle mesai dışı saatlerde alış-satış makasını açarken serbest piyasa fiziki arz ve talebe göre anlık referans fiyat oluşturur."}
+          "name": "Varlıkların 10 yıllık geçmiş grafiği ve kıyaslaması nasıl incelenir?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Tablodaki herhangi bir varlığın üzerine tıklayarak 1 günden 10 yıla kadar teknik grafiğine ulaşabilir veya 10Y Yatırım Kıyasla aracıyla getirileri karşılaştırabilirsiniz."}
         }
+        {% endif %}
       ]
     }
     </script>
@@ -175,9 +219,9 @@
             </div>
         </section>
 
-        <!-- 1. 5 ANA ÖZET KARTI (Tek Satır Sade Şerit) -->
+        <!-- 1. 5 ANA ÖZET KARTI (Sayfa Moduna Özel) -->
         <section id="hero-summary-strip" class="ga-summary-5">
-            {% for c in market_data.hero_cards[:5] %}
+            {% for c in hero_cards_view %}
             <a href="{{ c.url }}" class="ga-summary-card">
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
@@ -200,15 +244,16 @@
             {% endfor %}
         </section>
 
-        <!-- 2. CANLI FİYAT TABLOSU (5 SADE SEKME: ALTIN | DÖVİZ | EMTİA | KRİPTO | BORSA) -->
+        <!-- 2. CANLI FİYAT TABLOSU -->
         <section class="ga-card overflow-hidden">
+            {% if page_mode == 'all' %}
             <div class="ga-tabs-bar">
                 <div class="ga-tabs-nav" role="tablist" aria-label="Piyasa Kategorileri">
-                    <button type="button" id="tab-btn-altin" onclick="switchMktTab('altin')" class="ga-tab {{ 'active' if page_mode in ('all', 'gold') else '' }}">
+                    <button type="button" id="tab-btn-altin" onclick="switchMktTab('altin')" class="ga-tab active">
                         <span>Altın</span>
                         <span class="ga-tab-cnt">{{ market_data.gold|length }}</span>
                     </button>
-                    <button type="button" id="tab-btn-doviz" onclick="switchMktTab('doviz')" class="ga-tab {{ 'active' if page_mode == 'fx' else '' }}">
+                    <button type="button" id="tab-btn-doviz" onclick="switchMktTab('doviz')" class="ga-tab">
                         <span>Döviz</span>
                         <span class="ga-tab-cnt">{{ (market_data.fx|length) + (market_data.parities|length) }}</span>
                     </button>
@@ -229,9 +274,28 @@
                     <input id="mkt-search" type="search" oninput="filterMktRows(this.value)" placeholder="Varlık ara..." class="ga-input">
                 </div>
             </div>
+            {% else %}
+            <div class="ga-tabs-bar">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-extrabold text-slate-900">
+                        {{ 'Canlı Altın ve Kıymetli Maden Tablosu' if page_mode == 'gold' else 'Canlı Döviz Kurları ve Pariteler' }}
+                    </span>
+                    <a href="/piyasalar" class="ga-pill">Tüm Piyasalar</a>
+                    {% if page_mode == 'gold' %}
+                    <a href="/doviz-kurlari" class="ga-pill">Döviz Kurları →</a>
+                    {% else %}
+                    <a href="/altin-fiyatlari" class="ga-pill">Altın Fiyatları →</a>
+                    {% endif %}
+                </div>
+                <div class="ga-search-box">
+                    <input id="mkt-search" type="search" oninput="filterMktRows(this.value)" placeholder="{{ 'Altın türü ara...' if page_mode == 'gold' else 'Döviz veya parite ara...' }}" class="ga-input">
+                </div>
+            </div>
+            {% endif %}
 
+            {% if page_mode in ('all', 'gold') %}
             <!-- 1. ALTIN -->
-            <div id="panel-altin" class="mkt-panel ga-table-wrap {{ '' if page_mode in ('all', 'gold') else 'hidden' }}">
+            <div id="panel-altin" class="mkt-panel ga-table-wrap">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -259,9 +323,11 @@
                     </tbody>
                 </table>
             </div>
+            {% endif %}
 
+            {% if page_mode in ('all', 'fx') %}
             <!-- 2. DÖVİZ & PARİTELER -->
-            <div id="panel-doviz" class="mkt-panel ga-table-wrap {{ '' if page_mode == 'fx' else 'hidden' }}">
+            <div id="panel-doviz" class="mkt-panel ga-table-wrap {{ 'hidden' if page_mode == 'all' else '' }}">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -290,9 +356,11 @@
                     </tbody>
                 </table>
             </div>
+            {% endif %}
 
-            <!-- 3. EMTİA (KIYMETLİ MADENLER + PETROL & KÜRESEL EMTİA) -->
-            <div id="panel-emtia" class="mkt-panel ga-table-wrap hidden">
+            {% if page_mode in ('all', 'gold') %}
+            <!-- 3. EMTİA (ALTIN MODUNDA YALNIZCA KIYMETLİ MADENLER, ALL MODUNDA TAM EMTİA) -->
+            <div id="panel-emtia" class="mkt-panel ga-table-wrap {{ 'hidden' if page_mode == 'all' else 'border-t border-slate-200' }}">
                 <table class="ga-table">
                     <thead>
                         <tr>
@@ -315,6 +383,7 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                {% if page_mode == 'all' %}
                 <div class="border-t border-slate-200">
                     <table class="ga-table">
                         <thead>
@@ -339,8 +408,11 @@
                         </tbody>
                     </table>
                 </div>
+                {% endif %}
             </div>
+            {% endif %}
 
+            {% if page_mode == 'all' %}
             <!-- 4. KRİPTO -->
             <div id="panel-kripto" class="mkt-panel ga-table-wrap hidden">
                 <table class="ga-table">
@@ -423,6 +495,7 @@
                     Borsa verileri 15 dakika gecikmeli olarak güncellenir.
                 </div>
             </div>
+            {% endif %}
         </section>
 
         <!-- 3. HESAPLAYICI + VARLIK REHBERİ -->
@@ -430,7 +503,11 @@
             <div class="ga-card ga-card-pad space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
                     <div>
-                        <h2 class="ga-h2">Döviz ve Altın Çevirici</h2>
+                        <h2 class="ga-h2">
+                            {% if page_mode == 'gold' %}Altın Çevirici
+                            {% elif page_mode == 'fx' %}Döviz Çevirici
+                            {% else %}Döviz ve Altın Çevirici{% endif %}
+                        </h2>
                         <p class="text-xs text-slate-500 mt-0.5">Alış (bozdurma) ve satış fiyatından anlık hesaplama</p>
                     </div>
                     <div class="ga-seg">
@@ -442,12 +519,13 @@
                 <div class="ga-grid-2">
                     <div>
                         <label for="calc-amount" class="block text-xs font-bold text-slate-600 mb-1.5">Miktar</label>
-                        <input id="calc-amount" type="number" step="any" min="0" value="1" oninput="recalcMarkets()" class="ga-input ga-num text-base font-bold">
+                        <input id="calc-amount" type="number" step="any" min="0" value="{{ 100 if page_mode == 'fx' else 1 }}" oninput="recalcMarkets()" class="ga-input ga-num text-base font-bold">
                     </div>
                     <div>
                         <label for="calc-unit" class="block text-xs font-bold text-slate-600 mb-1.5">Birim Seçin</label>
                         <select id="calc-unit" onchange="recalcMarkets()" class="ga-select">
-                            <option value="KULCEALTIN">Gram Altın (24 Ayar)</option>
+                            {% if page_mode in ('all', 'gold') %}
+                            <option value="KULCEALTIN" {{ 'selected' if page_mode == 'gold' else '' }}>Gram Altın (24 Ayar)</option>
                             <option value="ALTIN">Has Altın (999)</option>
                             <option value="AYAR22">22 Ayar Bilezik (Gram)</option>
                             <option value="AYAR14">14 Ayar Altın (Gram)</option>
@@ -459,23 +537,45 @@
                             <option value="ATA5_YENI">Ata 5'li (Beşli)</option>
                             <option value="GREMESE_YENI">Gremse Altın (2,5'luk)</option>
                             <option value="GUMUSTRY">Gram Gümüş</option>
-                            <option value="USDTRY">Amerikan Doları (USD)</option>
+                            {% endif %}
+                            {% if page_mode in ('all', 'fx') %}
+                            <option value="USDTRY" {{ 'selected' if page_mode == 'fx' else '' }}>Amerikan Doları (USD)</option>
                             <option value="EURTRY">Euro (EUR)</option>
                             <option value="GBPTRY">İngiliz Sterlini (GBP)</option>
                             <option value="CHFTRY">İsviçre Frangı (CHF)</option>
+                            <option value="SARTRY">Suudi Riyali (SAR)</option>
+                            <option value="CADTRY">Kanada Doları (CAD)</option>
+                            <option value="AUDTRY">Avustralya Doları (AUD)</option>
+                            {% endif %}
+                            {% if page_mode == 'all' %}
                             <option value="BTC">Bitcoin (BTC)</option>
+                            {% endif %}
                             <option value="TRY">Türk Lirası (TL)</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap gap-2">
+                    {% if page_mode == 'gold' %}
+                    <button type="button" onclick="setQuickCalc(1, 'KULCEALTIN')" class="ga-btn ga-btn-ghost">1 Gram</button>
+                    <button type="button" onclick="setQuickCalc(1, 'CEYREK_YENI')" class="ga-btn ga-btn-ghost">1 Çeyrek</button>
+                    <button type="button" onclick="setQuickCalc(20, 'AYAR22')" class="ga-btn ga-btn-ghost">20 gr 22 Ayar</button>
+                    <button type="button" onclick="setQuickCalc(1, 'ATA_YENI')" class="ga-btn ga-btn-ghost">1 Cumhuriyet</button>
+                    <button type="button" onclick="setQuickCalc(10, 'ALTIN')" class="ga-btn ga-btn-ghost">10 gr Has</button>
+                    {% elif page_mode == 'fx' %}
+                    <button type="button" onclick="setQuickCalc(100, 'USDTRY')" class="ga-btn ga-btn-ghost">100 USD</button>
+                    <button type="button" onclick="setQuickCalc(500, 'USDTRY')" class="ga-btn ga-btn-ghost">500 USD</button>
+                    <button type="button" onclick="setQuickCalc(1000, 'EURTRY')" class="ga-btn ga-btn-ghost">1.000 EUR</button>
+                    <button type="button" onclick="setQuickCalc(500, 'GBPTRY')" class="ga-btn ga-btn-ghost">500 GBP</button>
+                    <button type="button" onclick="setQuickCalc(10000, 'TRY')" class="ga-btn ga-btn-ghost">10.000 TL</button>
+                    {% else %}
                     <button type="button" onclick="setQuickCalc(1, 'KULCEALTIN')" class="ga-btn ga-btn-ghost">1 Gram</button>
                     <button type="button" onclick="setQuickCalc(1, 'CEYREK_YENI')" class="ga-btn ga-btn-ghost">1 Çeyrek</button>
                     <button type="button" onclick="setQuickCalc(20, 'AYAR22')" class="ga-btn ga-btn-ghost">20 gr 22 Ayar</button>
                     <button type="button" onclick="setQuickCalc(1, 'ATA_YENI')" class="ga-btn ga-btn-ghost">1 Cumhuriyet</button>
                     <button type="button" onclick="setQuickCalc(100, 'USDTRY')" class="ga-btn ga-btn-ghost">100 USD</button>
                     <button type="button" onclick="setQuickCalc(1000, 'EURTRY')" class="ga-btn ga-btn-ghost">1.000 EUR</button>
+                    {% endif %}
                 </div>
 
                 <div class="ga-grid-2 ga-num">
@@ -499,10 +599,18 @@
             </div>
 
             <div class="ga-card ga-card-pad space-y-4">
-                <h2 class="ga-h2">Detaylı Piyasa Sayfaları</h2>
-                <p class="text-xs text-slate-500 leading-relaxed">Her varlığın kendi özel adet dönüşüm tablosunu, gün içi aralığını ve makas analizini inceleyin.</p>
+                <h2 class="ga-h2">
+                    {% if page_mode == 'gold' %}Detaylı Altın Grafikleri
+                    {% elif page_mode == 'fx' %}Detaylı Döviz Grafikleri
+                    {% else %}Öne Çıkan Piyasa Grafikleri{% endif %}
+                </h2>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    {% if page_mode == 'gold' %}Her altın ve gümüş biriminin 10 yıllık teknik grafiğini, gramaj dönüşüm tablosunu ve makas analizini inceleyin.
+                    {% elif page_mode == 'fx' %}Başlıca döviz kurlarının ve EUR/USD paritesinin 10 yıllık teknik grafiğini ve hazır dönüşüm tutarlarını açın.
+                    {% else %}Ana döviz, altın, kripto, petrol ve borsa göstergelerinin 10 yıllık teknik grafiklerini tek tıkla inceleyin.{% endif %}
+                </p>
                 <div class="flex flex-wrap gap-2">
-                    {% for a in pseo_assets %}
+                    {% for a in page_assets %}
                     <a href="/{{ a.section }}/{{ a.slug }}" class="ga-pill">{{ a.short_name }}</a>
                     {% endfor %}
                 </div>
@@ -512,24 +620,85 @@
             </div>
         </section>
 
-        <!-- 4. SADE SSS -->
-        <section class="ga-card ga-card-pad">
-            <h2 class="ga-h2 mb-2">Piyasa Verileri Hakkında Sıkça Sorulan Sorular</h2>
+        <!-- 4. MODA ÖZGÜ REHBER VE SSS -->
+        {% if page_mode == 'gold' %}
+        <section class="ga-card ga-card-pad space-y-4">
+            <h2 class="ga-h2">Altın Piyasası, Ayarlar ve Darphane Gramaj Rehberi</h2>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5">
+                <p>Türkiye'de fiziki altın fiyatlaması iki temel değişkene dayanır: Londra spot ons altın (XAU/USD) fiyatı ve serbest piyasa Amerikan Doları (USD/TRY) satış kuru. Küresel 1 troy ons tam olarak <strong>31,1034768 gram</strong> saf altına eşittir. Dolayısıyla yurt içi 24 ayar has altın gram fiyatı, ons fiyatının 31,1035'e bölünmesi ve Dolar/TL kuruyla çarpılmasının ardından yerel fiziki arz-talep priminin eklenmesiyle hesaplanır.</p>
+                <p>T.C. Darphane tarafından basılan ziynet ve sikke altınların tamamı <strong>22 ayar (916 milyem)</strong> saflığındadır. Standart kulpsuz brüt ağırlıklar <strong>Çeyrek Altın için 1,75 gram</strong> (1,605 gr has), <strong>Yarım Altın için 3,50 gram</strong>, <strong>Tam Ziynet Altın için 7,00 gram</strong>, <strong>Cumhuriyet (Ata) Altını için 7,216 gram</strong> ve <strong>Gremse (2,5'luk) için 17,50 gram</strong> olarak sabittir. Yeni tarihli ile eski tarihli ürünlerde saf altın miktarı birebir aynıdır; işçilik ve talep nedeniyle yalnızca küçük bir fiyat farkı oluşabilir.</p>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 pt-2">Altın Fiyatları Hakkında Sıkça Sorulan Sorular</h3>
             <div class="ga-faq">
                 <details open>
-                    <summary>Fiyatlar hangi sıklıkla güncelleniyor?</summary>
-                    <p>Serbest piyasa altın, döviz ve kıymetli maden fiyatları anlık veri akışından alınarak her 30 saniyede bir otomatik yenilenir.</p>
+                    <summary>Gram altın fiyatı hangi formülle hesaplanır?</summary>
+                    <p>Uluslararası ons altın dolar fiyatı 31,1035 grama bölünerek gram/USD değeri bulunur; ardından serbest piyasa Dolar/TL kuruyla çarpılıp yurt içi prim eklenerek 24 ayar gram TL fiyatı oluşur.</p>
                 </details>
                 <details>
-                    <summary>Alış ve Satış (Makas) arasındaki fark nedir?</summary>
-                    <p>Satış fiyatı kuyumcu veya döviz bürosundan alım yaparken ödeyeceğiniz tutarı; Alış fiyatı ise elinizdeki altın veya dövizi nakde çevirirken alacağınız tutarı gösterir.</p>
-                </details>
-                <details>
-                    <summary>Yeni ve Eski tarihli çeyrek, yarım, tam altın arasında fark var mı?</summary>
+                    <summary>Yeni ve eski tarihli çeyrek, yarım, tam altın arasında fark var mı?</summary>
                     <p>Darphane basımı yeni ve eski tarihli ürünlerin gramajı ve 22 ayar saflığı birebir aynıdır; tek fark üzerinde yazılı olan basım yılıdır.</p>
+                </details>
+                <details>
+                    <summary>Cumhuriyet (Ata) altını ile Tam Ziynet altını farkı nedir?</summary>
+                    <p>Tam Ziynet 7,00 gram iken Cumhuriyet (Ata) altını 7,216 gramdır. Cumhuriyet altını yaklaşık 0,216 gram daha fazla altın içerdiği için satış fiyatı daha yüksektir.</p>
+                </details>
+                <details>
+                    <summary>22 ayar bilezik alım-satımında makas neden değişir?</summary>
+                    <p>İşçilikli takı modellerinde satış fiyatına atölye işçiliği eklenir; bozdurmada ise yalnızca 916 milyem has karşılığı hurda alış kuru uygulanır.</p>
                 </details>
             </div>
         </section>
+        {% elif page_mode == 'fx' %}
+        <section class="ga-card ga-card-pad space-y-4">
+            <h2 class="ga-h2">Döviz Kurları, TCMB Referans Kuru ve Parite Rehberi</h2>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5">
+                <p>Türkiye döviz piyasasında üç ana fiyat katmanı bulunur: Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) her iş günü saat <strong>15:30'da</strong> açıkladığı gösterge kurları, bankaların çalışma saatleri içindeki interbank kurları ve Kapalıçarşı / döviz bürolarının fiziki arz-talebe göre anlık belirlediği serbest piyasa kotasyonları. Resmi sözleşme ve muhasebe değerlemelerinde TCMB döviz alış-satış kurları esas alınırken, günlük nakit işlemlerde serbest piyasa makası belirleyicidir.</p>
+                <p>Euro/TL, Sterlin/TL ve İsviçre Frangı/TL kurları yalnızca yurt içi USD/TRY hareketiyle değil, küresel <strong>EUR/USD</strong>, <strong>GBP/USD</strong> ve <strong>Dolar Endeksi (DXY)</strong> çapraz pariteleriyle de eşzamanlı değişir. Mesai saatleri dışında ve hafta sonlarında bankalararası piyasa kapandığı için kurumlar kur oynaklığı riskine karşı alış-satış makasını (spread) genişletir; ayrıca yürürlükteki mevzuata göre döviz satışlarında binde 2 (%0,2) oranında kambiyo muamele vergisi (BSMV) uygulanmaktadır.</p>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 pt-2">Döviz Kurları Hakkında Sıkça Sorulan Sorular</h3>
+            <div class="ga-faq">
+                <details open>
+                    <summary>Serbest piyasa döviz kuru ile TCMB kuru neden farklıdır?</summary>
+                    <p>TCMB saat 15:30'da gün sonu gösterge referansı yayımlar; serbest piyasa kurları ise küresel işlemler ve yerel nakit talebine göre her saniye değişir.</p>
+                </details>
+                <details>
+                    <summary>Hafta sonu bankalarda dolar ve euro makası neden açılır?</summary>
+                    <p>Uluslararası döviz piyasaları Cuma gece kapanıp Pazar gecesi açıldığı için bankalar hafta sonu belirsizliğine karşı alış-satış farkını geniş tutar.</p>
+                </details>
+                <details>
+                    <summary>EUR/USD paritesinin yükselmesi Euro/TL'yi nasıl etkiler?</summary>
+                    <p>Euro/TL kabaca USD/TRY × EUR/USD şeklinde fiyatlanır; bu nedenle parite yükseldiğinde Euro, Dolar karşısında ve TL bazında değer kazanır.</p>
+                </details>
+                <details>
+                    <summary>Kambiyo gider vergisi (BSMV) hangi işlemlerde kesilir?</summary>
+                    <p>Yetkili banka ve döviz kuruluşlarından yapılan döviz alış (müşteri yönünden döviz satın alma) işlemlerinde yürürlükteki binde 2 oranı uygulanır.</p>
+                </details>
+            </div>
+        </section>
+        {% else %}
+        <section class="ga-card ga-card-pad space-y-4">
+            <h2 class="ga-h2">Canlı Piyasa Verileri, Teknik Grafikler ve Analiz Araçları</h2>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5">
+                <p>Gündem Analizi Canlı Piyasalar merkezi; serbest piyasa altın ve kıymetli maden fiyatlarını, majör döviz kurlarını, Borsa İstanbul endeks ve hisse senetlerini, küresel enerji emtialarını ve kripto varlıkları tek ekranda bir araya getirir. Serbest piyasa döviz, altın ve kripto verileri 30 saniyede bir tazelenirken, Borsa İstanbul pay ve endeks kotasyonları mevzuat gereği 15 dakika gecikmeli yayınlanır.</p>
+                <p>Yalnızca anlık fiyat takibiyle kalmayıp üst menüdeki <a href="/piyasalar/kiyasla" class="text-red-600 font-bold hover:underline">10Y Yatırım Kıyasla</a> aracıyla altın, dolar, BIST 100 ve Bitcoin'in geçmiş dönem getirilerini karşılaştırabilir, <a href="/piyasalar/karne" class="text-red-600 font-bold hover:underline">Canlı Piyasa Karnesi</a> ile haftanın, ayın ve yılın en çok kazandıran varlıklarını görebilir, <a href="/piyasalar/portfoyum" class="text-red-600 font-bold hover:underline">Portföyüm</a> sayfasıyla tarayıcınızda üyeliksiz varlık takibi yapabilirsiniz.</p>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 pt-2">Piyasa Verileri Hakkında Sıkça Sorulan Sorular</h3>
+            <div class="ga-faq">
+                <details open>
+                    <summary>Fiyatlar hangi sıklıkla güncelleniyor?</summary>
+                    <p>Serbest piyasa altın, döviz ve kripto fiyatları her 30 saniyede bir otomatik yenilenir; BIST hisse ve endeksleri 15 dakika gecikmeli güncellenir.</p>
+                </details>
+                <details>
+                    <summary>Alış ve Satış (Makas) arasındaki fark nedir?</summary>
+                    <p>Satış fiyatı alım yaparken ödeyeceğiniz tutarı; Alış fiyatı ise elinizdeki varlığı nakde çevirirken alacağınız tutarı gösterir.</p>
+                </details>
+                <details>
+                    <summary>Herhangi bir hisse veya emtianın 10 yıllık grafiği nasıl açılır?</summary>
+                    <p>Yukarıdaki sekmelerde yer alan herhangi bir satıra tıklayarak 1 günden 10 yıla kadar MA50/MA200 teknik grafiğe ve dönüşüm tablosuna ulaşabilirsiniz.</p>
+                </details>
+            </div>
+        </section>
+        {% endif %}
 
         <!-- 5. EKONOMİ HABERLERİ -->
         <section class="pt-2">
@@ -571,6 +740,7 @@
     </footer>
 
     <script>
+        const PAGE_MODE = '{{ page_mode }}';
         let MARKET_DATA = {{ market_data | tojson }};
         let PRICE_MODE = 'sell';
         const VALID_TABS = ['altin', 'doviz', 'emtia', 'kripto', 'borsa'];
@@ -609,8 +779,11 @@
         }
 
         function recalcMarkets() {
-            const amt = parseFloat(document.getElementById('calc-amount').value) || 0;
-            const unit = document.getElementById('calc-unit').value || 'KULCEALTIN';
+            const amtEl = document.getElementById('calc-amount');
+            const unitEl = document.getElementById('calc-unit');
+            if (!amtEl || !unitEl) return;
+            const amt = parseFloat(amtEl.value) || 0;
+            const unit = unitEl.value || (PAGE_MODE === 'fx' ? 'USDTRY' : 'KULCEALTIN');
             const entry = CODE_MAP[unit] || { buy: 1, sell: 1 };
             const totalTry = amt * (PRICE_MODE === 'buy' ? entry.buy : entry.sell);
 
@@ -618,20 +791,26 @@
             const eurRate = (CODE_MAP['EURTRY'] || {})[PRICE_MODE] || 55.4;
             const gramRate = (CODE_MAP['KULCEALTIN'] || {})[PRICE_MODE] || 6180;
 
-            document.getElementById('res-try').innerText = fmtNum(totalTry, totalTry >= 1000 ? 0 : 2) + ' TL';
-            document.getElementById('res-usd').innerText = fmtNum(totalTry / usdRate, 2) + ' $';
-            document.getElementById('res-eur').innerText = fmtNum(totalTry / eurRate, 2) + ' €';
-            document.getElementById('res-gram').innerText = fmtNum(totalTry / gramRate, 2) + ' gr';
+            const elTry = document.getElementById('res-try');
+            const elUsd = document.getElementById('res-usd');
+            const elEur = document.getElementById('res-eur');
+            const elGram = document.getElementById('res-gram');
+            if (elTry) elTry.innerText = fmtNum(totalTry, totalTry >= 1000 ? 0 : 2) + ' TL';
+            if (elUsd) elUsd.innerText = fmtNum(totalTry / usdRate, 2) + ' $';
+            if (elEur) elEur.innerText = fmtNum(totalTry / eurRate, 2) + ' €';
+            if (elGram) elGram.innerText = fmtNum(totalTry / gramRate, 2) + ' gr';
         }
 
         function setQuickCalc(amount, unit) {
-            document.getElementById('calc-amount').value = amount;
-            document.getElementById('calc-unit').value = unit;
+            const amtEl = document.getElementById('calc-amount');
+            const unitEl = document.getElementById('calc-unit');
+            if (amtEl) amtEl.value = amount;
+            if (unitEl) unitEl.value = unit;
             recalcMarkets();
         }
 
         function switchMktTab(tab) {
-            if (!VALID_TABS.includes(tab)) return;
+            if (PAGE_MODE !== 'all' || !VALID_TABS.includes(tab)) return;
             ACTIVE_TAB = tab;
             VALID_TABS.forEach(t => {
                 const btn = document.getElementById('tab-btn-' + t);
@@ -639,14 +818,16 @@
                 if (btn) btn.classList.toggle('active', t === tab);
                 if (panel) panel.classList.toggle('hidden', t !== tab);
             });
-            filterMktRows(document.getElementById('mkt-search').value || '');
+            const srch = document.getElementById('mkt-search');
+            filterMktRows(srch ? srch.value : '');
         }
 
         function filterMktRows(q) {
             const clean = (q || '').trim().toLocaleLowerCase('tr');
-            const activePanel = document.getElementById('panel-' + ACTIVE_TAB);
-            if (!activePanel) return;
-            activePanel.querySelectorAll('.mkt-row').forEach(tr => {
+            const scope = (PAGE_MODE === 'all') ? document.getElementById('panel-' + ACTIVE_TAB) : document;
+            if (!scope) return;
+            const selector = (PAGE_MODE === 'all') ? '.mkt-row' : '.mkt-panel .mkt-row';
+            scope.querySelectorAll(selector).forEach(tr => {
                 const hay = (tr.getAttribute('data-name') || '').toLocaleLowerCase('tr');
                 tr.style.display = (!clean || hay.includes(clean)) ? '' : 'none';
             });
@@ -693,13 +874,18 @@
                     '<td class="text-right"><span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</span></td></tr>';
             };
 
-            if (data.gold && data.gold.length) document.getElementById('tbody-altin').innerHTML = data.gold.map(x => bidAskRow(x, true, false)).join('');
+            const elAltin = document.getElementById('tbody-altin');
+            if (elAltin && data.gold && data.gold.length) elAltin.innerHTML = data.gold.map(x => bidAskRow(x, true, false)).join('');
             const fxAll = (data.fx || []).concat(data.parities || []);
-            if (fxAll.length) document.getElementById('tbody-doviz').innerHTML = fxAll.map(x => bidAskRow(x, true, true)).join('');
-            if (data.metals && data.metals.length) document.getElementById('tbody-emtia-metals').innerHTML = data.metals.map(x => bidAskRow(x, false, false)).join('');
-            if (data.commodities && data.commodities.length) document.getElementById('tbody-emtia-comm').innerHTML = data.commodities.map(x => yahooRow(x, false, false)).join('');
-            if (data.crypto && data.crypto.length) {
-                document.getElementById('tbody-kripto').innerHTML = data.crypto.map(item => {
+            const elDoviz = document.getElementById('tbody-doviz');
+            if (elDoviz && fxAll.length) elDoviz.innerHTML = fxAll.map(x => bidAskRow(x, true, true)).join('');
+            const elMetals = document.getElementById('tbody-emtia-metals');
+            if (elMetals && data.metals && data.metals.length) elMetals.innerHTML = data.metals.map(x => bidAskRow(x, false, false)).join('');
+            const elComm = document.getElementById('tbody-emtia-comm');
+            if (elComm && data.commodities && data.commodities.length) elComm.innerHTML = data.commodities.map(x => yahooRow(x, false, false)).join('');
+            const elKripto = document.getElementById('tbody-kripto');
+            if (elKripto && data.crypto && data.crypto.length) {
+                elKripto.innerHTML = data.crypto.map(item => {
                     const cls = item.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                     const arr = item.direction === 'up' ? '▲' : '▼';
                     const badge = item.url ? '<span class="text-[10px] font-bold text-slate-400 group-hover:text-red-600 ml-1.5">Grafik →</span>' : '';
@@ -715,11 +901,13 @@
                         '<td class="text-right"><span class="ga-delta ' + cls + '">' + arr + ' %' + Math.abs(item.change) + '</span></td></tr>';
                 }).join('');
             }
-            if (data.indices && data.indices.length) document.getElementById('tbody-borsa-idx').innerHTML = data.indices.map(x => yahooRow(x, false, true)).join('');
-            if (data.stocks && data.stocks.length) document.getElementById('tbody-borsa-stocks').innerHTML = data.stocks.map(x => yahooRow(x, true, true)).join('');
+            const elIdx = document.getElementById('tbody-borsa-idx');
+            if (elIdx && data.indices && data.indices.length) elIdx.innerHTML = data.indices.map(x => yahooRow(x, false, true)).join('');
+            const elStocks = document.getElementById('tbody-borsa-stocks');
+            if (elStocks && data.stocks && data.stocks.length) elStocks.innerHTML = data.stocks.map(x => yahooRow(x, true, true)).join('');
 
             const strip = document.getElementById('hero-summary-strip');
-            if (strip && data.hero_cards && data.hero_cards.length) {
+            if (PAGE_MODE === 'all' && strip && data.hero_cards && data.hero_cards.length) {
                 strip.innerHTML = data.hero_cards.slice(0, 5).map(c => {
                     const cls = c.direction === 'up' ? 'ga-delta-up' : 'ga-delta-down';
                     const arr = c.direction === 'up' ? '▲' : '▼';
@@ -747,11 +935,13 @@
                     void u.offsetWidth;
                     u.classList.add('ga-flash');
                 }
-                filterMktRows(document.getElementById('mkt-search').value || '');
+                const srch = document.getElementById('mkt-search');
+                filterMktRows(srch ? srch.value : '');
             }).catch(() => {});
         }
 
         (function initRequestedTab() {
+            if (PAGE_MODE !== 'all') return;
             try {
                 const params = new URLSearchParams(window.location.search);
                 const qTab = (params.get('tab') || '').toLowerCase();

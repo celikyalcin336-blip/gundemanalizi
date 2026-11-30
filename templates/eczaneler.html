@@ -6,7 +6,7 @@
     <title>{{ data.city.name }} Nöbetçi Eczaneler ({{ data.shift_date_tr }}) — Bugün Açık Liste | Gündem Analizi</title>
     <meta name="description" content="{{ data.city.name }} ilindeki bugünkü ({{ data.shift_date_tr }}) güncel nöbetçi eczaneler listesi ({{ data.count }} eczane). İlçeye göre filtreleyin, yol tarifi alın veya telefonla arayın.">
     <link rel="canonical" href="{{ canonical_url }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    {% if is_indexable %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% else %}<meta name="robots" content="noindex, follow">{% endif %}
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
@@ -40,7 +40,7 @@
         });
     </script>
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
-    {% if data.count > 0 %}
+    {% if is_indexable and data.count > 0 %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
     {% endif %}
 
@@ -107,8 +107,12 @@
         <section class="ga-page-head">
             <nav class="ga-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Ana Sayfa</a><span>/</span>
+                {% if is_city_page %}
                 <a href="/nobetci-eczaneler">Nöbetçi Eczaneler</a><span>/</span>
                 <span class="cur">{{ data.city.name }}</span>
+                {% else %}
+                <span class="cur">Nöbetçi Eczaneler</span>
+                {% endif %}
             </nav>
 
             <div class="ga-head-row">
@@ -126,8 +130,8 @@
 
             <div class="ga-cross-bar">
                 <span class="ga-pill active">{{ data.city.name }} Nöbetçi Eczaneler</span>
-                <a href="/namaz-vakitleri/{{ data.city.slug }}" class="ga-pill">{{ data.city.name }} Namaz Vakitleri</a>
-                <a href="/hava-durumu/{{ data.city.slug }}" class="ga-pill">{{ data.city.name }} Hava Durumu</a>
+                <a href="{{ '/namaz-vakitleri' if data.city.slug == 'istanbul' else '/namaz-vakitleri/' ~ data.city.slug }}" class="ga-pill">{{ data.city.name }} Namaz Vakitleri</a>
+                <a href="{{ '/hava-durumu' if data.city.slug == 'istanbul' else '/hava-durumu/' ~ data.city.slug }}" class="ga-pill">{{ data.city.name }} Hava Durumu</a>
             </div>
         </section>
 
@@ -136,7 +140,7 @@
             <div class="ga-toolbar">
                 <div>
                     <label for="ecz-city" class="block text-xs font-bold text-slate-600 mb-1.5">İl Seçin (81 İl)</label>
-                    <select id="ecz-city" onchange="if(this.value) location.href='/nobetci-eczaneler/' + this.value;" class="ga-select">
+                    <select id="ecz-city" onchange="if(this.value) location.href=(this.value === 'istanbul' ? '/nobetci-eczaneler' : '/nobetci-eczaneler/' + this.value);" class="ga-select">
                         {% for c in all_cities %}
                         <option value="{{ c.slug }}" {{ 'selected' if c.slug == data.city.slug else '' }}>{{ c.plate }} - {{ c.name }}</option>
                         {% endfor %}
@@ -209,7 +213,7 @@
                 <h2 class="ga-h2 mb-2">Büyükşehirler</h2>
                 <div class="flex flex-wrap gap-2">
                     {% for c in metro_cities %}
-                    <a href="/nobetci-eczaneler/{{ c.slug }}" class="ga-pill {{ 'active' if c.slug == data.city.slug else '' }}">{{ c.name }}</a>
+                    <a href="{{ '/nobetci-eczaneler' if c.slug == 'istanbul' else '/nobetci-eczaneler/' ~ c.slug }}" class="ga-pill {{ 'active' if c.slug == data.city.slug else '' }}">{{ c.name }}</a>
                     {% endfor %}
                 </div>
             </div>
@@ -217,7 +221,7 @@
                 <h2 class="ga-h2 mb-3">81 İl Nöbetçi Eczaneler Dizini</h2>
                 <div class="ga-city-grid text-xs">
                     {% for c in all_cities %}
-                    <a href="/nobetci-eczaneler/{{ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-slate-900 text-white border-slate-900 font-bold' if c.slug == data.city.slug else 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 font-medium' }}">
+                    <a href="{{ '/nobetci-eczaneler' if c.slug == 'istanbul' else '/nobetci-eczaneler/' ~ c.slug }}" class="px-2.5 py-1.5 rounded-lg border transition truncate {{ 'bg-slate-900 text-white border-slate-900 font-bold' if c.slug == data.city.slug else 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 font-medium' }}">
                         {{ c.plate }} {{ c.name }}
                     </a>
                     {% endfor %}

@@ -6,7 +6,7 @@
     <title>{{ data.page_title }} | Gündem Analizi</title>
     <meta name="description" content="{{ data.meta_desc }}">
     <link rel="canonical" href="{{ data.canonical_url }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    {% if is_indexable %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% else %}<meta name="robots" content="noindex, follow">{% endif %}
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
@@ -40,7 +40,9 @@
         });
     </script>
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
+    {% if is_indexable %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
+    {% endif %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

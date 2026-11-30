@@ -2516,6 +2516,58 @@ def _render_markets_hub(request: Request, page_mode: str):
         },
     }
     meta = meta_map[page_mode]
+    if page_mode == "gold":
+        _by_c = {it.get("code"): it for it in (mdata.get("gold") or []) + (mdata.get("metals") or [])}
+        _pick = [
+            ("KULCEALTIN", "Gram Altın", "24 Ayar · TL", "/altin-fiyatlari/gram-altin", "Alış"),
+            ("CEYREK_YENI", "Çeyrek Altın", "22 Ayar · 1,75 gr", "/altin-fiyatlari/ceyrek-altin", "Alış"),
+            ("AYAR22", "22 Ayar Bilezik", "916 Milyem · Gram", "/altin-fiyatlari/22-ayar-bilezik", "Alış"),
+            ("ATA_YENI", "Cumhuriyet Altını", "Ata Lira · 7,216 gr", "/altin-fiyatlari/cumhuriyet-altini", "Alış"),
+            ("ONS", "Ons Altın", "XAU / USD · 31,1 gr", "/altin-fiyatlari/ons-altin", "Alış"),
+        ]
+        hero_cards_view = [
+            {
+                "title": lbl,
+                "sub": sub,
+                "url": _by_c.get(code, {}).get("url") or href,
+                "price": _by_c.get(code, {}).get("sell") or "-",
+                "buy": _by_c.get(code, {}).get("buy") or "-",
+                "buy_label": blbl,
+                "unit": _by_c.get(code, {}).get("unit") or ("$" if code == "ONS" else "TL"),
+                "change": _by_c.get(code, {}).get("change", 0.0),
+                "direction": _by_c.get(code, {}).get("direction", "up"),
+            }
+            for code, lbl, sub, href, blbl in _pick
+        ]
+        page_assets = [a for a in _market_engine.PSEO_ASSETS if a.get("section") == "altin-fiyatlari"]
+    elif page_mode == "fx":
+        _by_c = {it.get("code"): it for it in (mdata.get("fx") or []) + (mdata.get("parities") or [])}
+        _pick = [
+            ("USDTRY", "Amerikan Doları", "USD / TRY", "/doviz-kurlari/dolar", "Alış"),
+            ("EURTRY", "Euro", "EUR / TRY", "/doviz-kurlari/euro", "Alış"),
+            ("GBPTRY", "İngiliz Sterlini", "GBP / TRY", "/doviz-kurlari/sterlin", "Alış"),
+            ("CHFTRY", "İsviçre Frangı", "CHF / TRY", "/doviz-kurlari/isvicre-frangi", "Alış"),
+            ("EURUSD", "EUR / USD Parite", "Euro / Dolar", "/doviz-kurlari/eur-usd", "Alış"),
+        ]
+        hero_cards_view = [
+            {
+                "title": lbl,
+                "sub": sub,
+                "url": _by_c.get(code, {}).get("url") or href,
+                "price": _by_c.get(code, {}).get("sell") or "-",
+                "buy": _by_c.get(code, {}).get("buy") or "-",
+                "buy_label": blbl,
+                "unit": _by_c.get(code, {}).get("unit") or ("" if code == "EURUSD" else "TL"),
+                "change": _by_c.get(code, {}).get("change", 0.0),
+                "direction": _by_c.get(code, {}).get("direction", "up"),
+            }
+            for code, lbl, sub, href, blbl in _pick
+        ]
+        page_assets = [a for a in _market_engine.PSEO_ASSETS if a.get("section") == "doviz-kurlari"]
+    else:
+        hero_cards_view = list(mdata.get("hero_cards") or [])[:5]
+        page_assets = [a for a in _market_engine.PSEO_ASSETS if a.get("slug") in _market_engine.CORE_INDEXABLE_ASSET_SLUGS]
+
     return templates.TemplateResponse(
         request=request,
         name="markets.html",
@@ -2529,6 +2581,8 @@ def _render_markets_hub(request: Request, page_mode: str):
             "breadcrumb_label": meta["label"],
             "market_data": mdata,
             "market_rates": mdata["rates"],
+            "hero_cards_view": hero_cards_view,
+            "page_assets": page_assets,
             "pseo_assets": _market_engine.PSEO_ASSETS,
             "articles": eco_articles[:12],
         },
@@ -2578,6 +2632,7 @@ def _render_market_asset(request: Request, section: str, asset_slug: str):
         context={
             "data": data,
             "related_articles": related[:6],
+            "is_indexable": (asset_slug in _market_engine.CORE_INDEXABLE_ASSET_SLUGS),
         },
     )
 
@@ -2698,6 +2753,7 @@ def _render_namaz(request: Request, city_slug: str, is_city_page: bool):
             "prayer": prayer,
             "canonical_url": canonical,
             "is_city_page": is_city_page,
+            "is_indexable": (not is_city_page),
             "all_cities": live_services.TURKEY_81_CITIES,
             "metro_cities": metro,
         },
@@ -2711,6 +2767,10 @@ async def namaz_hub_page(request: Request):
 
 @app.api_route("/namaz-vakitleri/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def namaz_city_page(request: Request, city_slug: str):
+    import live_services
+    if live_services.normalize_city(city_slug) == "istanbul":
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url="/namaz-vakitleri", status_code=301)
     return await asyncio.to_thread(_render_namaz, request, city_slug, True)
 
 
@@ -2729,6 +2789,7 @@ def _render_eczaneler(request: Request, city_slug: str, is_city_page: bool):
             "data": data,
             "canonical_url": canonical,
             "is_city_page": is_city_page,
+            "is_indexable": (not is_city_page),
             "all_cities": live_services.TURKEY_81_CITIES,
             "metro_cities": metro,
         },
@@ -2742,6 +2803,10 @@ async def eczaneler_hub_page(request: Request):
 
 @app.api_route("/nobetci-eczaneler/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def eczaneler_city_page(request: Request, city_slug: str):
+    import live_services
+    if live_services.normalize_city(city_slug) == "istanbul":
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url="/nobetci-eczaneler", status_code=301)
     return await asyncio.to_thread(_render_eczaneler, request, city_slug, True)
 
 
@@ -2760,6 +2825,7 @@ def _render_hava(request: Request, city_slug: str, is_city_page: bool):
             "weather": weather,
             "canonical_url": canonical,
             "is_city_page": is_city_page,
+            "is_indexable": (not is_city_page),
             "all_cities": live_services.TURKEY_81_CITIES,
             "metro_cities": metro,
         },
@@ -2773,6 +2839,10 @@ async def hava_hub_page(request: Request):
 
 @app.api_route("/hava-durumu/{city_slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def hava_city_page(request: Request, city_slug: str):
+    import live_services
+    if live_services.normalize_city(city_slug) == "istanbul":
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url="/hava-durumu", status_code=301)
     return await asyncio.to_thread(_render_hava, request, city_slug, True)
 
 @app.api_route("/super-lig-puan-durumu", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -3262,7 +3332,11 @@ async def robots(request: Request):
         "Allow: /",
         "Disallow: /arama",
         "Disallow: /*?q=",
-        "Disallow: /api/",
+        "Disallow: /api/panel/",
+        "Disallow: /api/ihbar",
+        "Disallow: /api/contact",
+        "Disallow: /api/react",
+        "Disallow: /api/search",
         f"Sitemap: {base_url}/sitemap.xml",
         f"Sitemap: {base_url}/news-sitemap.xml",
         "",
@@ -3550,17 +3624,7 @@ _STATIC_SITEMAP_PAGES = [
 ] + [
     (f"/{a['section']}/{a['slug']}", "hourly", "0.85", f"Canlı {a['name']}")
     for a in _market_engine.PSEO_ASSETS
-] + [
-    (f"/{srv}/{cs}", "daily", "0.8", f"{cs.capitalize()} {lbl}")
-    for cs in (
-        "istanbul", "ankara", "izmir", "bursa", "antalya", "adana", "konya", "gaziantep",
-        "kocaeli", "mersin", "sanliurfa", "diyarbakir", "kayseri", "eskisehir", "samsun",
-    )
-    for srv, lbl in (
-        ("namaz-vakitleri", "Namaz Vakitleri"),
-        ("nobetci-eczaneler", "Nöbetçi Eczaneler"),
-        ("hava-durumu", "Hava Durumu"),
-    )
+    if a.get("slug") in _market_engine.CORE_INDEXABLE_ASSET_SLUGS
 ]
 _SITEMAP_CATEGORIES = ("Gündem", "Ekonomi", "Eğitim", "Teknoloji", "Otomobil", "Sağlık", "Dünya", "Spor")
 
@@ -3595,8 +3659,6 @@ async def sitemap(request: Request):
         page_lm = latest_art_lastmod if cf in ("always", "hourly") else today_iso
         xml.append(f'  <url><loc>{base_url}{p}</loc><lastmod>{page_lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
     xml.append(f'  <url><loc>{base_url}/site-haritasi</loc><lastmod>{latest_art_lastmod}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>')
-    for cat in _SITEMAP_CATEGORIES:
-        xml.append(f'  <url><loc>{base_url}/?kategori={urllib.parse.quote(cat)}</loc><lastmod>{latest_art_lastmod}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>')
     for a in articles:
         lastmod = _format_w3c_lastmod(a.get("updated_at") or a.get("created_at") or "", today_iso)
         img_name = (a.get("image_path") or "").replace("\\", "/").split("/")[-1].split("?")[0]
@@ -3617,13 +3679,6 @@ async def sitemap_pages():
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, cf, pr, _lbl in _STATIC_SITEMAP_PAGES:
         xml.append(f'  <url><loc>{base_url}{p}</loc><lastmod>{today_iso}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
-    for cat in _SITEMAP_CATEGORIES:
-        try:
-            if database.get_articles_total_count(category=cat) < 3:
-                continue
-        except Exception:
-            pass
-        xml.append(f'  <url><loc>{base_url}/?kategori={urllib.parse.quote(cat)}</loc><lastmod>{today_iso}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>')
     xml.append('</urlset>')
     return HTMLResponse(content="\n".join(xml), media_type="application/xml; charset=utf-8")
 
