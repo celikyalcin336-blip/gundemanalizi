@@ -54,21 +54,21 @@ _VIDEO_SRC_RE = re.compile(
 )
 _BRAND_SAFETY_RE = re.compile(
     r"\b(intihar\w*|canına\s+kıydı|cinsel\s+(?:istismar|taciz)\w*|çocuk\s+istismar\w*|istismar\s+rapor\w*|"
-    r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasa\s*dışı\s+bahis\w*|"
+    r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasaklı\s+madde\w*|yasa\s*dışı\s+bahis\w*|"
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
     r"(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldırı\w*|"
     r"terör\s+örgüt\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
     r"şehit\s+(?:oldu|düştü|(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*|komutan\w*|er\b))|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|cesed\w*|ceset\w*|ölü\s+bulundu|"
-    r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybed\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
-    r"\d+\s+ölü\b|hayatını\s+kaybeden\s+çocuk\w*|"
-    r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybetti|öldü)|"
-    r"ebola\w*|salgın\w*[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybet\w*|yaşamını\s+yitir\w*)|"
-    r"(?:yangın\w*|sel\w*|patlama\w*|çökme\w*|göçük\w*)[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybet\w*|yaşamını\s+yitir\w*)|"
+    r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybe[td]\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
+    r"\d+\s+ölü\b|hayatını\s+kaybe[td]\w*\s+çocuk\w*|"
+    r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybe[td]\w*|öldü)|"
+    r"ebola\w*|salgın\w*[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
+    r"(?:yangın\w*|sel\w*|patlama\w*|çökme\w*|göçük\w*)[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
     r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
     re.I,
 )
 _INLINE_BOX_EXCLUDE_RE = re.compile(
-    r"\b(hayatını\s+kaybed\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*|"
+    r"\b(hayatını\s+kaybe[td]\w*|yasaklı\s+madde\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*|"
     r"şehit\s+(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*)|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|"
     r"can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|ebola\w*|cinayet\w*|öldür\w*|vurulan|silahlı\s+saldır\w*)\b",
     re.I,
