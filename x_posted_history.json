@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "birlesmis-milletler-raportorlerinden-israilin-bati-seria-isgaline-ve-baskilarina",
-    "title": "Birleşmiş Milletler Raportörlerinden İsrail'in Batı Şeria İşgaline Ve Baskılarına Sert Tepki",
-    "summary": "Birleşmiş Milletler özel raportörleri, İsrail'in işgal altındaki Batı Şeria'da yürüttüğü uygulamalarla insan hakları savunucularını ve gazetecileri hedef aldığını duyurdu.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795003219.6394312
-  },
-  {
     "slug": "adiyamanda-turk-bayragini-selamlayan-vatandasa-otomobil-carpti",
     "title": "Adıyaman'da Türk Bayrağını Selamlayan Vatandaşa Otomobil Çarptı",
     "summary": "Adıyaman'da bir binanın dış cephesindeki Türk bayrağını selamladığı esnada otomobilin çarptığı Mahmut Avcı yaralanarak hastaneye kaldırıldı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796154322.3913689
+  },
+  {
+    "slug": "estonya-guvenlik-gerekcesiyle-rusya-sinir-kapilarini-kapatti",
+    "title": "Estonya güvenlik gerekçesiyle Rusya sınır kapılarını kapattı",
+    "summary": "Estonya yönetimi, ülkeye yönelik güvenlik tehditleri ve sabotaj riskleri dolayısıyla Rusya ile olan bütün kara sınır kapılarını yarım yıl süreyle ulaşıma kapattı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796157043.4079268
   }
 ]
