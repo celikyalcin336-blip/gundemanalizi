@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "galatasarayin-macar-futbolcusu-roland-sallai-milli-takim-isinmasinda-sakatlandi",
-    "title": "Galatasaray'ın Macar Futbolcusu Roland Sallai Milli Takım Isınmasında Sakatlandı",
-    "summary": "Galatasaray forması giyen Roland Sallai, ülkesi Macaristan'ın Kuzey İrlanda ile yaptığı karşılaşma öncesinde sakatlık yaşadı. Tecrübeli futbolcu bu durum nedeniyle mücadeleye ilk 11'de başlayamadı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794959616.670328
-  },
-  {
     "slug": "ilac-sektorunden-gencler-icin-yeni-mesleki-gelisim-adimi",
     "title": "İlaç Sektöründen Gençler İçin Yeni Mesleki Gelişim Adımı",
     "summary": "Araştırmacı İlaç Firmaları Derneği ve Türk Eğitim Derneği iş birliğiyle üniversite öğrencilerine yönelik mentorluk programı başlatıldı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796110732.0113842
+  },
+  {
+    "slug": "geely-yeni-hibrit-suv-modelini-on-satisa-sundu",
+    "title": "Geely yeni hibrit SUV modelini ön satışa sundu",
+    "summary": "Çin pazarında Xingyue L Plus adıyla bilinen yeni hibrit SUV modeli ön satışa çıkarıldı. Araç, dışarıdan şarj edilmeyen i-HEV sistemiyle yüksek termal verimlilik sunuyor.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796113453.91927
   }
 ]
