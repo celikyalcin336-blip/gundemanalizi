@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "istanbul-icin-lodos-firtinasi-ve-kuvvetli-ruzgar-alarmi-verildi",
-    "title": "İstanbul İçin Lodos Fırtınası Ve Kuvvetli Rüzgar Alarmı Verildi",
-    "summary": "İstanbul Valiliği ve AKOM, kent genelinde etkisini artırması beklenen lodos fırtınasına karşı vatandaşları tedbirli olmaya çağırdı.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794989602.1939104
-  },
-  {
     "slug": "subaru-performans-tutkunlari-icin-manuel-sanzimanli-yeni-wrx-sti-sport-r-modelin",
     "title": "Subaru Performans Tutkunları İçin Manuel Şanzımanlı Yeni WRX STI Sport R Modelini Tanıttı",
     "summary": "Japon otomotiv üreticisi Subaru, performans odaklı yeni WRX STI Sport R modelini içten yanmalı motor tutkunlarının beğenisine sundu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796140711.3872135
+  },
+  {
+    "slug": "yapay-zeka-uygulama-gelistirme-girisimi-rocket-faaliyetlerini-sonlandiriyor",
+    "title": "Yapay zeka uygulama geliştirme girişimi Rocket faaliyetlerini sonlandırıyor",
+    "summary": "Lovable ve Replit'e rakip olan yapay zeka girişimi Rocket, mali süreçler ve yaşanan gelişmelerin ardından platformunu kapatma kararı aldı.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796143434.0097144
   }
 ]
