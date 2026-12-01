@@ -133,6 +133,9 @@ def bot_background_worker():
             import analysis_engine
             if analysis_engine.ensure_daily_synthesis_reports():
                 clear_turbo_cache(refresh_now=True)
+            import special_dossiers
+            if special_dossiers.seed_special_dossiers(max_publish=1):
+                clear_turbo_cache(refresh_now=True)
             gc.collect()
         except Exception as e:
             print(f"⚠️ [Otonom Bot İstisnası]: {e}")

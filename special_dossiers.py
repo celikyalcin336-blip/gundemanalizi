@@ -6,7 +6,13 @@ Doğrudan TÜİK, Resmî Gazete, TCMB, ÖSYM ve ilgili bakanlıkların resmi bir
 hazırlanan, 'Yalçın Çelik' imzalı (Person schema) özel dosyaları veritabanına tek seferlik kaydeder.
 """
 import os
-from typing import Dict, List
+import threading
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Optional
+
+_TR_TZ = timezone(timedelta(hours=3))
+_SEED_LOCK = threading.Lock()
+_PUBLISHED_KEYS_CACHE = set()
 
 
 SPECIAL_DOSSIERS: List[Dict] = [
@@ -657,63 +663,109 @@ SPECIAL_DOSSIERS: List[Dict] = [
 ]
 
 
-def seed_special_dossiers():
-    """Tanımlı özel dosyaları (henüz kaydedilmemişse) gerçek görseliyle veritabanına ve Telegram'a kaydeder."""
-    import config
-    import database
-    import image_generator
-    import telegram_notifier
-
-    assets_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
-    output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-    os.makedirs(output_dir, exist_ok=True)
-
-    for item in SPECIAL_DOSSIERS:
-        key = item["key"]
-        if database.get_setting(key, "") == "1":
-            continue
-        fname = item["image_filename"]
-        asset_copy = os.path.join(assets_dir, fname)
-        out_copy = os.path.join(output_dir, fname)
-        visual_path = ""
-        if os.path.exists(asset_copy) and os.path.getsize(asset_copy) >= 8000:
-            import shutil
-            shutil.copyfile(asset_copy, out_copy)
-            visual_path = out_copy
+def is_dossier_due(item: Dict, now_tr: Optional[datetime] = None) -> bool:
+    """
+    Özel Dosya için 'publish_at' (Türkiye saati UTC+3) kontrolü yapar.
+    - 'publish_at' boşsa her zaman True döner (geriye dönük uyumlu).
+    - 'YYYY-MM-DD HH:MM' veya 'YYYY-MM-DD' (varsayılan 11:00) kabul eder.
+    - Geçersiz tarih formatında yanlışlıkla erken yayını önlemek için False döner.
+    """
+    raw = str(item.get("publish_at") or "").strip()
+    if not raw:
+        return True
+    cur = now_tr or datetime.now(_TR_TZ)
+    if cur.tzinfo is None:
+        cur = cur.replace(tzinfo=_TR_TZ)
+    try:
+        if len(raw) == 10:
+            scheduled = datetime.strptime(raw, "%Y-%m-%d").replace(hour=11, minute=0, tzinfo=_TR_TZ)
         else:
-            visual_path = image_generator.create_news_visual(
-                candidate_urls=item.get("image_candidates") or [],
-                output_filename=fname,
-                title=item["title"],
-                category=item["category"],
-            ) or ""
-        if not visual_path or not os.path.exists(visual_path):
-            print(f"⚠️ [Özel Dosya] Görsel hazırlanamadı: {key}")
-            continue
+            scheduled = datetime.strptime(raw[:16], "%Y-%m-%d %H:%M").replace(tzinfo=_TR_TZ)
+        return cur >= scheduled
+    except Exception as exc:
+        print(f"⚠️ [Özel Dosya] Geçersiz publish_at formatı ({item.get('key')}): {raw} ({exc})")
+        return False
 
-        slug, created = database.save_article(
-            title=item["title"],
-            summary=item["summary"],
-            content=item["content"],
-            image_path=visual_path,
-            source=item["source"],
-            category=item["category"],
-            return_status=True,
-        )
-        if slug:
-            database.set_setting(key, "1")
-            if created:
-                site_url = f"{config.SITE_URL}/haber/{slug}"
-                print(f"✅ [Özel Dosya Yayında - Yalçın Çelik] {site_url}")
-                try:
-                    import google_indexer
-                    google_indexer.notify_google_indexing(site_url)
-                except Exception:
-                    pass
-                try:
-                    bullets = item.get("tg_bullets") or []
-                    bullet_lines = "\n".join(f"— {b}" for b in bullets) if bullets else item["summary"]
-                    tg_caption = f"✍️ ÖZEL DOSYA | {item['title']}\n\n{bullet_lines}"
-                    telegram_notifier.send_telegram_news(visual_path, tg_caption, site_url)
-                except Exception as _te:
-                    print(f"Özel dosya Telegram uyarısı: {_te}")
+
+def seed_special_dossiers(max_publish: int = 0) -> int:
+    """
+    Tanımlı özel dosyaları zamanı geldiğinde ('publish_at' <= TR saati) ve henüz
+    yayınlanmamışsa gerçek görseliyle veritabanına ve Telegram'a tek tek kaydeder.
+    """
+    if not _SEED_LOCK.acquire(blocking=False):
+        return 0
+    try:
+        import config
+        import database
+        import image_generator
+        import telegram_notifier
+
+        assets_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+        output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+        os.makedirs(output_dir, exist_ok=True)
+
+        now_tr = datetime.now(_TR_TZ)
+        published_count = 0
+
+        for item in SPECIAL_DOSSIERS:
+            key = item["key"]
+            if key in _PUBLISHED_KEYS_CACHE:
+                continue
+            if not is_dossier_due(item, now_tr=now_tr):
+                continue
+            if database.get_setting(key, "") == "1":
+                _PUBLISHED_KEYS_CACHE.add(key)
+                continue
+
+            fname = item["image_filename"]
+            asset_copy = os.path.join(assets_dir, fname)
+            out_copy = os.path.join(output_dir, fname)
+            visual_path = ""
+            if os.path.exists(asset_copy) and os.path.getsize(asset_copy) >= 8000:
+                import shutil
+                shutil.copyfile(asset_copy, out_copy)
+                visual_path = out_copy
+            else:
+                visual_path = image_generator.create_news_visual(
+                    candidate_urls=item.get("image_candidates") or [],
+                    output_filename=fname,
+                    title=item["title"],
+                    category=item["category"],
+                ) or ""
+            if not visual_path or not os.path.exists(visual_path):
+                print(f"⚠️ [Özel Dosya] Görsel hazırlanamadı: {key}")
+                continue
+
+            slug, created = database.save_article(
+                title=item["title"],
+                summary=item["summary"],
+                content=item["content"],
+                image_path=visual_path,
+                source=item["source"],
+                category=item["category"],
+                return_status=True,
+            )
+            if slug:
+                database.set_setting(key, "1")
+                _PUBLISHED_KEYS_CACHE.add(key)
+                if created:
+                    published_count += 1
+                    site_url = f"{config.SITE_URL}/haber/{slug}"
+                    print(f"✅ [Özel Dosya Yayında - Yalçın Çelik] {site_url}")
+                    try:
+                        import google_indexer
+                        google_indexer.notify_google_indexing(site_url)
+                    except Exception:
+                        pass
+                    try:
+                        bullets = item.get("tg_bullets") or []
+                        bullet_lines = "\n".join(f"— {b}" for b in bullets) if bullets else item["summary"]
+                        tg_caption = f"✍️ ÖZEL DOSYA | {item['title']}\n\n{bullet_lines}"
+                        telegram_notifier.send_telegram_news(visual_path, tg_caption, site_url)
+                    except Exception as _te:
+                        print(f"Özel dosya Telegram uyarısı: {_te}")
+                    if max_publish > 0 and published_count >= max_publish:
+                        break
+        return published_count
+    finally:
+        _SEED_LOCK.release()
