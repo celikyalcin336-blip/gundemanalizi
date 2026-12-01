@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "uzman-ekipler-sinir-otesindeki-kirilmayan-fay-hatlarinda-arazi-calismasi-baslatt",
-    "title": "Uzman Ekipler Sınır Ötesindeki Kırılmayan Fay Hatlarında Arazi Çalışması Başlattı",
-    "summary": "Afet ve Acil Durum Yönetimi Başkanlığı koordinasyonunda bir araya gelen bilim insanları, Türkiye ve Suriye sınırındaki aktif fay hatlarında detaylı incelemelere başladı.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795014117.6474986
-  },
-  {
     "slug": "toyota-abd-piyasasindaki-binlerce-tundra-icin-servis-cagrisi-baslatti",
     "title": "Toyota ABD Piyasasındaki Binlerce Tundra İçin Servis Çağrısı Başlattı",
     "summary": "Japon otomobil üreticisi, motor mekanizmasındaki potansiyel bir risk nedeniyle Kuzey Amerika pazarındaki tam boyutlu kamyonetleri incelemeye alıyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796165209.0526314
+  },
+  {
+    "slug": "abd-ve-azerbaycan-arasinda-ekonomik-ve-savunma-isbirligi-donemi-basladi",
+    "title": "ABD ve Azerbaycan arasında ekonomik ve savunma işbirliği dönemi başladı",
+    "summary": "Amerika Birleşik Devletleri Başkanı Donald Trump ve Azerbaycan Cumhurbaşkanı İlham Aliyev, Beyaz Saray'da gerçekleştirilen görüşmenin ardından iki ülke arasındaki ticari ilişkileri ve savunma işbirliğini",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796167938.2714822
   }
 ]
