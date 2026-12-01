@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "saglik-bakanligindan-premature-dogum-ve-yenidogan-taramasi-verileri",
-    "title": "Sağlık Bakanlığından Prematüre Doğum ve Yenidoğan Taraması Verileri",
-    "summary": "Sağlık Bakanlığı tarafından yapılan açıklamada, bu yıl 703 bin 506 bebeğe yeni doğan taraması gerçekleştirildiği bildirildi.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794945999.477631
-  },
-  {
     "slug": "ukrayna-kuvvetlerinden-kerc-bogazi-uzerindeki-kritik-kopruye-fuze-darbesi",
     "title": "Ukrayna Kuvvetlerinden Kerç Boğazı Üzerindeki Kritik Köprüye Füze Darbesi",
     "summary": "Ukrayna ordusunun Flamingo seyir füzeleri ve insansız hava araçlarıyla Kerç Köprüsü'ne düzenlediği gece operasyonu, karayolu bağlantısının kesilmesine ve demiryolu hattının hasar almasına yol açtı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796097115.0547047
+  },
+  {
+    "slug": "arap-koalisyonu-husilerin-suudi-arabistana-yonelik-fuze-ve-iha-saldirilarini",
+    "title": "Arap koalisyonu husilerin Suudi Arabistan'a yönelik füze ve İHA saldırılarını engelledi",
+    "summary": "Arap koalisyonu hava savunma kuvvetleri, husiler tarafından suudi arabistan'ın riyad ve doğu bölgelerine fırlatılan seyir füzeleri ile insansız hava araçlarını imha etti.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796099835.5586178
   }
 ]
