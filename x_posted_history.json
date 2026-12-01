@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "otomotiv-sektorunde-atik-ananas-yapraklarindan-govde-paneli-donemi",
-    "title": "Otomotiv Sektöründe Atık Ananas Yapraklarından Gövde Paneli Dönemi",
-    "summary": "Japonya merkezli üretici Nissan, tarımsal atık niteliğindeki ananas yapraklarından elde edilen lifleri kullanarak doğal fiber takviyeli dış gövde panelleri geliştirdi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794956894.3969357
-  },
-  {
     "slug": "galatasarayin-macar-futbolcusu-roland-sallai-milli-takim-isinmasinda-sakatlandi",
     "title": "Galatasaray'ın Macar Futbolcusu Roland Sallai Milli Takım Isınmasında Sakatlandı",
     "summary": "Galatasaray forması giyen Roland Sallai, ülkesi Macaristan'ın Kuzey İrlanda ile yaptığı karşılaşma öncesinde sakatlık yaşadı. Tecrübeli futbolcu bu durum nedeniyle mücadeleye ilk 11'de başlayamadı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796107998.861845
+  },
+  {
+    "slug": "spacex-ve-cursor-yapay-zeka-urunlerini-grok-build-altinda-birlestirdi",
+    "title": "SpaceX ve Cursor yapay zeka ürünlerini Grok Build altında birleştirdi",
+    "summary": "SpaceX ve Cursor ortak bir duyuru yaparak yapay zeka kodlama araçlarını Grok Build markası altında topladı.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796110732.0113842
   }
 ]
