@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "dere-yataklarinda-altin-arama-furyasi-ticari-sektore-donustu",
-    "title": "Dere yataklarında altın arama furyası ticari sektöre dönüştü",
-    "summary": "Sosyal medya paylaşımlarıyla yayılan doğada altın arama faaliyetleri, yeni bir ticari alan yaratarak bireysel eğitim faaliyetlerine dönüştü.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794986869.8760867
-  },
-  {
     "slug": "istanbul-icin-lodos-firtinasi-ve-kuvvetli-ruzgar-alarmi-verildi",
     "title": "İstanbul İçin Lodos Fırtınası Ve Kuvvetli Rüzgar Alarmı Verildi",
     "summary": "İstanbul Valiliği ve AKOM, kent genelinde etkisini artırması beklenen lodos fırtınasına karşı vatandaşları tedbirli olmaya çağırdı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796137989.6748323
+  },
+  {
+    "slug": "toplu-konut-idaresi-baskani-sungur-uluslararasi-yatirimlari-degerlendirdi",
+    "title": "Toplu Konut İdaresi Başkanı Sungur uluslararası yatırımları değerlendirdi",
+    "summary": "Toplu Konut İdaresi Başkanı Mustafa Levent Sungur, Londra'daki bir yatırım konferansında kurumun yurt dışındaki projeler için yürüttüğü çalışmaları anlattı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796140711.3872135
   }
 ]
