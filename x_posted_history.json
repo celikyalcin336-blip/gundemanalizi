@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "sanghay-universitesindeki-gen-tedbirsizligi-skandali-sonrasi-gorevden-almalar",
-    "title": "Şanghay Üniversitesindeki Gen Tedbirsizliği Skandalı Sonrası Görevden Almalar",
-    "summary": "Çin'de deneysel gen tedavisi uygulanan bir çocuğun yaşamını yitirmesi ve bu durumun akademik raporda gizlenmesi üzerine Şanghay'daki bir enstitü yöneticisi görevden alındı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794965062.485308
-  },
-  {
     "slug": "nvidia-hisselerinde-yasanan-dusus-sonrasi-sec-sorusturma-baslatti",
     "title": "Nvidia Hisselerinde Yaşanan Düşüş Sonrası SEC Soruşturma Başlattı",
     "summary": "ABD Menkul Kıymetler ve Borsa Komisyonu, CEO ayrılığı ve casusluk iddialarının ardından teknoloji devi hakkında inceleme başlattı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796116176.893288
+  },
+  {
+    "slug": "istanbul-merkezli-maden-dolandiriciligi-operasyonunda-sekiz-supheli-yakalandi",
+    "title": "İstanbul merkezli maden dolandırıcılığı operasyonunda sekiz şüpheli yakalandı",
+    "summary": "Bakırköy Cumhuriyet Başsavcılığının yürüttüğü soruşturma doğrultusunda, İstanbul merkezli dört ilde gerçekleştirilen baskınlarda maden sektöründeki ilişkileri kullanarak dolandırıcılık yaptıkları belirlenen sekiz",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796118900.651759
   }
 ]
