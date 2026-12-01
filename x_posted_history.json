@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "abd-senatosundan-f-35-ve-fuze-sistemleri-odakli-trilyonluk-butce-teklifi",
-    "title": "ABD Senatosundan F-35 ve Füze Sistemleri Odaklı Trilyonluk Bütçe Teklifi",
-    "summary": "ABD Senatosu Cumhuriyetçileri, mühimmat, füze savunması ve F-35 programlarını merkeze alan devasa bir finansman tasarısını kamuoyuna açıkladı.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794973251.2425447
-  },
-  {
     "slug": "bodrum-golf-kulubu-tgf-turkiye-sampiyonluguna-ulasti",
     "title": "Bodrum Golf Kulübü TGF Türkiye Şampiyonluğuna Ulaştı",
     "status": "skipped",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796124346.2489512
+  },
+  {
+    "slug": "kahramanmarasta-islenen-cinayetin-iddianamesinde-yer-alan-mesajlar-ortaya-cikti",
+    "title": "Kahramanmaraş'ta işlenen cinayetin iddianamesinde yer alan mesajlar ortaya çıktı",
+    "summary": "Kahramanmaraş'ın Pazarcık ilçesinde Alev Koç’u araç içinde boğarak öldüren Hasan Hüseyin Subaşı hakkında ağırlaştırılmış müebbet hapis istemiyle dava açıldı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796127094.1323774
   }
 ]
