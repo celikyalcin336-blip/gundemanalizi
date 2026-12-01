@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "istanbul-avcilarda-kanser-hastasi-annenin-birikimini-alan-uvey-evlat-kayiplara-k",
-    "title": "İstanbul Avcılar'da Kanser Hastası Annenin Birikimini Alan Üvey Evlat Kayıplara Karıştı",
-    "summary": "Avcılar'da yaşayan yatalak kanser hastası kadının tüm birikimini araba almak bahanesiyle alan üvey oğlu, aracı edindikten kısa süre sonra ortadan kayboldu.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794951449.564436
-  },
-  {
     "slug": "almanyadan-ukraynaya-milyarlarca-euroluk-askeri-destek-paketi",
     "title": "Almanya'dan Ukrayna'ya Milyarlarca Euroluk Askeri Destek Paketi",
     "summary": "Almanya Savunma Bakanı Boris Pistorius, ülkesinin Ukrayna'ya önümüzdeki dönemde milyarlarca euro tutarında kapsamlı bir askeri yardım sağlayacağını duyurdu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796102556.021373
+  },
+  {
+    "slug": "hatayda-su-dolu-kuyuya-dusen-dort-yasindaki-nefes-yasam-mucadelesi-veriyor",
+    "title": "Hatay'da su dolu kuyuya düşen dört yaşındaki Nefes yaşam mücadelesi veriyor",
+    "summary": "Hatay'ın Kumlu ilçesinde ablalarıyla top oynarken altyapı çalışması için açılan su dolu kuyuya düşen dört yaşındaki Nefes Tek hastanede tedavi altına alındı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796105278.5340688
   }
 ]
