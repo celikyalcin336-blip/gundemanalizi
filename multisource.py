@@ -102,14 +102,16 @@ def find_siblings(primary: Dict, pool: List[Dict], max_n: int = 3) -> List[Dict]
         src = _clean_src_name(it.get("source", ""))
         if not src or src in seen_src:
             continue
-        if p_cat and it.get("category") and it.get("category") != p_cat:
-            continue
+        diff_cat = bool(p_cat and it.get("category") and it.get("category") != p_cat)
         b_tok = _tokens(it.get("title", ""))
         if len(b_tok) < 3:
             continue
         inter = len(p_tok & b_tok)
         ratio = inter / max(1, min(len(p_tok), len(b_tok)))
-        if (inter >= 4 and ratio >= 0.5) or (inter >= 3 and ratio >= 0.65):
+        if diff_cat:
+            if inter >= 4 and ratio >= 0.55:
+                scored.append((inter + ratio, src, it))
+        elif (inter >= 4 and ratio >= 0.45) or (inter >= 3 and ratio >= 0.55):
             scored.append((inter + ratio, src, it))
 
     scored.sort(key=lambda x: -x[0])
@@ -184,7 +186,7 @@ _FORBIDDEN_TEMPLATE_HEADINGS = {
 }
 
 
-def _build_prompt(sources: List[Dict], category: str, mode: str, extra_length_hint: bool = False, feedback: str = "") -> str:
+def _build_prompt(sources: List[Dict], category: str, mode: str, extra_length_hint: bool = False, feedback: str = "", extra_hint: str = "") -> str:
     blocks = []
     for i, s in enumerate(sources, 1):
         blocks.append(f"[{i}] KAYNAK: {s['name']}\nBaşlık: {s['title']}\nMetin: {s['body']}")
@@ -228,7 +230,10 @@ def _build_prompt(sources: List[Dict], category: str, mode: str, extra_length_hi
     else:
         src_instruction = f"Ters tırnak kullanmadan düz metinle: {sources[0]['name']} | Kaynağın aktardığı ana gelişme ve öne çıkan somut bilgi (1 cümle)"
 
-    feedback_block = f"\nÖNCEKİ DENEMEDEKİ HATA (MUTLAKA DÜZELT): {feedback}\n" if feedback else ""
+    feedback_block = ""
+    if feedback or extra_hint:
+        combined_fb = " ".join(x for x in (feedback, extra_hint) if x)
+        feedback_block = f"\nÖNCEKİ DENEMEDEKİ HATA / EK TALİMAT (MUTLAKA UYGULA): {combined_fb}\n"
 
     return f"""Sen Türkçe ulusal haber ve analiz sitesi Gündem Analizi'nin kıdemli baş editörüsün.
 {multi_rule}
@@ -538,7 +543,7 @@ def _salvage(data: Dict, chk: Dict, primary_title: str) -> Dict:
     return data
 
 
-def generate(sources: List[Dict], category: str = "Gündem", mode: str = "news") -> Optional[Dict]:
+def generate(sources: List[Dict], category: str = "Gündem", mode: str = "news", extra_hint: str = "") -> Optional[Dict]:
     if not sources or not getattr(config, "GEMINI_API_KEY", ""):
         return None
     try:
@@ -571,7 +576,7 @@ def generate(sources: List[Dict], category: str = "Gündem", mode: str = "news")
     for step_i, m_name in enumerate(attempt_chain):
         if _MODEL_COOLDOWN_UNTIL.get(m_name, 0.0) > time.time():
             continue
-        prompt = _build_prompt(sources, category, mode, feedback=feedback)
+        prompt = _build_prompt(sources, category, mode, feedback=feedback, extra_hint=extra_hint)
         try:
             res = client.models.generate_content(model=m_name, contents=prompt)
             raw = (res.text or "").strip() if res else ""
@@ -838,6 +843,66 @@ def render_html(data: Dict, sources: List[Dict], mode: str = "news") -> str:
 LAST_REJECT_REASON = ""
 
 
+def _source_5gram_overlap(rendered_html: str, sources: List[Dict]) -> float:
+    """Üretilen gövde <p> metni ile kaynak metinler arasındaki 5-gram kelime örtüşme oranını döndürür."""
+    p_chunks = re.findall(r"<p[^>]*>(.*?)</p>", rendered_html or "", re.S | re.I)
+    body_txt = _html.unescape(re.sub(r"<[^>]+>", " ", " ".join(p_chunks)))
+    w_our = re.findall(r"[a-zçğıöşü0-9]+", body_txt.replace("İ", "i").replace("I", "ı").lower())
+    if len(w_our) < 25:
+        return 0.0
+    g_our = {tuple(w_our[i:i + 5]) for i in range(len(w_our) - 4)}
+    if not g_our:
+        return 0.0
+    g_src = set()
+    for s in sources:
+        stxt = f"{s.get('title', '')} {s.get('body', '')}".replace("İ", "i").replace("I", "ı").lower()
+        ws = re.findall(r"[a-zçğıöşü0-9]+", stxt)
+        if len(ws) >= 5:
+            g_src.update(tuple(ws[i:i + 5]) for i in range(len(ws) - 4))
+    if not g_src:
+        return 0.0
+    return len(g_our & g_src) / len(g_our)
+
+
+def _assemble_candidate(data: Dict, sources: List[Dict], primary: Dict, category: str, mode: str) -> Dict:
+    import content_quality
+    import fact_guard
+    title = content_quality.clean_title_text(_strip_ticks(str(data.get("baslik") or "")))
+    if not (15 <= len(title) <= 140):
+        title = content_quality.clean_title_text(primary.get("title", ""))
+    src_blob = " ".join(f"{s['title']}. {s['body']}" for s in sources)
+    for hw in fact_guard.hype_violations(title, src_blob):
+        title = re.sub(rf"(?i)\b{re.escape(hw)}\s+", "", title).strip()
+    try:
+        title = fact_guard.to_turkish_sentence_case(title, src_blob)
+    except Exception:
+        pass
+    summary = content_quality.clean_summary_text(
+        _strip_ticks(str(data.get("ozet") or "")),
+        title,
+    )
+    body = render_html(data, sources, mode=mode)
+    content = content_quality.clean_article_html(body)
+    if len(summary) < 40:
+        summary = content_quality._norm(content).split(". ")[0][:158]
+    words = content_quality.visible_word_count(content)
+    is_thin = (
+        words < 380
+        if mode == "analysis"
+        else content_quality.is_thin_article(content, title=title, summary=summary, threshold=200)
+    )
+    overlap = _source_5gram_overlap(content, sources)
+    return {
+        "data": data,
+        "title": title,
+        "summary": summary,
+        "content": content,
+        "words": words,
+        "is_thin": is_thin,
+        "overlap": overlap,
+    }
+
+
 def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: str, mode: str = "news") -> Optional[Dict]:
     """
     Uçtan uca: kaynakları topla -> Gemini 3.5 ile yaz -> HTML'e çevir.
@@ -846,7 +911,6 @@ def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: 
     """
     global LAST_REJECT_REASON
     LAST_REJECT_REASON = ""
-    import content_quality
     import fact_guard
     sources = gather_sources(primary, primary_body, pool)
     for s in sources:
@@ -863,35 +927,36 @@ def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: 
     if not data:
         LAST_REJECT_REASON = "ai_failed"
         return None
-    title = content_quality.clean_title_text(_strip_ticks(str(data.get("baslik") or "")))
-    if not (15 <= len(title) <= 140):
-        title = content_quality.clean_title_text(primary.get("title", ""))
-    src_blob = " ".join(f"{s['title']}. {s['body']}" for s in sources)
-    for hw in fact_guard.hype_violations(title, src_blob):
-        title = re.sub(rf"(?i)\b{re.escape(hw)}\s+", "", title).strip()
-    try:
-        title = fact_guard.to_turkish_sentence_case(title, src_blob)
-    except Exception:
-        pass
-    summary = content_quality.clean_title_text(_strip_ticks(str(data.get("ozet") or "")))
-    body = render_html(data, sources, mode=mode)
-    content = content_quality.clean_article_html(body)
-    words = content_quality.visible_word_count(content)
-    min_words = 380 if mode == "analysis" else 170
-    if words < min_words:
+    cand = _assemble_candidate(data, sources, primary, category, mode)
+
+    # Ortak indeks eşiği (<200 gövde) veya kaynakla >%18 5-gram kopya örtüşmesinde aynı kaynaklarla 1 kez yeniden sentezle
+    if cand["is_thin"] or cand["overlap"] > 0.18:
+        hint = (
+            "Yalnızca verilen kaynaklardaki doğrulanmış olguları kullanarak tüm cümle yapılarını sıfırdan özgün biçimde yeniden kurgula, "
+            "kaynakla birebir 5 kelimelik dizilim bırakma ve gövdeyi en az 220 kelimelik doğal haber akışıyla tamamla."
+        )
+        data2 = generate(sources, category=category, mode=mode, extra_hint=hint)
+        if data2:
+            cand2 = _assemble_candidate(data2, sources, primary, category, mode)
+            # İnce eşiği geçeni, ikisi de geçiyorsa/kalıyorsa daha düşük 5-gram + daha dolgun gövdeyi seç
+            if (not cand2["is_thin"] and cand["is_thin"]) or (
+                cand2["is_thin"] == cand["is_thin"] and (cand2["overlap"] < cand["overlap"] - 0.03 or cand2["words"] > cand["words"])
+            ):
+                cand = cand2
+
+    min_floor = 380 if mode == "analysis" else 140
+    if cand["words"] < min_floor:
         LAST_REJECT_REASON = "too_short"
-        print(f"⚠️ [Çok Kaynaklı] Metin kısa kaldı ({words} kelime < {min_words}); haber atlandı.")
+        print(f"⚠️ [Çok Kaynaklı] Metin çok kısa kaldı ({cand['words']} kelime < {min_floor}); haber atlandı.")
         return None
-    if len(summary) < 40:
-        summary = content_quality._norm(content).split(". ")[0][:300]
-    print(f"✅ [Çok Kaynaklı] {data.get('_model')} ile {len(sources)} kaynaktan {words} kelimelik metin yazıldı: {title}")
+    print(f"✅ [Çok Kaynaklı] {cand['data'].get('_model')} ile {len(sources)} kaynaktan {cand['words']} kelimelik metin yazıldı (5g={cand['overlap']:.2f}, thin={cand['is_thin']}): {cand['title']}")
     return {
-        "title": title,
-        "summary": summary,
-        "content": content,
+        "title": cand["title"],
+        "summary": cand["summary"],
+        "content": cand["content"],
         "category": category,
         "source_count": len(sources),
         "sources": [s["name"] for s in sources],
-        "bullets": _as_list(data.get("maddeler"))[:4],
+        "bullets": _as_list(cand["data"].get("maddeler"))[:4],
         "sibling_items": [s["_raw_item"] for s in sources[1:] if s.get("_raw_item")],
     }

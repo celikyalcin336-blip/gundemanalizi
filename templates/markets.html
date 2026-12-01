@@ -7,7 +7,7 @@
     <meta name="description" content="{{ page_desc }}">
     <link rel="canonical" href="{{ canonical_url }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="{{ page_title }} | Gündem Analizi">
@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
@@ -64,16 +64,36 @@
       ]
     }
     </script>
+    {% if page_mode == 'gold' %}
+    {% set faq_items = [
+      ("Gram altın fiyatı hangi formülle hesaplanır?", "Türkiye'deki 24 ayar gram altın fiyatı, uluslararası ons altın (XAU/USD) değerinin 31,1035 grama bölünüp serbest piyasa USD/TRY kuruyla çarpılması ve yurt içi fiziki piyasa priminin eklenmesiyle oluşur."),
+      ("Yeni tarihli ile eski tarihli çeyrek, yarım ve tam altın arasında değer farkı var mı?", "T.C. Darphane basımı yeni ve eski tarihli ürünlerin ayarı (22 ayar / 916 milyem) ve gramajı (çeyrek 1,75 g, yarım 3,50 g, tam 7,00 g) birebir aynıdır; tek fark üzerindeki basım yılıdır."),
+      ("Cumhuriyet (Ata) altını ile Tam Ziynet altını neden farklı fiyatlanır?", "Tam Ziynet altını 7,00 gram ağırlığındayken Cumhuriyet (Ata) altını 7,216 gramdır. Aradaki yaklaşık 0,216 gram fazla has altın nedeniyle Cumhuriyet altını daha yüksek fiyatlanır."),
+      ("22 ayar bilezik bozdururken makas neden yüksek görünür?", "22 ayar bilezikte satın alırken model işçiliği ödenir; kuyumcuya geri satarken yalnızca 916 milyem saf altın karşılığı olan hurda alış kuru uygulanır."),
+      ("14 ayar ve 18 ayar altın ile 22 ayar arasındaki saflık farkı nedir?", "22 ayar altın %91,6 saf altın içerirken 18 ayar %75, 14 ayar ise %58,5 oranında saf altın barındırır; geri kalan oran dayanıklılık için eklenen bakır ve gümüş alaşımlarıdır."),
+      ("Kulplu ve kulpsuz çeyrek altın bozdururken fiyat değişir mi?", "Ziynet altınlarındaki kulp genellikle daha düşük ayarlı metalden veya küçük kaynaklı halkadan oluşur; kuyumcu tartımda kulp ağırlığını ayrı değerlendirebilir.")
+    ] %}
+    {% elif page_mode == 'fx' %}
+    {% set faq_items = [
+      ("Serbest piyasa döviz kuru ile TCMB gösterge kuru neden farklıdır?", "TCMB her iş günü saat 15:30'da gösterge niteliğinde tek referans kur ilan eder. Serbest piyasa ve Kapalıçarşı kurları ise küresel likidite ve yurt içi arz-talebe göre anlık değişir."),
+      ("Bankalarda hafta sonu ve mesai dışında döviz makası neden açılır?", "Bankalararası döviz piyasası kapalı olduğunda kurumlar ani kur oynaklığı riskini sınırlamak için alış ve satış arasındaki spread (makas) aralığını genişletir."),
+      ("EUR/USD paritesi Euro/TL kurunu nasıl etkiler?", "Euro/TL fiyatı pratikte USD/TRY kuru ile EUR/USD paritesinin çarpımına yakındır. Dolar/TL sabitken EUR/USD yükselirse Euro/TL kuru da yukarı gider."),
+      ("Döviz alımında kambiyo vergisi (BSMV) uygulanıyor mu?", "Banka ve yetkili müesseseler üzerinden yapılan döviz satış işlemlerinde yürürlükteki mevzuata göre binde 2 (%0,2) oranında Banka ve Sigorta Muameleleri Vergisi (BSMV) yansıtılmaktadır.")
+    ] %}
+    {% else %}
+    {% set faq_items = [
+      ("Canlı altın, döviz, kripto ve borsa verileri ne sıklıkla güncellenir?", "Sayfadaki serbest piyasa altın, döviz, kıymetli maden ve kripto verileri 30 saniyede bir otomatik yenilenir; Borsa İstanbul pay ve endeks verileri ise yasal kural gereği 15 dakika gecikmeli yayınlanır."),
+      ("Alış ve Satış (Makas) arasındaki fark nedir?", "Satış fiyatı kuyumcu veya döviz bürosundan satın alırken ödeyeceğiniz tutarı, Alış fiyatı ise elinizdeki altın veya dövizi bozdururken alacağınız tutarı gösterir."),
+      ("Varlıkların 10 yıllık geçmiş grafiği ve kıyaslaması nasıl incelenir?", "Tablodaki herhangi bir varlığın üzerine tıklayarak 1 günden 10 yıla kadar teknik grafiğine ulaşabilir veya 10Y Yatırım Kıyasla aracıyla getirileri karşılaştırabilirsiniz.")
+    ] %}
+    {% endif %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
+      "@type": "WebPage",
       "name": {{ h1_title | tojson }},
       "url": {{ canonical_url | tojson }},
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Tüm cihazlar",
       "inLanguage": "tr",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
       "publisher": {"@type": "NewsMediaOrganization", "name": "Gündem Analizi", "url": "https://xn--gndemanalizi-dlb.com.tr/"}
     }
     </script>
@@ -82,65 +102,13 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {% if page_mode == 'gold' %}
+        {% for q, a in faq_items %}
         {
           "@type": "Question",
-          "name": "Gram altın fiyatı hangi formülle hesaplanır?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Türkiye'deki 24 ayar gram altın fiyatı, uluslararası ons altın (XAU/USD) değerinin 31,1035 grama bölünüp serbest piyasa USD/TRY kuruyla çarpılması ve yurt içi fiziki piyasa priminin eklenmesiyle oluşur."}
-        },
-        {
-          "@type": "Question",
-          "name": "Yeni tarihli ile eski tarihli çeyrek, yarım ve tam altın arasında değer farkı var mı?",
-          "acceptedAnswer": {"@type": "Answer", "text": "T.C. Darphane basımı yeni ve eski tarihli ürünlerin ayarı (22 ayar / 916 milyem) ve gramajı (çeyrek 1,75 g, yarım 3,50 g, tam 7,00 g) birebir aynıdır; tek fark üzerindeki basım yılıdır."}
-        },
-        {
-          "@type": "Question",
-          "name": "Cumhuriyet (Ata) altını ile Tam Ziynet altını neden farklı fiyatlanır?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Tam Ziynet altını 7,00 gram ağırlığındayken Cumhuriyet (Ata) altını 7,216 gramdır. Aradaki yaklaşık 0,216 gram fazla has altın nedeniyle Cumhuriyet altını daha yüksek fiyatlanır."}
-        },
-        {
-          "@type": "Question",
-          "name": "22 ayar bilezik bozdururken makas neden yüksek görünür?",
-          "acceptedAnswer": {"@type": "Answer", "text": "22 ayar bilezikte satın alırken model işçiliği ödenir; kuyumcuya geri satarken yalnızca 916 milyem saf altın karşılığı olan hurda alış kuru uygulanır."}
-        }
-        {% elif page_mode == 'fx' %}
-        {
-          "@type": "Question",
-          "name": "Serbest piyasa döviz kuru ile TCMB gösterge kuru neden farklıdır?",
-          "acceptedAnswer": {"@type": "Answer", "text": "TCMB her iş günü saat 15:30'da gösterge niteliğinde tek referans kur ilan eder. Serbest piyasa ve Kapalıçarşı kurları ise küresel likidite ve yurt içi arz-talebe göre anlık değişir."}
-        },
-        {
-          "@type": "Question",
-          "name": "Bankalarda hafta sonu ve mesai dışında döviz makası neden açılır?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Bankalararası döviz piyasası kapalı olduğunda kurumlar ani kur oynaklığı riskini sınırlamak için alış ve satış arasındaki spread (makas) aralığını genişletir."}
-        },
-        {
-          "@type": "Question",
-          "name": "EUR/USD paritesi Euro/TL kurunu nasıl etkiler?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Euro/TL fiyatı pratikte USD/TRY kuru ile EUR/USD paritesinin çarpımına yakındır. Dolar/TL sabitken EUR/USD yükselirse Euro/TL kuru da yukarı gider."}
-        },
-        {
-          "@type": "Question",
-          "name": "Döviz alımında kambiyo vergisi (BSMV) uygulanıyor mu?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Banka ve yetkili müesseseler üzerinden yapılan döviz satış işlemlerinde yürürlükteki mevzuata göre binde 2 (%0,2) oranında Banka ve Sigorta Muameleleri Vergisi (BSMV) yansıtılmaktadır."}
-        }
-        {% else %}
-        {
-          "@type": "Question",
-          "name": "Canlı altın, döviz, kripto ve borsa verileri ne sıklıkla güncellenir?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki serbest piyasa altın, döviz, kıymetli maden ve kripto verileri 30 saniyede bir otomatik yenilenir; Borsa İstanbul pay ve endeks verileri ise yasal kural gereği 15 dakika gecikmeli yayınlanır."}
-        },
-        {
-          "@type": "Question",
-          "name": "Alış ve Satış (Makas) arasındaki fark nedir?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Satış fiyatı kuyumcu veya döviz bürosundan satın alırken ödeyeceğiniz tutarı, Alış fiyatı ise elinizdeki altın veya dövizi bozdururken alacağınız tutarı gösterir."}
-        },
-        {
-          "@type": "Question",
-          "name": "Varlıkların 10 yıllık geçmiş grafiği ve kıyaslaması nasıl incelenir?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Tablodaki herhangi bir varlığın üzerine tıklayarak 1 günden 10 yıla kadar teknik grafiğine ulaşabilir veya 10Y Yatırım Kıyasla aracıyla getirileri karşılaştırabilirsiniz."}
-        }
-        {% endif %}
+          "name": {{ q | tojson }},
+          "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
       ]
     }
     </script>
@@ -643,30 +611,12 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-900 pt-2">Altın Fiyatları Hakkında Sıkça Sorulan Sorular</h3>
             <div class="ga-faq">
-                <details open>
-                    <summary>Gram altın fiyatı hangi formülle hesaplanır?</summary>
-                    <p>Uluslararası ons altın dolar fiyatı 31,1035 grama bölünerek gram/USD değeri bulunur; ardından serbest piyasa Dolar/TL kuruyla çarpılıp yurt içi prim eklenerek 24 ayar gram TL fiyatı oluşur.</p>
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
                 </details>
-                <details>
-                    <summary>Yeni ve eski tarihli çeyrek, yarım, tam altın arasında fark var mı?</summary>
-                    <p>Darphane basımı yeni ve eski tarihli ürünlerin gramajı ve 22 ayar saflığı birebir aynıdır; tek fark üzerinde yazılı olan basım yılıdır.</p>
-                </details>
-                <details>
-                    <summary>Cumhuriyet (Ata) altını ile Tam Ziynet altını farkı nedir?</summary>
-                    <p>Tam Ziynet 7,00 gram iken Cumhuriyet (Ata) altını 7,216 gramdır. Cumhuriyet altını yaklaşık 0,216 gram daha fazla altın içerdiği için satış fiyatı daha yüksektir.</p>
-                </details>
-                <details>
-                    <summary>22 ayar bilezik alım-satımında makas neden değişir?</summary>
-                    <p>İşçilikli takı modellerinde satış fiyatına atölye işçiliği eklenir; bozdurmada ise yalnızca 916 milyem has karşılığı hurda alış kuru uygulanır.</p>
-                </details>
-                <details>
-                    <summary>14 ayar ve 18 ayar altın ile 22 ayar arasındaki saflık farkı nedir?</summary>
-                    <p>22 ayar altın %91,6 saf altın içerirken 18 ayar %75, 14 ayar ise %58,5 oranında saf altın barındırır; geri kalan oran dayanıklılık için eklenen bakır ve gümüş alaşımlarıdır.</p>
-                </details>
-                <details>
-                    <summary>Kulplu ve kulpsuz çeyrek altın bozdururken fiyat değişir mi?</summary>
-                    <p>Ziynet altınlarındaki kulp genellikle daha düşük ayarlı metalden veya küçük kaynaklı halkadan oluşur; kuyumcu tartımda kulp ağırlığını ayrı değerlendirebilir.</p>
-                </details>
+                {% endfor %}
             </div>
         </section>
         {% elif page_mode == 'fx' %}
@@ -678,22 +628,12 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-900 pt-2">Döviz Kurları Hakkında Sıkça Sorulan Sorular</h3>
             <div class="ga-faq">
-                <details open>
-                    <summary>Serbest piyasa döviz kuru ile TCMB kuru neden farklıdır?</summary>
-                    <p>TCMB saat 15:30'da gün sonu gösterge referansı yayımlar; serbest piyasa kurları ise küresel işlemler ve yerel nakit talebine göre her saniye değişir.</p>
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
                 </details>
-                <details>
-                    <summary>Hafta sonu bankalarda dolar ve euro makası neden açılır?</summary>
-                    <p>Uluslararası döviz piyasaları Cuma gece kapanıp Pazar gecesi açıldığı için bankalar hafta sonu belirsizliğine karşı alış-satış farkını geniş tutar.</p>
-                </details>
-                <details>
-                    <summary>EUR/USD paritesinin yükselmesi Euro/TL'yi nasıl etkiler?</summary>
-                    <p>Euro/TL kabaca USD/TRY × EUR/USD şeklinde fiyatlanır; bu nedenle parite yükseldiğinde Euro, Dolar karşısında ve TL bazında değer kazanır.</p>
-                </details>
-                <details>
-                    <summary>Kambiyo gider vergisi (BSMV) hangi işlemlerde kesilir?</summary>
-                    <p>Yetkili banka ve döviz kuruluşlarından yapılan döviz alış (müşteri yönünden döviz satın alma) işlemlerinde yürürlükteki binde 2 oranı uygulanır.</p>
-                </details>
+                {% endfor %}
             </div>
         </section>
         {% else %}
@@ -704,20 +644,14 @@
                 <p>Yalnızca anlık fiyat takibiyle kalmayıp üst menüdeki <a href="/piyasalar/kiyasla" class="text-red-600 font-bold hover:underline">10Y Yatırım Kıyasla</a> aracıyla altın, dolar, BIST 100 ve Bitcoin'in geçmiş dönem getirilerini karşılaştırabilir, <a href="/piyasalar/karne" class="text-red-600 font-bold hover:underline">Canlı Piyasa Karnesi</a> ile haftanın, ayın ve yılın en çok kazandıran varlıklarını görebilir, <a href="/piyasalar/portfoyum" class="text-red-600 font-bold hover:underline">Portföyüm</a> sayfasıyla tarayıcınızda üyeliksiz varlık takibi yapabilirsiniz.</p>
                 <p>Çok varlıklı piyasa takibinde en önemli gösterge yalnızca TL bazlı nominal yükseliş değil, aynı varlığın USD bazlı ve enflasyondan arındırılmış reel getirisidir. Örneğin Brent petrol ve küresel doğalgaz fiyatları Türkiye'deki akaryakıt maliyetleri ile enflasyon beklentilerini etkilerken, BIST 100 endeksi ve şirket hisseleri merkez bankası faiz kararları ile döviz likiditesine duyarlı biçimde fiyatlanır.</p>
             </div>
-            <h3 class="text-base font-extrabold text-slate-900 pt-2">Piyasa Verileri Hakkında Sıkça Sorulan Sorular</h3>
+            <h3 class="text-base font-extrabold text-slate-900 pt-2">{% if page_mode == 'gold' %}Altın Fiyatları{% elif page_mode == 'fx' %}Döviz Kurları{% else %}Piyasa Verileri{% endif %} Hakkında Sıkça Sorulan Sorular</h3>
             <div class="ga-faq">
-                <details open>
-                    <summary>Fiyatlar hangi sıklıkla güncelleniyor?</summary>
-                    <p>Serbest piyasa altın, döviz ve kripto fiyatları her 30 saniyede bir otomatik yenilenir; BIST hisse ve endeksleri 15 dakika gecikmeli güncellenir.</p>
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
                 </details>
-                <details>
-                    <summary>Alış ve Satış (Makas) arasındaki fark nedir?</summary>
-                    <p>Satış fiyatı alım yaparken ödeyeceğiniz tutarı; Alış fiyatı ise elinizdeki varlığı nakde çevirirken alacağınız tutarı gösterir.</p>
-                </details>
-                <details>
-                    <summary>Herhangi bir hisse veya emtianın 10 yıllık grafiği nasıl açılır?</summary>
-                    <p>Yukarıdaki sekmelerde yer alan herhangi bir satıra tıklayarak 1 günden 10 yıla kadar MA50/MA200 teknik grafiğe ve dönüşüm tablosuna ulaşabilirsiniz.</p>
-                </details>
+                {% endfor %}
             </div>
         </section>
         {% endif %}
@@ -749,7 +683,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · Doğru Haber, Tarafsız Analiz</span>
+            <span>© {{ now_year }} Gündem Analizi · Doğru Haber, Tarafsız Analiz</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/altin-fiyatlari" class="hover:text-slate-900">Altın Fiyatları</a>
                 <a href="/doviz-kurlari" class="hover:text-slate-900">Döviz Kurları</a>

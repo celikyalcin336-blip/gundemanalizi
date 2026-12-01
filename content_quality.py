@@ -417,6 +417,16 @@ def clean_article_html(content: str) -> str:
         return f'<{tag}{attrs} id="{hid}">{inner}</{tag}>'
 
     c = re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", _add_heading_id, c, flags=re.S | re.I)
+    try:
+        import fact_guard
+        c = re.sub(
+            r"(<(?:p|li|h[23])[^>]*>)(.*?)(</(?:p|li|h[23])>)",
+            lambda m: f"{m.group(1)}{fact_guard.sanitize_ai_translation_leaks(m.group(2))}{m.group(3)}",
+            c,
+            flags=re.S | re.I,
+        )
+    except Exception:
+        pass
     return c
 
 
@@ -516,6 +526,7 @@ def clean_summary_text(summary: str, fallback_title: str = "") -> str:
     try:
         import fact_guard
         s = fact_guard.strip_source_junk(s)
+        s = fact_guard.sanitize_ai_translation_leaks(s)
     except Exception:
         pass
     if len(s) > 220:

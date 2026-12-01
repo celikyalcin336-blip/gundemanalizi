@@ -142,9 +142,13 @@ def process_single_news(item: dict, pool: list = None) -> bool:
     clean_c = content_quality.clean_article_html(article_data.get("content") or "")
     category = database.normalize_category_name(article_data.get("category") or item_category or "Gündem") or "Gündem"
 
-    if len(clean_t) < 15 or content_quality.visible_word_count(clean_c) < 170:
+    _ms_thresh = 200 if 'class="ga-multi"' in clean_c else 220
+    _is_thin_pub = content_quality.is_thin_article(clean_c, title=clean_t, summary=clean_s, threshold=_ms_thresh)
+    if len(clean_t) < 15 or content_quality.visible_word_count(clean_c) < 140:
         print(f"⛔ [KESİN EMİR - YETERSİZ İÇERİK ENGELLENDİ] '{clean_t[:50]}' kelime/başlık barajını geçemedi; yayınlanmadı.")
         return False
+    if _is_thin_pub:
+        print(f"ℹ️ [Kısa Akış Notu] '{clean_t[:50]}' saf gövde barajının altında; akış için yayında tutulup vitrin/dizinde geri planda kalacak.")
 
     # Makale ve görsel tam hazır olduğunda atomik olarak rezerve et
     if not database.claim_news_for_processing(news_hash, title=title, source=source, link=link):

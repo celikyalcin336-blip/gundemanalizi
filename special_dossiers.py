@@ -19,7 +19,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_19_emekli_4ay",
         "title": "TÜİK 4 aylık enflasyon verisiyle Ocak 2027 emekli ve memur maaş tablosu: Kök aylıklarda kesinleşen hesap",
-        "summary": "TÜİK'in Temmuz–Ekim 2026 dönemine ait dört aylık TÜFE verileriyle SSK ve Bağ-Kur emeklileri için yüzde 8,29 artış şimdiden oluştu; memur ve memur emeklilerinde ise toplu sözleşmeye eklenecek enflasyon farkı netleşmeye başladı.",
+        "summary": "TÜİK'in 4 aylık TÜFE verileriyle SSK ve Bağ-Kur emeklilerinde %8,29 artış oluştu; memur ve memur emeklilerinde enflasyon farkı netleşti.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261119_tl2.jpg",
@@ -82,7 +82,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_23_asgari_sgk",
         "title": "Aralık 2026 Asgari Ücret Tespit Komisyonu öncesi resmi bordro tablosu: İşveren maliyeti, SGK borçlanması ve kıdem hesabı",
-        "summary": "Aralık ayında toplanacak Asgari Ücret Tespit Komisyonu öncesinde yürürlükteki 33.030 TL brüt asgari ücretin sektörel işveren maliyeti, 31 Aralık 2026 son tarihli doğum ve askerlik borçlanması tutarları ile kıdem tazminatı geçiş hesabı netleşti.",
+        "summary": "33.030 TL brüt asgari ücretin sektörel işveren maliyeti, 31 Aralık son tarihli SGK borçlanma tarifesi ve yıl sonu kıdem tazminatı hesabı netleşti.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261123_asgari.jpg",
@@ -142,7 +142,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_25_ydo_2027_vergi_harc",
         "title": "2027 vergi, harç ve ceza tablosu: Yüzde 27,83 yeniden değerleme oranıyla pasaport, ehliyet ve IMEI tutarları",
-        "summary": "Resmî Gazete'de yayımlanan 599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği ile yüzde 27,83 olarak ilan edilen yeniden değerleme oranı sonrasında 1 Ocak 2027'de güncellenecek pasaport, ehliyet, IMEI kayıt, yurt dışı çıkış harcı, MTV ve trafik cezası tablosu netleşti.",
+        "summary": "Resmî Gazete'deki %27,83 yeniden değerleme oranıyla 1 Ocak 2027'de güncellenecek pasaport, ehliyet, IMEI harcı, MTV ve trafik cezası tablosu.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261125_ydo.jpg",
@@ -201,7 +201,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_26_osym_meb_2027_takvim",
         "title": "ÖSYM 2027 sınav takvimi ve MEB tatil rehberi: YKS, KPSS, LGS, MSÜ ve 15 tatil resmi tarih tablosu",
-        "summary": "ÖSYM ve Millî Eğitim Bakanlığı'nın yayımladığı 2027 resmi takvimiyle YKS (19–20 Haziran), LGS (13 Haziran), MSÜ (20 Mart), MEB-AGS (8–9 Mayıs), DGS (18 Temmuz) ve KPSS A Grubu (12–19 Eylül) başvuru, sınav ve sonuç günleri ile 15 tatil takvimi kesinleşti.",
+        "summary": "ÖSYM ve MEB 2027 resmi takvimiyle YKS, LGS, MSÜ, DGS ve KPSS sınav tarihleri ile 15 tatil ve yaz tatili başlangıç günleri kesinleşti.",
         "category": "Eğitim",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261126_sinav2027.jpg",
@@ -259,7 +259,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_30_resmi_tatiller_2027",
         "title": "2027 resmî tatiller ve izin birleştirme rehberi: 3,5 gün yıllık izinle 18 gün kesintisiz tatil tablosu",
-        "summary": "2429 sayılı Kanun ve Diyanet İşleri Başkanlığı 2027 takvimine göre Ramazan Bayramı (8–11 Mart), Kurban Bayramı (15–19 Mayıs) ve yıl boyu tüm resmî tatillerin hafta içi dağılımı, 19 Mayıs çakışması ve 4857 sayılı İş Kanunu izin kuralları netleşti.",
+        "summary": "2429 sayılı Kanun ve Diyanet 2027 takvimine göre Ramazan ve Kurban Bayramı tarihleri, 19 Mayıs çakışması ve yıllık izin planlama rehberi.",
         "category": "Gündem",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261130_tatil2027.jpg",
@@ -324,7 +324,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_11_30_gelir_vergisi_2027",
         "title": "2026–2027 gelir vergisi dilimleri ve maaş kesinti rehberi: Yüzde 27,83 yeniden değerleme oranıyla yeni tablo",
-        "summary": "GİB 332 Seri No.lu Gelir Vergisi Genel Tebliği ile uygulanan 2026 yılı vergi tarifesi, 50 bin ile 150 bin TL arası brüt maaşların yıl içi net düşüş tablosu ve 599 Sıra No.lu Tebliğdeki yüzde 27,83 yeniden değerleme oranına göre 2027 dilim hesabı netleşti.",
+        "summary": "GİB 332 No.lu Tebliğ 2026 vergi dilimleri, brüt maaşların yıl içi net kesinti tablosu ve 2027 yeniden değerleme (%27,83) dilim hesabı.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261130_vergi2027.jpg",
@@ -404,7 +404,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_12_01_kidem_ihbar_2026_2027",
         "title": "2026–2027 kıdem ve ihbar tazminatı rehberi: 73.729,87 TL tavanla yıl bazlı net ödeme tablosu",
-        "summary": "Hazine ve Maliye Bakanlığı genelgesiyle 1 Temmuz–31 Aralık 2026 dönemi için 73.729,87 TL olarak uygulanan kıdem tazminatı tavanı, 1 ila 20 yıllık net ödeme tablosu, 4857 sayılı Kanun m.17 ihbar süreleri ve 2026 işsizlik ödeneği sınırları tek rehberde.",
+        "summary": "73.729,87 TL kıdem tazminatı tavanıyla 1 ila 20 yıllık net ödeme tablosu, 4857 sayılı Kanun m.17 ihbar süreleri ve işsizlik ödeneği.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261201_kidem2026.jpg",
@@ -478,7 +478,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_12_01_kira_kredi_mevduat_2026",
         "title": "Kira artışı, konut kredisi ve vadeli mevduat rehberi: 2026 yasal formüller ve vergi maliyet tablosu",
-        "summary": "Türk Borçlar Kanunu m.344 kapsamında 12 aylık TÜFE ortalaması kira zammı kuralı, ihtiyaç ve konut kredilerinde KKDF+BSMV vergi çarpanı tablosu ve 365 gün esasıyla 100 bin ile 1 milyon TL arası net vadeli mevduat getirileri hesaplandı.",
+        "summary": "TBK m.344 12 aylık TÜFE kira zammı kuralı, konut ve ihtiyaç kredisi KKDF+BSMV vergi farkları ile vadeli mevduat net getiri rehberi.",
         "category": "Ekonomi",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261201_kirakredi.jpg",
@@ -546,7 +546,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_12_01_otomobil_otv_elektrikli_yakit",
         "title": "Sıfır otomobil ÖTV piramidi ve elektrikli vs benzinli yakıt maliyeti: 2026–2027 gerçek sahip olma tablosu",
-        "summary": "4760 sayılı ÖTV Kanunu ve 3065 sayılı KDV Kanunu kapsamında elektrikli ve içten yanmalı binek araçlarda verginin vergisi hesabı, 15.000 km yıllık benzin-dizel-LPG-elektrik yakıt maliyeti kıyaslaması ve 197 sayılı MTV Kanunu'na göre 2027 takvim kuralları.",
+        "summary": "4760 sayılı ÖTV Kanunu kapsamında elektrikli ve benzinli araçların vergi piramidi ile 15.000 km yıllık yakıt ve enerji maliyeti kıyaslaması.",
         "category": "Otomobil",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261201_otv_yakit.jpg",
@@ -607,7 +607,7 @@ SPECIAL_DOSSIERS: List[Dict] = [
     {
         "key": "special_dossier_2026_12_01_btk_imei_e_devlet_siber_rehber",
         "title": "Yurt dışı telefon IMEI kaydı, 120+120 gün kuralı ve e-Devlet dijital güvenlik rehberi: BTK 2026–2027 kuralları",
-        "summary": "Bilgi Teknolojileri ve İletişim Kurumu (BTK) yönetmeliğine göre fiziksel SIM ve eSIM için 120+120 gün kayıtsız kullanım süresi, 3 yıl pasaport eşleştirme zorunluluğu, 54.258 TL'den 69.358 TL'ye çıkan IMEI harcında 31 Aralık sınırı ve e-Devlet'te 5 kritik güvenlik kontrolü.",
+        "summary": "BTK yönetmeliğine göre 120+120 gün IMEI kullanım kuralı, 31 Aralık 2026 harç sınırı ve e-Devlet üzerinden alınacak 5 kritik güvenlik önlemi.",
         "category": "Teknoloji",
         "source": "Gündem Analizi Özel",
         "image_filename": "post_ozel_20261201_imei_btk.jpg",
@@ -766,9 +766,118 @@ def seed_special_dossiers(max_publish: int = 0) -> int:
                         print(f"Özel dosya Telegram uyarısı: {_te}")
                     if max_publish > 0 and published_count >= max_publish:
                         break
+        try:
+            sync_existing_dossiers_v1()
+        except Exception as _syne:
+            print(f"Özel dosya senkron uyarısı: {_syne}")
         return published_count
     finally:
         _SEED_LOCK.release()
+
+
+DOSSIER_GOV_SOURCES: Dict[str, List[tuple]] = {
+    "special_dossier_2026_11_19_emekli_4ay": [
+        ("TÜİK Tüketici Fiyat Endeksi Bültenleri", "https://www.tuik.gov.tr/"),
+        ("Sosyal Güvenlik Kurumu (SGK) Emeklilik İşlemleri", "https://www.sgk.gov.tr/"),
+        ("Resmî Gazete Kanun ve Tebliğ Arşivi", "https://www.resmigazete.gov.tr/"),
+    ],
+    "special_dossier_2026_11_23_asgari_sgk": [
+        ("Çalışma ve Sosyal Güvenlik Bakanlığı Asgari Ücret Verileri", "https://www.csgb.gov.tr/"),
+        ("SGK Hizmet Borçlanması ve Teşvik Mevzuatı", "https://www.sgk.gov.tr/"),
+        ("Resmî Gazete Resmî Tarifeler", "https://www.resmigazete.gov.tr/"),
+    ],
+    "special_dossier_2026_11_25_ydo_2027_vergi_harc": [
+        ("Gelir İdaresi Başkanlığı (GİB) Harç ve Vergi Tarifeleri", "https://www.gib.gov.tr/"),
+        ("Resmî Gazete 599 No.lu VUK Genel Tebliği", "https://www.resmigazete.gov.tr/"),
+        ("TÜİK Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE)", "https://www.tuik.gov.tr/"),
+    ],
+    "special_dossier_2026_11_26_osym_meb_2027_takvim": [
+        ("ÖSYM Resmi Sınav ve Başvuru Takvimi", "https://www.osym.gov.tr/"),
+        ("T.C. Millî Eğitim Bakanlığı Çalışma Takvimi", "https://www.meb.gov.tr/"),
+    ],
+    "special_dossier_2026_11_30_resmi_tatiller_2027": [
+        ("Cumhurbaşkanlığı Mevzuat Bilgi Sistemi (2429 Sayılı Kanun)", "https://www.mevzuat.gov.tr/"),
+        ("T.C. Diyanet İşleri Başkanlığı Dinî Günler Takvimi", "https://vakithesaplama.diyanet.gov.tr/"),
+    ],
+    "special_dossier_2026_11_30_gelir_vergisi_2027": [
+        ("Gelir İdaresi Başkanlığı (GİB) Gelir Vergisi Tarifeleri", "https://www.gib.gov.tr/"),
+        ("Resmî Gazete 332 Seri No.lu Genel Tebliğ", "https://www.resmigazete.gov.tr/"),
+    ],
+    "special_dossier_2026_12_01_kidem_ihbar_2026_2027": [
+        ("Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgesi", "https://www.hmb.gov.tr/"),
+        ("Çalışma ve Sosyal Güvenlik Bakanlığı İş Mevzuatı", "https://www.csgb.gov.tr/"),
+        ("Mevzuat Bilgi Sistemi (1475 ve 4857 Sayılı Kanunlar)", "https://www.mevzuat.gov.tr/"),
+    ],
+    "special_dossier_2026_12_01_kira_kredi_mevduat_2026": [
+        ("Türkiye Cumhuriyet Merkez Bankası (TCMB) Faiz ve Stopaj Verileri", "https://www.tcmb.gov.tr/"),
+        ("TÜİK Tüketici Fiyat Endeksi (12 Aylık Ortalama TÜFE)", "https://www.tuik.gov.tr/"),
+        ("Mevzuat Bilgi Sistemi (6098 Sayılı TBK m.344)", "https://www.mevzuat.gov.tr/"),
+    ],
+    "special_dossier_2026_12_01_otomobil_otv_elektrikli_yakit": [
+        ("Gelir İdaresi Başkanlığı (GİB) ÖTV ve MTV Tarifeleri", "https://www.gib.gov.tr/"),
+        ("Mevzuat Bilgi Sistemi (4760 Sayılı ÖTV Kanunu)", "https://www.mevzuat.gov.tr/"),
+        ("EPDK Akaryakıt ve Enerji Piyasası Duyuruları", "https://www.epdk.gov.tr/"),
+    ],
+    "special_dossier_2026_12_01_btk_imei_e_devlet_siber_rehber": [
+        ("Bilgi Teknolojileri ve İletişim Kurumu (BTK) Mobil Cihaz Kayıt Sistemi", "https://www.btk.gov.tr/"),
+        ("e-Devlet Kapısı IMEI Sorgulama ve Kayıt Hizmeti", "https://www.turkiye.gov.tr/"),
+        ("Gelir İdaresi Başkanlığı (GİB) Harç Ödeme Rehberi", "https://www.gib.gov.tr/"),
+    ],
+}
+
+
+def _inject_gov_sources_into_dossiers() -> None:
+    """Her Özel Dosyanın HTML gövdesine en az 2 tıklanabilir resmî (.gov.tr) kaynak bağlantısı ekler."""
+    for item in SPECIAL_DOSSIERS:
+        k = item.get("key") or ""
+        links = DOSSIER_GOV_SOURCES.get(k) or []
+        if not links:
+            continue
+        html_body = item.get("content") or ""
+        if 'class="ga-gov-sources"' in html_body:
+            continue
+        li_html = "".join(
+            f'<li><a href="{u}" target="_blank" rel="noopener noreferrer" class="text-red-600 font-semibold hover:underline">{lbl} →</a></li>'
+            for lbl, u in links
+        )
+        block = (
+            '\n<div class="ga-gov-sources mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200">'
+            '<p class="font-bold text-slate-900 text-sm mb-2">Resmî Başvuru ve Doğrulama Kaynakları</p>'
+            f'<ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">{li_html}</ul>'
+            '</div>'
+        )
+        item["content"] = html_body + block
+
+
+_inject_gov_sources_into_dossiers()
+
+
+def sync_existing_dossiers_v1() -> int:
+    """Mevcut yayındaki Özel Dosyaların DB'deki özet ve içeriklerini (slug/id değiştirmeden) tek seferlik günceller."""
+    import database
+    if database.get_setting("dossiers_gov_links_v1", "") == "1":
+        return 0
+    updated = 0
+    try:
+        with database.get_connection() as conn:
+            rows = conn.execute(
+                "SELECT id, title FROM articles WHERE source = 'Gündem Analizi Özel'"
+            ).fetchall()
+            for r in rows:
+                t_norm = " ".join(str(r["title"] or "").strip().lower().split())
+                for item in SPECIAL_DOSSIERS:
+                    it_norm = " ".join(str(item.get("title") or "").strip().lower().split())
+                    if t_norm == it_norm or (len(t_norm) >= 40 and t_norm[:45] == it_norm[:45]):
+                        conn.execute(
+                            "UPDATE articles SET summary = ?, content = ? WHERE id = ?",
+                            (item["summary"], item["content"], r["id"]),
+                        )
+                        updated += 1
+                        break
+        database.set_setting("dossiers_gov_links_v1", "1")
+    except Exception as _se:
+        print(f"sync_existing_dossiers_v1 uyarısı: {_se}")
+    return updated
 
 
 # ---------------------------------------------------------------------------

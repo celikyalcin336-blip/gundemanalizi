@@ -7,7 +7,7 @@
     <meta name="description" content="{{ data.city.name }} ilindeki bugünkü ({{ data.shift_date_tr }}) güncel nöbetçi eczaneler listesi ({{ data.count }} eczane). İlçeye göre filtreleyin, yol tarifi alın veya telefonla arayın.">
     <link rel="canonical" href="{{ canonical_url }}">
     {% if is_indexable %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% else %}<meta name="robots" content="noindex, follow">{% endif %}
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="{{ data.city.name }} Nöbetçi Eczaneler ({{ data.shift_date_tr }}) | Gündem Analizi">
@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
@@ -58,17 +58,6 @@
         {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
         {"@type": "ListItem", "position": 2, "name": "Nöbetçi Eczaneler", "item": "https://xn--gndemanalizi-dlb.com.tr/nobetci-eczaneler"}{% if is_city_page %},
         {"@type": "ListItem", "position": 3, "name": {{ (data.city.name + ' Nöbetçi Eczaneler') | tojson }}, "item": {{ canonical_url | tojson }}}{% endif %}
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "{{ data.city.name }} nöbetçi eczaneler saat kaça kadar açık?", "acceptedAnswer": {"@type": "Answer", "text": "Nöbetçi eczaneler hafta içi ve cumartesi günleri 18:30'dan ertesi sabah 08:30'a kadar, pazar ve resmi tatillerde ise 24 saat kesintisiz hizmet verir."}},
-        {"@type": "Question", "name": "{{ data.city.name }} ilinde bugün kaç nöbetçi eczane var?", "acceptedAnswer": {"@type": "Answer", "text": "{{ data.shift_date_tr }} nöbet dönemi için {{ data.city.name }} genelinde {{ data.district_total }} ilçede toplam {{ data.count }} nöbetçi eczane listelenmektedir."}},
-        {"@type": "Question", "name": "Resmi e-Devlet TİTCK nöbetçi eczane sorgulaması nasıl yapılır?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki e-Devlet TİTCK bağlantısı üzerinden Sağlık Bakanlığı resmi nöbetçi eczane sorgulama ekranına doğrudan ulaşabilirsiniz."}}
       ]
     }
     </script>
@@ -233,7 +222,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · 81 İl Nöbetçi Eczaneler</span>
+            <span>© {{ now_year }} Gündem Analizi · 81 İl Nöbetçi Eczaneler</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/nobetci-eczaneler" class="hover:text-slate-900">Nöbetçi Eczaneler</a>
                 <a href="/namaz-vakitleri" class="hover:text-slate-900">Namaz Vakitleri</a>

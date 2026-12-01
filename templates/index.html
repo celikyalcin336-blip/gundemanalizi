@@ -11,7 +11,7 @@
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 
     <!-- Favicon & Touch Icon -->
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <link rel="apple-touch-icon" href="/assets/logo.png">
 
     <!-- Google Fonts: Non-blocking Font Display Swap -->
@@ -19,11 +19,11 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
     <!-- Ultra Hızlı Statik CSS (3.5MB Tailwind CDN Yerine 14KB Gzip) -->
-    {% set _lcp_list = slider_articles if (slider_articles and slider_articles|length > 0) else articles %}
+    {% set _lcp_list = slider_articles if (not active_category and not search_query and slider_articles and slider_articles|length > 0) else articles %}
     {% if _lcp_list and _lcp_list[0].image_path %}
     <link rel="preload" as="image" href="/images/{{ _lcp_list[0].image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <script src="/assets/lucide.min.js" defer></script>
     <script src="/assets/app.js?v=20261130_2" defer></script>
 
@@ -1117,9 +1117,10 @@
                 <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-red-400 hover:shadow-md transition shadow-xs flex flex-col group">
                     <a href="/haber/{{ a.slug }}" class="relative block aspect-[16/10] overflow-hidden bg-slate-100">
                         {% if a.image_path %}
+                            {% set _grid_lcp = loop.first and (active_category or search_query or not (slider_articles and slider_articles|length > 0)) %}
                             <img width="800" height="450" src="/images/{{ a.image_path.replace('\\', '/').split('/')[-1] }}" 
                                  alt="{{ a.title }}"
-                                 loading="lazy"
+                                 loading="{{ 'eager' if _grid_lcp else 'lazy' }}"{% if _grid_lcp %} fetchpriority="high"{% endif %}
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                         {% else %}
                             <div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400">
@@ -1275,7 +1276,7 @@
                         <div class="lg:col-span-7 relative h-[260px] sm:h-[360px] lg:h-[420px] overflow-hidden bg-slate-100">
                             <a href="/haber/{{ hero.slug }}" class="block w-full h-full">
                                 {% if hero.image_path %}
-                                    <img width="800" height="450" src="/images/{{ hero.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ hero.title }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out aspect-[16/9]">
+                                    <img width="800" height="450" src="/images/{{ hero.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ hero.title }}" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out aspect-[16/9]">
                                 {% else %}
                                     <div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400">
                                         <i data-lucide="image" class="w-16 h-16"></i>
@@ -1585,7 +1586,7 @@
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
             <div>
-                © 2026 Gündem Analizi - Tüm Hakları Saklıdır. Kaynak gösterilmeden alıntı yapılamaz.
+                © {{ now_year }} Gündem Analizi - Tüm Hakları Saklıdır. Kaynak gösterilmeden alıntı yapılamaz.
             </div>
             <div class="flex items-center gap-4">
                 <span>TSİ (UTC+3) Canlı Yayın</span>

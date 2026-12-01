@@ -321,7 +321,7 @@ _COMMON_NON_PROPER_LOWER = {
     "tatiller", "tatil", "masası", "konferansı", "konferans", "forumu",
     "kongresi", "fuarı", "sempozyumu", "festivali", "resmî",
     "düzeyinde", "düzeyde", "düzeyi", "düzey", "yüzer", "futbolcular", "futbolcu", "rafinerisinde",
-    "ayı", "ayında", "ayına", "ayından",
+    "ayı", "ayında", "ayına", "ayından", "yönetmeliği", "kazanın", "kazası",
 }
 
 # Çok kelimeli kurumsal / coğrafi özel ad kalıpları (ASCII yazım hataları dahil düzeltilir):
@@ -341,6 +341,7 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bABD\s+gıda\s+ve\s+ilaç\s+dairesi(\w*)\b", re.I), r"ABD Gıda ve İlaç Dairesi\1"),
     (re.compile(r"\bsüper\s+lig(['’]\w+)?\b", re.I), lambda m: "Süper Lig" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bşampiyonlar\s+ligi(['’]\w+)?\b", re.I), lambda m: "Şampiyonlar Ligi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bkonferans\s+ligi(['’]\w+)?\b", re.I), lambda m: "Konferans Ligi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\borta\s+doğu\b", re.I), "Orta Doğu"),
     (re.compile(r"\buzak\s+doğu\b", re.I), "Uzak Doğu"),
     (re.compile(r"\bkuzey\s+kore\b", re.I), "Kuzey Kore"),
@@ -606,3 +607,44 @@ def strip_source_junk(text: str) -> str:
     if 0 <= dot <= 30:
         rest = rest[dot + 2:]
     return rest.strip() or text
+
+
+_TR_WORD_NUM_DAYS = {
+    "bir": "1", "iki": "2", "üç": "3", "dört": "4", "beş": "5",
+    "altı": "6", "yedi": "7", "sekiz": "8", "dokuz": "9", "on": "10",
+    "on bir": "11", "on iki": "12", "on üç": "13", "on dört": "14", "on beş": "15",
+    "on altı": "16", "on yedi": "17", "on sekiz": "18", "on dokuz": "19", "yirmi": "20",
+    "yirmi bir": "21", "yirmi iki": "22", "yirmi üç": "23", "yirmi dört": "24", "yirmi beş": "25",
+    "yirmi altı": "26", "yirmi yedi": "27", "yirmi sekiz": "28", "yirmi dokuz": "29", "otuz": "30", "otuz bir": "31",
+}
+_TR_MONTH_LOC_RE = re.compile(
+    r"\b(" + "|".join(sorted(_TR_WORD_NUM_DAYS.keys(), key=len, reverse=True)) + r")\s+"
+    r"(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)(ta|te|da|de|tan|ten|dan|den|ı|i|a|e)?\b",
+    re.I,
+)
+
+
+def sanitize_ai_translation_leaks(text: str) -> str:
+    """AI çeviri/kalıp kalıntılarını ('BM büromuzun', 'ofisimiz', 'iki aralıkta') doğal Türkçeye düzeltir."""
+    if not text:
+        return text
+    s = text
+    s = re.sub(r"\bBM\s+büromuzun\b", "BM ofisinin", s, flags=re.I)
+    s = re.sub(r"\b([a-zçğıöşüA-ZÇĞİÖŞÜ]+)\s+büromuzun\b", r"\1 ofisinin", s, flags=re.I)
+    s = re.sub(r"\bbüromuzun\b", "kurumun", s, flags=re.I)
+    s = re.sub(r"\bbüromuz\b", "kurum", s, flags=re.I)
+    s = re.sub(r"\bofisimizin\b", "ilgili ofisin", s, flags=re.I)
+    s = re.sub(r"\bajansımızın\b", "ajansın", s, flags=re.I)
+
+    def _repl_day(m):
+        num_w = _tr_lower(m.group(1))
+        mon_w = _tr_lower(m.group(2))
+        suf = _tr_lower(m.group(3) or "")
+        day_num = _TR_WORD_NUM_DAYS.get(num_w)
+        mon_cap = _MONTHS_LOW_TO_CAP.get(mon_w, _tr_cap_word(mon_w))
+        if not day_num:
+            return m.group(0)
+        return f"{day_num} {mon_cap}'{suf}" if suf else f"{day_num} {mon_cap}"
+
+    s = _TR_MONTH_LOC_RE.sub(_repl_day, s)
+    return s

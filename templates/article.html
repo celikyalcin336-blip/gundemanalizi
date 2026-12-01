@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ article.title }} | Gündem Analizi</title>
-    <meta name="description" content="{{ article.summary }}">
+    {% set _t = article.title or 'Gündem Analizi' %}
+    <title>{% if _t|length <= 52 %}{{ _t }} | Gündem Analizi{% else %}{{ _t|truncate(70, False, '…', 0) }}{% endif %}</title>
+    <meta name="description" content="{{ (article.summary or '')|striptags|truncate(158, False, '…', 0) }}">
     <link rel="canonical" href="{{ canonical_url or ('https://xn--gndemanalizi-dlb.com.tr/haber/' ~ article.slug) }}">
     {% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
 
@@ -80,9 +81,7 @@
           "image": [
             {% if article.image_path %}{
               "@type": "ImageObject",
-              "url": "https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}",
-              "width": 1280,
-              "height": 720
+              "url": "https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}"
             }{% else %}"https://xn--gndemanalizi-dlb.com.tr/assets/logo.png"{% endif %}
           ],
           {% set _mod_ts = (article.updated_at or article.created_at or '') %}
@@ -158,20 +157,18 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="{{ article.title }}">
-    <meta property="og:description" content="{{ article.summary }}">
+    <meta property="og:description" content="{{ (article.summary or '')|striptags|truncate(158, False, '…', 0) }}">
     <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr/haber/{{ article.slug }}">
     {% if article.image_path %}
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="720">
     {% endif %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ article.title }}">
-    <meta name="twitter:description" content="{{ article.summary }}">
+    <meta name="twitter:description" content="{{ (article.summary or '')|striptags|truncate(158, False, '…', 0) }}">
     {% if article.image_path %}
     <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}">
     {% endif %}
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <link rel="alternate" type="application/rss+xml" title="Gündem Analizi RSS" href="/rss.xml">
     <!-- Google Fonts: Non-blocking Font Display Swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +180,7 @@
     {% if article.image_path %}
     <link rel="preload" as="image" href="/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <style>
         /* Çok kaynaklı haber/analiz formatı & İmzalı Editör Notu */
         .ga-multi .ga-box { border-radius: 14px; padding: 14px 18px; margin: 18px 0; }
@@ -665,11 +662,15 @@
             </h1>
 
             <!-- Ana Görsel (Haber Kartı) -->
-            <div class="rounded-2xl overflow-hidden border border-slate-200 mb-6 shadow-lg bg-slate-100 select-none">
+            <figure class="rounded-2xl overflow-hidden border border-slate-200 mb-6 shadow-lg bg-slate-100 select-none">
                 {% if article.image_path %}
                     <img width="800" height="450" src="/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ article.title }}" fetchpriority="high" loading="eager" decoding="async" oncontextmenu="return false;" class="w-full h-auto object-cover max-h-[500px] pointer-events-none no-save aspect-[16/9]">
+                    <figcaption class="px-4 py-2 text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <span>Fotoğraf: {% if not is_desk %}Gündem Analizi Arşivi / Resmî Basın Kaynağı{% else %}{{ article.source or 'Basın Ajansı' }} / Basın Arşivi{% endif %}</span>
+                        <a href="/iletisim" class="hover:text-red-600 underline shrink-0">Telif &amp; Düzeltme</a>
+                    </figcaption>
                 {% endif %}
-            </div>
+            </figure>
 
             <!-- Haberi Paylaş Barı (Tek, Sade, Kristal Netlikte Kutucuklar) -->
             <div class="mb-6 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold">
@@ -966,7 +967,7 @@
                     <div class="flex items-center gap-4">
                         <img src="/assets/logo-128.png" width="56" height="56" alt="Logo" class="w-14 h-14 rounded-full border-2 border-red-500 shadow-md" onerror="this.onerror=null;this.src='/assets/logo.png';">
                         <div>
-                            <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Gündemi İstediğiniz Kanaldan Takip Edin!</h4>
+                            <p class="font-extrabold text-slate-900 text-base sm:text-lg">Gündemi İstediğiniz Kanaldan Takip Edin!</p>
                             <p class="text-xs sm:text-sm text-slate-600">Son dakika gelişmelerini kaçırmamak için resmi sosyal medya hesaplarımıza katılın veya ihbar gönderin.</p>
                         </div>
                     </div>
@@ -1038,6 +1039,7 @@
                 </div>
             </div>
 
+            {% if (word_count or 0) >= 450 %}
             <!-- 2. DİĞER GÜNCEL HABERLER (GÖRSELLİ) -->
             <div class="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-xl">
                 <h3 class="text-sm font-extrabold text-slate-900 mb-4 flex items-center gap-2 pb-3 border-b border-slate-200">
@@ -1069,11 +1071,12 @@
                     {% endfor %}
                 </div>
             </div>
+            {% endif %}
 
             <!-- 3. Gündem Analizi Hakkında Kartı -->
             <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
                 <img src="/assets/logo-128.png" width="56" height="56" alt="Gündem Analizi" class="w-14 h-14 rounded-full mx-auto mb-3 border-2 border-red-600 shadow-md" onerror="this.onerror=null;this.src='/assets/logo.png';">
-                <h4 class="font-extrabold text-slate-900 text-sm">GÜNDEM ANALİZİ</h4>
+                <p class="font-extrabold text-slate-900 text-sm">GÜNDEM ANALİZİ</p>
                 <p class="text-xs text-red-600 font-bold uppercase tracking-wider mb-2">Doğru Haber • Tarafsız Analiz</p>
                 <p class="text-xs text-slate-600 leading-relaxed mb-3">
                     Türkiye ve dünyada öne çıkan gelişmeleri tık tuzağından uzak, resmi verilerle ve derinlemesine analizlerle sunan bağımsız haber platformu.
@@ -1094,7 +1097,7 @@
 
     <footer class="border-t border-slate-200 bg-slate-50 py-6 text-xs text-slate-600 mt-12">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>GÜNDEM ANALİZİ © 2026 • Doğru Haber • Tarafsız Analiz</p>
+            <p>GÜNDEM ANALİZİ © {{ now_year }} • Doğru Haber • Tarafsız Analiz</p>
                         <div class="flex items-center gap-3 sm:gap-4 text-slate-600 flex-wrap justify-center font-medium">
                 <a href="/hakkimizda" class="hover:text-red-600 transition">Hakkımızda &amp; Vizyonumuz</a>
                 <span>•</span>

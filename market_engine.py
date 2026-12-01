@@ -1274,11 +1274,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "çeyrek altın", "qty_label": "Adet",
         "multipliers": [1, 2, 3, 5, 10, 20, 50, 100],
         "specs": [("Saflık / Ayar", "22 Ayar (916 Milyem)"), ("Toplam Ağırlık", "1,75 Gram (1,605 gr Has Altın)"), ("Çap", "18 mm (Kulpsuz)"), ("Basım", "T.C. Darphane ve Damga Matbaası")],
-        "intro_p": "Çeyrek altın, T.C. Darphane ve Damga Matbaası tarafından 22 ayar (0,916 milyem) saflıkta ve kulpsuz 1,75 gram brüt ağırlıkta basılan klasik yatırım ve hediyelik ziynet altınıdır. İçerisinde yaklaşık 1,605 gram saf has altın barındıran çeyrek altın, piyasada basım yılına göre yeni ve eski tarihli olarak fiyatlanır; ancak iki tarih arasında gramaj, ayar ve eritme değeri açısından hiçbir fark bulunmaz. Küçük ölçekli fiziki birikimde likiditesi en yüksek altın türlerinden biridir.",
+        "intro_p": "Çeyrek altın, T.C. Darphane ve Damga Matbaası tarafından 22 ayar (0,916 milyem) saflıkta ve kulpsuz 1,75 gram brüt ağırlıkta basılan klasik yatırım ve hediyelik ziynet altınıdır. İçerisinde yaklaşık 1,605 gram saf has altın barındıran çeyrek altın, 18 milimetre çapındaki kompakt yapısıyla düğün, sünnet ve özel gün geleneğinin merkezinde yer alırken; küçük ölçekli fiziki birikimde likiditesi en yüksek altın türlerinden biridir. Basım yılına göre piyasa ekranlarında yeni tarihli ve eski tarihli olarak ayrı listelense de her iki kategorinin gramajı, ayarı ve eritme değeri birebir eşittir. Takı amaçlı kulp eklendiğinde kulbun ayrı ayar veya ağırlıkta olabilmesi bozdurma sırasında kuyumcularca ayrıca değerlendirilebilir; bu nedenle yatırım odaklı alıcılarda genellikle kulpsuz veya standart Darphane basımı tercih edilir.",
         "faqs": [
             ("Yeni çeyrek ile eski çeyrek altın arasındaki fark nedir?", "Altın miktarı ve ayarı tamamen aynıdır (1,75 gr 22 ayar). Yalnızca üzerinde içinde bulunulan yılın tarihi yazanlar 'yeni', önceki yıllar 'eski' olarak fiyatlanır."),
-            ("Bozdururken yeni ve eski çeyrek arasında fark var mı?", "Alış fiyatında çoğu kuyumcuda yeni ile eski arasında çok küçük veya sıfır fark bulunur; yatırımcılar uzun vadede eski çeyreği tercih edebilmektedir."),
+            ("Bozdururken yeni ve eski çeyrek arasında fark var mı?", "Alış fiyatında çoğu kuyumcuda yeni ile eski arasında çok küçük veya sıfır fark bulunur; uzun vadeli birikim yapanlar genelde alış makası dar olduğu için eski çeyreği tercih eder."),
             ("Çeyrek altının kaç gram has altına denk gelir?", "Bir çeyrek altın brüt 1,75 gramdır ve %91,6 saflıkla yaklaşık 1,605 gram saf altın içerir."),
+            ("Çeyrek altına kulp takılması satış veya bozdurma fiyatını değiştirir mi?", "Darphane'den kulpsuz çıkan çeyrek altına takılan kulp genelde 14 veya 22 ayar halkadan oluşur; kuyumcular kulpsuz ağırlık veya ayar farkını bozdurmada dikkate alabilir."),
+            ("Düğün sezonunda çeyrek altın işçilik makası neden artabilir?", "Bahar ve yaz aylarında fiziki hediyelik talebinin yoğunlaşmasıyla Darphane arzına bağlı olarak çeyrek altın primleri gram altına kıyasla geçici olarak açılabilir."),
+            ("Yarım, Tam ve Çeyrek altın arasındaki ağırlık oranı nedir?", "2 adet Çeyrek altın 1 Yarım altına (3,50 gr), 4 adet Çeyrek altın ise 1 Tam Ziynet altına (7,00 gr) tam olarak eşittir."),
         ],
     },
     {
@@ -1370,11 +1373,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "ons altın", "qty_label": "Ons",
         "multipliers": [1, 2, 5, 10, 25, 50, 100],
         "specs": [("Ağırlık Birimi", "1 Troy Ons = 31,1034768 Gram"), ("Fiyat Birimi", "Amerikan Doları ($ / XAU)"), ("Etkileyenler", "Fed Faiz Kararları, ABD Enflasyonu, DXY")],
-        "intro_p": "Ons altın (XAU/USD), uluslararası Londra (LBMA) ve New York (COMEX) emtia piyasalarında 1 troy ons yani 31,1034768 gram saf altının Amerikan Doları cinsinden küresel referans fiyatını gösterir. Küresel altın fiyatının yönü ağırlıklı olarak ABD Merkez Bankası (Fed) faiz patikası, ABD reel tahvil getirileri, Dolar Endeksi (DXY) ve merkez bankalarının rezerv talebiyle şekillenir; Türkiye'deki tüm TL altın fiyatları da doğrudan bu küresel verinin kur ile çarpımından türetilir.",
+        "intro_p": "Ons altın (XAU/USD), uluslararası Londra Külçe Piyasası Birliği (LBMA) tezgâhüstü spot işlemleri ile New York COMEX vadeli kontratlarında 1 troy ons yani tam olarak 31,1034768 gram saf altının Amerikan Doları cinsinden küresel referans fiyatını gösterir. Küresel altın fiyatının yönü ağırlıklı olarak ABD Merkez Bankası (Fed) FOMC faiz patikası, ABD 10 yıllık enflasyona endeksli tahvillerin reel getirisi (TIPS), Dolar Endeksi (DXY) ve Dünya Altın Konseyi (WGC) raporlarında izlenen merkez bankalarının fiziki rezerv alımlarıyla şekillenir. Türkiye'deki tüm TL altın fiyatları da doğrudan XAU/USD ons değerinin USD/TRY kuruyla çarpılıp 31,1035'e bölünmesiyle türetildiği için ons altın yerli kuyumcu piyasasının ana temelini oluşturur.",
         "faqs": [
-            ("1 ons altın kaç gramdır?", "1 troy ons tam olarak 31,1034768 gram saf altına eşittir."),
-            ("Ons altın Türkiye'deki gram altını nasıl etkiler?", "Gram altın TL fiyatı, Ons Altın dolar fiyatı ile Dolar/TL kurunun çarpımına paralel hareket eder."),
-            ("Ons altın hafta sonu işlem görür mü?", "Küresel spot piyasa Cuma gece kapanır ve Pazar gece yarısı TSİ yeniden açılır."),
+            ("1 troy ons altın tam olarak kaç gramdır?", "Uluslararası kıymetli maden standardında 1 troy ons 31,1034768 gram saf (999,9) altına eşittir."),
+            ("Ons altın Türkiye'deki gram altını nasıl etkiler?", "Gram altın TL fiyatı, Ons Altın dolar fiyatının 31,1035'e bölünüp Dolar/TL kuruyla çarpılmasına paralel hareket eder."),
+            ("ABD 10 yıllık reel faizleri ve DXY ons altını neden etkiler?", "Altın faiz getirisi olmayan bir varlık olduğu için ABD reel tahvil faizleri yükseldiğinde elde tutma maliyeti artar, düştüğünde ise ons altın genellikle destek bulur."),
+            ("Ons altın hafta sonu işlem görür mü?", "Küresel spot XAU/USD piyasası Cuma gece kapanır ve Pazar gece yarısı Asya seansıyla TSİ yeniden açılır."),
+            ("Merkez bankalarının altın alımları XAU/USD fiyatını nasıl şekillendirir?", "Gelişmekte olan ülke merkez bankalarının rezerv çeşitlendirme amaçlı net tonaj alımları küresel fiziki talebe yapısal bir taban oluşturur."),
+            ("Londra LBMA fiksing fiyatı ile COMEX vadeli fiyatı neden küçük fark gösterir?", "LBMA anlık fiziki teslimat spot piyasasını, COMEX ise ileri vade faiz ve depolama maliyetini içeren vadeli sözleşmeleri fiyatlar."),
         ],
     },
     {
@@ -1383,11 +1389,13 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "gümüş", "qty_label": "Gram",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000],
         "specs": [("Saflık / Ayar", "999,9 Saf Gümüş"), ("Küresel Referans", "XAG/USD Ons Gümüş"), ("Piyasa Referansı", "Serbest Piyasa (GUMUSTRY)")],
-        "intro_p": "999,9 saflıktaki gram gümüş, bir yandan enflasyondan korunma amaçlı kıymetli maden talebine diğer yandan güneş panelleri, elektrikli araçlar ve yarı iletken üretimi gibi endüstriyel tüketim döngülerine duyarlı çift karakterli bir varlıktır. Yurt içi gram gümüş TL fiyatı, küresel XAG/USD ons fiyatının 31,1035'e bölünerek serbest piyasa USD/TRY kuruyla çarpılmasıyla hesaplanır; altın-gümüş rasyosu yatırımcıların görece ucuzluk takibinde önemli bir gösterge sunar.",
+        "intro_p": "999,9 saflıktaki gram gümüş, bir yandan enflasyondan korunma amaçlı kıymetli maden talebine diğer yandan güneş panelleri (fotovoltaik hücreler), elektrikli araç güç elektronikleri ve yarı iletken üretimi gibi endüstriyel tüketim döngülerine duyarlı çift karakterli bir emtiadır. Yurt içi gram gümüş TL fiyatı, uluslararası XAG/USD ons gümüş fiyatının 31,1035 grama bölünüp serbest piyasa USD/TRY kuruyla çarpılmasıyla hesaplanır; altın-gümüş rasyosu (bir ons altının kaç ons gümüş ettiği) yatırımcılara gümüşün altına kıyasla tarihsel olarak ucuz veya pahalı kaldığı dönemleri izleme imkânı verir. Türkiye'de fiziki külçe gümüş alımında KDV ve işçilik maliyetleri banka gümüş hesaplarına kıyasla farklı makas oluşturabilir.",
         "faqs": [
             ("Gram gümüş nasıl hesaplanır?", "Uluslararası gümüş ons (XAG/USD) fiyatı 31,1035'e bölünerek dolar kuruyla çarpılır ve yurt içi arz-talep makası eklenir."),
             ("Altın/Gümüş rasyosu ne anlama gelir?", "1 ons altın almak için kaç ons gümüş gerektiğini gösterir; rasyo düştüğünde gümüş altından daha hızlı değer kazanmış olur."),
-            ("Gümüş fiziki olarak satılır mı?", "Evet, 10 gr, 50 gr, 100 gr ve 1 kg sertifikalı külçe gümüş olarak alınıp satılabilir."),
+            ("Gümüş fiziki olarak satılır mı?", "Evet, 10 gr, 50 gr, 100 gr ve 1 kg sertifikalı 999,9 külçe gümüş olarak alınıp satılabilir."),
+            ("Güneş enerjisi ve teknoloji sektörü gümüş fiyatını neden etkiler?", "Yüksek elektrik iletkenliği nedeniyle küresel gümüş talebinin yarısından fazlası güneş paneli, elektronik ve sanayi üretiminde kullanılır."),
+            ("Banka gümüş hesabı ile fiziki külçe gümüş arasında fark var mıdır?", "Kaydî banka gümüşü saklama ve KDV maliyeti olmadan dijital işlem sağlarken fiziki külçe gümüşte darphane/rafineri basım farkı oluşabilir."),
         ],
     },
     # --- 9 DÖVİZ & PARİTE ---
@@ -1397,11 +1405,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "dolar", "qty_label": "Dolar ($)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000, 100000],
         "specs": [("ISO Kodu", "USD / TRY"), ("Merkez Bankası", "FED (ABD Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (USDTRY)")],
-        "intro_p": "Amerikan Doları (USD/TRY), Türkiye'de enerji ithalatı, dış ticaret kontratları ve yerel fiyatlama davranışları açısından temel döviz kurudur. Sayfamızda sunulan serbest piyasa alış ve satış kotasyonları, TCMB'nin iş günleri saat 15:30'da ilan ettiği gösterge kurdan farklı olarak 24 saat küresel döviz piyasası ve Kapalıçarşı arz-talebiyle anlık oluşur. Bankalar mesai dışında makası açabildiği için fiziki veya dijital işlemlerde alış-satış farkı yakından takip edilmelidir.",
+        "intro_p": "Amerikan Doları (USD/TRY), Türkiye ekonomisinde ham petrol ve doğal gaz başta olmak üzere enerji ithalatı, sanayi hammadde maliyetleri, dış borç servisi ve yurt içi fiyatlama davranışları açısından başat rezerv para birimidir. Sayfamızda sunulan serbest piyasa alış ve satış kotasyonları, TCMB'nin iş günleri saat 15:30'da açıkladığı gösterge döviz kurundan farklı olarak 24 saat işleyen bankalararası piyasa ile Kapalıçarşı fiziki likidite arz-talebine göre anlık oluşur. TCMB brüt ve net döviz rezervleri, Para Politikası Kurulu faiz kararları, cari işlemler dengesi ve küresel DXY Dolar Endeksi USD/TRY görünümünün temel belirleyicileri arasında yer alır; bankalar mesai saatleri dışında veya hafta sonu makas aralığını genişletebilir.",
         "faqs": [
-            ("Dolar alış ve satış kuru arasındaki fark nedir?", "Döviz bürosuna veya bankaya dolar satarken Alış kuru, TL verip dolar satın alırken Satış kuru uygulanır."),
-            ("Serbest piyasa dolar kuru TCMB kurundan neden farklıdır?", "TCMB gösterge kuru gün içi referanstır; serbest piyasa kuru 24 saat arz-talebine göre anlık güncellenir."),
-            ("100 Dolar ve 1.000 Dolar ne kadar eder?", "Aşağıdaki hazır dönüşüm tablosunda güncel alış ve satış kurlarından anlık TL karşılıkları listelenmiştir."),
+            ("Dolar alış ve satış kuru arasındaki fark nedir?", "Döviz bürosuna veya bankaya elinizdeki doları satarken Alış kuru, TL ödeyip dolar satın alırken Satış kuru uygulanır."),
+            ("Serbest piyasa dolar kuru TCMB kurundan neden farklıdır?", "TCMB gösterge kuru belirli saatlerde saptanan resmî referanstır; Kapalıçarşı ve serbest piyasa kuru ise arz-talebe göre kesintisiz güncellenir."),
+            ("TCMB politika faizi ve cari denge dolar kurunu nasıl etkiler?", "Yüksek TL mevduat getirisi ve daralan cari açık döviz likiditesini desteklerken, artan ithalat talebi veya küresel DXY yükselişi kur üzerinde baskı oluşturabilir."),
+            ("Bankalarda hafta sonu ve gece dolar makası neden açılır?", "Borsa İstanbul ve Londra/New York ana likidite seansları kapalı olduğunda bankalar ani kur riskini dengelemek için alış-satış marjını geniş tutar."),
+            ("100 Dolar ve 1.000 Dolar ne kadar eder?", "Aşağıdaki hazır dönüşüm tablosunda güncel alış ve satış kurlarından anlık TL karşılıkları otomatik listelenmiştir."),
+            ("Fiziki dolar alımında yeni seri banknot veya deformasyon kontrolü önemli midir?", "Piyasada yırtık, lekeli veya eski basım dolar banknotlarında döviz büroları değişim veya komisyon farkı uygulayabilmektedir."),
         ],
     },
     {
@@ -1410,11 +1421,13 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "euro", "qty_label": "Euro (€)",
         "multipliers": [1, 10, 50, 100, 250, 500, 1000, 5000, 10000],
         "specs": [("ISO Kodu", "EUR / TRY"), ("Merkez Bankası", "ECB (Avrupa Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (EURTRY)")],
-        "intro_p": "Euro (EUR/TRY), Türkiye'nin en büyük ihracat pazarı olan Avrupa Birliği ile ticaret hacmi nedeniyle reel sektör ve bireysel tasarruflarda Dolar ile birlikte ana döviz göstergesidir. Euro/TL kuru yalnızca yurt içi USD/TRY hareketine değil, aynı anda Avrupa Merkez Bankası (ECB) ve Fed faiz beklentilerinin belirlediği küresel EUR/USD paritesine de bağlıdır; EUR/USD yükseldikçe Euro, Dolar karşısında ve TL bazında görece güç kazanır.",
+        "intro_p": "Euro (EUR/TRY), Avrupa Birliği Gümrük Birliği ticaret hacmi, sanayi ihracat gelirleri ve turizm döviz girdileri nedeniyle Türkiye ekonomisinde Amerikan Doları ile birlikte ana rezerv para birimidir. Euro/TL kuru yalnızca yurt içi USD/TRY hareketine değil, aynı anda Frankfurt merkezli Avrupa Merkez Bankası (ECB) mevduat faizi adımları ile ABD Fed politikalarının şekillendirdiği küresel EUR/USD ana paritesine bağlıdır. Euro Bölgesi çekirdek enflasyonu (HICP), Almanya PMI sanayi verileri ve ECB toplantı tutanakları EUR/USD paritesini yukarı taşıdığında Euro, Türk Lirası karşısında da ilave değer kazanır.",
         "faqs": [
             ("Euro/TL fiyatını neler belirler?", "Yurt içi USD/TRY hareketi ile küresel EUR/USD paritesinin çarpımı Euro/TL kurunun ana yönünü çizer."),
             ("EUR/USD paritesi yükselirse Euro/TL ne olur?", "Dolar/TL sabit kalırken EUR/USD paritesi yükselirse Euro/TL kuru da yukarı yönlü hareket eder."),
+            ("Avrupa Merkez Bankası (ECB) faiz kararları Euro'yu nasıl etkiler?", "ECB'nin faiz artırması veya sıkı para politikası sinyali vermesi Euro Bölgesi tahvil getirilerini destekleyerek Euro talebini güçlendirebilir."),
             ("Euro bozdururken hangi fiyat geçerlidir?", "Elinizdeki Euro'yu Türk Lirasına çevirirken tabloda yer alan güncel Alış kuru kullanılır."),
+            ("İhracatçı ve ithalatçılar için EUR/USD paritesi neden önemlidir?", "Geliri Euro, hammadde maliyeti Dolar olan Türk sanayi şirketleri parite yükseldiğinde kur avantajı elde eder."),
         ],
     },
     {
@@ -1423,11 +1436,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "sterlin", "qty_label": "Sterlin (£)",
         "multipliers": [1, 10, 50, 100, 500, 1000, 5000, 10000],
         "specs": [("ISO Kodu", "GBP / TRY"), ("Merkez Bankası", "BoE (İngiltere Merkez Bankası)"), ("Piyasa Referansı", "Serbest Piyasa (GBPTRY)")],
-        "intro_p": "İngiliz Sterlini (GBP/TRY), Londra küresel finans merkezinin ve İngiltere Merkez Bankası (BoE) para politikasının etkisiyle majör para birimleri içinde birim değeri en yüksek rezerv paralardan biridir. Türkiye ile Birleşik Krallık arasındaki sanayi, otomotiv ve hizmet ticareti nedeniyle yakından izlenen GBP/TRY kotasyonu, yurt içi USD/TRY kuru ile uluslararası GBP/USD çapraz paritesinin eşanlı çarpımına göre serbest piyasada anlık fiyatlanır.",
+        "intro_p": "İngiliz Sterlini (GBP/TRY), Londra City küresel finans merkezi, FTSE-100 hisse senedi piyasası ve İngiltere Merkez Bankası (BoE) Para Politikası Komitesi kararlarının etkisiyle majör rezerv paralar arasında birim değeri en yüksek para birimidir. Türkiye ile Birleşik Krallık arasında yürürlükte olan Serbest Ticaret Anlaşması (STA) kapsamında otomotiv, beyaz eşya, tekstil ve mühendislik hizmetleri ticareti nedeniyle yakından izlenen GBP/TRY kotasyonu, yurt içi USD/TRY kuru ile Londra merkezli uluslararası GBP/USD (Cable) paritesinin eşanlı çarpımına göre serbest piyasada fiyatlanır. İngiltere TÜFE enflasyonu, ücret artışları ve BoE faiz adımları Sterlin'in Dolar ve Euro karşısındaki görece gücünü doğrudan tayin eder.",
         "faqs": [
-            ("1 Sterlin kaç TL ve kaç Dolar eder?", "Sterlin alış-satış TL fiyatını üst kartta, GBP/USD paritesini ise döviz pariteleri tablosunda görebilirsiniz."),
-            ("Sterlin neden Dolar ve Euro'dan yüksektir?", "İngiltere ekonomisinin yüksek faiz/finans merkezi yapısı ve sınırlı para arzı birim değerini yüksek tutar."),
-            ("İngiltere Sterlini haftanın hangi günleri hareketlidir?", "Küresel döviz piyasası Pazartesi 00:00'dan Cuma 23:59 TSİ'ye kadar kesintisiz işlem görür."),
+            ("1 Sterlin kaç TL ve kaç Dolar eder?", "Sterlin alış-satış TL fiyatını üst kartta, GBP/USD çapraz paritesini ise döviz pariteleri tablosunda anlık görebilirsiniz."),
+            ("Sterlin neden Dolar ve Euro'dan birim olarak daha yüksektir?", "İngiltere ekonomisinin köklü finans merkezi konumu, tarihsel altın standardı mirası ve görece sınırlı para birimi bölünmesi birim değerini yüksek tutar."),
+            ("İngiltere Merkez Bankası (BoE) kararları GBP/TRY kurunu nasıl etkiler?", "BoE politika faizini yükselttiğinde veya şahin mesaj verdiğinde GBP/USD paritesi güçlenebilir ve Türkiye'deki Sterlin/TL kurunu yukarı taşıyabilir."),
+            ("Türkiye–Birleşik Krallık ticaretinde Sterlin neden kritik öneme sahiptir?", "İngiltere Türkiye'nin önde gelen ihracat pazarlarından biri olduğu için otomotiv, tekstil ve makine ihracatçıları kur riskini GBP üzerinden yönetir."),
+            ("İngiliz Sterlini haftanın hangi günleri en hareketlidir?", "Londra seansı TSİ 10:00–18:30 arasında en yüksek likiditeye ulaşır; küresel FX piyasası Pazartesi 00:00'dan Cuma 23:59'a kadar açıktır."),
+            ("İskoç veya Kuzey İrlanda banknotları ile İngiltere Bankası Sterlini arasında fark var mı?", "Resmî değerleri aynı olmakla birlikte Türkiye'deki döviz büroları genellikle üzerinde Bank of England ibaresi bulunan polimer banknotları tercih etmektedir."),
         ],
     },
     {
@@ -1515,11 +1531,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "bitcoin", "qty_label": "BTC",
         "multipliers": [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10],
         "specs": [("Ağ", "Bitcoin Blokzinciri"), ("Maksimum Arz", "21.000.000 BTC"), ("İşlem Saatleri", "7 Gün 24 Saat Kesintisiz")],
-        "intro_p": "Bitcoin (BTC), en fazla 21 milyon adetle sınırlandırılmış arz yapısı ve yaklaşık dört yılda bir gerçekleşen blok ödülü yarılanması (halving) mekanizmasıyla kripto varlık piyasasının yönünü belirleyen lider dijital varlıktır. Hafta sonu ve resmî tatiller dahil 7 gün 24 saat kesintisiz işlem gören küresel BTC/USD spot fiyatının güncel serbest piyasa USD/TRY kuruyla çarpımı, Türkiye'deki yatırımcılar için anlık Bitcoin TL karşılığını oluşturur.",
+        "intro_p": "Bitcoin (BTC), en fazla 21 milyon adetle kod düzeyinde sınırlandırılmış maksimum arz yapısı, SHA-256 tabanlı Proof-of-Work (İş İspatı) madenciliği ve yaklaşık her 210.000 blokta (dört yılda bir) blok ödülünü yarıya indiren halving mekanizmasıyla kripto ekosisteminin piyasa hakimiyetini (Bitcoin Dominance) belirleyen öncü dijital varlıktır. Küresel hashrate ve madencilik zorluğu ağ güvenliğini yansıtırken, ABD borsalarında işlem gören Spot Bitcoin ETF fon giriş-çıkışları kurumsal talebin önemli bir göstergesi olarak izlenir. Geleneksel borsalardan farklı olarak hafta sonu ve resmî tatiller dahil 7 gün 24 saat kesintisiz çalışan BTC/USD spot kotasyonunun güncel USD/TRY satış kuruyla çarpımı, Türkiye'deki anlık Bitcoin TL değerini verir; uzun vadeli yatırımcılar varlıklarını donanım cüzdanları (cold storage) ile kendi saklama sorumluluklarında da tutabilmektedir.",
         "faqs": [
-            ("Bitcoin 7/24 işlem görür mü?", "Evet, geleneksel borsalardan farklı olarak Bitcoin piyasası tatil ve hafta sonu olmadan 7 gün 24 saat açıktır."),
-            ("Bitcoin TL fiyatı nasıl hesaplanır?", "Canlı BTC/USD fiyatı, güncel serbest piyasa USD/TRY satış kuru ile çarpılarak bulunur."),
-            ("24 saatlik değişim yüzdesi neye göre hesaplanır?", "Son 24 saatteki işlem fiyatına göre gerçekleşen net yüzde değişimi yansıtır."),
+            ("Bitcoin neden 21 milyon adetle sınırlıdır ve halving nedir?", "Satoshi Nakamoto'nun protokolüne göre toplam arz 21.000.000 BTC'yi aşamaz; yaklaşık 4 yılda bir gerçekleşen halving yeni üretilen blok ödülünü %50 azaltarak arz enflasyonunu düşürür."),
+            ("Spot Bitcoin ETF fonları BTC fiyatını nasıl etkiler?", "ABD borsalarında listelenen spot ETF'lere gelen net kurumsal nakit girişleri doğrudan fiziki/saklamalı BTC talebi yaratır."),
+            ("Bitcoin 7/24 işlem görür mü?", "Evet, geleneksel hisse borsalarından farklı olarak küresel Bitcoin ağ ve borsa piyasası tatil ve hafta sonu olmadan 7 gün 24 saat açıktır."),
+            ("Bitcoin TL fiyatı nasıl hesaplanır?", "Küresel borsalardaki canlı BTC/USD spot fiyatı, güncel serbest piyasa USD/TRY satış kuru ile çarpılarak TL karşılığı bulunur."),
+            ("Bitcoin Dominance (Piyasa Hakimiyeti) oranı ne anlama gelir?", "Bitcoin'in toplam kripto para piyasa değeri içindeki yüzdesel payını gösterir; yükselmesi sermayenin Bitcoin'e yoğunlaştığına işaret eder."),
+            ("Soğuk cüzdan (hardware wallet) ile borsa saklaması arasındaki fark nedir?", "Özel anahtarların internete bağlı olmayan donanım cüzdanda tutulması, borsa kaynaklı karşı taraf riskini azaltır."),
         ],
     },
     {
@@ -1528,11 +1547,14 @@ PSEO_ASSETS: List[Dict[str, Any]] = [
         "search_keyword": "kripto", "qty_label": "ETH",
         "multipliers": [0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50],
         "specs": [("Ağ", "Ethereum (ERC-20 / Proof of Stake)"), ("Kullanım", "Akıllı Sözleşmeler, DeFi, NFT"), ("İşlem Saatleri", "7/24")],
-        "intro_p": "Ethereum (ETH), üzerinde akıllı sözleşmelerin, merkeziyetsiz finans (DeFi) protokollerinin ve tokenleştirilmiş gerçek dünya varlıklarının çalıştığı en büyük programlanabilir blokzincir ağıdır. Hisse İspatı (Proof of Stake) mutabakat yapısına geçişiyle birlikte ağ ücretlerinin bir kısmının yakılması arz dinamiklerini doğrudan etkiler. Sayfada küresel spot ETH/USD fiyatı ve serbest piyasa USD/TRY kuruyla hesaplanan anlık TL karşılığı eşzamanlı olarak yer alır.",
+        "intro_p": "Ethereum (ETH), Ethereum Sanal Makinesi (EVM) üzerinde akıllı sözleşmelerin, merkeziyetsiz finans (DeFi) kredi ve likidite havuzlarının (TVL), ERC-20 token standartlarının ve Layer-2 ölçekleme çözümlerinin (Arbitrum, Optimism, Base) çalıştığı en büyük programlanabilir blokzincir ağıdır. Proof-of-Stake (Hisse İspatı) mutabakat modelinde doğrulayıcılar (validator) ağ güvenliğini ETH kilitleyerek (staking) sağlar ve yıllık staking getirisi elde ederken, EIP-1559 protokol güncellemesiyle her işlemde ödenen taban gas ücretinin yakılması ağ aktivitesinin yüksek olduğu dönemlerde ETH arz artışını yavaşlatabilir veya net deflasyon yaratabilir. Dencun ve blob veri kapasitesi güncellemeleriyle Layer-2 işlem maliyetlerini düşüren Ethereum'un spot ETH/USD fiyatı ile USD/TRY çarpımı aşağıda anlık sunulmaktadır.",
         "faqs": [
-            ("Ethereum ile Bitcoin arasındaki temel fark nedir?", "Bitcoin dijital değer saklama ağı iken Ethereum üzerinde akıllı sözleşmeler ve uygulamalar çalışan programlanabilir bir platformdur."),
-            ("1 ETH kaç TL eder?", "Üst kartta ve aşağıdaki adet tablosunda güncel dolar kuruna göre TL değeri yer alır."),
-            ("ETH/USD verisi ne sıklıkla yenilenir?", "Küresel piyasalardan her 30 saniyede bir güncellenir."),
+            ("Ethereum Proof-of-Stake (Staking) sistemi nasıl çalışır?", "Madencilik yerine doğrulayıcıların ağa ETH kilitleyip blok onaylayarak protokol ödülü kazandığı enerji verimli mutabakat mekanizmasıdır."),
+            ("EIP-1559 ücret yakma (burn) mekanizması ETH arzını nasıl etkiler?", "Ağdaki her transfer ve akıllı sözleşme çağrısında taban gas ücreti kalıcı olarak dolaşımdan silinir; yoğun dönemlerde yakılan miktar yeni ihraç edilen ETH'yi aşabilir."),
+            ("Layer-2 (L2) rollup ağları Ethereum için neden önemlidir?", "Arbitrum, Optimism ve Base gibi ikinci katman ağlar işlemleri topluca ana Ethereum ağına işleyerek kullanıcı ücretlerini düşürür ve saniyede işlem kapasitesini artırır."),
+            ("Gas ücreti (Gwei) nedir ve neden dalgalanır?", "Ethereum ağında bir akıllı sözleşme veya ERC-20 transferi gerçekleştirmek için doğrulayıcılara ödenen ağ yoğunluğuna bağlı işlem maliyetidir."),
+            ("Ethereum ile Bitcoin arasındaki temel mimari fark nedir?", "Bitcoin sınırlı 21 milyon arzlı bir dijital değer saklama ağıyken Ethereum akıllı sözleşme, DeFi ve tokenizasyon çalıştıran programlanabilir bir platformdur."),
+            ("Spot ETH/USD ve TL fiyatı ne sıklıkla güncellenir?", "Küresel piyasalardan alınan ETH/USD kotasyonu ve serbest piyasa USD/TRY verisi her 30 saniyede bir güncellenir."),
         ],
     },
     {
@@ -1800,13 +1822,17 @@ def get_asset_page_data(section: str, slug: str, payload: Optional[Dict[str, Any
         hist_price = sell_num
     history = get_asset_history(code, hist_price, meta.get("unit", "TL"), range_key="1y")
 
+    _asset_md = f"Anlık {meta['name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi en düşük/yüksek verileri ve hesaplama tablosu."
+    if len(_asset_md) > 155:
+        _asset_md = f"Canlı {meta['short_name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi veriler ve hesaplama tablosu."
+
     return {
         "asset": meta,
         "live": live,
         "price_mode": price_mode,
         "group_tag": my_grp,
         "page_title": page_title,
-        "meta_desc": f"Anlık serbest piyasa {meta['name']} alış ({buy_str}), satış ({sell_str}) fiyatı, gün içi en düşük/yüksek verileri ve hazır hesaplama tablosu.",
+        "meta_desc": _asset_md,
         "canonical_url": f"https://xn--gndemanalizi-dlb.com.tr/{meta['section']}/{meta['slug']}",
         "buy_str": buy_str,
         "sell_str": sell_str,

@@ -43,6 +43,12 @@ DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 USE_PG = DATABASE_URL.startswith("postgres")
 
 _PG_POOL = None
+_PG_POOL_LOCK = threading.Lock()
+_PG_LAST_ERROR = None
+
+
+class DatabaseUnavailableError(RuntimeError):
+    """USE_PG=True ortamında PostgreSQL bağlantısı sağlanamadığında fırlatılır."""
 _PG_LAST_ERROR = None
 _PG_POOL_LAST_TRY = 0
 
@@ -100,8 +106,8 @@ class _Conn:
                             break
                         except Exception as direct_err:
                             _PG_LAST_ERROR = f"PoolError + DirectConnectFail: {direct_err}"
-                            print(f"⚠️ PostgreSQL bağlantı hatası, yerel SQLite'a geçiliyor: {direct_err}")
-                            self.is_pg = False
+                            print(f"🚨 [KRİTİK PG HATASI] Boş SQLite'a düşülmedi, 503 verilecek: {direct_err}")
+                            raise DatabaseUnavailableError(_PG_LAST_ERROR)
             else:
                 try:
                     self.raw = psycopg2.connect(DATABASE_URL, connect_timeout=15)
@@ -109,8 +115,8 @@ class _Conn:
                     _PG_LAST_ERROR = None
                 except Exception as e:
                     _PG_LAST_ERROR = f"{type(e).__name__}: {str(e)}"
-                    print(f"⚠️ PostgreSQL bağlantı hatası, yerel SQLite'a geçiliyor: {e}")
-                    self.is_pg = False
+                    print(f"🚨 [KRİTİK PG HATASI] Boş SQLite'a düşülmedi, 503 verilecek: {e}")
+                    raise DatabaseUnavailableError(_PG_LAST_ERROR)
 
         if not self.is_pg:
             self.from_pool = False
@@ -341,59 +347,61 @@ def init_db():
     except Exception as e:
         print(f"article_reactions tablo hatası: {e}")
 
-    # Arka plan API sorgu kayıtlarını (döviz kurları vb.) ziyaretçi geçmişinden temizle
+    # Tek seferlik: arka plan API sorgu kayıtlarını (döviz kurları vb.) ziyaretçi geçmişinden temizle
     # ve geçmişte Masaüstü/Doğrudan olarak sızmış otomatik site haritası kazıyıcı yığınlarını "🤖 Arama Botu" olarak sınıflandır (Veri silinmez, doğru kategoriye taşınır)
     try:
-        with get_connection() as conn:
-            conn.execute("DELETE FROM visitor_logs WHERE page LIKE ?", ('/api/%',))
-            conn.execute("""
-                UPDATE visitor_logs
-                SET device = '🤖 Otomatik Tarama', referrer = '🤖 Otomatik Tarama', is_first_visit = 0
-                WHERE (
-                    device IN ('Masaüstü', 'Mobil', 'Tablet')
-                    AND referrer = 'Doğrudan'
-                    AND COALESCE(page, '/') != '/'
-                    AND (
-                        created_at IN (
-                            SELECT created_at
-                            FROM visitor_logs
-                            WHERE device IN ('Masaüstü', 'Mobil', 'Tablet')
-                              AND referrer = 'Doğrudan'
-                              AND COALESCE(page, '/') != '/'
-                              AND COALESCE(country, 'TR') != 'TR'
-                            GROUP BY created_at
-                            HAVING COUNT(*) >= 2
+        if get_setting("visitor_logs_backfill_v1", "") != "1":
+            with get_connection() as conn:
+                conn.execute("DELETE FROM visitor_logs WHERE page LIKE ?", ('/api/%',))
+                conn.execute("""
+                    UPDATE visitor_logs
+                    SET device = '🤖 Otomatik Tarama', referrer = '🤖 Otomatik Tarama', is_first_visit = 0
+                    WHERE (
+                        device IN ('Masaüstü', 'Mobil', 'Tablet')
+                        AND referrer = 'Doğrudan'
+                        AND COALESCE(page, '/') != '/'
+                        AND (
+                            created_at IN (
+                                SELECT created_at
+                                FROM visitor_logs
+                                WHERE device IN ('Masaüstü', 'Mobil', 'Tablet')
+                                  AND referrer = 'Doğrudan'
+                                  AND COALESCE(page, '/') != '/'
+                                  AND COALESCE(country, 'TR') != 'TR'
+                                GROUP BY created_at
+                                HAVING COUNT(*) >= 2
+                            )
+                            OR created_at IN (
+                                SELECT created_at
+                                FROM visitor_logs
+                                WHERE device = 'Masaüstü'
+                                  AND referrer = 'Doğrudan'
+                                GROUP BY created_at
+                                HAVING COUNT(*) >= 4
+                            )
+                            OR visitor_hash IN (
+                                SELECT visitor_hash
+                                FROM visitor_logs
+                                WHERE device IN ('Masaüstü', 'Mobil', 'Tablet')
+                                  AND referrer = 'Doğrudan'
+                                  AND COALESCE(page, '/') != '/'
+                                GROUP BY visitor_hash
+                                HAVING COUNT(*) >= 5
+                            )
+                            OR COALESCE(country, 'TR') NOT IN (
+                                'TR', 'DE', 'NL', 'FR', 'GB', 'UK', 'BE', 'AT', 'CH',
+                                'AZ', 'US', 'CA', 'SE', 'DK', 'NO', 'AU', 'CY'
+                            )
                         )
-                        OR created_at IN (
-                            SELECT created_at
-                            FROM visitor_logs
-                            WHERE device = 'Masaüstü'
-                              AND referrer = 'Doğrudan'
-                            GROUP BY created_at
-                            HAVING COUNT(*) >= 4
-                        )
-                        OR visitor_hash IN (
-                            SELECT visitor_hash
-                            FROM visitor_logs
-                            WHERE device IN ('Masaüstü', 'Mobil', 'Tablet')
-                              AND referrer = 'Doğrudan'
-                              AND COALESCE(page, '/') != '/'
-                            GROUP BY visitor_hash
-                            HAVING COUNT(*) >= 5
-                        )
-                        OR COALESCE(country, 'TR') NOT IN (
-                            'TR', 'DE', 'NL', 'FR', 'GB', 'UK', 'BE', 'AT', 'CH',
-                            'AZ', 'US', 'CA', 'SE', 'DK', 'NO', 'AU', 'CY'
-                        )
+                    ) OR (
+                        device IN ('Masaüstü', 'Mobil', 'Tablet')
+                        AND referrer = 'Site İçi Tıklama'
+                        AND is_first_visit = 1
+                        AND COALESCE(country, 'TR') != 'TR'
+                        AND COALESCE(page, '/') != '/'
                     )
-                ) OR (
-                    device IN ('Masaüstü', 'Mobil', 'Tablet')
-                    AND referrer = 'Site İçi Tıklama'
-                    AND is_first_visit = 1
-                    AND COALESCE(country, 'TR') != 'TR'
-                    AND COALESCE(page, '/') != '/'
-                )
-            """)
+                """)
+            set_setting("visitor_logs_backfill_v1", "1")
     except Exception:
         pass
 
@@ -494,6 +502,26 @@ def init_db():
             set_setting("adsense_brand_safety_v1", "1")
     except Exception as _bse:
         print(f"adsense_brand_safety_v1 uyarısı: {_bse}")
+
+    # Tek seferlik AI çeviri özeti onarımı (1 Aralık 2026 denetimi): Gazze özetindeki 'BM büromuzun' / 'iki aralıkta' temizlenir.
+    try:
+        if get_setting("hygiene_20261201_v1", "") != "1":
+            with get_connection() as conn:
+                g_row = conn.execute(
+                    "SELECT id, summary FROM articles WHERE slug = ?",
+                    ("gazzedeki-saglik-tesislerine-dizel-yakit-sevkiyati-aralik-basinda-durdurulacak",),
+                ).fetchone()
+                if g_row and g_row["summary"]:
+                    import fact_guard
+                    cleaned_sum = fact_guard.sanitize_ai_translation_leaks(str(g_row["summary"]))
+                    if cleaned_sum != str(g_row["summary"]):
+                        conn.execute(
+                            "UPDATE articles SET summary = ? WHERE id = ?",
+                            (cleaned_sum, g_row["id"]),
+                        )
+            set_setting("hygiene_20261201_v1", "1")
+    except Exception as _h26e:
+        print(f"hygiene_20261201_v1 uyarısı: {_h26e}")
 
 
 def cleanup_corrupted_articles():

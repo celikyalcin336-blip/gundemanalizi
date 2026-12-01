@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Son Depremler: Canlı AFAD Deprem Listesi | Gündem Analizi</title>
-    <meta name="description" content="Türkiye'deki son depremler canlı listesi ve haritası. AFAD verileriyle deprem büyüklüğü, derinliği, yeri ve saati; deprem anında ve sonrasında yapılması gerekenler.">
+    <meta name="description" content="AFAD son depremler canlı listesi ve interaktif Türkiye deprem haritası. Büyüklük, derinlik, konum ve güvenlik rehberi.">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/son-depremler">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="Son Depremler: Canlı Deprem Listesi ve Haritası (AFAD) | Gündem Analizi">
@@ -42,13 +42,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <style>
         #quake-map { height: 390px; border-radius: 12px; z-index: 1; }
     </style>
 
+    {% set faq_items = [
+      ("Son depremler listesi nereden alınıyor?", "Deprem büyüklüğü, derinlik, koordinat ve saat bilgileri birincil olarak AFAD Deprem Dairesi canlı servisinden, erişilemediğinde Kandilli Rasathanesi kaynağından alınır."),
+      ("Hangi büyüklükteki depremler hissedilir?", "Genellikle 3.0 ve üzeri sığ depremler merkez üssüne yakın bölgelerde hissedilir; 4.0 ve üzeri depremler ise belirgin sarsıntı oluşturur."),
+      ("Deprem haritası ve liste ne kadar günceldir?", "Veriler her dakika otomatik yenilenir ve AFAD tarafından yayımlanan son depremler harita ile tabloda anlık gösterilir.")
+    ] %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -64,9 +69,9 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Son depremler listesi nereden alınıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Deprem büyüklüğü, derinlik, koordinat ve saat bilgileri birincil olarak AFAD Deprem Dairesi canlı servisinden, erişilemediğinde Kandilli Rasathanesi kaynağından alınır."}},
-        {"@type": "Question", "name": "Hangi büyüklükteki depremler hissedilir?", "acceptedAnswer": {"@type": "Answer", "text": "Genellikle 3.0 ve üzeri sığ depremler merkez üssüne yakın bölgelerde hissedilir; 4.0 ve üzeri depremler ise belirgin sarsıntı oluşturur."}},
-        {"@type": "Question", "name": "Deprem haritası ve liste ne kadar günceldir?", "acceptedAnswer": {"@type": "Answer", "text": "Veriler her dakika otomatik yenilenir ve AFAD tarafından yayımlanan son depremler harita ile tabloda anlık gösterilir."}}
+        {% for q, a in faq_items %}
+        {"@type": "Question", "name": {{ q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}}{% if not loop.last %},{% endif %}
+        {% endfor %}
       ]
     }
     </script>
@@ -211,14 +216,12 @@
             <div class="ga-card ga-card-pad">
                 <h2 class="ga-h2 mb-2">Deprem Büyüklüğü ve Kaynak Hakkında</h2>
                 <div class="ga-faq">
-                    <details open>
-                        <summary>Veriler nereden alınıyor?</summary>
-                        <p>AFAD Deprem Dairesi canlı servisinden alınır; erişilemediğinde Kandilli Rasathanesi verileri gösterilir.</p>
+                    {% for q, a in faq_items %}
+                    <details{% if loop.first %} open{% endif %}>
+                        <summary>{{ q }}</summary>
+                        <p>{{ a }}</p>
                     </details>
-                    <details>
-                        <summary>Hangi büyüklükler hissedilir?</summary>
-                        <p>3.0 ve üzeri sığ depremler yakın bölgede hissedilir; 4.0 ve üzeri sarsıntılar belirgin şekilde algılanır.</p>
-                    </details>
+                    {% endfor %}
                 </div>
             </div>
         </section>
@@ -241,7 +244,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · Son Depremler</span>
+            <span>© {{ now_year }} Gündem Analizi · Son Depremler</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
                 <a href="/nobetci-eczaneler" class="hover:text-slate-900">Nöbetçi Eczaneler</a>

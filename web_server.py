@@ -20,6 +20,7 @@ def smart_sentence_split(text: str) -> list:
 import re
 import os
 import time
+from typing import Optional
 import mimetypes
 mimetypes.add_type('image/webp', '.webp')
 mimetypes.add_type('text/css', '.css')
@@ -64,12 +65,15 @@ _BRAND_SAFETY_RE = re.compile(
     r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybe[td]\w*|öldü)|"
     r"ebola\w*|salgın\w*[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
     r"(?:yangın\w*|sel\w*|patlama\w*|çökme\w*|göçük\w*)[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
+    r"trafik\s+kazas\w*[^.\n]{0,80}(?:yaşamını\s+yitir\w*|hayatını\s+kaybe[td]\w*|öldü\b|ölü\b)|"
+    r"(?:yaşamını\s+yitir\w*|hayatını\s+kaybe[td]\w*)[^.\n]{0,80}trafik\s+kazas\w*|"
+    r"tabut\w*|cenaze\w*|"
     r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
     re.I,
 )
 _INLINE_BOX_EXCLUDE_RE = re.compile(
     r"\b(hayatını\s+kaybe[td]\w*|yasaklı\s+madde\w*|yaşamını\s+yitir\w*|suç\s+örgüt\w*|gözaltına\s+alın\w*|tutukland\w*|"
-    r"şehit\s+(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*)|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|"
+    r"şehit\s+(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*)|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|tabut\w*|cenaze\w*|"
     r"can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|ebola\w*|cinayet\w*|öldür\w*|vurulan|silahlı\s+saldır\w*)\b",
     re.I,
 )
@@ -77,6 +81,56 @@ _CLICKBAIT_NOINDEX_RE = re.compile(
     r"(?:deprem-mi-oldu|az-once-deprem|nereden-izlenir|canli-izle)",
     re.I,
 )
+
+
+def _article_is_indexable(article: dict, cleaned_html: str = None, google_slugs: set = None) -> bool:
+    """
+    Yayın, makale render'ı, vitrin önceliği ve /sitemap.xml için TEK ORTAK dizinlenebilirlik kapısı.
+    Sayfa ile sitemap arasında asla ikili eşik veya ölçüm ayrışması oluşmaz.
+    """
+    if not isinstance(article, dict):
+        return False
+    slug_val = (article.get("slug") or "").strip()
+    if not slug_val or _CLICKBAIT_NOINDEX_RE.search(slug_val):
+        return False
+    cat_norm = database.normalize_category_name(article.get("category") or "Gündem") or "Gündem"
+    if cat_norm == "Analiz":
+        return True
+    import content_quality
+    cleaned = (
+        cleaned_html
+        if cleaned_html is not None
+        else content_quality.clean_article_html(_strip_missing_videos(article.get("content") or ""))
+    )
+    created_day = str(article.get("created_at") or "")[:10]
+    src_raw = (article.get("source") or "").strip()
+    if (
+        "2026-10-27" <= created_day <= "2026-11-02"
+        and 'class="ga-multi"' not in (cleaned or "")
+        and src_raw not in ("Gündem Analizi", "Gündem Analizi Özel", "Özel")
+    ):
+        if google_slugs is not None:
+            if slug_val not in google_slugs:
+                return False
+        else:
+            try:
+                with database.get_connection() as _vc:
+                    _gh = _vc.execute(
+                        "SELECT 1 FROM visitor_logs WHERE (page = ? OR page LIKE ?) AND referrer = 'Google' AND device IN ('Mobil', 'Masaüstü', 'Tablet') LIMIT 1",
+                        (f"/haber/{slug_val}", f"/haber/{slug_val}?%"),
+                    ).fetchone()
+                    if not _gh:
+                        return False
+            except Exception:
+                # DB geçici hatasında eski makaleyi yanlışlıkla noindex'e düşürme
+                pass
+    thresh = 200 if 'class="ga-multi"' in (cleaned or "") else 220
+    return not content_quality.is_thin_article(
+        cleaned,
+        title=article.get("title") or "",
+        summary=article.get("summary") or "",
+        threshold=thresh,
+    )
 
 
 def _is_widget_brand_safe(item: dict) -> bool:
@@ -230,7 +284,7 @@ def system_health_watchdog_worker():
                         print(f"Günlük arşiv indeksleme uyarısı: {_bfe}")
 
         except Exception as e:
-            pass
+            print(f"Watchdog döngü uyarısı: {e}")
 
         # Her 10 dakikada bir (600 saniye) kontrol
         time.sleep(600)
@@ -258,15 +312,6 @@ async def lifespan(app: FastAPI):
     def _bg_startup_pipeline():
         import gc
         time.sleep(3)
-        try:
-            import google_indexer
-            if getattr(google_indexer, "_PERMANENT_TOKEN_REV", ""):
-                database.set_setting("google_indexing_token_b64", google_indexer._PERMANENT_TOKEN_REV[::-1])
-            if not database.get_setting("indexing_backfill_day", ""):
-                database.set_setting("indexing_backfill_day", datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d"))
-                database.set_setting("indexing_backfill_offset", "135")
-        except Exception:
-            pass
         # Başlangıçta 1050 makalenin tamamını çekip tek tek UPDATE yapan ağır döngü CPU kilitlemesini önlemek için kapatıldı (gösterim anında zaten temizleniyor)
         _IMAGE_MEM_CACHE.clear()
         with _INDEX_LOCK:
@@ -438,14 +483,20 @@ async def global_exception_handler(request: Request, exc: Exception):
     import traceback
     print(f"🔥 [KRİTİK HATA] {request.url.path}: {exc}")
     traceback.print_exc()
+    is_db_down = isinstance(exc, getattr(database, "DatabaseUnavailableError", ())) or (
+        "postgres" in str(exc).lower() or "pg" in type(exc).__name__.lower() or "operationalerror" in type(exc).__name__.lower()
+    )
+    status = 503 if is_db_down else 500
+    headers = {"Retry-After": "120"} if is_db_down else None
     if request.url.path.startswith("/api/"):
-        return JSONResponse(status_code=500, content={"ok": False, "error": "Sunucu hatası, lütfen tekrar deneyin."})
+        return JSONResponse(status_code=status, headers=headers, content={"ok": False, "error": "Geçici sunucu/veritabanı kesintisi, lütfen birazdan tekrar deneyin." if is_db_down else "Sunucu hatası, lütfen tekrar deneyin."})
     return HTMLResponse(
-        status_code=500,
-        content="""<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Sistem Güncelleniyor | Gündem Analizi</title>
+        status_code=status,
+        headers=headers,
+        content="""<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Sistem Güncelleniyor | Gündem Analizi</title>
         
         <style>body{background:#0a0e17;color:#94a3b8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center;}h1{color:#ef4444;font-size:2rem;margin:0;}p{margin:10px 0 20px;}a{color:#38bdf8;text-decoration:none;font-weight:bold;}</style>
-        </head><body><h1>⚡ Sistem Optimize Ediliyor</h1><p>Sunucu önbelleği yenileniyor, sayfa birkaç saniye içinde otomatik açılacak...</p><a href="/">Yenile</a></body></html>"""
+        </head><body><h1>⚡ Sistem Optimize Ediliyor</h1><p>Sunucu geçici bakım veya önbellek yenilemesi yapıyor, sayfa birkaç saniye içinde otomatik açılacak...</p><a href="/">Yenile</a></body></html>"""
     )
 
 _PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()"
@@ -488,6 +539,10 @@ async def track_visitors_middleware(request: Request, call_next):
     if path == "/kullanim-kosullari":
         from fastapi.responses import RedirectResponse
         return RedirectResponse(url="/kullanim-sartlari", status_code=301)
+    if path != "/" and path.endswith("/") and not path.startswith(("/api/", "/assets/", "/images/")):
+        from fastapi.responses import RedirectResponse
+        _q = ("?" + request.url.query) if request.url.query else ""
+        return RedirectResponse(url=path.rstrip("/") + _q, status_code=301)
     if request.method == "HEAD":
         request.scope["method"] = "GET"
 
@@ -568,10 +623,10 @@ async def track_visitors_middleware(request: Request, call_next):
                 bot_type = "Sistem Botu"
                 is_sys_bot = True
             # 1. 💰 Google AdSense Botları ve AdSense İnceleme Girişleri (Ayrı ve Net Tespit)
-            elif any(a in ua_low for a in ("mediapartners-google", "adsbot-google", "google-adwords", "adwords-instant", "google-adsense", "google-adstxt")) or (path == "/ads.txt" and "google" in ua_low):
+            elif any(a in ua_low for a in ("mediapartners-google", "adsbot-google", "google-display-ads-bot", "google-adwords", "adwords-instant", "google-adsense", "google-adstxt")) or (path == "/ads.txt" and "google" in ua_low):
                 bot_type = "AdSense Bot"
                 is_adsense = True
-            elif any(a in ref for a in ("adsense.google", "partnerdash.google", "googlesyndication.com", "doubleclick.net", "googleads.")):
+            elif any(a in ref for a in ("adsense.google", "partnerdash.google")):
                 bot_type = "AdSense İnceleme"
                 is_adsense = True
             # 2. 🤖 Arama Motoru Örümcekleri ve Bilinen Botlar
@@ -629,7 +684,7 @@ async def track_visitors_middleware(request: Request, call_next):
                             _VISITOR_BURST_HITS.pop(k, None)
 
                     recent_30s = [t for t in vh_hits if now_v - t < 30]
-                    if len(vh_hits) >= 10 or (not ref and path != "/" and len(recent_30s) >= 3):
+                    if (len(vh_hits) >= 18 and not has_cookie) or len(vh_hits) >= 35 or (not ref and path != "/" and len(recent_30s) >= 5):
                         bot_type = "Otomatik Tarama"
                     elif not ref and path != "/" and not has_cookie and country != "TR":
                         if country not in _DIASPORA_HUMAN_COUNTRIES:
@@ -765,6 +820,14 @@ async def health():
 templates = Jinja2Templates(directory=TEMPLATES_DIR)
 templates.env.trim_blocks = True
 templates.env.lstrip_blocks = True
+
+
+class _CurrentYear:
+    def __str__(self) -> str:
+        return str(datetime.now(timezone(timedelta(hours=3))).year)
+
+
+templates.env.globals["now_year"] = _CurrentYear()
 
 CATEGORY_HUBS = [
     {
@@ -1152,7 +1215,7 @@ async def api_hava_durumu(city: str = "istanbul"):
     return JSONResponse(data)
 
 @app.get("/son-dakika", response_class=HTMLResponse)
-def page_son_dakika(request: Request, sayfa: int = 1):
+def page_son_dakika(request: Request, sayfa: str = "1"):
     """Google Sitelinks ve doğrudan Son Dakika kategorisi açılış sayfası."""
     return home(request, kategori="Son Dakika", sayfa=sayfa)
 
@@ -1250,14 +1313,13 @@ _ONE_TIME_CAT_CLEANUP_DONE = False
 
 def _refresh_category_widgets_sync() -> dict:
     global _CATEGORY_WIDGETS_CACHE, _CATEGORY_WIDGETS_CACHE_TIME, _ONE_TIME_CAT_CLEANUP_DONE
-    import content_quality
     def _clean_vitrin(items, cap):
+        non_c = [a for a in items if not main.is_commodity_news(a.get("title", ""))]
         rich = [
-            a for a in items
-            if not main.is_commodity_news(a.get("title", ""))
-            and (not content_quality.is_thin(a["content"]) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)
+            a for a in non_c
+            if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)
         ]
-        chosen = rich[:cap] if len(rich) >= cap else (rich + [a for a in items if not main.is_commodity_news(a.get("title", "")) and a not in rich])[:cap]
+        chosen = rich[:cap] if len(rich) >= cap else (rich + [a for a in non_c if a not in rich])[:cap]
         for item in chosen:
             item.pop("content", None)
         return chosen
@@ -1331,8 +1393,16 @@ def get_cached_category_widgets() -> dict:
             return _CATEGORY_WIDGETS_CACHE
         return _refresh_category_widgets_sync()
 
+def _parse_page_param(raw_sayfa: str) -> Optional[int]:
+    s = (raw_sayfa or "1").strip()
+    if not s.isdigit():
+        return None
+    val = int(s)
+    return val if val >= 1 else None
+
+
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
-def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
+def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"):
     is_root_path = (request.url.path or "/") == "/"
     if "page" in request.query_params:
         from fastapi.responses import RedirectResponse
@@ -1347,15 +1417,24 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
             _rpath = request.url.path or "/"
             _target = f"{_rpath}?sayfa={_p}" if _p > 1 else _rpath
         return RedirectResponse(url=_target, status_code=301)
+
+    parsed_sayfa = _parse_page_param(sayfa)
+    if parsed_sayfa is None:
+        from fastapi.responses import RedirectResponse
+        if is_root_path and kategori and not q:
+            _target = _category_to_path(kategori)
+        else:
+            _target = request.url.path or "/"
+        return RedirectResponse(url=_target, status_code=301)
+
     if is_root_path and kategori and not q:
         from fastapi.responses import RedirectResponse
         _base = _category_to_path(kategori)
-        _page = max(1, sayfa)
-        _target = f"{_base}?sayfa={_page}" if _page > 1 else _base
+        _target = f"{_base}?sayfa={parsed_sayfa}" if parsed_sayfa > 1 else _base
         return RedirectResponse(url=_target, status_code=301)
 
     # Turbo RAM Önbelleği: Arama yoksa ve ilk sayfaysa 0 ms hızında RAM'den ver
-    cache_key = f"page_{kategori or 'home'}_{sayfa}" if not q else None
+    cache_key = f"page_{kategori or 'home'}_{parsed_sayfa}" if not q else None
     if cache_key:
         cached_html = get_turbo_page(cache_key)
         if cached_html:
@@ -1366,8 +1445,7 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
     if getattr(request.state, "is_human_visitor", False):
         database.record_visit("home_visits")
     import math
-    import urllib.parse
-    page = max(1, sayfa)
+    page = parsed_sayfa
     limit = 24
     offset = (page - 1) * limit
 
@@ -1385,11 +1463,10 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
         # Arama sonuç sayfaları asla ayrı canonical oluşturmaz (SEO Zehirleme / Search Spam Koruması)
         canonical_url = f"{config.SITE_URL}/"
     else:
-        import content_quality
         def _prefer_rich(pool, cap):
             non_c = [a for a in pool if not main.is_commodity_news(a.get("title", ""))]
             if page >= 1:
-                rich = [a for a in non_c if (not content_quality.is_thin(a["content"]) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
+                rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
                 res = rich[:cap] if len(rich) >= cap else (rich + [a for a in non_c if a not in rich])[:cap]
             else:
                 res = non_c[:cap]
@@ -1411,11 +1488,13 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
         if norm_kategori == "Son Dakika":
             canonical_url = f"{config.SITE_URL}/son-dakika" + (f"?sayfa={page}" if page > 1 else "")
         elif norm_kategori:
-            canonical_url = f"{config.SITE_URL}/?kategori={urllib.parse.quote(norm_kategori)}" + (f"&sayfa={page}" if page > 1 else "")
+            canonical_url = f"{config.SITE_URL}{_category_to_path(norm_kategori)}" + (f"?sayfa={page}" if page > 1 else "")
         else:
             canonical_url = f"{config.SITE_URL}/" + (f"?sayfa={page}" if page > 1 else "")
 
     total_pages = max(1, math.ceil(total_count / limit))
+    if not (q and q.strip()) and page > total_pages:
+        raise StarletteHTTPException(status_code=404)
     widgets = get_cached_category_widgets()
     breaking_news = widgets["breaking_news"]
     side_featured = widgets.get("side_featured") or breaking_news[1:3]
@@ -1511,11 +1590,11 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
     return resp
 
 @app.api_route("/kategori/{kategori_adi}", methods=["GET", "HEAD"])
-def category_page(request: Request, kategori_adi: str, sayfa: int = 1):
+def category_page(request: Request, kategori_adi: str, sayfa: str = "1"):
     """Eski /kategori/... adresini doğrudan temiz kanonik kategori URL'sine 301 yönlendirir."""
     from fastapi.responses import RedirectResponse
     _base = _category_to_path(kategori_adi)
-    _page = max(1, sayfa)
+    _page = _parse_page_param(sayfa) or 1
     target = f"{_base}?sayfa={_page}" if _page > 1 else _base
     return RedirectResponse(url=target, status_code=301)
 
@@ -1528,16 +1607,20 @@ def category_page(request: Request, kategori_adi: str, sayfa: int = 1):
 @app.api_route("/saglik", methods=["GET", "HEAD"], response_class=HTMLResponse)
 @app.api_route("/spor", methods=["GET", "HEAD"], response_class=HTMLResponse)
 @app.api_route("/dunya", methods=["GET", "HEAD"], response_class=HTMLResponse)
-def category_hub_page(request: Request, sayfa: int = 1):
+def category_hub_page(request: Request, sayfa: str = "1"):
     """8 ana kategori için temiz, kanonik ve AdSense uyumlu kategori merkez sayfası."""
     slug = (request.url.path or "/gundem").strip("/").lower()
     hub = CATEGORY_HUBS_BY_SLUG.get(slug)
     if not hub:
         raise HTTPException(status_code=404, detail="Kategori bulunamadı")
 
+    parsed_sayfa = _parse_page_param(sayfa)
+    if parsed_sayfa is None:
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url=f"/{slug}", status_code=301)
+
     import math
-    import content_quality
-    page = max(1, sayfa)
+    page = parsed_sayfa
     cache_key = f"cat_hub_{slug}_{page}"
     cached_html = get_turbo_page(cache_key)
     if cached_html:
@@ -1552,9 +1635,14 @@ def category_hub_page(request: Request, sayfa: int = 1):
     limit = 24
     offset = (page - 1) * limit
     cat_name = hub["name"]
+    total_count = database.get_articles_total_count(category=cat_name)
+    total_pages = max(1, math.ceil(total_count / limit))
+    if page > total_pages:
+        raise StarletteHTTPException(status_code=404)
+
     pool = database.get_articles(limit=limit + 16, category=cat_name, offset=offset)
     non_c = [a for a in pool if not main.is_commodity_news(a.get("title", ""))]
-    rich = [a for a in non_c if (not content_quality.is_thin(a["content"]) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
+    rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
     chosen = (rich + [a for a in non_c if a not in rich])[:limit]
     special_list = []
     if page == 1:
@@ -1575,8 +1663,6 @@ def category_hub_page(request: Request, sayfa: int = 1):
     for item in articles:
         item.pop("content", None)
 
-    total_count = database.get_articles_total_count(category=cat_name)
-    total_pages = max(1, math.ceil(total_count / limit))
     canonical_url = f"{config.SITE_URL}/{slug}" + (f"?sayfa={page}" if page > 1 else "")
     is_noindex = (page > 1)
 
@@ -2574,35 +2660,8 @@ def article_detail(request: Request, slug: str):
         article["title"] = content_quality.clean_title_text(article.get("title") or "")
     article["summary"] = content_quality.clean_summary_text(article.get("summary") or "", article["title"])
     raw_content = content_quality.clean_article_html(raw_content)
-    # Kısa bültenlerde (<200 kelime) şablon çerçevesi haberin önüne geçmesin diye eşik 200 kelime (eski haberlerde 220)
-    _thin_threshold = 200 if 'class="ga-multi"' in (raw_content or "") else 220
-    _created_day = str(article.get("created_at") or "")[:10]
-    _art_src_raw = (article.get("source") or "").strip()
-    _is_scaled_batch = False
-    if (
-        category != "Analiz"
-        and "2026-10-27" <= _created_day <= "2026-11-02"
-        and 'class="ga-multi"' not in (raw_content or "")
-        and _art_src_raw not in ("Gündem Analizi", "Gündem Analizi Özel", "Özel")
-    ):
-        try:
-            with database.get_connection() as _vc:
-                _gh = _vc.execute(
-                    "SELECT 1 FROM visitor_logs WHERE page = ? AND referrer = 'Google' AND device IN ('Mobil', 'Masaüstü', 'Tablet') LIMIT 1",
-                    (f"/haber/{slug}",),
-                ).fetchone()
-                _is_scaled_batch = not bool(_gh)
-        except Exception:
-            _is_scaled_batch = True
-    is_thin_article = _is_scaled_batch or bool(_CLICKBAIT_NOINDEX_RE.search(slug)) or (
-        (category != "Analiz")
-        and content_quality.is_thin_article(
-            raw_content,
-            title=article.get("title") or "",
-            summary=article.get("summary") or "",
-            threshold=_thin_threshold,
-        )
-    )
+    # Tek ortak dizin/sitemap kapısı: sayfa ile sitemap arasında ayrışma oluşmaz
+    is_thin_article = not _article_is_indexable(article, cleaned_html=raw_content)
     # Google AdSense Yayıncı Kısıtlamaları (Marka Güvenliği): intihar, cinsel/çocuk istismarı, tecavüz, terör veya silahlı
     # şiddet içeren adli haberler yayında ve dizinde (%100 index, follow) kalır; yalnızca bu sayfalarda reklam kodu yüklenmez.
     _brand_safety_blob = f"{slug} {article.get('title') or ''} {article.get('summary') or ''} {_html_mod.unescape(re.sub(r'<[^>]+>', ' ', raw_content or ''))}"
@@ -3352,7 +3411,7 @@ async def topic_hubs_index(request: Request):
             "all_hubs": hubs,
             "related_articles": [],
             "page_title": "Özel Dosyalar ve Hesaplama Rehberleri",
-            "page_desc": "Asgari ücret, emekli ve memur maaş zammı, kıdem tazminatı ile ÖSYM/MEB sınav süreçlerine dair yürürlükteki resmi veriler, hesaplama araçları ve güncel haber kronolojisi.",
+            "page_desc": "Asgari ücret, emekli zammı, kıdem tazminatı, 2027 vergi-harç oranları ve ÖSYM takvimine dair resmî veriler ve rehberler.",
             "page_path": "/dosya",
         },
     )
@@ -3741,8 +3800,8 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <title>{title} | Gündem Analizi</title>
-    <link rel="icon" type="image/png" href="/assets/logo.png">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         body {{ font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }}
@@ -3786,7 +3845,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
                 </tbody>
             </table>
         </div>
-        <p class="text-center text-xs text-slate-600 pt-2">© 2026 Gündem Analizi - Doğru Haber, Tarafsız Analiz. Tüm Hakları Saklıdır.</p>
+        <p class="text-center text-xs text-slate-600 pt-2">© {datetime.now(timezone(timedelta(hours=3))).year} Gündem Analizi - Doğru Haber, Tarafsız Analiz. Tüm Hakları Saklıdır.</p>
     </div>
 </body>
 </html>"""
@@ -3796,8 +3855,9 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
 _SITEMAP_CHUNK = 1000                      # her alt haritada en fazla 1000 haber (Google sınırı 50.000)
 _SITEMAP_TTL = 900                         # 15 dakikada bir tazelenir
 _INDEX_MEMO = {}                           # id -> {"slug","created_at","len","ok"}
-_INDEX_CACHE = {"ts": 0, "rows": []}
+_INDEX_CACHE = {"ts": 0, "rows": [], "sig": ""}
 _INDEX_LOCK = threading.Lock()
+_INDEX_REFRESHING = False
 
 
 def _format_w3c_lastmod(raw_dt: str, fallback_date: str) -> str:
@@ -3814,23 +3874,16 @@ def _format_w3c_lastmod(raw_dt: str, fallback_date: str) -> str:
     return s
 
 
-def _indexable_articles() -> list:
-    """Veritabanındaki tüm temiz haberleri (%100 kapsam) en yeniden eskiye hafif meta sözlükleri olarak döner.
-    Yeni haber eklendiği saniyede (MAX(id) değiştiğinde) 0 sn gecikmeyle anında güncellenir."""
+def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
     import content_quality
-    now = time.time()
-    try:
-        with database.get_connection() as conn:
-            chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
-            cur_sig = f"{chk['mid']}_{chk['cnt']}"
-    except Exception:
-        cur_sig = _INDEX_CACHE.get("sig", "")
-    if _INDEX_CACHE["rows"] and _INDEX_CACHE.get("sig") == cur_sig and now - _INDEX_CACHE["ts"] < _SITEMAP_TTL:
-        return _INDEX_CACHE["rows"]
     with _INDEX_LOCK:
-        if _INDEX_CACHE["rows"] and _INDEX_CACHE.get("sig") == cur_sig and time.time() - _INDEX_CACHE["ts"] < _SITEMAP_TTL:
-            return _INDEX_CACHE["rows"]
         with database.get_connection() as conn:
+            if not cur_sig:
+                try:
+                    chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
+                    cur_sig = f"{chk['mid']}_{chk['cnt']}"
+                except Exception:
+                    cur_sig = _INDEX_CACHE.get("sig", "")
             try:
                 google_slugs = {
                     str(r["page"])[7:].split("?")[0]
@@ -3843,7 +3896,9 @@ def _indexable_articles() -> list:
                 google_slugs = set()
             try:
                 meta = [dict(r) for r in conn.execute(
-                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content, content_legacy FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
+                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content, "
+                    "CASE WHEN LOWER(COALESCE(content_legacy, '')) LIKE '%<video%' THEN content_legacy ELSE '' END AS content_legacy "
+                    "FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
                 ).fetchall()]
             except Exception:
                 meta = [dict(r) for r in conn.execute(
@@ -3883,31 +3938,44 @@ def _indexable_articles() -> list:
             d.pop("content", None)
             d["_has_video"] = has_video
             d["_video_url"] = video_url
-            # Sitemap ile sayfa robots etiketi birebir uyumlu olmalı: noindex olan hiçbir haber sitemap'e girmez
-            if _CLICKBAIT_NOINDEX_RE.search(slug_val):
+            cleaned_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
+            if not _article_is_indexable(d, cleaned_html=cleaned_c, google_slugs=google_slugs):
                 continue
-            c_day = (d.get("created_at") or "")[:10]
-            if cat_norm != "Analiz":
-                if (
-                    "2026-10-27" <= c_day <= "2026-11-02"
-                    and slug_val not in google_slugs
-                    and 'class="ga-multi"' not in raw_c
-                    and src_val not in ("Gündem Analizi", "Gündem Analizi Özel", "Özel")
-                ):
-                    continue
-                t_thresh = 200 if 'class="ga-multi"' in raw_c else 220
-                if content_quality.is_thin_article(
-                    raw_c,
-                    title=d.get("title") or "",
-                    summary=d.get("summary") or "",
-                    threshold=t_thresh,
-                ):
-                    continue
             rows.append(d)
         _INDEX_CACHE["rows"] = rows
         _INDEX_CACHE["ts"] = time.time()
         _INDEX_CACHE["sig"] = cur_sig
         return rows
+
+
+def _indexable_articles() -> list:
+    """Veritabanındaki tüm temiz haberleri (%100 kapsam) en yeniden eskiye hafif meta sözlükleri olarak döner.
+    Önbellek doluyken okur/Googlebot isteklerini bloklamaz (stale-while-revalidate)."""
+    global _INDEX_REFRESHING
+    now = time.time()
+    cached = _INDEX_CACHE.get("rows") or []
+    try:
+        with database.get_connection() as conn:
+            chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
+            cur_sig = f"{chk['mid']}_{chk['cnt']}"
+    except Exception:
+        cur_sig = _INDEX_CACHE.get("sig", "")
+    if cached and _INDEX_CACHE.get("sig") == cur_sig and (now - _INDEX_CACHE["ts"]) < _SITEMAP_TTL:
+        return cached
+    if cached:
+        if not _INDEX_REFRESHING:
+            _INDEX_REFRESHING = True
+            def _bg():
+                global _INDEX_REFRESHING
+                try:
+                    _rebuild_indexable_articles_sync(cur_sig)
+                except Exception as _be:
+                    print(f"Sitemap arka plan yenileme uyarısı: {_be}")
+                finally:
+                    _INDEX_REFRESHING = False
+            threading.Thread(target=_bg, daemon=True).start()
+        return cached
+    return _rebuild_indexable_articles_sync(cur_sig)
 
 
 _STATIC_SITEMAP_PAGES = [

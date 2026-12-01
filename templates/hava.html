@@ -7,7 +7,7 @@
     <meta name="description" content="{{ weather.city.name }} hava durumu canlı: Şu an {{ weather.current.temp }}°C ({{ weather.current.label }}). 24 saatlik ve 7 günlük {{ weather.city.name }} hava tahmini, yağış ihtimali, rüzgar ve nem bilgileri.">
     <link rel="canonical" href="{{ canonical_url }}">
     {% if is_indexable %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% else %}<meta name="robots" content="noindex, follow">{% endif %}
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="{{ weather.city.name }} Hava Durumu (7 Günlük & Saatlik) | Gündem Analizi">
@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
@@ -58,16 +58,6 @@
         {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/"},
         {"@type": "ListItem", "position": 2, "name": "Hava Durumu", "item": "https://xn--gndemanalizi-dlb.com.tr/hava-durumu"}{% if is_city_page %},
         {"@type": "ListItem", "position": 3, "name": {{ (weather.city.name + ' Hava Durumu') | tojson }}, "item": {{ canonical_url | tojson }}}{% endif %}
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "{{ weather.city.name }} bugünkü hava durumu nasıl?", "acceptedAnswer": {"@type": "Answer", "text": "{{ weather.city.name }} ilinde sıcaklık şu an {{ weather.current.temp }}°C, hissedilen {{ weather.current.apparent }}°C ve hava {{ weather.current.label }} durumundadır. Nem oranı %{{ weather.current.humidity }}, rüzgar hızı {{ weather.current.wind }} km/s seviyesindedir."}},
-        {"@type": "Question", "name": "{{ weather.city.name }} haftalık hava tahmininde yağmur var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfadaki 7 günlük {{ weather.city.name }} hava durumu tablosundan her günün en yüksek/en düşük sıcaklığını ve yüzde yağış olasılığını inceleyebilirsiniz."}}
       ]
     }
     </script>
@@ -255,7 +245,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · 81 İl Canlı Hava Durumu</span>
+            <span>© {{ now_year }} Gündem Analizi · 81 İl Canlı Hava Durumu</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/hava-durumu" class="hover:text-slate-900">Hava Durumu</a>
                 <a href="/namaz-vakitleri" class="hover:text-slate-900">Namaz Vakitleri</a>

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Canlı Piyasa Karnesi: Haftalık ve Yıllık Getiri | Gündem Analizi</title>
-    <meta name="description" content="Altın, döviz, BIST 100 hisseleri, küresel endeksler ve kripto paraların günlük, haftalık, aylık, yılbaşı ve 1 yıllık canlı getiri karnesi ve 52 haftalık bant konumu.">
+    <meta name="description" content="Altın, döviz, BIST 100 ve kripto paraların günlük, haftalık, aylık ve 1 yıllık canlı getiri karnesi ile 52 haftalık bant konumu.">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/piyasalar/karne">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="Canlı Piyasa Karnesi — En Çok Kazandıranlar ve Kaybedenler | Gündem Analizi">
@@ -41,9 +41,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
 
+    {% set faq_items = [
+      ("52 Hafta Bant Konumu sütunu neyi ifade eder?", "Varlığın güncel fiyatının, son 52 haftada gördüğü en düşük ve en yüksek seviye aralığında nerede bulunduğunu gösterir. %0 en düşük seviyeyi, %100 ise 52 haftalık zirveyi ifade eder."),
+      ("Piyasa Karnesi hangi sıklıkla güncellenir?", "Günlük değişimler canlı piyasa akışından, çok dönemli performans oranları ise saatlik olarak yenilenen resmi piyasa kapanış ve güncel fiyat verilerinden hesaplanır.")
+    ] %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,20 +61,18 @@
           ]
         },
         {
-          "@type": "WebApplication",
+          "@type": "WebPage",
           "name": "Canlı Piyasa Performans Karnesi",
           "url": "https://xn--gndemanalizi-dlb.com.tr/piyasalar/karne",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Tüm cihazlar",
           "inLanguage": "tr",
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
           "publisher": {"@type": "NewsMediaOrganization", "name": "Gündem Analizi", "url": "https://xn--gndemanalizi-dlb.com.tr/"}
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
-            {"@type": "Question", "name": "52 Hafta Bant Konumu sütunu neyi ifade eder?", "acceptedAnswer": {"@type": "Answer", "text": "Varlığın güncel fiyatının, son 52 haftada gördüğü en düşük ve en yüksek seviye aralığında nerede bulunduğunu gösterir. %0 en düşük seviyeyi, %100 ise 52 haftalık zirveyi ifade eder."}},
-            {"@type": "Question", "name": "Piyasa Karnesi hangi sıklıkla güncellenir?", "acceptedAnswer": {"@type": "Answer", "text": "Günlük değişimler canlı piyasa akışından, çok dönemli performans oranları ise saatlik olarak yenilenen resmi piyasa kapanış ve güncel fiyat verilerinden hesaplanır."}}
+            {% for q, a in faq_items %}
+            {"@type": "Question", "name": {{ q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}}{% if not loop.last %},{% endif %}
+            {% endfor %}
           ]
         }
       ]
@@ -259,12 +261,20 @@
                     <div class="text-[11px] text-slate-500 mt-1">Altın, döviz, emtia, kripto ve BIST kurları</div>
                 </a>
             </div>
+            <div class="ga-faq pt-2 border-t border-slate-100">
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
+                </details>
+                {% endfor %}
+            </div>
         </section>
     </main>
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · Canlı Piyasa Karnesi</span>
+            <span>© {{ now_year }} Gündem Analizi · Canlı Piyasa Karnesi</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
                 <a href="/piyasalar/kiyasla" class="hover:text-slate-900">10Y Kıyasla</a>

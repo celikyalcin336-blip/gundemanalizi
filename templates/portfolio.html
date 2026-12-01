@@ -7,7 +7,7 @@
     <meta name="description" content="Üyelik veya kayıt gerektirmeden yalnızca kendi cihazınızda saklanan canlı altın, döviz ve kripto portföy takibi. Anlık TL değeri ve kâr/zarar hesabı.">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/piyasalar/portfoyum">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="Altın & Döviz Portföyüm — Canlı Kâr/Zarar Takibi | Gündem Analizi">
@@ -42,9 +42,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
+    {% set faq_items = [
+      ("Eklediğim veriler başka biri tarafından görülebilir mi?", "Hayır. Tüm kayıtlar yalnızca sizin kullandığınız tarayıcının yerel depolama alanında (localStorage) tutulur; sunucularımıza gönderilmez, üyelik veya şifre gerektirmez."),
+      ("Bozdurma (Alış) ve Satış modları arasındaki fark nedir?", "Elinizdeki altını veya dövizi nakde çevirdiğinizde geçerli olacak fiyatı görmek için Alış (Bozdurma) modunu, aynı varlıkları sıfırdan yeniden satın alma maliyetini görmek için Satış modunu seçebilirsiniz."),
+      ("Portföy değerindeki Dolar, Euro ve Gram Altın karşılıkları nasıl hesaplanır?", "Toplam TL portföy değeriniz, seçili moda göre anlık serbest piyasa USD/TRY, EUR/TRY ve 24 ayar Gram Altın kurlarına bölünerek çapraz alım gücü göstergeleri üretilir."),
+      ("Farklı cihazdan girdiğimde verilerim taşınır mı?", "Gizliliğinizi korumak adına bulut kaydı tutulmadığı için her tarayıcı/cihaz kendi yerel listesini saklar; tarayıcı çerez ve site verilerini temizlemediğiniz sürece portföyünüz korunur.")
+    ] %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,20 +64,18 @@
           ]
         },
         {
-          "@type": "WebApplication",
+          "@type": "WebPage",
           "name": "Altın ve Döviz Portföy Takibi",
           "url": "https://xn--gndemanalizi-dlb.com.tr/piyasalar/portfoyum",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Tüm cihazlar",
           "inLanguage": "tr",
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
           "publisher": {"@type": "NewsMediaOrganization", "name": "Gündem Analizi", "url": "https://xn--gndemanalizi-dlb.com.tr/"}
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
-            {"@type": "Question", "name": "Portföy bilgilerim sunucuya kaydediliyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Eklediğiniz altın, döviz ve kripto miktarları yalnızca kendi tarayıcınızın yerel hafızasında (localStorage) tutulur; sunucularımıza gönderilmez ve üyelik gerektirmez."}},
-            {"@type": "Question", "name": "Toplam değer hesaplanırken alış mı satış mı seçmeliyim?", "acceptedAnswer": {"@type": "Answer", "text": "Bozdurma (nakde çevirme) değerinizi görmek için Alış (Bozdurma) modunu, yerine koyma maliyetinizi görmek için Satış modunu seçebilirsiniz."}}
+            {% for q, a in faq_items %}
+            {"@type": "Question", "name": {{ q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}}{% if not loop.last %},{% endif %}
+            {% endfor %}
           ]
         }
       ]
@@ -273,29 +277,19 @@
                 <a href="/altin-fiyatlari/gram-altin" class="ga-pill">Gram Altın Analizi</a>
             </div>
             <div class="ga-faq pt-2 border-t border-slate-100">
-                <details open>
-                    <summary>Eklediğim veriler başka biri tarafından görülebilir mi?</summary>
-                    <p>Hayır. Tüm kayıtlar yalnızca sizin kullandığınız tarayıcının yerel depolama alanında (localStorage) tutulur; sunucularımıza gönderilmez, üyelik veya şifre gerektirmez.</p>
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
                 </details>
-                <details>
-                    <summary>Bozdurma (Alış) ve Satış modları arasındaki fark nedir?</summary>
-                    <p>Elinizdeki altını veya dövizi nakde çevirdiğinizde geçerli olacak fiyatı görmek için <strong>Alış (Bozdurma)</strong> modunu, aynı varlıkları sıfırdan yeniden satın alma maliyetini görmek için <strong>Satış</strong> modunu seçebilirsiniz.</p>
-                </details>
-                <details>
-                    <summary>Portföy değerindeki Dolar, Euro ve Gram Altın karşılıkları nasıl hesaplanır?</summary>
-                    <p>Toplam TL portföy değeriniz, seçili moda göre anlık serbest piyasa USD/TRY, EUR/TRY ve 24 ayar Gram Altın kurlarına bölünerek çapraz alım gücü göstergeleri üretilir.</p>
-                </details>
-                <details>
-                    <summary>Farklı cihazdan girdiğimde verilerim taşınır mı?</summary>
-                    <p>Gizliliğinizi korumak adına bulut kaydı tutulmadığı için her tarayıcı/cihaz kendi yerel listesini saklar; tarayıcı çerez ve site verilerini temizlemediğiniz sürece portföyünüz korunur.</p>
-                </details>
+                {% endfor %}
             </div>
         </section>
     </main>
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · Canlı Piyasalar &amp; Portföy</span>
+            <span>© {{ now_year }} Gündem Analizi · Canlı Piyasalar &amp; Portföy</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/piyasalar" class="hover:text-slate-900">Piyasalar</a>
                 <a href="/hesaplama" class="hover:text-slate-900">Hesaplama</a>

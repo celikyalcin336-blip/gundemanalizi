@@ -9,10 +9,10 @@
     {% set runner = (standings[1] if standings|length > 1 else {'team': 'Samsunspor', 'p': 25, 'o': 11, 'av': '+11'}) %}
     {% set third = (standings[2] if standings|length > 2 else {'team': 'Fenerbahçe', 'p': 23, 'o': 10, 'av': '+13'}) %}
     <title>Süper Lig Puan Durumu ve Fikstür ({{ cur_week }}. Hafta) | Gündem Analizi</title>
-    <meta name="description" content="Canlı Trendyol Süper Lig puan durumu, {{ cur_week }}. hafta maç sonuçları, iç saha ve deplasman sıralaması ile 34 haftalık tam fikstür. 1. {{ leader.team }} ({{ leader.p }} P), 2. {{ runner.team }} ({{ runner.p }} P), 3. {{ third.team }} ({{ third.p }} P).">
+    <meta name="description" content="Canlı Trendyol Süper Lig puan durumu, {{ cur_week }}. hafta fikstürü ve iç-dış saha tablosu. 1. {{ leader.team }} ({{ leader.p }} P), 2. {{ runner.team }} ({{ runner.p }} P).">
     <link rel="canonical" href="https://xn--gndemanalizi-dlb.com.tr/super-lig-puan-durumu">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Trendyol Süper Lig Canlı Puan Durumu ve 34 Haftalık Fikstür ({{ cur_week }}. Hafta)">
@@ -45,6 +45,11 @@
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
 
+    {% set faq_items = [
+      ("Süper Lig'de lider kim ve kaç puanı var?", "Trendyol Süper Lig " ~ cur_week ~ ". hafta itibarıyla " ~ leader.team ~ ", oynadığı " ~ leader.o ~ " maçta topladığı " ~ leader.p ~ " puan ve " ~ leader.av ~ " averajla liderlik koltuğunda yer almaktadır. Onu " ~ runner.p ~ " puanla " ~ runner.team ~ " ve " ~ third.p ~ " puanla " ~ third.team ~ " takip etmektedir."),
+      ("Süper Lig'de kaç takım Avrupa kupalarına gider ve kaç takım küme düşer?", "Süper Lig'i ilk 2 sırada bitiren takımlar UEFA Şampiyonlar Ligi'ne, 3. sıradaki UEFA Avrupa Ligi'ne, 4. sıradaki UEFA Konferans Ligi elemelerine katılır. Son 3 takım (16-18. sıra) alt lige düşer."),
+      ("Süper Lig puan durumunda eşitlik halinde sıralama nasıl belirlenir?", "Sezon sonunda takımların kendi aralarındaki ikili averaj puanı, ikili gol farkı, genel averaj ve atılan gol sayısı kriterleri uygulanır.")
+    ] %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,21 +65,13 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
+            {% for q, a in faq_items %}
             {
               "@type": "Question",
-              "name": "Süper Lig'de lider kim ve kaç puanı var?",
-              "acceptedAnswer": {"@type": "Answer", "text": "Trendyol Süper Lig {{ cur_week }}. hafta itibarıyla {{ leader.team }}, oynadığı {{ leader.o }} maçta topladığı {{ leader.p }} puan ve {{ leader.av }} averajla liderlik koltuğunda yer almaktadır. Onu {{ runner.p }} puanla {{ runner.team }} ve {{ third.p }} puanla {{ third.team }} takip etmektedir."}
-            },
-            {
-              "@type": "Question",
-              "name": "Süper Lig'de kaç takım Avrupa kupalarına gider ve kaç takım küme düşer?",
-              "acceptedAnswer": {"@type": "Answer", "text": "Süper Lig'i ilk 2 sırada bitiren takımlar Şampiyonlar Ligi'ne, 3. sıradaki UEFA Avrupa Ligi'ne, 4. sıradaki UEFA Konferans Ligi elemelerine katılır. Son 3 takım (16-18. sıra) alt lige düşer."}
-            },
-            {
-              "@type": "Question",
-              "name": "Süper Lig puan durumunda eşitlik halinde sıralama nasıl belirlenir?",
-              "acceptedAnswer": {"@type": "Answer", "text": "Sezon sonunda takımların kendi aralarındaki ikili averaj puanı, ikili gol farkı, genel averaj ve atılan gol sayısı kriterleri uygulanır."}
-            }
+              "name": {{ q | tojson }},
+              "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
           ]
         }
       ]
@@ -84,7 +81,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 </head>
 <body class="ga-svc-body min-h-screen flex flex-col">
@@ -285,14 +282,12 @@
         <section class="ga-card ga-card-pad">
             <h2 class="ga-h2 mb-2">Süper Lig Statüsü ve Sıkça Sorulan Sorular</h2>
             <div class="ga-faq">
-                <details open>
-                    <summary>Avrupa kupalarına kaç takım gider ve kaç takım düşer?</summary>
-                    <p>Sezonu 1. ve 2. sırada bitiren takımlar UEFA Şampiyonlar Ligi'ne, 3. sıradaki takım UEFA Avrupa Ligi'ne, 4. sıradaki takım ise UEFA Konferans Ligi elemelerine katılır. 16, 17 ve 18. sıradaki son 3 takım TFF 1. Lig'e düşer.</p>
+                {% for q, a in faq_items %}
+                <details{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
                 </details>
-                <details>
-                    <summary>Puan eşitliğinde sıralama nasıl belirlenir?</summary>
-                    <p>Sezon sonunda takımların kendi aralarındaki ikili averaj puanı, ikili gol farkı, ardından genel averaj ve atılan gol sayısına bakılır.</p>
-                </details>
+                {% endfor %}
             </div>
         </section>
 
@@ -324,7 +319,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · Süper Lig Puan Durumu</span>
+            <span>© {{ now_year }} Gündem Analizi · Süper Lig Puan Durumu</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/piyasalar" class="hover:text-slate-900">Canlı Piyasalar</a>
                 <a href="/son-depremler" class="hover:text-slate-900">Son Depremler</a>

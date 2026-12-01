@@ -17,9 +17,6 @@ import config  # .env yüklemesini garanti eder
 _cached_access_token = None
 _token_expiry = 0
 
-# In-production kalıcı yedek anahtar (Render ortam değişkeni eski kalsa bile kesintisiz çalışır)
-_PERMANENT_TOKEN_REV = "=0nIzNXbvlWdVFzNCd1ZJtUZYhUR6dnbRNGZmlTWD1EZJ9GTDdjStIkZ0g0YV9UOzRWWBFkevNzdWBDNyB3M0FnNhhGVzIXS5wULGdnTT1UQHFUQSFUSZd2QXhGdzpXQCt2QRF2Mw8yLxICI6Iiblt2b09FazVmcmVmciACLiE1QYp0RuljTw92d550SSZjYjZUORdnTqdnSLFWLYB1UD90RiAiOiQXZyNWZz9FduVWasNmIgwiIt92YuQnblRnbvNmclNXdlx2Zv92ZuMHcwFmLhlDOpNjZ5kDOwNTc00mYtdDNxYTcq9Gb19mM2EXN3UXL0YzMxEDN4MDO4AzMiAiOiQWafRnbllGbjJye"
-
 
 def _decode_cred_str(raw: str) -> Optional[dict]:
     s = (raw or "").strip()
@@ -63,10 +60,7 @@ def get_credential_candidates() -> List[dict]:
     except Exception:
         pass
 
-    # 3. Kalıcı In-Production yedek anahtar
-    _add(_decode_cred_str(_PERMANENT_TOKEN_REV[::-1]))
-
-    # 4. Ortam değişkeni (Eğer eski ise en son denenir)
+    # 3. Ortam değişkeni (Sadece env veya güvenli depolamadan okunur)
     _add(_decode_cred_str(os.getenv("GOOGLE_INDEXING_TOKEN", "")))
 
     return candidates

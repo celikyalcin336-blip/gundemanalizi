@@ -37,7 +37,7 @@
     <meta name="description" content="{{ hub.meta_desc }}">
     <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-snippet:-1, max-image-preview:large{% endif %}">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gündem Analizi">
     <meta property="og:title" content="{{ hub.seo_title }} | Gündem Analizi">
@@ -73,7 +73,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
 </head>
 <body class="ga-svc-body min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
@@ -161,7 +161,7 @@
                     <div>
                         <a href="/haber/{{ sp.slug }}" class="block relative aspect-[16/10] overflow-hidden bg-slate-100">
                             {% if sp.image_path %}
-                            <img width="800" height="450" src="/images/{{ sp.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ sp.title }}" loading="lazy" style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <img width="800" height="450" src="/images/{{ sp.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ sp.title }}" loading="{{ 'eager' if loop.first else 'lazy' }}"{% if loop.first %} fetchpriority="high"{% endif %} style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                             {% endif %}
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold uppercase tracking-wider shadow" style="background-color: #0f172a !important; color: #ffffff !important;">
                                 ✍️ Özel Dosya
@@ -197,7 +197,7 @@
                     <div>
                         <a href="/haber/{{ art.slug }}" class="block relative aspect-[16/10] overflow-hidden bg-slate-100">
                             {% if art.image_path %}
-                            <img width="800" height="450" src="/images/{{ art.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ art.title }}" loading="lazy" style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <img width="800" height="450" src="/images/{{ art.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ art.title }}" loading="{{ 'eager' if loop.first and not (special_dossiers and current_page == 1) else 'lazy' }}"{% if loop.first and not (special_dossiers and current_page == 1) %} fetchpriority="high"{% endif %} style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                             {% endif %}
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow" style="color: #ffffff !important;">
                                 {{ hub.name }}
@@ -245,7 +245,7 @@
 
     <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 mt-auto">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 Gündem Analizi · {{ hub.name }} Masası</span>
+            <span>© {{ now_year }} Gündem Analizi · {{ hub.name }} Masası</span>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <a href="/" class="hover:text-slate-900">Ana Sayfa</a>
                 <a href="/dosya" class="hover:text-slate-900">Rehberler</a>
