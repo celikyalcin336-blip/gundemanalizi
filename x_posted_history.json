@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "almanyadan-ukraynaya-milyarlarca-euroluk-askeri-destek-paketi",
-    "title": "Almanya'dan Ukrayna'ya Milyarlarca Euroluk Askeri Destek Paketi",
-    "summary": "Almanya Savunma Bakanı Boris Pistorius, ülkesinin Ukrayna'ya önümüzdeki dönemde milyarlarca euro tutarında kapsamlı bir askeri yardım sağlayacağını duyurdu.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794954171.8992264
-  },
-  {
     "slug": "otomotiv-sektorunde-atik-ananas-yapraklarindan-govde-paneli-donemi",
     "title": "Otomotiv Sektöründe Atık Ananas Yapraklarından Gövde Paneli Dönemi",
     "summary": "Japonya merkezli üretici Nissan, tarımsal atık niteliğindeki ananas yapraklarından elde edilen lifleri kullanarak doğal fiber takviyeli dış gövde panelleri geliştirdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796105278.5340688
+  },
+  {
+    "slug": "nvidia-ceosu-jensen-huangin-kongredeki-kapali-oturum-katilimi-tartisma-yaratti",
+    "title": "Nvidia CEO'su Jensen Huang'ın kongredeki kapalı oturum katılımı tartışma yarattı",
+    "summary": "Nvidia yöneticisi Jensen Huang'ın kongrede yapılacak gizli oturumda tüm üyeler yerine sadece dört kişilik bir grup tarafından sorgulanacak olması siyasi tartışmalara yol açtı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796107998.861845
   }
 ]
