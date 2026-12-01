@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "ilac-sektorunden-gencler-icin-yeni-mesleki-gelisim-adimi",
-    "title": "İlaç Sektöründen Gençler İçin Yeni Mesleki Gelişim Adımı",
-    "summary": "Araştırmacı İlaç Firmaları Derneği ve Türk Eğitim Derneği iş birliğiyle üniversite öğrencilerine yönelik mentorluk programı başlatıldı.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794962339.7652342
-  },
-  {
     "slug": "sanghay-universitesindeki-gen-tedbirsizligi-skandali-sonrasi-gorevden-almalar",
     "title": "Şanghay Üniversitesindeki Gen Tedbirsizliği Skandalı Sonrası Görevden Almalar",
     "summary": "Çin'de deneysel gen tedavisi uygulanan bir çocuğun yaşamını yitirmesi ve bu durumun akademik raporda gizlenmesi üzerine Şanghay'daki bir enstitü yöneticisi görevden alındı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796113453.91927
+  },
+  {
+    "slug": "altin-ve-gumus-fiyatlari-art-arda-uc-aydir-dusus-egilimini-surduruyor",
+    "title": "Altın ve gümüş fiyatları art arda üç aydır düşüş eğilimini sürdürüyor",
+    "summary": "Yüksek petrol fiyatları ve merkez bankalarının faiz artırımı beklentileri nedeniyle altın ve gümüş fiyatları üst üste üç aydır geriliyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796116176.893288
   }
 ]
