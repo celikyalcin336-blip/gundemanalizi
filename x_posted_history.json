@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "duzce-d-100-karayolunda-meydana-gelen-agir-trafik-kazasinda-surucu-yasamini-yiti",
-    "title": "Düzce D-100 Karayolunda Meydana Gelen Ağır Trafik Kazasında Sürücü Yaşamını Yitirdi",
-    "summary": "Düzce sınırları içindeki D-100 karayolunda seyreden bir otomobilin TIR'a arkadan çarpması sonucu ağır bir trafik kazası yaşandı. Olay yerine sevk edilen sağlık ekipleri, sürücünün hayatını kaybettiğini tespit etti.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794970510.0677204
-  },
-  {
     "slug": "abd-senatosundan-f-35-ve-fuze-sistemleri-odakli-trilyonluk-butce-teklifi",
     "title": "ABD Senatosundan F-35 ve Füze Sistemleri Odaklı Trilyonluk Bütçe Teklifi",
     "summary": "ABD Senatosu Cumhuriyetçileri, mühimmat, füze savunması ve F-35 programlarını merkeze alan devasa bir finansman tasarısını kamuoyuna açıkladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796121623.0814373
+  },
+  {
+    "slug": "washington-yonetiminin-kuba-politikasi-ve-olasi-mudahale-planlari-masada",
+    "title": "Washington yönetiminin Küba politikası ve olası müdahale planları masada",
+    "summary": "ABD yönetimi Küba üzerinde siyasi ve ekonomik baskıyı artırmak için çeşitli seçenekleri değerlendirirken, Havana yönetimi olası bir askeri müdahaleyi kesin bir dille reddetti.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796124346.2489512
   }
 ]
