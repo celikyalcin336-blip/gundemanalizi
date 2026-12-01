@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "galatasaray-yonetiminden-aleksey-batrakov-icin-yuz-milyonluk-sozlesme-hamlesi",
-    "title": "Galatasaray Yönetiminden Aleksey Batrakov İçin Yüz Milyonluk Sözleşme Hamlesi",
-    "summary": "Sarı-kırmızılı ekibin genç orta sahası Aleksey Batrakov, Avrupa devlerinin transfer radarında yer alıyor. Yönetim, oyuncunun serbest kalma bedelini yükseltmeyi hedefliyor.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794995048.1010501
-  },
-  {
     "slug": "milli-egitim-bakanligindan-81-ili-kapsayan-24-kasim-ogretmenler-gunu-programi",
     "title": "Milli Eğitim Bakanlığından 81 İli Kapsayan 24 Kasım Öğretmenler Günü Programı",
     "summary": "Milli Eğitim Bakanlığı, \"Hep Sen Varsın Diye\" temasıyla 24 Kasım Öğretmenler Günü kapsamında Ankara merkezli geniş katılımlı bir kutlama takvimi hazırladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796146156.7537198
+  },
+  {
+    "slug": "ingiltere-merkez-bankasi-aralik-ayinda-yeni-bir-faiz-artisina-gidebilir",
+    "title": "İngiltere Merkez Bankası aralık ayında yeni bir faiz artışına gidebilir",
+    "summary": "İngiltere Merkez Bankası Başkan Yardımcısı Sarah Breeden, kasım ayında gerçekleştirilen artışın ardından en erken aralık ayında yeniden faiz artırılabileceğini duyurdu.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796148879.8246577
   }
 ]
