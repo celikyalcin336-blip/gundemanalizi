@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "dijital-guvenlik-tehditleri-surerken-zayif-parola-kullanimi-zirvede",
-    "title": "Dijital Güvenlik Tehditleri Sürerken Zayıf Parola Kullanımı Zirvede",
-    "summary": "Nord Pass araştırmasına göre en yaygın kullanılan parolalar sekiz yıldır değişmeyerek güvenlik açıklarını büyütüyor. Yapay zekaya dayalı siber saldırı yöntemleri bu zayıf şifrelerin doğurduğu riskleri katlıyor.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795011395.2725155
-  },
-  {
     "slug": "uzman-ekipler-sinir-otesindeki-kirilmayan-fay-hatlarinda-arazi-calismasi-baslatt",
     "title": "Uzman Ekipler Sınır Ötesindeki Kırılmayan Fay Hatlarında Arazi Çalışması Başlattı",
     "summary": "Afet ve Acil Durum Yönetimi Başkanlığı koordinasyonunda bir araya gelen bilim insanları, Türkiye ve Suriye sınırındaki aktif fay hatlarında detaylı incelemelere başladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796162487.7349274
+  },
+  {
+    "slug": "uzmanindan-hpv-enfeksiyonu-ve-kanser-riski-uyarilari",
+    "title": "Uzmanından HPV enfeksiyonu ve kanser riski uyarıları",
+    "summary": "Kadın Hastalıkları ve Doğum Uzmanı Doç. Dr. Bülent Çakmak, HPV virüsünün bulaş yolları, kanser ilişkisi, tarama testleri ve aşılanma süreci hakkında açıklamalarda bulundu.",
+    "category": "Sağlık",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796165209.0526314
   }
 ]
