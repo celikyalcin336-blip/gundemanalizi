@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "adiyamanda-turk-bayragini-selamlayan-vatandasa-otomobil-carpti",
-    "title": "Adıyaman'da Türk Bayrağını Selamlayan Vatandaşa Otomobil Çarptı",
-    "summary": "Adıyaman'da bir binanın dış cephesindeki Türk bayrağını selamladığı esnada otomobilin çarptığı Mahmut Avcı yaralanarak hastaneye kaldırıldı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795005943.2259223
-  },
-  {
     "slug": "akkuyu-nukleer-santrali-birinci-unitesinde-tam-kapasite-uretim-oncesi-kritik-tes",
     "title": "Akkuyu Nükleer Santrali Birinci Ünitesinde Tam Kapasite Üretim Öncesi Kritik Test Başladı",
     "summary": "Akkuyu Nükleer Güç Santrali'nin ilk ünitesinde yakıt yükleme aşaması öncesindeki son teknik kontrol olan sıcak ve soğuk çalıştırma testlerine geçildi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796157043.4079268
+  },
+  {
+    "slug": "meclisteki-izleme-komisyonu-icin-partilerin-belirledigi-isimler-aciklandi",
+    "title": "Meclis'teki İzleme Komisyonu için partilerin belirlediği isimler açıklandı",
+    "summary": "Meclis'te kurulacak İzleme Komisyonu'nda görev yapacak 9 milletvekili AK Parti tarafından belirlenerek TBMM Başkanlığı'na bildirildi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796159765.2159672
   }
 ]
