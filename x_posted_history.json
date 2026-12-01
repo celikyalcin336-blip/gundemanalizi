@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "2026-2027-egitim-ogretim-yili-ilk-ara-tatil-takvimi-netlesti",
-    "title": "2026-2027 Eğitim Öğretim Yılı İlk Ara Tatil Takvimi Netleşti",
-    "summary": "Milli Eğitim Bakanlığı iş takvimi çerçevesinde uygulanan kasım ara tatili kasım ayında başladı. Öğrenci ve öğretmenler için dinlenme fırsatı sunan bu dönemin ardından ders zili pazartesi günü çalacak.",
-    "category": "Eğitim",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794935098.10873
-  },
-  {
     "slug": "eski-android-surumleri-kurulum-gerektirmeden-dogrudan-tarayicida-calistiriliyor",
     "title": "Eski Android Sürümleri Kurulum Gerektirmeden Doğrudan Tarayıcıda Çalıştırılıyor",
     "summary": "Android Time Machine adlı platform, kullanıcıların sekiz eski mobil işletim sistemini tarayıcı üzerinden deneyimlemesine imkan tanıyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796086201.5350444
+  },
+  {
+    "slug": "nvidia-israilde-dort-sirket-ortakligiyla-yeni-yapay-zeka-fabrikasi-kuracagini",
+    "title": "Nvidia İsrail'de dört şirket ortaklığıyla yeni yapay zeka fabrikası kuracağını duyurdu",
+    "summary": "ABD merkezli teknoloji firması Nvidia, İsrail'in Tel Aviv kentinde gerçekleştirdiği resepsiyonda geniş kapsamlı bir yapay zeka altyapısı projesini ilan etti.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796088923.0178633
   }
 ]
