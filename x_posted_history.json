@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "milli-egitim-bakanligindan-81-ili-kapsayan-24-kasim-ogretmenler-gunu-programi",
-    "title": "Milli Eğitim Bakanlığından 81 İli Kapsayan 24 Kasım Öğretmenler Günü Programı",
-    "summary": "Milli Eğitim Bakanlığı, \"Hep Sen Varsın Diye\" temasıyla 24 Kasım Öğretmenler Günü kapsamında Ankara merkezli geniş katılımlı bir kutlama takvimi hazırladı.",
-    "category": "Eğitim",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794997772.3797388
-  },
-  {
     "slug": "izmirde-tesadufen-yakalanan-akciger-kanseri-vakasi-erken-taninin-onemini-gosterd",
     "title": "İzmir'de Tesadüfen Yakalanan Akciğer Kanseri Vakası Erken Tanının Önemini Gösterdi",
     "summary": "İzmir'de kaburga ağrısı şikayetiyle hastaneye başvuran Avukat Abdulkadir Ön'ün tetkiklerinde tesadüfen erken evre akciğer kanseri tespit edildi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796148879.8246577
+  },
+  {
+    "slug": "japon-uretici-suzuki-benzinli-ignis-modelini-elektrikli-olarak-tanitti",
+    "title": "Japon üretici Suzuki benzinli Ignis modelini elektrikli olarak tanıttı",
+    "summary": "Japon otomotiv markası Suzuki, benzinli geçmişe sahip Ignis modelini HEARTECT-e platformu üzerinde geliştirilen tamamen elektrikli yapısıyla yeniden görücüye çıkardı.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796151601.6503856
   }
 ]
