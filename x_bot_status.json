@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-01 15:11:34",
+  "last_check": "2026-12-01 15:57:03",
   "result": "posted",
-  "last_post": "2026-12-01 15:11:34",
-  "next_planned": "2026-12-01 15:56:34",
+  "last_post": "2026-12-01 15:57:03",
+  "next_planned": "2026-12-01 16:42:03",
   "runner": "github-actions",
-  "log_tail": "[2026-12-01 12:10:46] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Virallik/Duygu Skoru: 195 | Başlık: Kahramanmaraş'ta işlenen cinayetin iddianamesinde yer alan mesajlar ortaya çıktı\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796127054.jpg]\n⚠️ Tam haber metni alınamadı: HTTPSConnectionPool(host='xn--gndemanalizi-dlb.com.tr', port=443): Read timed out. (read timeout=20)\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Kahramanmaraş'ta işlenen cinayetin iddianamesinde yer alan mesajlar ortaya çıktı\n"
+  "log_tail": "[2026-12-01 12:56:34] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Virallik/Duygu Skoru: 255 | Başlık: Yurt dışı telefon IMEI kaydı, 120+120 gün kuralı ve e-Devlet dijital güvenlik rehberi: BTK 2026–2027 kuralları\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796129795.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Yurt dışı telefon IMEI kaydı, 120+120 gün kuralı ve e-Devlet dijital güvenlik rehberi: BTK 2026–2027 kuralları\n"
 }

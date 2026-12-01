@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "vanda-artan-isinma-giderlerine-karsi-kombi-bakimi-onerileri",
-    "title": "Van'da Artan Isınma Giderlerine Karşı Kombi Bakımı Önerileri",
-    "summary": "Soğuk havaların erken başlamasıyla birlikte Van'daki kombi servislerinde yoğunluk gözlenirken, uzmanlar bütçe dostu ısınma için bakım ve yalıtım uyarısında bulundu.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794975975.1742058
-  },
-  {
     "slug": "turk-universiteleri-ve-egitim-sisteminden-kuresel-endekslerde-dikkat-ceken-basar",
     "title": "Türk Üniversiteleri ve Eğitim Sisteminden Küresel Endekslerde Dikkat Çeken Başarı Çıkışı",
     "summary": "PISA 2025 sonuçlarında fen ve okuma becerilerinde OECD ortalamasını geride bırakan Türkiye, yükseköğretimdeki uluslararası görünürlüğünü pekiştirdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796127094.1323774
+  },
+  {
+    "slug": "yurt-disi-telefon-imei-kaydi-120120-gun-kurali-ve-e-devlet-dijital-guvenlik",
+    "title": "Yurt dışı telefon IMEI kaydı, 120+120 gün kuralı ve e-Devlet dijital güvenlik rehberi: BTK 2026–2027 kuralları",
+    "summary": "BTK yönetmeliğine göre 120+120 gün IMEI kullanım kuralı, 31 Aralık 2026 harç sınırı ve e-Devlet üzerinden alınacak 5 kritik güvenlik önlemi.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796129823.3992677
   }
 ]
