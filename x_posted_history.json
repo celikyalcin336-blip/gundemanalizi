@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "elon-musk-aciklamasiyla-tesla-cybertruck-uretim-takvimi-uzatildi",
-    "title": "Elon Musk Açıklamasıyla Tesla Cybertruck Üretim Takvimi Uzatıldı",
-    "summary": "Tesla, otonom Cybercab modeli için durdurmayı planladığı Cybertruck üretimini biriken siparişleri eritmek amacıyla 2027 yaz sonuna kadar uzattı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794940547.0662384
-  },
-  {
     "slug": "fenerbahce-teknik-heyetinde-ayrilik-zeki-murat-gole-gorevinden-ayrildi",
     "title": "Fenerbahçe Teknik Heyetinde Ayrılık: Zeki Murat Göle Görevinden Ayrıldı",
     "summary": "Fenerbahçe'nin yardımcı antrenörü Zeki Murat Göle, sarı-lacivertli kulüpten ayrıldığını kamuoyuna açıkladı. Bu gelişmeyle birlikte teknik kadroda boşalan pozisyon ve kulübün izleyeceği rota merak konusu oldu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796091658.6192558
+  },
+  {
+    "slug": "avustralyada-yedi-ekranli-arac-kullanan-surucuye-ceza-kesildi",
+    "title": "Avustralya'da yedi ekranlı araç kullanan sürücüye ceza kesildi",
+    "summary": "Avustralya'nın Yeni Güney Galler eyaletinde ön camı ve konsolu yedi elektronik cihazla kapatılan bir aracı kullanan 75 yaşındaki sürücü polis tarafından durduruldu.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796094380.5065238
   }
 ]
