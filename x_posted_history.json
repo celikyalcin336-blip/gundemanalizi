@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "fenerbahce-teknik-heyetinde-ayrilik-zeki-murat-gole-gorevinden-ayrildi",
-    "title": "Fenerbahçe Teknik Heyetinde Ayrılık: Zeki Murat Göle Görevinden Ayrıldı",
-    "summary": "Fenerbahçe'nin yardımcı antrenörü Zeki Murat Göle, sarı-lacivertli kulüpten ayrıldığını kamuoyuna açıkladı. Bu gelişmeyle birlikte teknik kadroda boşalan pozisyon ve kulübün izleyeceği rota merak konusu oldu.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794943272.5583231
-  },
-  {
     "slug": "saglik-bakanligindan-premature-dogum-ve-yenidogan-taramasi-verileri",
     "title": "Sağlık Bakanlığından Prematüre Doğum ve Yenidoğan Taraması Verileri",
     "summary": "Sağlık Bakanlığı tarafından yapılan açıklamada, bu yıl 703 bin 506 bebeğe yeni doğan taraması gerçekleştirildiği bildirildi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796094380.5065238
+  },
+  {
+    "slug": "rusya-butce-yasasi-savunma-harcamalarina-dev-pay-ayirdi",
+    "title": "Rusya bütçe yasası savunma harcamalarına dev pay ayırdı",
+    "summary": "Rusya Devlet Başkanı Vladimir Putin, gelecek yıl bütçe harcamalarının yaklaşık yüzde 35'inin savunmaya ayrılmasını öngören yasayı imzaladı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796097115.0547047
   }
 ]
