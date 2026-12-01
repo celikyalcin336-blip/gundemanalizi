@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "amerika-birlesik-devletleri-acil-durum-yayin-sistemi-testi-gerceklestirildi",
-    "title": "Amerika Birleşik Devletleri Acil Durum Yayın Sistemi Testi Gerçekleştirildi",
-    "summary": "ABD genelinde gerçekleştirilen ulusal yayın kesintisi testi, radyo ve televizyon kanallarını kapsadı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794984146.1853988
-  },
-  {
     "slug": "dere-yataklarinda-altin-arama-furyasi-ticari-sektore-donustu",
     "title": "Dere yataklarında altın arama furyası ticari sektöre dönüştü",
     "summary": "Sosyal medya paylaşımlarıyla yayılan doğada altın arama faaliyetleri, yeni bir ticari alan yaratarak bireysel eğitim faaliyetlerine dönüştü.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796135267.563511
+  },
+  {
+    "slug": "ozgur-ozel-meclis-konusmasinda-fon-magduriyetlerini-ve-asgari-ucret-teklifini",
+    "title": "Özgür Özel Meclis konuşmasında fon mağduriyetlerini ve asgari ücret teklifini açıkladı",
+    "summary": "YENİ Parti Genel Başkanı Özgür Özel, Meclis'teki grup toplantısında kamuoyundaki ekonomik gelişmelere ve cezaevlerindeki çalışma şartlarına dair açıklamalarda bulundu.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796137989.6748323
   }
 ]
