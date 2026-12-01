@@ -1591,7 +1591,7 @@ def panel_publish_breaking(
     return {"ok": True, "slug": slug, "url": site_url}
 
 @app.post("/api/panel/delete/{article_id}")
-async def panel_delete_article(article_id: int, request: Request):
+def panel_delete_article(article_id: int, request: Request):
     require_admin_pin(request)
     deleted = database.delete_article(article_id)
     global _CATEGORY_WIDGETS_CACHE_TIME
@@ -1600,7 +1600,7 @@ async def panel_delete_article(article_id: int, request: Request):
     return {"ok": deleted}
 
 @app.get("/api/panel/search-articles")
-async def panel_search_articles(request: Request, q: str = "", category: str = ""):
+def panel_search_articles(request: Request, q: str = "", category: str = ""):
     require_admin_pin(request)
     q_clean = (q or "").strip()
     cat_clean = (category or "").strip()
@@ -1646,7 +1646,7 @@ def panel_get_article(article_id: int, request: Request):
     return {"ok": True, "article": art}
 
 @app.post("/api/panel/edit/{article_id}")
-async def panel_edit_article(
+def panel_edit_article(
     article_id: int,
     request: Request,
     title: str = Form(...),
@@ -1988,7 +1988,7 @@ async def pwa_manifest():
     })
 
 @app.get("/api/panel/live-stats")
-async def panel_live_stats(request: Request):
+def panel_live_stats(request: Request):
     require_admin_pin(request)
     stats = database.get_dashboard_summary()
     return {
@@ -2008,7 +2008,7 @@ async def panel_live_stats(request: Request):
     }
 
 @app.post("/api/panel/revenue")
-async def panel_add_revenue(
+def panel_add_revenue(
     request: Request,
     source: str = Form(...),
     amount: float = Form(...),
@@ -2022,13 +2022,13 @@ async def panel_add_revenue(
     return {"ok": bool(ok), "message": "Gelir kaydı başarıyla eklendi."}
 
 @app.post("/api/panel/delete-revenue/{rec_id}")
-async def panel_del_revenue(rec_id: int, request: Request):
+def panel_del_revenue(rec_id: int, request: Request):
     require_admin_pin(request)
     database.delete_revenue_record(rec_id)
     return {"ok": True, "message": "Gelir kaydı silindi."}
 
 @app.get("/api/panel/ad-settings")
-async def get_panel_ad_settings(request: Request):
+def get_panel_ad_settings(request: Request):
     require_admin_pin(request)
     return {"ok": True, "settings": get_site_ad_settings()}
 
@@ -2050,9 +2050,12 @@ async def save_panel_ad_settings(request: Request):
         "ad_slot_article_mid",
         "ad_slot_article_bottom"
     ]
-    for k in keys:
-        if k in data:
-            database.set_setting(k, str(data[k]))
+    def _save_all():
+        for k in keys:
+            if k in data:
+                database.set_setting(k, str(data[k]))
+        _ADS_TXT_CACHE["ts"] = 0.0
+    await asyncio.to_thread(_save_all)
     return {"ok": True, "message": "Reklam ve Google ayarları başarıyla kaydedildi!"}
 
 _IHBAR_RATE_LIMIT = {}
@@ -3357,9 +3360,13 @@ async def api_add_reaction(request: Request):
         _REACT_SEEN[key] = now_ts
         recent.append(now_ts)
         _REACT_IP_RATE[ip] = recent
-        if len(_REACT_SEEN) > 100000:
+        if len(_REACT_SEEN) > 25000:
             for k in [k for k, t in _REACT_SEEN.items() if now_ts - t > 86400 * 3]:
                 _REACT_SEEN.pop(k, None)
+            if len(_REACT_SEEN) > 25000:
+                oldest = sorted(_REACT_SEEN.items(), key=lambda kv: kv[1])[: len(_REACT_SEEN) // 2]
+                for k, _ in oldest:
+                    _REACT_SEEN.pop(k, None)
         if len(_REACT_IP_RATE) > 5000:
             for k in [k for k, v in _REACT_IP_RATE.items() if not v or now_ts - v[-1] > 600]:
                 _REACT_IP_RATE.pop(k, None)
@@ -3367,7 +3374,7 @@ async def api_add_reaction(request: Request):
     return {"ok": True, "duplicate": duplicate, "counts": counts}
 
 @app.get("/api/stats")
-async def api_stats(request: Request):
+def api_stats(request: Request):
     require_admin_pin(request)
     return database.get_storage_stats()
 
@@ -3379,7 +3386,7 @@ async def api_archive_progress(request: Request):
     return await asyncio.to_thread(archive_rewriter.get_progress)
 
 @app.get("/api/db-status")
-async def api_db_status(request: Request):
+def api_db_status(request: Request):
     require_admin_pin(request)
     status = {
         "use_pg": database.USE_PG,
@@ -3407,12 +3414,18 @@ async def favicon():
 async def google_verification():
     return PlainTextResponse("google-site-verification: google51414ee4e22f8aa5.html")
 
+_ADS_TXT_CACHE = {"ts": 0.0, "body": ""}
+
 @app.get("/ads.txt", response_class=PlainTextResponse)
-async def ads_txt():
+def ads_txt():
+    now_ts = time.time()
+    if _ADS_TXT_CACHE["body"] and (now_ts - _ADS_TXT_CACHE["ts"]) < 300:
+        return PlainTextResponse(content=_ADS_TXT_CACHE["body"], headers={"Cache-Control": "public, max-age=300"})
     custom = database.get_setting("ads_txt_content", "").strip()
-    if custom:
-        return PlainTextResponse(content=custom + "\n")
-    return PlainTextResponse(content="google.com, pub-3827167989675699, DIRECT, f08c47fec0942fa0\n")
+    body = (custom + "\n") if custom else "google.com, pub-3827167989675699, DIRECT, f08c47fec0942fa0\n"
+    _ADS_TXT_CACHE["ts"] = now_ts
+    _ADS_TXT_CACHE["body"] = body
+    return PlainTextResponse(content=body, headers={"Cache-Control": "public, max-age=300"})
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots(request: Request):
@@ -3538,7 +3551,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
     <meta name="robots" content="noindex, follow">
     <title>{title} | Gündem Analizi</title>
     <link rel="icon" type="image/png" href="/assets/logo.png">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_4">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         body {{ font-family: 'Inter', sans-serif; background-color: #f8fafc !important; color: #0f172a !important; }}
@@ -3973,17 +3986,24 @@ async def rss_feed(request: Request):
     return HTMLResponse(content=rss, media_type="application/xml; charset=utf-8")
 
 @app.get("/api/audit-report")
-async def api_audit_report():
-    """HTML temizliği ve yapay kart görseli onarım raporunu döner."""
+def api_audit_report(request: Request):
+    """HTML temizliği ve yapay kart görseli onarım raporunu döner (yalnızca yönetici)."""
+    require_admin_pin(request)
     return JSONResponse(database.get_audit_report())
 
 @app.get("/api/bot-status")
-async def bot_status(request: Request):
+def bot_status(request: Request):
+    """Aktif otonom haber botu (main.py) ve veritabanı özet durumunu döner."""
     require_admin_pin(request)
-    """15 dakikalık haber botunun son ve sıradaki yayın saatini gösterir."""
     try:
-        import news_bot
-        return JSONResponse(news_bot.status())
+        stats = database.get_storage_stats()
+        return JSONResponse({
+            "ok": True,
+            "active_bot": "main.py",
+            "mode": "in-memory-thread",
+            "interval_sec": 60,
+            "stats": stats,
+        })
     except Exception as e:
         return JSONResponse({"hata": str(e)}, status_code=500)
 

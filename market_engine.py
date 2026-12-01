@@ -1883,6 +1883,13 @@ def _get_symbol_series(ysym: str, pool: str = "daily", hmap: Optional[Dict[str, 
     _, pts = _fetch_single_yahoo_history(ysym, rng, interval)
     if pts:
         with _EXTRA_HIST_LOCK:
+            if len(_EXTRA_HIST_CACHE) >= 64:
+                expired = [k for k, v in _EXTRA_HIST_CACHE.items() if (now - float(v.get("ts") or 0.0)) > 21600]
+                for k in expired:
+                    _EXTRA_HIST_CACHE.pop(k, None)
+                if len(_EXTRA_HIST_CACHE) >= 64:
+                    oldest_k = min(_EXTRA_HIST_CACHE.keys(), key=lambda k: float(_EXTRA_HIST_CACHE[k].get("ts") or 0.0))
+                    _EXTRA_HIST_CACHE.pop(oldest_k, None)
             _EXTRA_HIST_CACHE[cache_key] = {"ts": now, "pts": pts}
         return [dict(p) for p in pts]
     with _EXTRA_HIST_LOCK:

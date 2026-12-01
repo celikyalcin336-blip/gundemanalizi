@@ -171,7 +171,7 @@
     {% if article.image_path %}
     <link rel="preload" as="image" href="/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_4">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
     <style>
         /* Çok kaynaklı haber/analiz formatı & İmzalı Editör Notu */
         .ga-multi .ga-box { border-radius: 14px; padding: 14px 18px; margin: 18px 0; }
@@ -669,10 +669,10 @@
                     <button type="button" onclick="shareArticleWhatsApp()" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95" style="background-color: #075E54 !important; color: #ffffff !important;">
                         💬 WhatsApp
                     </button>
-                    <a href="https://t.me/share/url?url={{ (canonical_url or request.url) | string | urlencode }}&text={{ article.title | urlencode }}" target="_blank" rel="nofollow noopener noreferrer" class="px-4 py-2 rounded-full bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95">
+                    <a href="https://t.me/share/url?url={{ (canonical_url or request.url) | string | urlencode }}&text={{ article.title | urlencode }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#0088cc] hover:bg-[#0077b5] text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95">
                         📲 Telegram
                     </a>
-                    <a href="https://twitter.com/intent/tweet?text={{ article.title | urlencode }}&url={{ (canonical_url or request.url) | string | urlencode }}" target="_blank" rel="nofollow noopener noreferrer" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95 border border-slate-700" style="background-color: #0f1419 !important; color: #ffffff !important;">
+                    <a href="https://twitter.com/intent/tweet?text={{ article.title | urlencode }}&url={{ (canonical_url or request.url) | string | urlencode }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95 border border-slate-700" style="background-color: #0f1419 !important; color: #ffffff !important;">
                         𝕏 Paylaş
                     </a>
                     <button type="button" onclick="copyArticleLink(this)" aria-label="Haber bağlantısını kopyala" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition flex items-center gap-1.5 shadow-xs">
@@ -956,9 +956,9 @@
                     <a href="https://t.me/gundemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white transition">📲 Telegram</a>
                     <a href="https://www.instagram.com/gundem_analiz/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white transition">📸 Instagram</a>
                     <a href="https://www.tiktok.com/@gundemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white transition">🎵 TikTok</a>
-                    <a href="https://www.youtube.com/@g%C3%BCndemanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white transition">▶️ YouTube</a>
-                    <a href="https://www.facebook.com/gundemanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition">📘 Facebook</a>
-                    <a href="https://x.com/gndmanalizi" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition">🐦 X (Twitter)</a>
+                    <a href="https://www.youtube.com/@g%C3%BCndemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white transition">▶️ YouTube</a>
+                    <a href="https://www.facebook.com/gundemanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition">📘 Facebook</a>
+                    <a href="https://x.com/gndmanalizi" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition">🐦 X (Twitter)</a>
                 </div>
             </div>
 

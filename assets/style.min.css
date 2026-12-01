@@ -175,7 +175,8 @@
 .hover\:border-amber-300:hover{border-color:#fcd34d}.hover\:border-blue-300:hover{border-color:#93c5fd}.hover\:opacity-90:hover{opacity:.9}.focus\:border-red-600:focus{border-color:#dc2626}
 .hover\:text-amber-700:hover{color:#b45309}.hover\:text-amber-800:hover{color:#92400e}.hover\:text-emerald-700:hover{color:#047857}.hover\:text-emerald-800:hover{color:#065f46}.hover\:text-indigo-700:hover{color:#4338ca}.hover\:text-purple-700:hover{color:#7e22ce}.hover\:text-rose-700:hover{color:#be123c}.hover\:text-sky-600:hover{color:#0284c7}.hover\:text-sky-700:hover{color:#0369a1}
 .group:hover .group-hover\:bg-sky-600{background-color:#0284c7}.group:hover .group-hover\:text-sky-600{color:#0284c7}
-@media (min-width:640px){.sm\:p-10{padding:2.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-3{padding-top:.75rem;padding-bottom:.75rem}.sm\:w-56{width:14rem}.sm\:gap-2\.5{gap:.625rem}.sm\:mb-0{margin-bottom:0}.sm\:mr-2{margin-right:.5rem}.sm\:text-\[13px\]{font-size:13px}}
+@media (min-width:640px){.sm\:p-10{padding:2.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-3{padding-top:.75rem;padding-bottom:.75rem}.sm\:w-56{width:14rem}.sm\:gap-2\.5{gap:.625rem}.sm\:mb-0{margin-bottom:0}.sm\:mr-2{margin-right:.5rem}.border-blue-500{border-color:#3b82f6}.border-blue-600{border-color:#2563eb}
+.sm\:text-\[13px\]{font-size:13px}.sm\:gap-1\.5{gap:.375rem}}
 @media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:justify-center{justify-content:center}.md\:w-56{width:14rem}.md\:w-64{width:16rem}}
 @media (min-width:1024px){.lg\:block{display:block}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 

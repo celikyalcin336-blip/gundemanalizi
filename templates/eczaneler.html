@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_4">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
     <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_3">
 
     <script type="application/ld+json">
@@ -163,7 +163,7 @@
 
             <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
                 <span><strong id="ecz-visible-count" class="text-slate-900">{{ data.count }}</strong> eczane gösteriliyor · {{ data.shift.hours_text }}</span>
-                <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="font-bold text-emerald-700 hover:underline">e-Devlet TİTCK Resmi Sorgulama ↗</a>
+                <a href="{{ data.official_url }}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">e-Devlet TİTCK Resmi Sorgulama ↗</a>
             </div>
         </section>
 
@@ -183,7 +183,7 @@
                     <p class="text-[11px] font-medium text-slate-400">{{ p.hours }}</p>
                 </div>
                 <div class="ga-card-actions">
-                    <a href="{{ p.maps_url }}" target="_blank" rel="noopener" class="ga-btn ga-btn-ghost">
+                    <a href="{{ p.maps_url }}" target="_blank" rel="noopener noreferrer" class="ga-btn ga-btn-ghost">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><use href="#ic-pin"/></svg>
                         <span>Yol Tarifi</span>
                     </a>
@@ -202,8 +202,8 @@
             <h2 class="ga-h2">{{ data.city.name }} Resmi Nöbetçi Eczane Sorgulama</h2>
             <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">Güvenliğiniz için yalnızca doğrulanmış güncel listeleri yayınlıyoruz. Doğrudan resmi kaynaklardan açık eczanelere ulaşabilirsiniz:</p>
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="{{ data.official_url }}" target="_blank" rel="noopener" class="ga-btn ga-btn-emerald">e-Devlet TİTCK Resmi Liste ↗</a>
-                <a href="https://www.google.com/maps/search/{{ data.city.name|urlencode }}+n%C3%B6bet%C3%A7i+eczane" target="_blank" rel="noopener" class="ga-btn ga-btn-ghost">Google Haritalar'da Ara ↗</a>
+                <a href="{{ data.official_url }}" target="_blank" rel="noopener noreferrer" class="ga-btn ga-btn-emerald">e-Devlet TİTCK Resmi Liste ↗</a>
+                <a href="https://www.google.com/maps/search/{{ data.city.name|urlencode }}+n%C3%B6bet%C3%A7i+eczane" target="_blank" rel="noopener noreferrer" class="ga-btn ga-btn-ghost">Google Haritalar'da Ara ↗</a>
             </div>
         </section>
         {% endif %}
