@@ -232,7 +232,12 @@
                         {% for a in related_articles %}
                         <a href="/haber/{{ a.slug }}" class="py-3 flex items-start justify-between gap-4 group">
                             <div class="min-w-0">
-                                <span class="text-[11px] font-bold text-slate-500 ga-num">{{ (a.created_at or '')[:16] }}</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[11px] font-bold text-slate-500 ga-num">{{ (a.created_at or '')[:16] }}</span>
+                                    {% if a.source == 'Gündem Analizi Özel' %}
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold uppercase" style="background-color: #0f172a !important; color: #ffffff !important;">✍️ Özel Dosya</span>
+                                    {% endif %}
+                                </div>
                                 <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition mt-0.5">{{ a.title }}</h3>
                                 {% if a.summary %}
                                 <p class="text-xs text-slate-600 mt-1 line-clamp-2">{{ a.summary }}</p>

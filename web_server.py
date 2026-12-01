@@ -766,6 +766,114 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 templates.env.trim_blocks = True
 templates.env.lstrip_blocks = True
 
+CATEGORY_HUBS = [
+    {
+        "slug": "gundem",
+        "name": "Gündem",
+        "icon": "📰",
+        "badge": "Gündem Haber Masası",
+        "seo_title": "Son Dakika Gündem Haberleri",
+        "h1": "Gündem Haberleri ve Özel Dosyalar",
+        "meta_desc": "Türkiye gündeminden son dakika gelişmeleri, resmî açıklamalar, kamu takvimi, hava durumu ve Yalçın Çelik imzalı gündem dosyaları.",
+        "intro": "Türkiye genelindeki sıcak gelişmeler, resmî kurum duyuruları, resmî tatil takvimi ve çoklu kaynak doğrulamasından geçmiş gündem dosyaları bu merkezde toplanır.",
+        "tools": [("🌍 Son Depremler", "/son-depremler"), ("🌤️ Hava Durumu", "/hava-durumu"), ("🕌 Namaz Vakitleri", "/namaz-vakitleri"), ("🗓️ 2027 Resmî Tatiller", "/hesaplama/resmi-tatiller")],
+    },
+    {
+        "slug": "ekonomi",
+        "name": "Ekonomi",
+        "icon": "💹",
+        "badge": "Ekonomi & Piyasa Masası",
+        "seo_title": "Ekonomi Haberleri, Borsa, Altın ve Dolar",
+        "h1": "Ekonomi Haberleri, Piyasalar ve Mali Rehberler",
+        "meta_desc": "Güncel ekonomi haberleri, TCMB ve TÜİK verileri, maaş-vergi hesaplayıcıları, canlı altın/döviz kurları ve 10 yıllık yatırım kıyaslamaları.",
+        "intro": "Enflasyon verileri, asgari ücret ve emekli maaş tabloları, vergi dilimleri, konut kredisi ve canlı serbest piyasa gelişmeleri resmi birincil kaynaklarıyla tek sayfada sunulur.",
+        "tools": [("🪙 Canlı Piyasalar", "/piyasalar"), ("⚖️ 10Y Yatırım Kıyasla", "/piyasalar/kiyasla"), ("🏅 Altın Fiyatları", "/altin-fiyatlari"), ("🏛️ 2027 Vergi Dosyası", "/dosya/vergi-ve-harclar-2027"), ("🏠 Kira & Kredi Dosyası", "/dosya/kira-ve-konut-kredisi")],
+    },
+    {
+        "slug": "egitim",
+        "name": "Eğitim",
+        "icon": "🎓",
+        "badge": "Eğitim & Sınav Masası",
+        "seo_title": "Eğitim Haberleri, MEB, ÖSYM ve Sınavlar",
+        "h1": "Eğitim Haberleri, ÖSYM Takvimi ve Sınav Rehberleri",
+        "meta_desc": "MEB açıklamaları, YKS, LGS ve KPSS sınav tarihleri, ara tatil takvimleri ve ÖSYM aday kılavuzlarına dayalı güncel eğitim haberleri.",
+        "intro": "Millî Eğitim Bakanlığı ve ÖSYM tarafından yayımlanan sınav takvimleri, başvuru kılavuzları, dönem tatilleri ve net-puan hesaplama araçları eğitim masamızda bir araya getirilir.",
+        "tools": [("🎓 ÖSYM & MEB Sınav Dosyası", "/dosya/sinav-takvimi"), ("🧮 YKS / LGS / KPSS Puanı", "/hesaplama/sinav-puani"), ("🗓️ 2027 Resmî Tatiller", "/hesaplama/resmi-tatiller")],
+    },
+    {
+        "slug": "otomobil",
+        "name": "Otomobil",
+        "icon": "🚗",
+        "badge": "Otomobil & Mobilite Masası",
+        "seo_title": "Otomobil Haberleri, Sıfır Araç ve ÖTV",
+        "h1": "Otomobil Haberleri, ÖTV Piramidi ve Yakıt Analizleri",
+        "meta_desc": "Sıfır ve ikinci el otomobil piyasası, elektrikli araç vergi dilimleri, yakıt tüketim maliyetleri ve 2027 MTV düzenlemeleri.",
+        "intro": "Binek otomobil ÖTV ve KDV matrah düzenlemeleri, elektrikli araç şarj ekonomisi, akaryakıt pompa fiyatları ve trafik mevzuatına dair güncel analizleri buradan takip edebilirsiniz.",
+        "tools": [("⛽ Yakıt & Araç ÖTV Hesapla", "/hesaplama/yakit-otv"), ("🏛️ 2027 Vergi & MTV Dosyası", "/dosya/vergi-ve-harclar-2027")],
+    },
+    {
+        "slug": "teknoloji",
+        "name": "Teknoloji",
+        "icon": "💻",
+        "badge": "Teknoloji & Dijital Güvenlik",
+        "seo_title": "Teknoloji Haberleri, Bilim ve Yapay Zekâ",
+        "h1": "Teknoloji Haberleri, BTK Kuralları ve Bilim",
+        "meta_desc": "Akıllı cihaz, yapay zekâ, BTK IMEI kayıt kuralları, e-Devlet dijital güvenlik rehberleri ve küresel teknoloji gündemi.",
+        "intro": "Dijital mevzuat, telekomünikasyon ve IMEI kayıt kuralları, yerli teknoloji projeleri, siber güvenlik gelişmeleri ve küresel donanım piyasası gelişmeleri düzenli olarak işlenir.",
+        "tools": [("🏛️ 2027 IMEI & Harç Dosyası", "/dosya/vergi-ve-harclar-2027"), ("📊 Derin Analiz Masası", "/analiz")],
+    },
+    {
+        "slug": "saglik",
+        "name": "Sağlık",
+        "icon": "🩺",
+        "badge": "Sağlık & Yaşam Masası",
+        "seo_title": "Sağlık Haberleri, SGK ve Güncel Rehberler",
+        "h1": "Sağlık Haberleri, Kamu Duyuruları ve Yaşam",
+        "meta_desc": "Sağlık Bakanlığı ve SGK düzenlemeleri, halk sağlığı gelişmeleri, tıbbi araştırmalar ve il bazlı nöbetçi eczane sorgulama merkezi.",
+        "intro": "Sağlık Bakanlığı açıklamaları, SGK geri ödeme listeleri, beslenme ve halk sağlığı bilgilendirmeleri teyit edilmiş resmî veriler ışığında okura ulaştırılır.",
+        "tools": [("💊 Nöbetçi Eczaneler", "/nobetci-eczaneler"), ("📊 Emekli & SGK Dosyası", "/dosya/emekli-ve-memur-zammi")],
+    },
+    {
+        "slug": "spor",
+        "name": "Spor",
+        "icon": "⚽",
+        "badge": "Spor & Süper Lig Masası",
+        "seo_title": "Spor Haberleri, Süper Lig ve Transferler",
+        "h1": "Spor Haberleri, Süper Lig Puan Durumu ve Maçlar",
+        "meta_desc": "Trendyol Süper Lig maç sonuçları, canlı puan durumu, TFF kararları, Avrupa kupaları ve kulüp gelişmeleri.",
+        "intro": "Süper Lig puan durumu, fikstür, kulüp açıklamaları, Türkiye Kupası ve uluslararası spor organizasyonlarındaki güncel gelişmeleri spor masamızdan izleyebilirsiniz.",
+        "tools": [("⚽ Süper Lig Puan Durumu", "/super-lig-puan-durumu"), ("🔴 Son Dakika Akışı", "/son-dakika")],
+    },
+    {
+        "slug": "dunya",
+        "name": "Dünya",
+        "icon": "🌍",
+        "badge": "Dünya & Dış Politika Masası",
+        "seo_title": "Dünya Haberleri ve Küresel Gelişmeler",
+        "h1": "Dünya Haberleri, Diplomasi ve Küresel Piyasalar",
+        "meta_desc": "Uluslararası diplomasi, merkez bankaları kararları, enerji koridorları ve küresel gündemden son dakika gelişmeleri.",
+        "intro": "Küresel ekonomi, merkez bankası politikaları, diplomatik zirveler ve uluslararası ajanslardan derlenen gelişmeler sadeleştirilmiş ve doğrulanmış biçimde paylaşılır.",
+        "tools": [("🪙 Küresel Piyasalar", "/piyasalar"), ("📊 Gündem Analiz Dosyaları", "/analiz")],
+    },
+]
+CATEGORY_HUBS_BY_SLUG = {c["slug"]: c for c in CATEGORY_HUBS}
+CATEGORY_NAME_TO_SLUG = {c["name"]: c["slug"] for c in CATEGORY_HUBS}
+
+
+def _category_to_path(cat_name: str) -> str:
+    norm = database.normalize_category_name(cat_name or "") if cat_name else ""
+    if norm == "Analiz":
+        return "/analiz"
+    if norm == "Son Dakika":
+        return "/son-dakika"
+    slug = CATEGORY_NAME_TO_SLUG.get(norm)
+    if slug:
+        return f"/{slug}"
+    return "/gundem"
+
+
+templates.env.filters["cat_url"] = _category_to_path
+
 # Static CSS served externally with preload for optimal caching and lightweight HTML
 templates.env.globals['site_css'] = ''
 
@@ -1225,29 +1333,26 @@ def get_cached_category_widgets() -> dict:
 
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
+    is_root_path = (request.url.path or "/") == "/"
     if "page" in request.query_params:
-        import urllib.parse
         from fastapi.responses import RedirectResponse
         try:
             _p = max(1, int(request.query_params.get("page") or 1))
         except Exception:
             _p = 1
-        _kat_part = f"kategori={urllib.parse.quote(kategori)}&" if kategori else ""
-        _target = f"/?{_kat_part}sayfa={_p}" if _p > 1 else (f"/?kategori={urllib.parse.quote(kategori)}" if kategori else "/")
+        if is_root_path and kategori and not q:
+            _base = _category_to_path(kategori)
+            _target = f"{_base}?sayfa={_p}" if _p > 1 else _base
+        else:
+            _rpath = request.url.path or "/"
+            _target = f"{_rpath}?sayfa={_p}" if _p > 1 else _rpath
         return RedirectResponse(url=_target, status_code=301)
-    if kategori and not q:
-        import urllib.parse
+    if is_root_path and kategori and not q:
         from fastapi.responses import RedirectResponse
-        _valid_cats = {"Gündem", "Ekonomi", "Spor", "Teknoloji", "Otomobil", "Sağlık", "Dünya", "Eğitim", "Son Dakika"}
-        _norm_k = database.normalize_category_name(kategori)
-        if _norm_k == "Analiz" or (kategori and kategori.strip().lower() == "analiz"):
-            return RedirectResponse(url="/analiz", status_code=301)
-        if _norm_k not in _valid_cats:
-            _norm_k = "Gündem"
-        if _norm_k and _norm_k != kategori.strip():
-            _page = max(1, sayfa)
-            _target = f"/?kategori={urllib.parse.quote(_norm_k)}" + (f"&sayfa={_page}" if _page > 1 else "")
-            return RedirectResponse(url=_target, status_code=301)
+        _base = _category_to_path(kategori)
+        _page = max(1, sayfa)
+        _target = f"{_base}?sayfa={_page}" if _page > 1 else _base
+        return RedirectResponse(url=_target, status_code=301)
 
     # Turbo RAM Önbelleği: Arama yoksa ve ilk sayfaysa 0 ms hızında RAM'den ver
     cache_key = f"page_{kategori or 'home'}_{sayfa}" if not q else None
@@ -1407,12 +1512,96 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: int = 1):
 
 @app.api_route("/kategori/{kategori_adi}", methods=["GET", "HEAD"])
 def category_page(request: Request, kategori_adi: str, sayfa: int = 1):
-    """Kategori bazlı haber akışı rotası: Tekil canonical URL (/?kategori=...) yapısına 301 yönlendirir."""
-    import urllib.parse
+    """Eski /kategori/... adresini doğrudan temiz kanonik kategori URL'sine 301 yönlendirir."""
     from fastapi.responses import RedirectResponse
-    norm_kat = database.normalize_category_name(kategori_adi) or kategori_adi
-    target = f"/?kategori={urllib.parse.quote(norm_kat)}" + (f"&sayfa={sayfa}" if sayfa > 1 else "")
+    _base = _category_to_path(kategori_adi)
+    _page = max(1, sayfa)
+    target = f"{_base}?sayfa={_page}" if _page > 1 else _base
     return RedirectResponse(url=target, status_code=301)
+
+
+@app.api_route("/gundem", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/ekonomi", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/egitim", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/otomobil", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/teknoloji", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/saglik", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/spor", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/dunya", methods=["GET", "HEAD"], response_class=HTMLResponse)
+def category_hub_page(request: Request, sayfa: int = 1):
+    """8 ana kategori için temiz, kanonik ve AdSense uyumlu kategori merkez sayfası."""
+    slug = (request.url.path or "/gundem").strip("/").lower()
+    hub = CATEGORY_HUBS_BY_SLUG.get(slug)
+    if not hub:
+        raise HTTPException(status_code=404, detail="Kategori bulunamadı")
+
+    import math
+    import content_quality
+    page = max(1, sayfa)
+    cache_key = f"cat_hub_{slug}_{page}"
+    cached_html = get_turbo_page(cache_key)
+    if cached_html:
+        return HTMLResponse(
+            content=cached_html,
+            headers={
+                "X-Turbo-Cache": "HIT",
+                "Cache-Control": "public, max-age=60, s-maxage=60",
+            },
+        )
+
+    limit = 24
+    offset = (page - 1) * limit
+    cat_name = hub["name"]
+    pool = database.get_articles(limit=limit + 16, category=cat_name, offset=offset)
+    non_c = [a for a in pool if not main.is_commodity_news(a.get("title", ""))]
+    rich = [a for a in non_c if (not content_quality.is_thin(a["content"]) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
+    chosen = (rich + [a for a in non_c if a not in rich])[:limit]
+    special_list = []
+    if page == 1:
+        try:
+            with database.get_connection() as _sc:
+                _srows = _sc.execute(
+                    "SELECT id, slug, title, summary, category, image_path, source, created_at "
+                    "FROM articles WHERE source = 'Gündem Analizi Özel' AND category = ? "
+                    "ORDER BY id DESC LIMIT 3",
+                    (cat_name,),
+                ).fetchall()
+                special_list = [database._row_to_dict(dict(r)) for r in _srows]
+        except Exception:
+            special_list = []
+
+    _sp_ids = {s.get("id") for s in special_list if s.get("id")}
+    articles = [a for a in chosen if a.get("id") not in _sp_ids][:limit]
+    for item in articles:
+        item.pop("content", None)
+
+    total_count = database.get_articles_total_count(category=cat_name)
+    total_pages = max(1, math.ceil(total_count / limit))
+    canonical_url = f"{config.SITE_URL}/{slug}" + (f"?sayfa={page}" if page > 1 else "")
+    is_noindex = (page > 1)
+
+    resp = templates.TemplateResponse(
+        request=request,
+        name="category.html",
+        context={
+            "hub": hub,
+            "nav_cats": CATEGORY_HUBS,
+            "special_dossiers": special_list,
+            "articles": articles,
+            "total_articles": total_count,
+            "current_page": page,
+            "total_pages": total_pages,
+            "canonical_url": canonical_url,
+            "noindex": is_noindex,
+            "ads_allowed": not is_noindex,
+        },
+    )
+    if resp.body:
+        try:
+            set_turbo_page(cache_key, resp.body.decode("utf-8"))
+        except Exception:
+            pass
+    return resp
 
 def _new_panel_session() -> str:
     """Her girişte tahmin edilemez, rastgele bir oturum anahtarı üretir (PIN'den türetilmez)."""
@@ -2573,6 +2762,7 @@ def article_detail(request: Request, slug: str):
                 {**article, "source": clean_src}, raw_content, (related_articles or []) + (breaking_news or [])
             ),
             "highlights": ([] if 'class="ga-multi"' in (raw_content or "") else highlights),
+            "article_faqs": __import__("special_dossiers").get_faqs_for_article(article),
             "is_multi_source": 'class="ga-multi"' in (raw_content or ""),
             "source_count": max(1, (raw_content or "").split('class="ga-sources"', 1)[-1].split("</ul>", 1)[0].count("<li>")) if 'class="ga-sources"' in (raw_content or "") else 1,
             "editor_note": (database.get_setting(f"editor_note_{article_id}", "") or "").strip() if article_id else "",
@@ -3176,6 +3366,7 @@ async def topic_hub_detail(request: Request, hub_slug: str):
         raise StarletteHTTPException(status_code=404)
     pool = await asyncio.to_thread(_indexable_articles)
     matched = topic_hubs.match_articles_for_hub(hub, pool, limit=18)
+    matched.sort(key=lambda a: (0 if (a.get("source") or "").strip() == "Gündem Analizi Özel" else 1))
     return templates.TemplateResponse(
         request=request,
         name="topic_hub.html",
@@ -3734,6 +3925,14 @@ _STATIC_SITEMAP_PAGES = [
     ("/hava-durumu", "hourly", "0.9", "81 İl 7 Günlük Hava Durumu"),
     ("/super-lig-puan-durumu", "hourly", "0.9", "Trendyol Süper Lig Canlı Puan Durumu ve 34 Haftalık Fikstür"),
     ("/son-depremler", "always", "0.9", "Son Depremler — Canlı Liste ve Harita"),
+    ("/gundem", "hourly", "0.85", "Gündem Haberleri ve Özel Dosyalar"),
+    ("/ekonomi", "hourly", "0.85", "Ekonomi Haberleri, Piyasalar ve Mali Rehberler"),
+    ("/egitim", "daily", "0.85", "Eğitim Haberleri, ÖSYM Takvimi ve Sınav Rehberleri"),
+    ("/otomobil", "daily", "0.85", "Otomobil Haberleri, ÖTV Piramidi ve Yakıt Analizleri"),
+    ("/teknoloji", "daily", "0.85", "Teknoloji Haberleri, BTK Kuralları ve Bilim"),
+    ("/saglik", "daily", "0.85", "Sağlık Haberleri, Kamu Duyuruları ve Yaşam"),
+    ("/spor", "hourly", "0.85", "Spor Haberleri ve Trendyol Süper Lig"),
+    ("/dunya", "hourly", "0.85", "Dünya Haberleri ve Küresel Gelişmeler"),
     ("/hesaplama", "monthly", "0.8", "Hesaplama Araçları"),
     ("/hesaplama/mevduat-faizi", "monthly", "0.85", "Mevduat Faizi Getirisi Hesaplama"),
     ("/hesaplama/kredi-hesaplama", "monthly", "0.85", "Kredi Taksit ve Ödeme Planı Hesaplama"),

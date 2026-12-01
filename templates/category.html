@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-3827167989675699">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        (function() {
+            var c = null;
+            try { c = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+            if (c !== 'accepted') {
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied',
+                    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+                    'wait_for_update': 500
+                });
+            }
+            var g = (c === 'rejected' || c === 'essential') ? 'denied' : 'granted';
+            gtag('consent', 'default', {
+                'ad_storage': g,
+                'ad_user_data': g,
+                'ad_personalization': g,
+                'analytics_storage': g,
+                'wait_for_update': 500
+            });
+        })();
+    </script>
+    {% if ads_allowed %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
+    {% endif %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ hub.seo_title }}{% if current_page > 1 %} (Sayfa {{ current_page }}){% endif %} | Gündem Analizi</title>
+    <meta name="description" content="{{ hub.meta_desc }}">
+    <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-snippet:-1, max-image-preview:large{% endif %}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gündem Analizi">
+    <meta property="og:title" content="{{ hub.seo_title }} | Gündem Analizi">
+    <meta property="og:description" content="{{ hub.meta_desc }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ hub.seo_title }} | Gündem Analizi">
+    <meta name="twitter:description" content="{{ hub.meta_desc }}">
+    <meta name="twitter:image" content="https://xn--gndemanalizi-dlb.com.tr/assets/logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": {{ (hub.seo_title + " | Gündem Analizi") | tojson }},
+          "description": {{ hub.meta_desc | tojson }},
+          "url": {{ canonical_url | tojson }},
+          "inLanguage": "tr-TR",
+          "isPartOf": { "@id": "https://xn--gndemanalizi-dlb.com.tr/#website" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://xn--gndemanalizi-dlb.com.tr/" },
+            { "@type": "ListItem", "position": 2, "name": {{ hub.name | tojson }}, "item": "https://xn--gndemanalizi-dlb.com.tr/{{ hub.slug }}" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261201_5">
+    <link rel="stylesheet" href="/assets/services-ui.css?v=20261130_4">
+</head>
+<body class="ga-svc-body min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+
+    <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/assets/logo-128.png" width="38" height="38" alt="Gündem Analizi" class="w-9 h-9 rounded-full border-2 border-red-600" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <div>
+                    <span class="text-lg font-black tracking-tight text-slate-900 block leading-none">GÜNDEM <span class="text-red-600">ANALİZİ</span></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{{ hub.badge }}</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/analiz" class="ga-btn ga-btn-ghost hidden sm:inline-flex">📊 Analiz</a>
+                <a href="/" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-xs text-white transition" style="color: #ffffff !important;">← Ana Sayfa</a>
+            </div>
+        </div>
+        <div class="w-full bg-red-600 border-t border-red-700" style="background-color: #dc2626 !important;">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4 flex items-center gap-2">
+                <nav aria-label="Ana Kategoriler" class="flex-1 min-w-0 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-extrabold whitespace-nowrap">
+                    <a href="/son-dakika" class="px-2.5 py-1 rounded-full bg-red-800 hover:bg-red-900 text-white transition shrink-0" style="background-color: #991b1b !important; color: #ffffff !important;">🔴 Son Dakika</a>
+                    <a href="/analiz" class="px-2.5 py-1 rounded-full bg-red-700 hover:bg-red-800 text-white transition shrink-0" style="color: #ffffff !important;">📊 Analiz</a>
+                    {% for item in nav_cats %}
+                    <a href="/{{ item.slug }}" class="px-2.5 py-1 rounded-full transition shrink-0 {{ 'bg-white text-red-600 font-black' if item.slug == hub.slug else 'hover:bg-red-700 text-white' }}" style="{{ 'background-color: #ffffff !important; color: #dc2626 !important;' if item.slug == hub.slug else 'color: #ffffff !important;' }}">{{ item.name }}</a>
+                    {% endfor %}
+                </nav>
+                <details class="ga-nav-dd shrink-0 py-1.5">
+                    <summary class="px-3 py-1 rounded-full bg-white text-red-600 font-black text-xs sm:text-[13px] flex items-center gap-1 shadow-xs" style="background-color: #ffffff !important; color: #dc2626 !important;">🧰 Araçlar <span class="ga-dd-caret">▾</span></summary>
+                    <div class="ga-nav-dd-menu">
+                        <a href="/dosya">📁 Rehberler</a>
+                        <a href="/hesaplama">🧮 Hesaplama Araçları</a>
+                        <a href="/piyasalar">🪙 Piyasalar</a>
+                        <a href="/piyasalar/kiyasla">⚖️ 10Y Yatırım Kıyasla</a>
+                        <a href="/piyasalar/portfoyum">📊 Portföyüm</a>
+                        <a href="/piyasalar/karne">🏆 Piyasa Karnesi</a>
+                        <a href="/altin-fiyatlari">🏅 Altın Fiyatları</a>
+                        <a href="/doviz-kurlari">💵 Döviz Kurları</a>
+                        <a href="/super-lig-puan-durumu">⚽ Süper Lig</a>
+                        <a href="/son-depremler">🌍 Son Depremler</a>
+                        <a href="/nobetci-eczaneler">💊 Nöbetçi Eczaneler</a>
+                        <a href="/hava-durumu">🌤️ Hava Durumu</a>
+                        <a href="/namaz-vakitleri">🕌 Namaz Vakitleri</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <main class="ga-main">
+        <section class="ga-page-head">
+            <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Ana Sayfa</a><span>/</span>
+                <span class="cur">{{ hub.name }} Haberleri</span>
+            </nav>
+            <div class="ga-head-row">
+                <div>
+                    <h1 class="ga-h1">{{ hub.icon }} {{ hub.h1 }}</h1>
+                    <p class="ga-lead">{{ hub.intro }}</p>
+                </div>
+                <div class="text-xs font-extrabold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full shrink-0">
+                    {{ total_articles }} kayıtlı haber
+                </div>
+            </div>
+
+            {% if hub.tools %}
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 mr-1">{{ hub.name }} Araç &amp; Dosyaları:</span>
+                {% for label, href in hub.tools %}
+                <a href="{{ href }}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 border border-slate-200 hover:border-red-300 text-xs font-bold text-slate-800 hover:text-red-600 transition">{{ label }} →</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </section>
+
+        {% if special_dossiers and current_page == 1 %}
+        <section class="mb-7">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="ga-h2">✍️ {{ hub.name }} Özel Dosyaları (Yalçın Çelik)</h2>
+                <a href="/yazar/yalcin-celik" class="text-xs font-extrabold text-red-600 hover:underline">Tüm Özel Dosyalar →</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {% for sp in special_dossiers %}
+                <article class="ga-card overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <a href="/haber/{{ sp.slug }}" class="block relative aspect-[16/10] overflow-hidden bg-slate-100">
+                            {% if sp.image_path %}
+                            <img width="800" height="450" src="/images/{{ sp.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ sp.title }}" loading="lazy" style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            {% endif %}
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold uppercase tracking-wider shadow" style="background-color: #0f172a !important; color: #ffffff !important;">
+                                ✍️ Özel Dosya
+                            </span>
+                        </a>
+                        <div class="p-4">
+                            <a href="/haber/{{ sp.slug }}" class="block group">
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-red-600 transition leading-snug mb-1.5">{{ sp.title }}</h3>
+                            </a>
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">{{ sp.summary }}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <a href="/yazar/yalcin-celik" class="font-bold text-slate-600 hover:text-red-600">✍️ Yalçın Çelik</a>
+                        <a href="/haber/{{ sp.slug }}" class="font-extrabold text-red-600">Dosyayı Oku →</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section>
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="ga-h2">📰 Güncel {{ hub.name }} Haberleri{% if current_page > 1 %} — Sayfa {{ current_page }}{% endif %}</h2>
+                <span class="text-xs font-bold text-slate-500 ga-num">Sayfa {{ current_page }} / {{ total_pages }}</span>
+            </div>
+
+            {% if articles %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {% for art in articles %}
+                <article class="ga-card overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <a href="/haber/{{ art.slug }}" class="block relative aspect-[16/10] overflow-hidden bg-slate-100">
+                            {% if art.image_path %}
+                            <img width="800" height="450" src="/images/{{ art.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ art.title }}" loading="lazy" style="object-position: center 20%;" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            {% endif %}
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow" style="color: #ffffff !important;">
+                                {{ hub.name }}
+                            </span>
+                        </a>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold mb-1.5 ga-num">
+                                <span>{{ (art.created_at or '')[:16] }}</span>
+                                <span>{{ art.source or 'Gündem Analizi' }}</span>
+                            </div>
+                            <a href="/haber/{{ art.slug }}" class="block group">
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-red-600 transition leading-snug mb-1.5">{{ art.title }}</h3>
+                            </a>
+                            {% if art.summary %}
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">{{ art.summary }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-500">Haber Masası</span>
+                        <a href="/haber/{{ art.slug }}" class="font-extrabold text-red-600 hover:underline">Haberi Oku →</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            {% if total_pages > 1 %}
+            <div class="mt-8 flex items-center justify-center gap-3">
+                {% if current_page > 1 %}
+                <a href="/{{ hub.slug }}{% if current_page - 1 > 1 %}?sayfa={{ current_page - 1 }}{% endif %}" class="ga-btn ga-btn-ghost">← Önceki Sayfa</a>
+                {% endif %}
+                <span class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold" style="color: #ffffff !important;">{{ current_page }} / {{ total_pages }}</span>
+                {% if current_page < total_pages %}
+                <a href="/{{ hub.slug }}?sayfa={{ current_page + 1 }}" class="ga-btn ga-btn-ghost">Sonraki Sayfa →</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="ga-card ga-card-pad text-center text-slate-600 text-sm">
+                Bu kategoride henüz görüntülenecek haber bulunmuyor.
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>© 2026 Gündem Analizi · {{ hub.name }} Masası</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                <a href="/" class="hover:text-slate-900">Ana Sayfa</a>
+                <a href="/dosya" class="hover:text-slate-900">Rehberler</a>
+                <a href="/site-haritasi" class="hover:text-slate-900">Arşiv</a>
+                <a href="/hakkimizda" class="hover:text-slate-900">Hakkımızda</a>
+                <a href="/kunye" class="hover:text-slate-900">Künye</a>
+                <a href="/iletisim" class="hover:text-slate-900">İletişim</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-white/98 backdrop-blur-md border-t-2 border-slate-200 shadow-2xl p-3.5 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-700 leading-relaxed">
+                🍪 Size daha iyi bir haber deneyimi sunmak için çerezler kullanıyoruz. <a href="/cerez-politikasi" class="text-red-600 font-bold underline">Çerez Politikası</a>
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="acceptSiteCookies('essential')" class="ga-btn ga-btn-ghost">Yalnızca Zorunlu Çerezler</button>
+                <button type="button" onclick="acceptSiteCookies('accepted')" class="ga-btn ga-btn-dark" style="color: #ffffff !important;">Tümünü Kabul Et</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function acceptSiteCookies(mode) {
+            var val = mode || 'accepted';
+            try { localStorage.setItem('ga_cookie_consent', val); } catch(e) {}
+            var cb = document.getElementById('cookie-banner');
+            if (cb) cb.classList.add('hidden');
+            if (typeof gtag === 'function') {
+                var granted = (val === 'accepted') ? 'granted' : 'denied';
+                gtag('consent', 'update', {'ad_storage': granted, 'ad_user_data': granted, 'ad_personalization': granted, 'analytics_storage': granted});
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var c = null;
+            try { c = localStorage.getItem('ga_cookie_consent'); } catch(e) {}
+            if (!c) {
+                var cb = document.getElementById('cookie-banner');
+                if (cb) cb.classList.remove('hidden');
+            }
+            document.addEventListener('click', function(ev) {
+                document.querySelectorAll('details.ga-nav-dd[open]').forEach(function(dd) {
+                    if (!dd.contains(ev.target)) dd.removeAttribute('open');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

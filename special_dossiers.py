@@ -769,3 +769,76 @@ def seed_special_dossiers(max_publish: int = 0) -> int:
         return published_count
     finally:
         _SEED_LOCK.release()
+
+
+# ---------------------------------------------------------------------------
+# Google "Kullanıcılar şunu da sordu" (PAA) & FAQPage JSON-LD Haritası (10 Özel Dosya)
+# ---------------------------------------------------------------------------
+DOSSIER_FAQS: Dict[str, List[tuple]] = {
+    "special_dossier_2026_11_19_emekli_4ay": [
+        ("TÜİK 4 aylık enflasyon oranı yüzde kaç oldu?", "TÜİK verilerine göre Temmuz (%1,78), Ağustos (%1,84), Eylül (%1,84) ve Ekim 2026 (%2,58) bültenlerinin bileşik çarpımıyla 4 aylık kümülatif TÜFE artışı yüzde 8,29 olarak gerçekleşti."),
+        ("Emekli maaş zammı taban aylığa mı kök maaşa mı uygulanır?", "Yüzdesel enflasyon zammı Hazine destekli tamamlanan tutara değil, e-Devlet'te görünen kök aylığa uygulanır; zam sonrası aylık 23.552 TL'nin altında kalırsa ödeme taban aylığa tamamlanır."),
+        ("Kasım ve Aralık 2026 enflasyonu ne zaman açıklanacak?", "TÜİK Kasım ayı TÜFE verisini 3 Aralık 2026'da, Aralık verisini ve 6 aylık kesin emekli-memur zammını ise Ocak 2027'nin ilk haftasında ilan edecektir."),
+    ],
+    "special_dossier_2026_11_23_asgari_sgk": [
+        ("2026 net ve brüt asgari ücret ne kadardır?", "2026 yılında aylık brüt asgari ücret 33.030,00 TL, gelir ve damga vergisi istisnası sonrası çalışanın eline geçen net asgari ücret ise 28.075,50 TL olarak uygulanmaktadır."),
+        ("2026 asgari ücretin işverene toplam maliyeti ne kadardır?", "5 puan teşvikli imalat sektöründe toplam işveren maliyeti 39.223,13 TL, 2 puan teşvikli hizmet/ticaret sektöründe 40.214,03 TL ve teşviksiz işyerlerinde 40.874,63 TL'dir."),
+        ("Doğum ve askerlik borçlanmasında 2026 tarifesi için son gün ne zaman?", "2026 brüt tabanı üzerinden doğum (%32) ve askerlik (%45) borçlanması yapmak isteyenlerin en geç 31 Aralık 2026 mesai bitimine kadar başvurması gerekir."),
+    ],
+    "special_dossier_2026_11_25_ydo_2027_vergi_harc": [
+        ("2027 yılı yeniden değerleme oranı yüzde kaç olarak belirlendi?", "Vergi Usul Kanunu uyarınca 12 aylık ortalama Yİ-ÜFE artışına göre belirlenen 2027 yılı yeniden değerleme oranı yüzde 27,83 oldu."),
+        ("2027'de 10 yıllık pasaport ve IMEI kayıt ücreti ne kadar olacak?", "Yüzde 27,83 YDO artışı sonrası 10 yıllık pasaport harcı 13.410,40 TL'den 17.142,51 TL'ye, yurt dışı IMEI kayıt harcı ise 54.258 TL'den 69.358 TL'ye yükseliyor."),
+        ("2026 tarifesinden yararlanmak için harçlar ne zamana kadar ödenmeli?", "Pasaport, ehliyet ve IMEI harçlarında 2026 tarifesinin geçerli olması için ödemenin 31 Aralık 2026 gün sonuna kadar tamamlanıp başvurunun işlenmesi gerekir."),
+    ],
+    "special_dossier_2026_11_26_osym_meb_2027_takvim": [
+        ("2027 YKS başvuruları ve sınav tarihleri ne zaman?", "ÖSYM 2027 takvimine göre YKS başvuruları 4 Şubat–2 Mart 2027 tarihleri arasında alınacak; TYT 19 Haziran, AYT ve YDT ise 20 Haziran 2027'de yapılacaktır."),
+        ("2027 LGS hangi gün yapılacak?", "Millî Eğitim Bakanlığı'nın 8. sınıf öğrencilerine yönelik 2027 LGS merkezi sınavı 13 Haziran 2027 Pazar günü uygulanacaktır."),
+        ("2026–2027 eğitim yılında 15 tatil ve yaz tatili ne zaman?", "İlk dönem karneleri 22 Ocak 2027'de dağıtılacak, yarıyıl tatili 25 Ocak–5 Şubat 2027 arasında yapılacak ve yaz tatili 25 Haziran 2027 Cuma günü başlayacaktır."),
+    ],
+    "special_dossier_2026_11_30_resmi_tatiller_2027": [
+        ("2027 Ramazan ve Kurban Bayramı hangi tarihlere denk geliyor?", "2027 yılında Ramazan Bayramı 8 Mart Arife ile 9–11 Mart tarihlerinde, Kurban Bayramı ise 15 Mayıs Arife ile 16–19 Mayıs 2027 tarihlerinde kutlanacaktır."),
+        ("2027'de 19 Mayıs ile Kurban Bayramı çakışıyor mu?", "Evet, Kurban Bayramı'nın 4. günü olan 19 Mayıs Çarşamba, Atatürk'ü Anma, Gençlik ve Spor Bayramı ile aynı güne denk geldiği için iki tatil birleşmektedir."),
+        ("Resmî tatile denk gelen günler yıllık izinden düşer mi?", "4857 sayılı İş Kanunu'nun 56. maddesi gereğince yıllık izin süresine rastlayan hafta tatili ve resmî tatil günleri işçinin yıllık izin hakkından düşülmez."),
+    ],
+    "special_dossier_2026_11_30_gelir_vergisi_2027": [
+        ("2026 yılında gelir vergisi dilimleri nelerdir?", "Ücret gelirlerinde 2026 tarifesi 190.000 TL'ye kadar yüzde 15, 400.000 TL'ye kadar yüzde 20, 1.500.000 TL'ye kadar yüzde 27, 5.300.000 TL'ye kadar yüzde 35 ve üzeri için yüzde 40'tır."),
+        ("Brüt maaşta yıl sonuna doğru net maaş neden düşer?", "Her ay biriken kümülatif gelir vergisi matrahı üst dilim eşiklerini aştıkça aylık kesilen gelir vergisi oranı yüzde 15'ten yüzde 20 veya 27'ye çıktığı için ele geçen net tutar azalır."),
+        ("2027 gelir vergisi dilimleri ne kadar yükselecek?", "Yüzde 27,83 yeniden değerleme oranıyla 1 Ocak 2027 itibarıyla yüzde 15'lik ilk vergi dilimi sınırının 190.000 TL'den yaklaşık 242.000 TL bandına yükselmesi öngörülmektedir."),
+    ],
+    "special_dossier_2026_12_01_kidem_ihbar_2026_2027": [
+        ("2026 ikinci yarısı kıdem tazminatı tavanı ne kadardır?", "1 Temmuz–31 Aralık 2026 döneminde her tam hizmet yılı için uygulanacak kıdem tazminatı tavanı 73.729,87 TL'dir (10 yıllık hizmette net tavan 731.702,60 TL)."),
+        ("Kıdem tazminatından gelir vergisi kesilir mi?", "Hayır, kıdem tazminatından gelir vergisi veya SGK primi kesilmez; yalnızca binde 7,59 oranında damga vergisi kesintisi yapılır."),
+        ("2026 İŞKUR işsizlik maaşı alt ve üst sınırı ne kadar?", "Damga vergisi sonrası net işsizlik ödeneği alt sınırı 13.111,72 TL, üst sınırı ise brüt asgari ücretin yüzde 80 tavanıyla 26.223,44 TL olarak ödenmektedir."),
+    ],
+    "special_dossier_2026_12_01_kira_kredi_mevduat_2026": [
+        ("Kira artışında hangi TÜFE oranı yasal tavandır?", "6098 sayılı Türk Borçlar Kanunu'nun 344. maddesi uyarınca yenilenen kira dönemlerinde yasal zam tavanı TÜİK'in 12 aylık ortalama TÜFE değişim oranıdır."),
+        ("Konut kredisinde KKDF ve BSMV kesilir mi?", "Konut finansmanı kapsamındaki krediler KKDF ve BSMV'den muaftır; ihtiyaç ve taşıt kredilerinde ise faiz üzerinden yüzde 15 KKDF ve yüzde 15 BSMV alınır."),
+        ("Vadeli TL mevduat net faizi nasıl hesaplanır?", "Brüt faiz (Anapara × Faiz Oranı × Gün) / 36.500 formülüyle hesaplanır; ardından vade sonunda stopaj vergisi banka tarafından otomatik düşülerek net kazanç yatırılır."),
+    ],
+    "special_dossier_2026_12_01_otomobil_otv_elektrikli_yakit": [
+        ("Sıfır otomobilde ÖTV ve KDV nasıl hesaplanır?", "3065 sayılı KDV Kanunu gereği KDV yalnızca çıplak matrah üzerinden değil ÖTV eklenmiş toplam üzerinden alınır: Anahtar Teslim Fiyat = (Matrah × (1 + ÖTV)) × 1,20."),
+        ("Yüzde 80 ÖTV dilimindeki aracın toplam vergi oranı kaçtır?", "Matrahın yüzde 80 ÖTV ve üzerine yüzde 20 KDV binmesiyle efektif vergi yükü yüzde 116'ya ulaşır; yani 1 Mn TL matrahlı araç 2.160.000 TL'ye satılır (%53,7 vergi payı)."),
+        ("Elektrikli araçlarda ÖTV oranları nelerdir?", "Motor gücü 160 kW ve altında olup matrah sınırında kalan elektrikli otomobillerde yüzde 10–40, 160 kW üzerindeki modellerde ise yüzde 50–60 ÖTV uygulanır."),
+    ],
+    "special_dossier_2026_12_01_btk_imei_e_devlet_siber_rehber": [
+        ("Yurt dışı telefonlar Türkiye'de kayıtsız kaç gün kullanılır?", "BTK yönetmeliğine göre yurt dışından getirilen cihazın her bir IMEI yuvası 120 gün açık kalır; çift hatlı (SIM + eSIM) telefonlarda toplam 240 gün kullanım her 1 Ocak'ta yenilenir."),
+        ("Pasaportla IMEI kaydında hat kısıtı kaç yıl sürer?", "IMEI kaydı yapılan telefon, kayıt yılının sonuna kadar geçen süre artı 3 takvim yılı boyunca yalnızca harcı ödeyen pasaport sahibinin T.C. kimlik numarasına kayıtlı hatlarla çalışır."),
+        ("İkinci el telefonun klonlu olup olmadığı nasıl anlaşılır?", "Cihazdan *#06# tuşlanarak alınan 15 haneli IMEI numarası e-Devlet BTK IMEI Sorgulama ekranında kontrol edilerek marka-model ve ithalat/kayıt durumu doğrulanır."),
+    ],
+}
+
+
+def get_faqs_for_article(article: Optional[Dict]) -> List[tuple]:
+    """Özel Dosya (`Gündem Analizi Özel`) makalesi için eşleşen PAA / FAQPage soru-cevaplarını döner."""
+    if not isinstance(article, dict):
+        return []
+    if (article.get("source") or "").strip() != "Gündem Analizi Özel":
+        return []
+    title_norm = " ".join(str(article.get("title") or "").strip().lower().split())
+    if not title_norm:
+        return []
+    for item in SPECIAL_DOSSIERS:
+        it_title = " ".join(str(item.get("title") or "").strip().lower().split())
+        if title_norm == it_title or title_norm[:45] == it_title[:45]:
+            return list(DOSSIER_FAQS.get(item["key"]) or [])
+    return []
