@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "akkuyu-nukleer-santrali-birinci-unitesinde-tam-kapasite-uretim-oncesi-kritik-tes",
-    "title": "Akkuyu Nükleer Santrali Birinci Ünitesinde Tam Kapasite Üretim Öncesi Kritik Test Başladı",
-    "summary": "Akkuyu Nükleer Güç Santrali'nin ilk ünitesinde yakıt yükleme aşaması öncesindeki son teknik kontrol olan sıcak ve soğuk çalıştırma testlerine geçildi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795008672.420933
-  },
-  {
     "slug": "dijital-guvenlik-tehditleri-surerken-zayif-parola-kullanimi-zirvede",
     "title": "Dijital Güvenlik Tehditleri Sürerken Zayıf Parola Kullanımı Zirvede",
     "summary": "Nord Pass araştırmasına göre en yaygın kullanılan parolalar sekiz yıldır değişmeyerek güvenlik açıklarını büyütüyor. Yapay zekaya dayalı siber saldırı yöntemleri bu zayıf şifrelerin doğurduğu riskleri katlıyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796159765.2159672
+  },
+  {
+    "slug": "casper-laptop-kullanicilari-icin-teknik-servis-ve-onarim-rehberi",
+    "title": "Casper laptop kullanıcıları için teknik servis ve onarım rehberi",
+    "summary": "Casper laptop kullanıcıları arıza ve servis süreçleri için bir saatte servis, jet servis ve turbo servis olmak üzere üç farklı kanal tercih edebiliyor.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796162487.7349274
   }
 ]
