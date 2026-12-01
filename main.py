@@ -368,7 +368,7 @@ def _run_bot_internal(max_items: int = 1, force: bool = False):
         cat = item.get("category", "Gündem")
         coverage = 1 + len(item.get("siblings") or [])
         imp = float(item.get("score", 0))
-        imp += 60.0 * min(coverage - 1, 4)          # her ek kaynak: +60 (en fazla +240)
+        imp += 65.0 * min(coverage - 1, 4)          # her ek kaynak: +65 (en fazla +260)
         if cat not in recent_cats:
             imp += 70.0                             # 24 haberdir hiç yoksa denge desteği
         elif cat not in last8:

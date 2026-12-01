@@ -81,7 +81,9 @@
           "image": [
             {% if article.image_path %}{
               "@type": "ImageObject",
-              "url": "https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}"
+              "url": "https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}",
+              "width": 1280,
+              "height": 720
             }{% else %}"https://xn--gndemanalizi-dlb.com.tr/assets/logo.png"{% endif %}
           ],
           {% set _mod_ts = (article.updated_at or article.created_at or '') %}
@@ -97,7 +99,7 @@
             "url": "https://xn--gndemanalizi-dlb.com.tr/yazar/yalcin-celik"
           }{% endif %},
           "publisher": {
-            "@type": "Organization",
+            "@type": "NewsMediaOrganization",
             "name": "Gündem Analizi",
             "logo": {
               "@type": "ImageObject",
@@ -112,7 +114,7 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Ana Sayfa",
-              "item": "https://xn--gndemanalizi-dlb.com.tr"
+              "item": "https://xn--gndemanalizi-dlb.com.tr/"
             },
             {
               "@type": "ListItem",
@@ -159,8 +161,14 @@
     <meta property="og:title" content="{{ article.title }}">
     <meta property="og:description" content="{{ (article.summary or '')|striptags|truncate(158, False, '…', 0) }}">
     <meta property="og:url" content="https://xn--gndemanalizi-dlb.com.tr/haber/{{ article.slug }}">
+    {% set _og_mod_ts = (article.updated_at or article.created_at or '') %}
+    <meta property="article:published_time" content="{{ (article.created_at or '')[:10] }}T{{ (article.created_at or '')[11:19] if (article.created_at or '')|length >= 19 else '00:00:00' }}+03:00">
+    <meta property="article:modified_time" content="{{ _og_mod_ts[:10] }}T{{ _og_mod_ts[11:19] if _og_mod_ts|length >= 19 else '00:00:00' }}+03:00">
+    <meta property="article:section" content="{{ article.category }}">
     {% if article.image_path %}
     <meta property="og:image" content="https://xn--gndemanalizi-dlb.com.tr/images/{{ article.image_path.replace('\\', '/').split('/')[-1] }}">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
     {% endif %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ article.title }}">

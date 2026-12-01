@@ -132,8 +132,28 @@ RSS_FEEDS = [
         "url": "https://egirisim.com/feed/",
         "category": "Teknoloji"
     },
+    {
+        "name": "Anadolu Ajansı",
+        "url": "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji",
+        "category": "Teknoloji"
+    },
 
     # 💰 EKONOMİ, FİNANS & TÜKETİCİ (Yüksek Tık & Gelir Değeri)
+    {
+        "name": "Anadolu Ajansı",
+        "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+        "category": "Ekonomi"
+    },
+    {
+        "name": "CNN Türk",
+        "url": "https://www.cnnturk.com/feed/rss/ekonomi/news",
+        "category": "Ekonomi"
+    },
+    {
+        "name": "NTV",
+        "url": "https://www.ntv.com.tr/ekonomi.rss",
+        "category": "Ekonomi"
+    },
     {
         "name": "Bloomberg HT",
         "url": "https://www.bloomberght.com/rss",
@@ -216,6 +236,11 @@ RSS_FEEDS = [
 
     # 🌍 DÜNYA & DIŞ POLİTİKA (Küresel Sıcak Gelişmeler & Krizler)
     {
+        "name": "Anadolu Ajansı",
+        "url": "https://www.aa.com.tr/tr/rss/default?cat=dunya",
+        "category": "Dünya"
+    },
+    {
         "name": "TRT Haber",
         "url": "https://www.trthaber.com/dunya_articles.rss",
         "category": "Dünya"
@@ -238,6 +263,11 @@ RSS_FEEDS = [
 
     # ⚽ SPOR, SÜPER LİG & AVRUPA (Yüksek Anlık Okuyucu Trafiği)
     {
+        "name": "Anadolu Ajansı",
+        "url": "https://www.aa.com.tr/tr/rss/default?cat=spor",
+        "category": "Spor"
+    },
+    {
         "name": "A Spor",
         "url": "https://www.aspor.com.tr/rss/anasayfa.xml",
         "category": "Spor"
@@ -259,6 +289,16 @@ RSS_FEEDS = [
     },
 
     # 🚨 SICAK GÜNDEM & SON DAKİKA
+    {
+        "name": "Anadolu Ajansı",
+        "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+        "category": "Gündem"
+    },
+    {
+        "name": "CNN Türk",
+        "url": "https://www.cnnturk.com/feed/rss/turkiye/news",
+        "category": "Gündem"
+    },
     {
         "name": "TRT Haber",
         "url": "https://www.trthaber.com/gundem_articles.rss",

@@ -111,7 +111,7 @@ def find_siblings(primary: Dict, pool: List[Dict], max_n: int = 3) -> List[Dict]
         if diff_cat:
             if inter >= 4 and ratio >= 0.55:
                 scored.append((inter + ratio, src, it))
-        elif (inter >= 4 and ratio >= 0.45) or (inter >= 3 and ratio >= 0.55):
+        elif inter >= 3 and ratio >= 0.50:
             scored.append((inter + ratio, src, it))
 
     scored.sort(key=lambda x: -x[0])

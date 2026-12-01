@@ -185,29 +185,31 @@ def is_valueless_clickbait(title: str, text: str) -> bool:
     if any(cs in t_low for cs in catalog_spam):
         return True
 
-    # 3. Salt Soru Tuzakları ("YKS ne zaman? Saat kaçta?", "Hangi kanalda?" vb. boş SEO başlıkları)
-    question_bait = ["saat kaçta", "incelemesi", "yok satar", "alınır mı", "hangi kanalda", "ne zaman yapılacak", "kaç gün kaldı", "nasıl yapılır?", "nedir, ne zaman"]
+    # 3. Salt Soru Tuzakları (Bilgi vermeyen boş SEO tık tuzağı başlıkları)
+    # Not: KPSS/YKS/sınav tercih tarihleri veya araç/ürün değerlendirmeleri gövdede veri taşıdığı için burada erken elenmez.
+    question_bait = ["saat kaçta", "yok satar", "hangi kanalda", "kaç gün kaldı", "nasıl yapılır?", "nedir, ne zaman"]
     if (title or "").count("?") >= 2 or any(qb in t_low for qb in question_bait):
         return True
     if (title or "").strip().endswith("?") and len((title or "").strip()) < 45 and not re.search(r'\b(lösev\w*|lösemi\w*|kanser\w*|verem\w*|tüberküloz\w*|tümör\w*|onkoloji\w*|kemoterapi\w*|diyabet\w*|tansiyon\w*|kolesterol\w*|kalp krizi\w*|inme\w*|felç\w*|alzheimer\w*|demans\w*|parkinson\w*|epilepsi\w*|sma\w*|otizm\w*|koah\w*|astım\w*|zatürre\w*|bronşit\w*|enfeksiyon\w*|virüs\w*|bakteri\w*|kızamık\w*|hepatit\w*|menenjit\w*|tiroid\w*|guatr\w*|anemi\w*|kansızlık\w*|kemik erimesi\w*)\b', f"{t_low} {(text or '').lower()}", re.I):
         return True
 
-    combined = f"{title} {text}".lower()
-    price_keywords = [
-        "akaryakıt", "benzin", "motorin", "lpg", "altın fiyat", "çeyrek altın",
-        "gram altın", "kaç tl", "kaç lira", "fiyatı ne kadar", "ne kadar oldu",
-        "zam geldi mi", "indirim var mı", "dolar ne kadar", "euro ne kadar"
-    ]
-    is_price_topic = any(k in combined for k in price_keywords)
-    if not is_price_topic:
-        return False
-
-    # İçinde gerçek para/fiyat birimi veya rakam var mı?
-    has_prices = bool(re.search(r'\b\d{1,3}(?:[\.,]\d{1,4})?\s*(?:tl|lira|kuruş|dolar|\$|€|euro)\b', text, re.I))
-    if not has_prices:
-        # 43,50 veya 44.10 gibi ondalıklı fiyat rakamları var mı?
-        has_floating_nums = bool(re.search(r'\b\d{2}[\.,]\d{2}\b', text))
-        if not has_floating_nums:
+    # Sadece başlık açıkça fiyat/zam/kur sorusu tuzağıysa VE RSS özetinde hiçbir rakam yoksa ele
+    is_price_title = any(
+        k in t_low for k in [
+            "akaryakıt", "benzin", "motorin", "lpg", "altın", "çeyrek", "gram altın",
+            "dolar", "euro", "kaç tl", "kaç lira", "fiyatı ne kadar", "ne kadar oldu",
+            "zam geldi mi", "indirim var mı",
+        ]
+    )
+    title_is_price_bait = is_price_title and (
+        ("?" in (title or "")) or any(
+            k in t_low for k in ["kaç tl", "kaç lira", "fiyatı ne kadar", "ne kadar oldu", "zam geldi mi", "indirim var mı"]
+        )
+    )
+    if title_is_price_bait:
+        has_prices = bool(re.search(r'\b\d{1,3}(?:[\.,]\d{1,4})?\s*(?:tl|lira|kuruş|dolar|\$|€|euro|yüzde|%)\b', f"{title} {text}", re.I))
+        has_floating_nums = bool(re.search(r'\b\d{2}[\.,]\d{2}\b', f"{title} {text}"))
+        if not has_prices and not has_floating_nums:
             return True
 
     # Soru döngüsü kontrolü: Cümlelerin yüzde 40'ından fazlası soru işareti içeriyorsa ve bilgi vermiyorsa
@@ -356,74 +358,114 @@ def fetch_article_body(link: str, max_paragraphs: int = 4) -> str:
     details = fetch_article_details(link, max_paragraphs)
     return details.get("body", "")
 
+_GTRENDS_CACHE = {"ts": 0.0, "entries": []}
+_TREND_SKIP_RE = re.compile(r"\b(loto|piyango|şans topu|burç|fal|iddaa|bahis|kumar)\b", re.I)
+
+def _trend_tokens(text: str) -> set:
+    try:
+        import multisource
+        return multisource._tokens(text)
+    except Exception:
+        t = (text or "").replace("İ", "i").replace("I", "ı").lower()
+        return {w[:6] for w in re.findall(r"[a-zçğıöşü0-9]{4,}", t)}
+
+def fetch_google_trends_tr() -> List[Dict]:
+    """
+    Google Trends Türkiye canlı günlük arama trendlerini (trends.google.com/trending/rss?geo=TR) çeker.
+    20 dakika RAM'de önbelleklenir; erişim hatasında sessizce [] döner.
+    """
+    now = time.time()
+    if _GTRENDS_CACHE["entries"] and (now - _GTRENDS_CACHE["ts"]) < 1200:
+        return _GTRENDS_CACHE["entries"]
+    entries = []
+    try:
+        resp = requests.get(
+            "https://trends.google.com/trending/rss?geo=TR",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"},
+            timeout=5,
+        )
+        if resp.status_code == 200 and "<item>" in resp.text:
+            for m in re.finditer(r"<item>(.*?)</item>", resp.text, re.S):
+                block = m.group(1)
+                mt = re.search(r"<title>(.*?)</title>", block, re.S)
+                kw = html.unescape(mt.group(1)).strip() if mt else ""
+                if not kw or _TREND_SKIP_RE.search(kw):
+                    continue
+                news_parts = [html.unescape(x).strip() for x in re.findall(r"<ht:news_item_title>(.*?)</ht:news_item_title>", block, re.S)]
+                toks = _trend_tokens(f"{kw} {' '.join(news_parts[:2])}")
+                if toks:
+                    entries.append({"kw": kw.replace("İ", "i").replace("I", "ı").lower(), "tokens": toks})
+    except Exception:
+        pass
+    if entries:
+        _GTRENDS_CACHE["entries"] = entries
+        _GTRENDS_CACHE["ts"] = now
+    return entries or list(_GTRENDS_CACHE["entries"])
+
+_UNSAFE_PRIORITY_RE = re.compile(
+    r"\b(cinayet\w*|katil\w*|öldürül\w*|öldürdü\w*|bebek\s+ölüm\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|"
+    r"beyin\s+ölüm\w*|\d+\s+ölü\b|(?:bir|iki|üç|dört|beş)\s+ölü\b|can\s+kayb\w*|"
+    r"(?:hava|füze|roket|bombalı|silahlı|terör)\s+saldırı\w*|intihar\w*|"
+    r"cinsel\s+(?:istismar|taciz)\w*|şehit\s+(?:oldu|düştü)|tabut\w*|cenaze\w*|yangın\s+faciası)\b",
+    re.I,
+)
+
 def calculate_virality_score(title: str, summary: str, source: str) -> int:
     """
-    X ve Sosyal Medya Algoritmalarına tam uyumlu İnsani Duygu & Virallik Puanlayıcısı:
-    - İnsanların en çok reaksiyon verdiği 'Acıma / Merhamet / Vicdan / Can Pazarı' haberlerine devasa öncelik (+65 Puan).
-    - Adalet arayışı, isyan, skandal ve pes dedirten olaylara (+55 Puan).
-    - Cüzdan, maaş, zam ve hayat pahalılığına (+50 Puan).
-    - Flaş son dakika, deprem ve afetlere (+50 Puan).
+    AdSense Güvenli + Google Arama/Keşfet Talep Odaklı Haber Puanlayıcısı:
+    - Cinayet, çocuk ölümü, hava saldırısı gibi reklam kapatılan (`ads=False`) başlıklara öncelik vermez (-55).
+    - Halkın cüzdanı (asgari ücret, emekli, enflasyon, ÖTV, altın, kredi), ÖSYM/MEB, savunma sanayi/teknoloji,
+      resmî duyurular ve Süper Lig başlıklarını en üste taşır.
     """
-    text = f"{title} {(summary or '')[:200]}".lower()
+    t_norm = (title or "").replace("İ", "i").replace("I", "ı").lower()
+    s_norm = ((summary or "")[:200]).replace("İ", "i").replace("I", "ı").lower()
+    text = f"{t_norm} {s_norm}"
     score = 50  # Taban puan
 
-    # 1. DERİN VİCDAN, ACIMA, MERHAMET, CAN PAZARI & İNSAN DRAMI (+65 Puan - En Yüksek Viral Etki!)
-    empati_regex = r'\b(bebek\w*|çocuk\w*|evlat\w*|anne\w*|baba\w*|yaşlı\w*|engelli\w*|şehit\w*|gazi\w*|kahraman\w*|kurtardı\w*|kurtarıldı\w*|mucize\w*|yaşam mücadelesi|hayata tutun\w*|can dostu\w*|hayvansever\w*|fedakar\w*)\b'
-    if re.search(empati_regex, text, re.I):
-        score += 45
+    if _UNSAFE_PRIORITY_RE.search(t_norm):
+        score -= 55
 
-    # 2. ADALET, İSYAN, SKANDAL, PES DEDİRTEN OLAYLAR & MAĞDURİYET (+55 Puan)
-    isyan_regex = r'\b(skandal\w*|isyan etti\w*|tepki yağdı|pes dedirtti|akılalmaz|şok eden|vurgun\w*|dolandırıcı\w*|dolandırıldı|sahte\w*|mağdur\w*|ihmal\w*|cezasız kalmadı|tutuklandı|tutuklama|haksızlık|ifşa\w*|suçüstü|gözaltı)\b'
-    if re.search(isyan_regex, text, re.I):
-        score += 55
-
-    # 3. SICAK GÜNDEM, FLAŞ, DEPREM & ACİL AFETLER (+50 Puan)
-    gundem_regex = r'\b(son dakika|flaş|acil kod|kaza|kazası|kazada|zincirleme kaza|can kaybı|vefat\w*|cinayet\w*|operasyon\w*|patlama\w*|yangın\w*|deprem\w*|kandilli|afad|sel felaketi|kuvvetli sağanak|fırtına\w*|meteoroloji\w*|sarı kod|turuncu kod|resmi gazete|kararname\w*|yargıtay|danıştay)\b'
-    if re.search(gundem_regex, text, re.I):
-        score += 50
-
-    # 4. HALKIN CÜZDANI, EKONOMİ, MAAŞ, ZAM & GEÇİM (+50 Puan)
-    # Not: Sadece araba modeli tanıtımı/müzayedesi olan haberler içinde dolar/TL geçtiği için çift puan (+50 + +35) almasın
+    # 1. HALKIN CÜZDANI, EKONOMİ, MAAŞ, ZAM, VERGİ & ENFLASYON (+85 Puan)
     oto_model_only = bool(re.search(
         r'\b(ferrari|mercedes|bmw|audi|volkswagen|renault|peugeot|fiat|egea|clio|toyota|hyundai|honda|ford|skoda|karoq|volvo|nissan|chery|byd|tesla|porsche|corvette|lexus|suv|otomobil\w*|otomotiv\w*|hibrit)\b',
         text, re.I
     )) and not bool(re.search(
-        r'\b(asgari ücret\w*|emekli\w*|maaş\w*|enflasyon\w*|tüfe|tcmb|merkez bankası|faiz\w*|akaryakıt\w*|benzin\w*|motorin\w*|trafik cezası)\b',
+        r'\b(asgari ücret\w*|emekli\w*|maaş\w*|enflasyon\w*|tüfe|tcmb|merkez bankası|faiz\w*|akaryakıt\w*|benzin\w*|motorin\w*|trafik cezası|ötv|mtv)\b',
         text, re.I
     ))
-    cuzdan_regex = r'\b(asgari ücret\w*|emekli\w*|maaş\w*|zam|zammı|zamlandı|ek zam|ikramiye|enflasyon\w*|tüfe|tcmb|merkez bankası|faiz kararı|faiz\w*|altın\w*|dolar\w*|euro\w*|akaryakıt\w*|benzin\w*|motorin\w*|vergi\w*|kira\w*|kredi kartı|konut kredisi|ötv|trafik cezası|fatura\w*|borsa\w*)\b'
+    cuzdan_regex = r'\b(asgari ücret\w*|emekli\w*|promosyon\w*|memur\w*|maaş\w*|zam\b|zammı|zamlandı|ek zam|ikramiye\w*|enflasyon\w*|tüfe|ito\b|tüik|tcmb|merkez bankası|faiz kararı|faiz\w*|altın\w*|dolar\w*|euro\w*|akaryakıt\w*|benzin\w*|motorin\w*|lpg|vergi\w*|kira\w*|kredi\w*|mevduat\w*|konut kredisi|toki\b|ötv|mtv|trafik cezası|ehliyet\w*|pasaport\w*|imei\b|fatura\w*|doğalgaz\w*|elektrik\w*|borsa\w*|bist\b|halka arz|sgk\b|işkur\b|kıdem tazminatı|e-devlet)\b'
     if re.search(cuzdan_regex, text, re.I) and not oto_model_only:
+        score += 85
+
+    # 2. EĞİTİM, MEB, ÖSYM & SINAVLAR (+65 Puan)
+    egitim_regex = r'\b(meb|milli eğitim\w*|millî eğitim\w*|yusuf tekin|yks|lgs|kpss|dgs|ales|ösym|sınav\w*|atama\w*|tercih\w*|ara tatil|yarıyıl tatili|karne\w*|burs\w*|kyk|yurt\w*|üniversite\w*|öğretmen\w*|öğrenci\w*|okul\w*)\b'
+    if re.search(egitim_regex, text, re.I):
+        score += 65
+
+    # 3. SAVUNMA SANAYİ, TÜRKİYE TEKNOLOJİSİ, YAPAY ZEKA & OTOMOBİL (+55 Puan)
+    tekno_savunma_regex = r'\b(kaan\b|kızılelma|bayraktar|tb3\b|hürjet|altay\b|çelik kubbe|aselsan|tusaş|roketsan|havelsan|savunma sanayi\w*|togg|t10x|t10f|elektrikli araç\w*|elektrikli otomobil\w*|sıfır araç|fiyat listesi|yapay zeka\w*|chatgpt|openai|gemini|deepseek|apple|iphone\w*|samsung|galaxy\w*|whatsapp|btk\b|siber güvenlik|nvidia)\b'
+    if re.search(tekno_savunma_regex, text, re.I):
+        score += 55
+
+    # 4. RESMÎ GÜNDEM, METEOROLOJİ, AFAD, YARGI & ULAŞIM (+55 Puan)
+    resmi_gundem_regex = r'\b(resmi gazete|resmî gazete|kararname\w*|tbmm|kanun teklifi|yargıtay|danıştay|anayasa mahkemesi|meteoroloji|sarı kod|turuncu kod|kuvvetli sağanak|kar yağışı|fırtına\w*|afad|kandilli|deprem\w*|feribot\w*|marmaray|yht\b|otoyol\w*|köprü\w*)\b'
+    if re.search(resmi_gundem_regex, text, re.I):
+        score += 55
+
+    # 5. SPOR, DERBİ, TRANSFER & SÜPER LİG (+50 Puan)
+    spor_regex = r'\b(fenerbahçe\w*|galatasaray\w*|beşiktaş\w*|trabzonspor\w*|süper lig\w*|şampiyonlar ligi\w*|uefa|avrupa ligi\w*|konferans ligi\w*|derbi\w*|transfer\w*|a milli|milli takım\w*|tff\b|okan buruk|mourinho)\b'
+    if re.search(spor_regex, text, re.I):
         score += 50
 
-    # 5. SPOR, DERBİ, TRANSFER & SÜPER LİG (+40 Puan)
-    spor_regex = r'\b(fenerbahçe\w*|galatasaray\w*|beşiktaş\w*|trabzonspor\w*|süper lig\w*|şampiyonlar ligi\w*|uefa|avrupa ligi\w*|derbi\w*|transfer\w*|a milli|milli takım\w*|mourinho|okan buruk|galibiyet\w*|mağlubiyet\w*|şampiyon\w*|bonservis\w*|teknik direktör\w*)\b'
-    if re.search(spor_regex, text, re.I):
-        score += 40
-
-    # 6. KÜRESEL GELİŞMELER, DÜNYA & DIŞ POLİTİKA (+35 Puan)
-    dunya_regex = r'\b(savaş\w*|füze\w*|hava saldırısı|ateşkes\w*|israil\w*|gazze\w*|iran\w*|lübnan\w*|abd|rusya\w*|ukrayna\w*|çin\w*|trump\w*|putin\w*|nato|pentagon|beyaz saray|avrupa birliği|kktc|birleşmiş milletler)\b'
-    if re.search(dunya_regex, text, re.I):
-        score += 35
-
-    # 7. DİJİTAL, TEKNOLOJİ & YAPAY ZEKA (+35 Puan)
-    tekno_regex = r'\b(yapay zeka\w*|chatgpt|openai|gemini|deepseek|sora|apple|iphone\w*|macbook\w*|ios|samsung\w*|galaxy\w*|android|nvidia|işlemci\w*|siber güvenlik|hacker\w*|akıllı telefon\w*)\b'
-    if re.search(tekno_regex, text, re.I):
-        score += 35
-
-    # 8. OTOMOBİL & TAŞIT PİYASASI (+35 Puan)
-    oto_regex = r'\b(togg|t10x|t10f|sıfır araç|fiyat listesi|ötv|elektrikli araç\w*|elektrikli otomobil\w*|otomobil\w*|chery|byd|tesla\w*|clio|egea|suv|hibrit\w*|şarj\w*|bmw|mercedes|audi|volkswagen|renault|peugeot|fiat|toyota|hyundai|honda|ford|skoda|volvo|nissan|araba\w*|motorlu|kasko|otoyol|araç\w*|yakıt|benzinli|dizel)\b'
-    if re.search(oto_regex, text, re.I):
-        score += 35
-
-    # 9. SAĞLIK & TIP (+35 Puan)
-    saglik_regex = r'\b(sağlık bakanlığı|lösev\w*|lösemi\w*|verem\w*|tüberküloz\w*|onkoloji\w*|kemoterapi\w*|ilik nakli\w*|kök hücre\w*|lenfoma\w*|erken teşhis\w*|sma\w*|otizm\w*|alzheimer\w*|demans\w*|parkinson\w*|epilepsi\w*|inme\w*|felç\w*|koah\w*|astım\w*|zatürre\w*|bronşit\w*|kızamık\w*|hepatit\w*|menenjit\w*|tiroid\w*|guatr\w*|anemi\w*|kansızlık\w*|organ nakli\w*|organ bağışı\w*|kan bağışı\w*|kızılay\w*|yeşilay\w*|salgın\w*|virüs\w*|kanser\w*|tümör\w*|kalp sağlığı|kalp krizi|ilaç\w*|aşı|aşısı|aşılama|tedavi\w*|hastane\w*|ameliyat\w*|bağışıklık\w*|grip\w*|enfeksiyon\w*|hekim\w*|doktor\w*|beslenme|diyabet|tansiyon|vitamin\w*|diyet|obezite|ruh sağlığı|depresyon|hastalık\w*|hasta\w*|sağlık|sağlıklı)\b'
+    # 6. SAĞLIK & TIP (+45 Puan)
+    saglik_regex = r'\b(sağlık bakanlığı|lösev\w*|lösemi\w*|verem\w*|tüberküloz\w*|onkoloji\w*|kemoterapi\w*|ilik nakli|kök hücre|lenfoma\w*|erken teşhis|sma|otizm|alzheimer\w*|demans\w*|parkinson\w*|epilepsi\w*|inme|felç\w*|koah|astım\w*|zatürre\w*|bronşit\w*|kızamık\w*|hepatit\w*|menenjit\w*|tiroid\w*|guatr\w*|anemi\w*|kansızlık\w*|organ nakli|organ bağışı|kan bağışı|kızılay|yeşilay|salgın\w*|virüs\w*|kanser\w*|tümör\w*|kalp sağlığı|kalp krizi|ilaç\w*|aşı\b|aşısı|aşılama|tedavi\w*|hastane\w*|ameliyat\w*|bağışıklık|grip|enfeksiyon\w*|hekim|doktor|beslenme|diyabet|tansiyon|vitamin\w*|diyet|obezite|ruh sağlığı|depresyon|hastalık\w*|sağlık\w*)\b'
     if re.search(saglik_regex, text, re.I):
-        score += 35
+        score += 45
 
-    # 10. EĞİTİM, MEB & SINAVLAR (+35 Puan)
-    egitim_regex = r'\b(meb|milli eğitim\w*|yusuf tekin|yks|lgs|kpss|dgs|ösym|sınav\w*|üniversite\w*|öğretmen\w*|öğrenci\w*|okul\w*|ara tatil|yarıyıl tatili|karne\w*|müfredat\w*|yerleştirme\w*|tercih\w*|burs\w*|kyk|yurt\w*|atama\w*|ders\w*|eğitim\w*|fakülte\w*|eğitimde)\b'
-    if re.search(egitim_regex, text, re.I):
-        score += 35
+    # 7. KÜRESEL EKONOMİ & DİPLOMASİ (+30 Puan - saf savaş/saldırı kelimesi hariç)
+    dunya_regex = r'\b(abd\b|trump|putin|avrupa birliği|nato\b|fed\b|ecb\b|euro bölgesi|çin\b|rusya|petrol\w*|opec|kktc|birleşmiş milletler)\b'
+    if re.search(dunya_regex, text, re.I):
+        score += 30
 
     # Kuru bürokratik protokol cezası (-45 Puan)
     protokol_keywords = [
@@ -435,6 +477,12 @@ def calculate_virality_score(title: str, summary: str, source: str) -> int:
         if pk in text:
             score -= 45
             break
+
+    # Türkiye bağlantısı olmayan uzak yabancı niş dolgu cezası (-20 Puan)
+    if re.search(r"\b(avustralya|kolombiya|meksika|arjantin|brezilya|köln|küba|polonya|şili|peru)\b", t_norm) and not re.search(
+        r"\b(türkiye|türk\w*|ankara|istanbul|tl\b|lira|ötv|togg|milli|süper lig)\b", t_norm
+    ):
+        score -= 20
 
     return score
 
@@ -448,9 +496,10 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
     seen_slug_map = {}
     seen_batch_items = []
     import difflib
+    trend_entries = fetch_google_trends_tr()
     try:
         import living_article
-        _recent_for_living = database.get_articles(limit=70)
+        _recent_for_living = database.get_articles(limit=70, include_content=False)
     except Exception:
         living_article = None
         _recent_for_living = []
@@ -510,17 +559,21 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
 
                 matched_prev = seen_slug_map.get(norm_slug)
                 if not matched_prev:
-                    stopwords = {'ve', 'ile', 'bir', 'bu', 'da', 'de', 'icin', 'için', 'yeni', 'son', 'dakika'}
-                    w1 = {w for w in re.findall(r'\w+', title.lower()) if len(w) > 2 and w not in stopwords}
+                    w1 = _trend_tokens(title)
                     for prev_it in seen_batch_items:
                         prev_title = prev_it["title"]
-                        if difflib.SequenceMatcher(None, title.lower(), prev_title.lower()).ratio() > 0.72:
+                        if difflib.SequenceMatcher(None, title.lower(), prev_title.lower()).ratio() > 0.65:
                             matched_prev = prev_it
                             break
-                        w2 = {w for w in re.findall(r'\w+', prev_title.lower()) if len(w) > 2 and w not in stopwords}
-                        if len(w1) >= 4 and len(w2) >= 4 and len(w1 & w2) / min(len(w1), len(w2)) >= 0.75:
-                            matched_prev = prev_it
-                            break
+                        w2 = prev_it.get("_tok") or _trend_tokens(prev_title)
+                        prev_it["_tok"] = w2
+                        if len(w1) >= 3 and len(w2) >= 3:
+                            inter = len(w1 & w2)
+                            ratio = inter / max(1, min(len(w1), len(w2)))
+                            diff_c = bool(real_cat and prev_it.get("category") and real_cat != prev_it.get("category"))
+                            if (inter >= 4 and ratio >= 0.55) if diff_c else (inter >= 3 and ratio >= 0.50):
+                                matched_prev = prev_it
+                                break
 
                 if matched_prev is not None:
                     # Mükerrer yayınlanmasın ama Çok Kaynaklı Sentez Motoru için kardeş kaynak olarak saklansın
@@ -537,8 +590,17 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                         })
                     continue
 
-                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla + anlık tazelik desteği
+                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla + anlık tazelik + Google Trends TR bonusu
                 score = calculate_virality_score(title, summary, feed_name)
+                t_low_tr = title.replace("İ", "i").replace("I", "ı").lower()
+                if trend_entries and not _UNSAFE_PRIORITY_RE.search(t_low_tr):
+                    title_toks = _trend_tokens(title)
+                    for tr_it in trend_entries:
+                        kw_s = tr_it.get("kw") or ""
+                        shared = len(title_toks & (tr_it.get("tokens") or set()))
+                        if shared >= 2 or (len(kw_s) >= 6 and " " in kw_s and kw_s in t_low_tr):
+                            score += 85
+                            break
                 if age_hours <= 2.0:
                     score += 35
                 elif age_hours <= 6.0:
@@ -563,6 +625,7 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                     "score": score,
                     "siblings": [],
                     "living_target": living_target,
+                    "_tok": _trend_tokens(title),
                 }
                 seen_slug_map[norm_slug] = new_item
                 seen_batch_items.append(new_item)

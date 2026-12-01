@@ -1234,18 +1234,19 @@ def normalize_category_name(cat: Optional[str]) -> Optional[str]:
     return mapping.get(c, cat.strip())
 
 
-def get_articles(limit: int = 20, category: str = None, offset: int = 0) -> List[Dict]:
+def get_articles(limit: int = 20, category: str = None, offset: int = 0, include_content: bool = True) -> List[Dict]:
     """Son yayınlanan makaleleri listeler. 'Son Dakika' tüm kategorilerden anlık sıcak haber akışıdır."""
+    cols = "id, slug, title, summary, content, category, image_path, source, views, created_at" if include_content else "id, slug, title, summary, category, image_path, source, views, created_at"
     with get_connection() as conn:
         if category:
             clean_cat = category.strip()
             if clean_cat.lower() in ["son dakika", "sondakika", "son-dakika", "breaking"]:
-                cur = conn.execute("SELECT id, slug, title, summary, content, category, image_path, source, views, created_at FROM articles WHERE COALESCE(category, '') != 'Analiz' ORDER BY id DESC LIMIT ? OFFSET ?", (limit, offset))
+                cur = conn.execute(f"SELECT {cols} FROM articles WHERE COALESCE(category, '') != 'Analiz' ORDER BY id DESC LIMIT ? OFFSET ?", (limit, offset))
                 return [_row_to_dict(row) for row in cur.fetchall()]
 
             cat_norm = normalize_category_name(category) or category
             cur = conn.execute(
-                """SELECT id, slug, title, summary, content, category, image_path, source, views, created_at FROM articles 
+                f"""SELECT {cols} FROM articles 
                    WHERE category = ? OR LOWER(category) = LOWER(?) OR category = ?
                    ORDER BY id DESC LIMIT ? OFFSET ?""",
                 (cat_norm, cat_norm, category.strip(), limit, offset)
@@ -1254,7 +1255,7 @@ def get_articles(limit: int = 20, category: str = None, offset: int = 0) -> List
             if not rows and offset == 0 and cat_norm != 'Analiz':
                 kw = cat_norm.lower()
                 cur = conn.execute(
-                    """SELECT id, slug, title, summary, content, category, image_path, source, views, created_at FROM articles 
+                    f"""SELECT {cols} FROM articles 
                        WHERE title LIKE ? OR summary LIKE ? OR category LIKE ?
                        ORDER BY id DESC LIMIT ? OFFSET ?""",
                     (f"%{kw}%", f"%{kw}%", f"%{kw}%", limit, offset)
@@ -1262,7 +1263,7 @@ def get_articles(limit: int = 20, category: str = None, offset: int = 0) -> List
                 rows = [_row_to_dict(row) for row in cur.fetchall()]
             return rows
         else:
-            cur = conn.execute("SELECT id, slug, title, summary, content, category, image_path, source, views, created_at FROM articles WHERE COALESCE(category, '') != 'Analiz' ORDER BY id DESC LIMIT ? OFFSET ?", (limit, offset))
+            cur = conn.execute(f"SELECT {cols} FROM articles WHERE COALESCE(category, '') != 'Analiz' ORDER BY id DESC LIMIT ? OFFSET ?", (limit, offset))
             return [_row_to_dict(row) for row in cur.fetchall()]
 
 
@@ -1396,19 +1397,20 @@ def get_article_by_id(article_id: int) -> Optional[Dict]:
         return _row_to_dict(row) if row else None
 
 
-def get_trending_articles(limit: int = 5) -> List[Dict]:
+def get_trending_articles(limit: int = 5, include_content: bool = True) -> List[Dict]:
     """Son yayınlanan güncel haber havuzu içinden en çok okunan (views DESC) yüksek kaliteli makaleleri listeler."""
+    cols = "id, slug, title, summary, content, category, image_path, source, views, created_at" if include_content else "id, slug, title, summary, category, image_path, source, views, created_at"
     with get_connection() as conn:
         cur = conn.execute(
-            """SELECT id, slug, title, summary, content, category, image_path, source, views, created_at
-               FROM (SELECT * FROM articles ORDER BY id DESC LIMIT 140) recent_pool
+            f"""SELECT {cols}
+               FROM (SELECT {cols} FROM articles ORDER BY id DESC LIMIT 140) recent_pool
                WHERE LOWER(title) NOT LIKE '%bim %' AND LOWER(title) NOT LIKE '%a101%' AND LOWER(title) NOT LIKE '%şok market%' AND LOWER(title) NOT LIKE '%aktüel%'
                ORDER BY views DESC, id DESC LIMIT ?""",
             (limit,),
         )
         rows = [_row_to_dict(row) for row in cur.fetchall()]
         if len(rows) < limit:
-            cur2 = conn.execute("SELECT id, slug, title, summary, content, category, image_path, source, views, created_at FROM articles ORDER BY id DESC LIMIT ?", (limit,))
+            cur2 = conn.execute(f"SELECT {cols} FROM articles ORDER BY id DESC LIMIT ?", (limit,))
             rows = [_row_to_dict(row) for row in cur2.fetchall()]
         return rows
 

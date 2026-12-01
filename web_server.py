@@ -1269,42 +1269,92 @@ def api_search(request: Request, q: str = "", limit: int = 8):
 # ========================================================
 
 # ========================================================
-# ⚡ TURBO RAM SAYFA ÖNBELLEĞİ (0.001 MS YANIT SÜRESİ)
-# İlk girişte ve kategorilerde Neon'a 11 ayrı sorgu atmak yerine
-# render edilmiş HTML'i RAM'de 90 saniye saklayarak anında basar.
+# ⚡ TURBO RAM SAYFA ÖNBELLEĞİ + STALE-WHILE-REVALIDATE
+# Taze önbellek 300 sn; bayatladığında veya yeni haber düştüğünde
+# ziyaretçiyi bekletmeden mevcut HTML'i 0 ms sunup arka planda tek thread yeniler.
 # ========================================================
 _TURBO_PAGE_CACHE = {}
+_TURBO_REFRESHING = set()
+_TURBO_REFRESH_LOCK = threading.Lock()
+_TURBO_FRESH_TTL = 300
+_TURBO_STALE_MAX = 1800
+
+def get_turbo_page_swr(key: str):
+    item = _TURBO_PAGE_CACHE.get(key)
+    if not item:
+        return None, True
+    age = time.time() - item["ts"]
+    if age < _TURBO_FRESH_TTL:
+        return item["html"], False
+    if age < _TURBO_STALE_MAX:
+        return item["html"], True
+    return None, True
 
 def get_turbo_page(key: str):
-    item = _TURBO_PAGE_CACHE.get(key)
-    if item and (time.time() - item["ts"]) < 120:
-        return item["html"]
-    return None
+    html, needs_refresh = get_turbo_page_swr(key)
+    return html if not needs_refresh else None
 
 def set_turbo_page(key: str, html: str):
     global _TURBO_PAGE_CACHE
     now = time.time()
-    if len(_TURBO_PAGE_CACHE) >= 40:
-        # Render 512MB RAM koruması: en fazla 40 aktif sayfayı RAM'de tut (<8 MB)
-        _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < 90}
-        if len(_TURBO_PAGE_CACHE) >= 32:
-            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:15]
+    if len(_TURBO_PAGE_CACHE) >= 48:
+        # Render 512MB RAM koruması: en fazla 48 aktif sayfayı RAM'de tut (<10 MB)
+        _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < _TURBO_STALE_MAX}
+        if len(_TURBO_PAGE_CACHE) >= 40:
+            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:16]
             for k in oldest_keys:
                 _TURBO_PAGE_CACHE.pop(k, None)
     _TURBO_PAGE_CACHE[key] = {"html": html, "ts": now}
 
+def _spawn_turbo_refresh(key: str, builder_fn):
+    with _TURBO_REFRESH_LOCK:
+        if key in _TURBO_REFRESHING:
+            return
+        _TURBO_REFRESHING.add(key)
+    def _job():
+        try:
+            builder_fn()
+        except Exception as _te:
+            print(f"⚠️ Turbo arka plan yenileme ({key}): {_te}")
+        finally:
+            with _TURBO_REFRESH_LOCK:
+                _TURBO_REFRESHING.discard(key)
+    threading.Thread(target=_job, daemon=True).start()
+
 def clear_turbo_cache(refresh_now: bool = False):
     global _TURBO_PAGE_CACHE, _CATEGORY_WIDGETS_CACHE, _CATEGORY_WIDGETS_CACHE_TIME
-    _TURBO_PAGE_CACHE.clear()
+    # Bayatlayan kopyaları silmek yerine FRESH TTL dışına çekip SWR ile 0 ms hizmet verirken arka planda tazele
+    stale_ts = time.time() - _TURBO_FRESH_TTL - 5
+    for _v in _TURBO_PAGE_CACHE.values():
+        _v["ts"] = min(float(_v.get("ts") or stale_ts), stale_ts)
     _CATEGORY_WIDGETS_CACHE_TIME = 0
     with _INDEX_LOCK:
         _INDEX_CACHE["ts"] = 0
     if refresh_now:
         with _WIDGETS_REFRESH_LOCK:
             _refresh_category_widgets_sync()
-        _TURBO_PAGE_CACHE.clear()
-    else:
-        _CATEGORY_WIDGETS_CACHE = {}
+        stale_ts2 = time.time() - _TURBO_FRESH_TTL - 5
+        for _v in _TURBO_PAGE_CACHE.values():
+            _v["ts"] = min(float(_v.get("ts") or stale_ts2), stale_ts2)
+
+def _indexable_id_set():
+    """RAM'de hazır dizinlenebilir ID kümesini döner; boşsa arka plan taramasını tetikler."""
+    rows = _INDEX_CACHE.get("rows") or []
+    if rows:
+        if (time.time() - _INDEX_CACHE.get("ts", 0)) >= _SITEMAP_TTL:
+            try:
+                _indexable_articles()
+            except Exception:
+                pass
+        return {a.get("id") for a in rows if a.get("id")}
+    if not _INDEX_REFRESHING:
+        def _warm():
+            try:
+                _indexable_articles()
+            except Exception:
+                pass
+        threading.Thread(target=_warm, daemon=True).start()
+    return None
 
 _CATEGORY_WIDGETS_CACHE = {}
 _CATEGORY_WIDGETS_CACHE_TIME = 0
@@ -1313,12 +1363,18 @@ _ONE_TIME_CAT_CLEANUP_DONE = False
 
 def _refresh_category_widgets_sync() -> dict:
     global _CATEGORY_WIDGETS_CACHE, _CATEGORY_WIDGETS_CACHE_TIME, _ONE_TIME_CAT_CLEANUP_DONE
+    idx_ids = _indexable_id_set()
+    use_light = idx_ids is not None
+
     def _clean_vitrin(items, cap):
         non_c = [a for a in items if not main.is_commodity_news(a.get("title", ""))]
-        rich = [
-            a for a in non_c
-            if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)
-        ]
+        if use_light:
+            rich = [a for a in non_c if a.get("id") in idx_ids]
+        else:
+            rich = [
+                a for a in non_c
+                if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)
+            ]
         chosen = rich[:cap] if len(rich) >= cap else (rich + [a for a in non_c if a not in rich])[:cap]
         for item in chosen:
             item.pop("content", None)
@@ -1334,13 +1390,14 @@ def _refresh_category_widgets_sync() -> dict:
                     _c.execute("UPDATE articles SET title = REPLACE(title, 'Açkladı', 'Açıkladı') WHERE title LIKE '%Açkladı%'")
             except Exception:
                 pass
-        breaking_pool = _clean_vitrin(database.get_articles(limit=48), 24)
+        inc_c = not use_light
+        breaking_pool = _clean_vitrin(database.get_articles(limit=48, include_content=inc_c), 24)
         breaking_news = breaking_pool[:16]
         side_featured = breaking_pool[16:18] if len(breaking_pool) >= 18 else breaking_pool[1:3]
         used_ids = {a.get("id") for a in breaking_pool[:18] if a.get("id")}
 
         def _pick_cat_vitrin(cat_name, cap=5):
-            pool = _clean_vitrin(database.get_articles(limit=36, category=cat_name), 24)
+            pool = _clean_vitrin(database.get_articles(limit=36, category=cat_name, include_content=inc_c), 24)
             fresh = [a for a in pool if a.get("id") not in used_ids]
             chosen = (fresh + [a for a in pool if a not in fresh])[:cap]
             for a in chosen:
@@ -1351,7 +1408,7 @@ def _refresh_category_widgets_sync() -> dict:
         data = {
             "breaking_news": breaking_news,
             "side_featured": side_featured,
-            "trending_articles": _clean_vitrin(database.get_trending_articles(limit=36), 18),
+            "trending_articles": _clean_vitrin(database.get_trending_articles(limit=36, include_content=inc_c), 18),
             "gundem_articles": _pick_cat_vitrin("Gündem", 5),
             "auto_articles": _pick_cat_vitrin("Otomobil", 5),
             "tech_articles": _pick_cat_vitrin("Teknoloji", 5),
@@ -1433,14 +1490,33 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
         _target = f"{_base}?sayfa={parsed_sayfa}" if parsed_sayfa > 1 else _base
         return RedirectResponse(url=_target, status_code=301)
 
-    # Turbo RAM Önbelleği: Arama yoksa ve ilk sayfaysa 0 ms hızında RAM'den ver
+    # Turbo RAM Önbelleği (SWR: bayatsa anında servis + arka planda tek thread yenile)
     cache_key = f"page_{kategori or 'home'}_{parsed_sayfa}" if not q else None
-    if cache_key:
-        cached_html = get_turbo_page(cache_key)
+    if cache_key and not request.scope.get("ga_bypass_turbo"):
+        cached_html, needs_refresh = get_turbo_page_swr(cache_key)
         if cached_html:
+            if needs_refresh:
+                _p_snap, _k_snap, _s_snap = request.url.path or "/", kategori, sayfa
+                _spawn_turbo_refresh(
+                    cache_key,
+                    lambda: home(
+                        Request({"type": "http", "method": "GET", "path": _p_snap, "headers": [], "query_string": b"", "scheme": "https", "server": ("xn--gndemanalizi-dlb.com.tr", 443), "app": app, "ga_bypass_turbo": True}),
+                        kategori=_k_snap,
+                        q=None,
+                        sayfa=_s_snap,
+                    ),
+                )
             if getattr(request.state, "is_human_visitor", False):
                 database.record_visit("home_visits")
-            return HTMLResponse(content=cached_html, headers={"X-Turbo-Cache": "HIT", "Cache-Control": "public, max-age=60, s-maxage=60", "CDN-Cache-Control": "max-age=60", "Cloudflare-CDN-Cache-Control": "max-age=60"})
+            return HTMLResponse(
+                content=cached_html,
+                headers={
+                    "X-Turbo-Cache": "STALE" if needs_refresh else "HIT",
+                    "Cache-Control": "public, max-age=60, s-maxage=60",
+                    "CDN-Cache-Control": "max-age=60",
+                    "Cloudflare-CDN-Cache-Control": "max-age=60",
+                },
+            )
 
     if getattr(request.state, "is_human_visitor", False):
         database.record_visit("home_visits")
@@ -1454,6 +1530,10 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
         from fastapi.responses import RedirectResponse
         return RedirectResponse(url="/analiz", status_code=301)
 
+    idx_ids = _indexable_id_set()
+    use_light = idx_ids is not None
+    inc_c = not use_light
+
     if q and q.strip():
         if not _check_search_rate_limit(request):
             raise HTTPException(status_code=429, detail="Çok hızlı arama yapıldı. Lütfen 1 dakika bekleyin.")
@@ -1466,7 +1546,10 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
         def _prefer_rich(pool, cap):
             non_c = [a for a in pool if not main.is_commodity_news(a.get("title", ""))]
             if page >= 1:
-                rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
+                if use_light:
+                    rich = [a for a in non_c if a.get("id") in idx_ids]
+                else:
+                    rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
                 res = rich[:cap] if len(rich) >= cap else (rich + [a for a in non_c if a not in rich])[:cap]
             else:
                 res = non_c[:cap]
@@ -1475,14 +1558,14 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
             return res
 
         if norm_kategori == "Son Dakika":
-            articles = _prefer_rich(database.get_articles(limit=limit + 16, offset=offset), limit)
+            articles = _prefer_rich(database.get_articles(limit=limit + 16, offset=offset, include_content=inc_c), limit)
             total_count = database.get_articles_total_count()
         elif not norm_kategori and page == 1:
             # Ana sayfa 1. sayfada aşağıda 100'lük havuz çekildiği için burada mükerrer 40'lık sorgu atılmaz
             articles = []
             total_count = database.get_articles_total_count()
         else:
-            articles = _prefer_rich(database.get_articles(limit=limit + 16, category=norm_kategori, offset=offset), limit)
+            articles = _prefer_rich(database.get_articles(limit=limit + 16, category=norm_kategori, offset=offset, include_content=inc_c), limit)
             total_count = database.get_articles_total_count(category=norm_kategori)
         # Sayfalı listelerde her sayfa kendini canonical gösterir (Google arşive 2., 3. ... sayfalardan ulaşabilsin)
         if norm_kategori == "Son Dakika":
@@ -1499,21 +1582,21 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
     breaking_news = widgets["breaking_news"]
     side_featured = widgets.get("side_featured") or breaking_news[1:3]
     if norm_kategori:
-        slider_articles = articles[:14] if (page == 1 and len(articles) >= 3) else database.get_articles(limit=14, category=norm_kategori)
+        slider_articles = articles[:14] if (page == 1 and len(articles) >= 3) else database.get_articles(limit=14, category=norm_kategori, include_content=False)
         if len(slider_articles) < 3:
             slider_articles = widgets["breaking_news"]
     else:
         _safe_hero_pool = [a for a in (widgets["breaking_news"] or []) if _is_widget_brand_safe(a)]
         if len(_safe_hero_pool) < 12:
             _h_seen = {a.get("id") for a in _safe_hero_pool if a.get("id")}
-            for _cand in database.get_articles(limit=40):
+            for _cand in database.get_articles(limit=40, include_content=False):
                 if _cand.get("id") and _cand.get("id") not in _h_seen and not main.is_commodity_news(_cand.get("title", "")) and _is_widget_brand_safe(_cand):
                     _cand.pop("content", None)
                     _safe_hero_pool.append(_cand)
                     _h_seen.add(_cand["id"])
                     if len(_safe_hero_pool) >= 12:
                         break
-        slider_articles = _safe_hero_pool[:10] if len(_safe_hero_pool) >= 10 else (widgets["breaking_news"][:10] or database.get_articles(limit=10))
+        slider_articles = _safe_hero_pool[:10] if len(_safe_hero_pool) >= 10 else (widgets["breaking_news"][:10] or database.get_articles(limit=10, include_content=False))
         _sl_ids = {a.get("id") for a in slider_articles if a.get("id")}
         _safe_side = [a for a in (side_featured or []) if _is_widget_brand_safe(a) and a.get("id") not in _sl_ids]
         for _cand in _safe_hero_pool:
@@ -1524,7 +1607,7 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
         if _safe_side:
             side_featured = _safe_side[:2]
 
-    gundem_articles = widgets.get("gundem_articles") or database.get_articles(limit=5, category="Gündem")
+    gundem_articles = widgets.get("gundem_articles") or database.get_articles(limit=5, category="Gündem", include_content=False)
     auto_articles = widgets["auto_articles"]
     tech_articles = widgets["tech_articles"]
     economy_articles = widgets["economy_articles"]
@@ -1540,7 +1623,7 @@ def home(request: Request, kategori: str = None, q: str = None, sayfa: str = "1"
             for _item in (_grp or []):
                 if _item.get("id"):
                     showcase_ids.add(_item["id"])
-        _wide_pool = _prefer_rich(database.get_articles(limit=100, offset=0), 80)
+        _wide_pool = _prefer_rich(database.get_articles(limit=100, offset=0, include_content=inc_c), 80)
         _unique_grid = [a for a in _wide_pool if a.get("id") not in showcase_ids]
         if len(_unique_grid) >= limit:
             articles = _unique_grid[:limit]
@@ -1622,15 +1705,26 @@ def category_hub_page(request: Request, sayfa: str = "1"):
     import math
     page = parsed_sayfa
     cache_key = f"cat_hub_{slug}_{page}"
-    cached_html = get_turbo_page(cache_key)
-    if cached_html:
-        return HTMLResponse(
-            content=cached_html,
-            headers={
-                "X-Turbo-Cache": "HIT",
-                "Cache-Control": "public, max-age=60, s-maxage=60",
-            },
-        )
+    if not request.scope.get("ga_bypass_turbo"):
+        cached_html, needs_refresh = get_turbo_page_swr(cache_key)
+        if cached_html:
+            if needs_refresh:
+                _p_snap, _s_snap = f"/{slug}", sayfa
+                _spawn_turbo_refresh(
+                    cache_key,
+                    lambda: category_hub_page(
+                        Request({"type": "http", "method": "GET", "path": _p_snap, "headers": [], "query_string": b"", "scheme": "https", "server": ("xn--gndemanalizi-dlb.com.tr", 443), "app": app, "ga_bypass_turbo": True}),
+                        sayfa=_s_snap,
+                    ),
+                )
+            return HTMLResponse(
+                content=cached_html,
+                headers={
+                    "X-Turbo-Cache": "STALE" if needs_refresh else "HIT",
+                    "Cache-Control": "public, max-age=60, s-maxage=60",
+                    "CDN-Cache-Control": "max-age=60",
+                },
+            )
 
     limit = 24
     offset = (page - 1) * limit
@@ -1640,9 +1734,14 @@ def category_hub_page(request: Request, sayfa: str = "1"):
     if page > total_pages:
         raise StarletteHTTPException(status_code=404)
 
-    pool = database.get_articles(limit=limit + 16, category=cat_name, offset=offset)
+    idx_ids = _indexable_id_set()
+    use_light = idx_ids is not None
+    pool = database.get_articles(limit=limit + 16, category=cat_name, offset=offset, include_content=not use_light)
     non_c = [a for a in pool if not main.is_commodity_news(a.get("title", ""))]
-    rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
+    if use_light:
+        rich = [a for a in non_c if a.get("id") in idx_ids]
+    else:
+        rich = [a for a in non_c if (_article_is_indexable(a, google_slugs=set()) if a.get("content") else len((a.get("summary") or "").strip()) >= 35)]
     chosen = (rich + [a for a in non_c if a not in rich])[:limit]
     special_list = []
     if page == 1:
@@ -1687,6 +1786,7 @@ def category_hub_page(request: Request, sayfa: str = "1"):
             set_turbo_page(cache_key, resp.body.decode("utf-8"))
         except Exception:
             pass
+    resp.headers["Cache-Control"] = "public, max-age=60, s-maxage=60"
     return resp
 
 def _new_panel_session() -> str:
@@ -4153,6 +4253,15 @@ async def video_sitemap(request: Request):
     idx_articles = await asyncio.to_thread(_indexable_articles)
     base_url = "https://xn--gndemanalizi-dlb.com.tr"
     vid_articles = [a for a in idx_articles if a.get("_has_video") and a.get("_video_url")]
+    if not vid_articles:
+        if _is_human_browser_request(request):
+            return _render_pretty_sitemap_html(
+                "Gündem Analizi - Video Site Haritası",
+                "Şu anda aktif video içeren haber bulunmamaktadır.",
+                [],
+                "/video-sitemap.xml",
+            )
+        return Response(content="No active video entries", status_code=404, media_type="text/plain; charset=utf-8")
     if _is_human_browser_request(request):
         rows = [
             {"label": a.get("title", ""), "loc": f"{base_url}/haber/{a['slug']}", "date": (a.get("created_at") or "")[:16], "prio": "0.8"}
