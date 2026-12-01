@@ -217,15 +217,6 @@
     "ts": 1794768893.3206584
   },
   {
-    "slug": "eski-android-surumleri-kurulum-gerektirmeden-dogrudan-tarayicida-calistiriliyor",
-    "title": "Eski Android Sürümleri Kurulum Gerektirmeden Doğrudan Tarayıcıda Çalıştırılıyor",
-    "summary": "Android Time Machine adlı platform, kullanıcıların sekiz eski mobil işletim sistemini tarayıcı üzerinden deneyimlemesine imkan tanıyor.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1794937822.1370788
-  },
-  {
     "slug": "elon-musk-aciklamasiyla-tesla-cybertruck-uretim-takvimi-uzatildi",
     "title": "Elon Musk Açıklamasıyla Tesla Cybertruck Üretim Takvimi Uzatıldı",
     "summary": "Tesla, otonom Cybercab modeli için durdurmayı planladığı Cybertruck üretimini biriken siparişleri eritmek amacıyla 2027 yaz sonuna kadar uzattı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796088923.0178633
+  },
+  {
+    "slug": "galatasaray-besiktas-deplasmanindan-liderligini-koruyarak-ayrildi",
+    "title": "Galatasaray Beşiktaş deplasmanından liderliğini koruyarak ayrıldı",
+    "summary": "Galatasaray, Süper Lig'in 13'üncü haftasında konuk olduğu Beşiktaş ile 1-1 berabere kaldı. Karşılaşmanın ardından değerlendirmelerde bulunan yardımcı antrenör İrfan Saraloğlu, maçtan lider olarak döndüklerini belirtti.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796091658.6192558
   }
 ]
