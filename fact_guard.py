@@ -399,6 +399,9 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\bizleme\s+komisyonu((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "İzleme Komisyonu" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bön\s+aldığı\s+(erken\s+genel\s+seçim\w*)\b", re.I), r"öne aldığı \1"),
     (re.compile(r"\bözgür\s+özel(['’]\w+)?\b", re.I), lambda m: "Özgür Özel" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\btoplu\s+konut\s+idaresi((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Toplu Konut İdaresi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bNATO\s+dışişleri\s+bakanları\s+toplantısı((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "NATO Dışişleri Bakanları Toplantısı" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\bdışişleri\s+bakanları\b", re.I), "Dışişleri Bakanları"),
 ]
 
 _INSTITUTION_TAIL_STEMS = {
@@ -571,7 +574,8 @@ def to_turkish_sentence_case(title: str, source_text: str = "") -> str:
 
         out[idx] = f"{lead}{new_core}{trail}"
         first_word_done = True
-        after_punct_break = bool(trail and any(p in trail for p in (":", ".", "!", "?")))
+        is_ordinal_dot = (trail == "." and core.isdigit())
+        after_punct_break = bool(trail and not is_ordinal_dot and any(p in trail for p in (":", ".", "!", "?")))
 
     res = "".join(out).strip()
     for rx, repl in _COMPOUND_PROPER_SUBS:

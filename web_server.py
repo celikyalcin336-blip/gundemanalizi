@@ -1328,8 +1328,11 @@ def clear_turbo_cache(refresh_now: bool = False):
     for _v in _TURBO_PAGE_CACHE.values():
         _v["ts"] = min(float(_v.get("ts") or stale_ts), stale_ts)
     _CATEGORY_WIDGETS_CACHE_TIME = 0
-    with _INDEX_LOCK:
-        _INDEX_CACHE["ts"] = 0
+    _INDEX_CACHE["delta_ts"] = 0
+    try:
+        _sync_new_indexable_rows_fast(force=True)
+    except Exception:
+        pass
     if refresh_now:
         with _WIDGETS_REFRESH_LOCK:
             _refresh_category_widgets_sync()
@@ -1341,6 +1344,11 @@ def _indexable_id_set():
     """RAM'de hazır dizinlenebilir ID kümesini döner; boşsa arka plan taramasını tetikler."""
     rows = _INDEX_CACHE.get("rows") or []
     if rows:
+        try:
+            _sync_new_indexable_rows_fast()
+        except Exception:
+            pass
+        rows = _INDEX_CACHE.get("rows") or rows
         if (time.time() - _INDEX_CACHE.get("ts", 0)) >= _SITEMAP_TTL:
             try:
                 _indexable_articles()
@@ -3955,7 +3963,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
 _SITEMAP_CHUNK = 1000                      # her alt haritada en fazla 1000 haber (Google sınırı 50.000)
 _SITEMAP_TTL = 900                         # 15 dakikada bir tazelenir
 _INDEX_MEMO = {}                           # id -> {"slug","created_at","len","ok"}
-_INDEX_CACHE = {"ts": 0, "rows": [], "sig": ""}
+_INDEX_CACHE = {"ts": 0, "rows": [], "sig": "", "max_id": 0, "delta_ts": 0}
 _INDEX_LOCK = threading.Lock()
 _INDEX_REFRESHING = False
 
@@ -3974,8 +3982,46 @@ def _format_w3c_lastmod(raw_dt: str, fallback_date: str) -> str:
     return s
 
 
-def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
+def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optional[dict]:
     import content_quality
+    slug_val = (m.get("slug") or "").strip()
+    if not slug_val:
+        return None
+    raw_c = m.get("content") or ""
+    legacy_c = m.get("content_legacy") or ""
+    src_val = (m.get("source") or "").strip()
+    cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
+    d = database._row_to_dict({
+        "id": m["id"],
+        "slug": slug_val,
+        "title": content_quality.clean_title_text(m.get("title") or ""),
+        "summary": m.get("summary") or "",
+        "source": src_val,
+        "category": cat_norm,
+        "image_path": m.get("image_path") or "",
+        "created_at": str(m.get("created_at") or ""),
+        "updated_at": m.get("updated_at"),
+        "content": raw_c,
+    })
+    combined_v = raw_c + "\n" + legacy_c
+    _vs = _extract_valid_video_src(combined_v)
+    has_video = bool(_vs)
+    video_url = ""
+    if has_video:
+        if _vs.startswith("/"):
+            video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
+        elif _vs.startswith("http://") or _vs.startswith("https://"):
+            video_url = _vs
+    d.pop("content", None)
+    d["_has_video"] = has_video
+    d["_video_url"] = video_url
+    cleaned_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
+    if not _article_is_indexable(d, cleaned_html=cleaned_c, google_slugs=google_slugs):
+        return None
+    return d
+
+
+def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
     with _INDEX_LOCK:
         with database.get_connection() as conn:
             if not cur_sig:
@@ -4006,46 +4052,77 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
                 ).fetchall()]
         rows = []
         for m in meta:
-            slug_val = (m.get("slug") or "").strip()
-            if not slug_val:
-                continue
-            raw_c = m.get("content") or ""
-            legacy_c = m.get("content_legacy") or ""
-            src_val = (m.get("source") or "").strip()
-            cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
-            d = database._row_to_dict({
-                "id": m["id"],
-                "slug": slug_val,
-                "title": content_quality.clean_title_text(m.get("title") or ""),
-                "summary": m.get("summary") or "",
-                "source": src_val,
-                "category": cat_norm,
-                "image_path": m.get("image_path") or "",
-                "created_at": str(m.get("created_at") or ""),
-                "updated_at": m.get("updated_at"),
-                "content": raw_c,
-            })
-            # Render 512MB RAM koruması: başlık imlası düzeltildikten sonra gövdeyi önbellekte tutma
-            combined_v = raw_c + "\n" + legacy_c
-            _vs = _extract_valid_video_src(combined_v)
-            has_video = bool(_vs)
-            video_url = ""
-            if has_video:
-                if _vs.startswith("/"):
-                    video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
-                elif _vs.startswith("http://") or _vs.startswith("https://"):
-                    video_url = _vs
-            d.pop("content", None)
-            d["_has_video"] = has_video
-            d["_video_url"] = video_url
-            cleaned_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
-            if not _article_is_indexable(d, cleaned_html=cleaned_c, google_slugs=google_slugs):
-                continue
-            rows.append(d)
+            d = _build_indexable_row(m, google_slugs=google_slugs)
+            if d is not None:
+                rows.append(d)
+        try:
+            sig_mid = int(str(cur_sig).split("_", 1)[0]) if "_" in str(cur_sig) else 0
+        except Exception:
+            sig_mid = 0
+        meta_max = max((int(m.get("id") or 0) for m in meta), default=0)
+        now_ts = time.time()
         _INDEX_CACHE["rows"] = rows
-        _INDEX_CACHE["ts"] = time.time()
+        _INDEX_CACHE["ts"] = now_ts
         _INDEX_CACHE["sig"] = cur_sig
+        _INDEX_CACHE["max_id"] = max(sig_mid, meta_max)
+        _INDEX_CACHE["delta_ts"] = now_ts
         return rows
+
+
+def _sync_new_indexable_rows_fast(force: bool = False) -> int:
+    """Tam PG taraması tetiklemeden yalnızca `id > max_id` yeni eklenen haberleri ~2 ms içinde önbelleğe alır."""
+    cached_rows = _INDEX_CACHE.get("rows")
+    if not cached_rows:
+        return 0
+    now_ts = time.time()
+    if not force and (now_ts - float(_INDEX_CACHE.get("delta_ts") or 0)) < 10:
+        return 0
+    if not _INDEX_LOCK.acquire(blocking=False):
+        return 0
+    try:
+        cached_rows = _INDEX_CACHE.get("rows") or []
+        if not cached_rows:
+            return 0
+        last_max = int(_INDEX_CACHE.get("max_id") or 0)
+        if last_max <= 0:
+            last_max = max((int(a.get("id") or 0) for a in cached_rows), default=0)
+        with database.get_connection() as conn:
+            try:
+                new_meta = [dict(r) for r in conn.execute(
+                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content "
+                    "FROM articles WHERE id > ? ORDER BY id DESC LIMIT 25",
+                    (last_max,),
+                ).fetchall()]
+            except Exception:
+                new_meta = [dict(r) for r in conn.execute(
+                    "SELECT id, slug, title, summary, source, category, image_path, created_at, content "
+                    "FROM articles WHERE id > ? ORDER BY id DESC LIMIT 25",
+                    (last_max,),
+                ).fetchall()]
+        _INDEX_CACHE["delta_ts"] = time.time()
+        if not new_meta:
+            return 0
+        existing_ids = {a.get("id") for a in cached_rows if a.get("id")}
+        added_rows = []
+        new_max = last_max
+        for m in new_meta:
+            mid = int(m.get("id") or 0)
+            if mid > new_max:
+                new_max = mid
+            if not mid or mid in existing_ids:
+                continue
+            d = _build_indexable_row(m, google_slugs=set())
+            if d is not None:
+                added_rows.append(d)
+                existing_ids.add(mid)
+        if added_rows:
+            _INDEX_CACHE["rows"] = added_rows + cached_rows
+        _INDEX_CACHE["max_id"] = new_max
+        return len(added_rows)
+    except Exception:
+        return 0
+    finally:
+        _INDEX_LOCK.release()
 
 
 def _indexable_articles() -> list:
@@ -4058,10 +4135,23 @@ def _indexable_articles() -> list:
         with database.get_connection() as conn:
             chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
             cur_sig = f"{chk['mid']}_{chk['cnt']}"
+            cur_cnt = int(chk["cnt"] or 0)
     except Exception:
         cur_sig = _INDEX_CACHE.get("sig", "")
-    if cached and _INDEX_CACHE.get("sig") == cur_sig and (now - _INDEX_CACHE["ts"]) < _SITEMAP_TTL:
+        cur_cnt = None
+    old_sig = _INDEX_CACHE.get("sig", "")
+    ttl_valid = (now - _INDEX_CACHE["ts"]) < _SITEMAP_TTL
+    if cached and old_sig == cur_sig and ttl_valid:
         return cached
+    if cached and old_sig != cur_sig and ttl_valid:
+        try:
+            old_cnt = int(str(old_sig).split("_", 1)[1]) if "_" in str(old_sig) else -1
+        except Exception:
+            old_cnt = -1
+        if cur_cnt is not None and old_cnt >= 0 and cur_cnt >= old_cnt:
+            _sync_new_indexable_rows_fast(force=True)
+            _INDEX_CACHE["sig"] = cur_sig
+            return _INDEX_CACHE.get("rows") or cached
     if cached:
         if not _INDEX_REFRESHING:
             _INDEX_REFRESHING = True
@@ -4074,7 +4164,7 @@ def _indexable_articles() -> list:
                 finally:
                     _INDEX_REFRESHING = False
             threading.Thread(target=_bg, daemon=True).start()
-        return cached
+        return _INDEX_CACHE.get("rows") or cached
     return _rebuild_indexable_articles_sync(cur_sig)
 
 

@@ -211,7 +211,7 @@ def _build_prompt(sources: List[Dict], category: str, mode: str, extra_length_hi
     else:
         length_rule = (
             "UZUNLUK KURALI (ÇOK KRİTİK): Metnin uzunluğunu kaynaklardaki GERÇEK BİLGİ miktarı belirler. "
-            "Kaynak kısaysa kısa ve net yaz (yaklaşık 210-320 kelime); kaynaklar zenginse 300-550 kelimeye çıkabilirsin. "
+            "Kaynak kısaysa gereksiz süsleme yapmadan net yaz (ara başlıklar ve kaynak listesi hariç en az 230-320 kelime düz haber metni); kaynaklar zenginse 300-550 kelimeye çıkabilirsin. "
             "Metni uzatmak için genel geçer, her habere uyacak cümleler YAZMA "
             "(örnek yasak cümleler: '... dikkatle izleniyor', '... bir kez daha gösterdi', '... önem taşıyor', "
             "'... dengeleri yeniden şekillendirebilir', '... küresel çapta takip edilecek'). "
@@ -696,8 +696,8 @@ def _dedup_sections(data: Dict, src_words: int = 250, mode: str = "news") -> Dic
                 kept.append(p)
         data[key] = kept
 
-    # Kısa kaynaklı (<180 kelime) haberlerde arka_plan ve etki kutusu zorlama tekrar üretir -> kapat
-    if mode != "analysis" and src_words < 180:
+    # Kısa kaynaklı (<145 kelime) haberlerde arka_plan ve etki kutusu zorlama tekrar üretir -> kapat
+    if mode != "analysis" and src_words < 145:
         data["arka_plan"] = []
         data["turkiye_etkisi"] = ""
 
@@ -886,6 +886,7 @@ def _assemble_candidate(data: Dict, sources: List[Dict], primary: Dict, category
     if len(summary) < 40:
         summary = content_quality._norm(content).split(". ")[0][:158]
     words = content_quality.visible_word_count(content)
+    pure_words = content_quality._body_word_count(content)
     is_thin = (
         words < 380
         if mode == "analysis"
@@ -898,6 +899,7 @@ def _assemble_candidate(data: Dict, sources: List[Dict], primary: Dict, category
         "summary": summary,
         "content": content,
         "words": words,
+        "pure_words": pure_words,
         "is_thin": is_thin,
         "overlap": overlap,
     }
@@ -917,9 +919,13 @@ def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: 
         s["body"] = fact_guard.strip_source_junk(s.get("body") or "")
     total_input_words = len((" ".join(f"{s['title']} {s['body']}" for s in sources)).split())
     body_words = len((" ".join(s.get("body") or "" for s in sources)).split())
-    # Kaynak yeterliliği: tek cümlelik kaynaktan haber şişirilmez. Ya ikinci bir kaynak olmalı ya da metin yeterli olmalı.
-    min_body = 70 if mode == "analysis" else 90
-    if total_input_words < 18 or (body_words < min_body and len(sources) < 2):
+    # Kaynak yeterliliği: tek kaynaklı haberde 200+ saf gövde üretebilecek gerçek bilgi yoksa şişirme yapma, sıradaki zengin habere geç.
+    if mode == "analysis":
+        min_body = 70
+        insufficient = total_input_words < 18 or (body_words < min_body and len(sources) < 2)
+    else:
+        insufficient = total_input_words < 18 or (len(sources) < 2 and body_words < 135) or (len(sources) >= 2 and body_words < 110)
+    if insufficient:
         LAST_REJECT_REASON = "thin_source"
         print(f"⏩ [Çok Kaynaklı] Kaynak metin yetersiz ({body_words} kelime, {len(sources)} kaynak); şişirme yapılmaz, haber atlandı.")
         return None
@@ -929,25 +935,34 @@ def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: 
         return None
     cand = _assemble_candidate(data, sources, primary, category, mode)
 
-    # Ortak indeks eşiği (<200 gövde) veya kaynakla >%18 5-gram kopya örtüşmesinde aynı kaynaklarla 1 kez yeniden sentezle
+    # Ortak indeks eşiği (<200 saf gövde) veya kaynakla >%18 5-gram kopya örtüşmesinde aynı kaynaklarla 1 kez yeniden sentezle
     if cand["is_thin"] or cand["overlap"] > 0.18:
         hint = (
             "Yalnızca verilen kaynaklardaki doğrulanmış olguları kullanarak tüm cümle yapılarını sıfırdan özgün biçimde yeniden kurgula, "
-            "kaynakla birebir 5 kelimelik dizilim bırakma ve gövdeyi en az 220 kelimelik doğal haber akışıyla tamamla."
+            "kaynakla birebir 5 kelimelik dizilim bırakma ve ara başlıklar ile kaynak listesi hariç gövde paragraflarını en az 250 kelimelik doğal, tekrarsız haber akışıyla tamamla."
         )
         data2 = generate(sources, category=category, mode=mode, extra_hint=hint)
         if data2:
             cand2 = _assemble_candidate(data2, sources, primary, category, mode)
-            # İnce eşiği geçeni, ikisi de geçiyorsa/kalıyorsa daha düşük 5-gram + daha dolgun gövdeyi seç
+            # İnce eşiği geçeni, ikisi de geçiyorsa/kalıyorsa daha düşük 5-gram + daha dolgun saf gövdeyi seç
             if (not cand2["is_thin"] and cand["is_thin"]) or (
-                cand2["is_thin"] == cand["is_thin"] and (cand2["overlap"] < cand["overlap"] - 0.03 or cand2["words"] > cand["words"])
+                cand2["is_thin"] == cand["is_thin"]
+                and (cand2["overlap"] < cand["overlap"] - 0.03 or cand2["pure_words"] > cand["pure_words"])
             ):
                 cand = cand2
 
-    min_floor = 380 if mode == "analysis" else 140
-    if cand["words"] < min_floor:
+    if mode == "analysis":
+        too_short = cand["words"] < 380
+        short_desc = f"{cand['words']} kelime < 380"
+    elif len(sources) == 1:
+        too_short = bool(cand["is_thin"])
+        short_desc = f"{cand['pure_words']} saf kelime < 200 (tek kaynak)"
+    else:
+        too_short = cand["pure_words"] < 165
+        short_desc = f"{cand['pure_words']} saf kelime < 165 (çoklu kaynak)"
+    if too_short:
         LAST_REJECT_REASON = "too_short"
-        print(f"⚠️ [Çok Kaynaklı] Metin çok kısa kaldı ({cand['words']} kelime < {min_floor}); haber atlandı.")
+        print(f"⚠️ [Çok Kaynaklı] Metin yetersiz kaldı ({short_desc}); haber atlandı.")
         return None
     print(f"✅ [Çok Kaynaklı] {cand['data'].get('_model')} ile {len(sources)} kaynaktan {cand['words']} kelimelik metin yazıldı (5g={cand['overlap']:.2f}, thin={cand['is_thin']}): {cand['title']}")
     return {

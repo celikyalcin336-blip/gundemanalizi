@@ -660,6 +660,78 @@ SPECIAL_DOSSIERS: List[Dict] = [
 <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">İkinci El Cihaz Alırken Klon ve Askı Riskine Karşı 3 Adım</h2>
 <p class="text-slate-800 leading-relaxed mb-4">İkinci el telefon satın alırken mutlaka arama ekranına <strong>*#06#</strong> tuşlayıp ekranda çıkan 15 haneli IMEI numarasını kutu/fatura ve <strong>e-Devlet BTK IMEI Sorgulama</strong> sonucuyla birebir karşılaştırın. Ekrandaki marka-model adı elinizdeki cihazla uyuşmuyorsa cihaz klonlanmış veya anakartı değiştirilmiş demektir. Ayrıca yürürlükteki BTK kuralı gereğince <strong>kesintisiz 1 yıl boyunca hiçbir SIM kart sinyali almayan</strong> kayıtlı telefonlar güvenlik gerekçesiyle şebekeye kapatılır; kullanılmayan yedek cihazlar e-Devlet'te son kullanan kişinin başvurusuyla yeniden aktif edilebilir. Gündemdeki teknoloji ve dijital ekonomi gelişmelerinin derinlemesine değerlendirmeleri için <a href="/analiz" class="text-red-600 font-bold hover:underline">Gündem Analizi Özel Dosyaları</a> bölümünü takip edebilirsiniz.</p>""",
     },
+    {
+        "key": "special_dossier_2026_12_01_saglik_gss_mhrs_ketem",
+        "title": "2026–2027 GSS primi, muayene katılım payı, MHRS ve KETEM rehberi",
+        "summary": "2026'da %6 GSS primi (1.981,80 TL), 1 Temmuz SUT muayene katılım payları, MHRS 15 gün onay kuralı ve ücretsiz KETEM kanser tarama yaş tablosu.",
+        "category": "Sağlık",
+        "source": "Gündem Analizi Özel",
+        "image_filename": "post_ozel_20261201_saglik_gss_ketem.jpg",
+        "image_candidates": [
+            "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1550000/laboratuvar-1551216.jpg",
+        ],
+        "tg_bullets": [
+            "1 Temmuz 2026 (33297 sayılı Resmî Gazete) SUT düzenlemesiyle devlet hastanesi katılım payı 50 TL, eğitim/araştırma 90 TL, özel hastane 100 TL oldu.",
+            "2026'da %6 GSS primi 1.981,80 TL; hane içi kişi başı geliri 11.010 TL'nin altında olanların primini devlet ödüyor.",
+            "MHRS'de onaylanmayan randevu saat 20.00'de düşer; KETEM'lerde 40–69 yaş meme, 30–65 yaş rahim ağzı ve 50–70 yaş kalın bağırsak taraması ücretsizdir.",
+        ],
+        "content": """<p class="lead font-medium text-lg text-slate-900 mb-6">Sosyal Güvenlik Kurumu'nun (SGK) 1 Temmuz 2026 tarihli ve 33297 sayılı Resmî Gazete'de yayımlanan Sağlık Uygulama Tebliği (SUT) değişikliği, Genel Sağlık Sigortası (GSS) primi hesabında yüzde 6 oranının uygulanması ve Sağlık Bakanlığı'nın Merkezi Hekim Randevu Sistemi (MHRS) onay kuralları 2026–2027 döneminde hastanelere başvuran milyonlarca vatandaşın doğrudan bütçesini ve sağlık erişimini belirliyor. Muayene katılım paylarından gelir testi sınırına, 15 günlük randevu kısıtlamasından KETEM ücretsiz kanser taramalarına kadar yürürlükteki tüm resmi sağlık kurallarını tek dosyada derledik.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">1 Temmuz 2026 Resmî Gazete SUT Düzenlemesine Göre Muayene Katılım Payları</h2>
+<p class="text-slate-800 leading-relaxed mb-4">SGK sağlık yardımlarından yararlanan çalışan, emekli ve bakmakla yükümlü olunan aile bireyleri için hastane basamağına göre tahsil edilen ayakta tedavi hekim ve diş hekimi muayene katılım payları 33297 sayılı Resmî Gazete düzenlemesiyle güncellendi. Birinci basamak sağlık kuruluşları olan Aile Sağlığı Merkezleri ve Toplum Sağlığı Merkezlerinde yapılan muayeneler <strong>tamamen ücretsiz (0 TL)</strong> kalmaya devam ederken, ikinci ve üçüncü basamak hastaneler ile özel hastanelerde uygulanan tutarlar netleştirildi.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Sevk zincirini teşvik eden hüküm uyarınca, önce aile hekimine muayene olup <strong>aile hekimi sevkiyle</strong> ikinci veya üçüncü basamak resmi hastanelere yönlendirilen hastaların muayene katılım payında <strong>yüzde 50 indirim</strong> uygulanıyor. Buna karşılık acil durumlar hariç olmak üzere aynı uzmanlık dalında <strong>10 gün içinde farklı bir sağlık kuruluşuna</strong> yeniden başvurulması halinde katılım payına ilave <strong>30 TL</strong> ekleniyor. Ödemeler çalışanlarda çoğunlukla eczanede reçete işlemi sırasında veya hastane veznesinden, emeklilerde ise doğrudan aylık maaştan tahsil ediliyor.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Sağlık Kuruluşu Basamağı</th>
+<th class="p-2.5 border border-slate-200">Yürürlükteki Katılım Payı</th>
+<th class="p-2.5 border border-slate-200">Aile Hekimi Sevkli</th>
+<th class="p-2.5 border border-slate-200">Önemli Uygulama Notu</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">1. Basamak (Aile Hekimliği / TSM)</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">0 TL (Ücretsiz)</td><td class="p-2.5 border border-slate-200 text-slate-600">—</td><td class="p-2.5 border border-slate-200 text-slate-600">Katılım payı alınmaz; nöbet dışı ilaçlar için <a href="/nobetci-eczaneler" class="text-red-600 font-semibold hover:underline">Nöbetçi Eczaneler</a></td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">2. Basamak Devlet Hastaneleri</td><td class="p-2.5 border border-slate-200 font-bold">50 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">25 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">Aile hekimi sevkiyle %50 indirim uygulanır</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">Eğitim ve Araştırma / Devlet Üni. Hastaneleri</td><td class="p-2.5 border border-slate-200 font-bold">90 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">45 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">3. basamak kamu hastanelerini kapsar</td></tr>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">Vakıf Üni. ve Özel Hastaneler</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">100 TL</td><td class="p-2.5 border border-slate-200 text-slate-600">Kurum sözleşmesine göre</td><td class="p-2.5 border border-slate-200 text-slate-600">SGK katılım payı dışındaki hastane ilave ücreti ayrıca ödenir</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">10 Gün İçinde Aynı Branş Farklı Kurum</td><td class="p-2.5 border border-slate-200 font-bold">+30 TL İlave</td><td class="p-2.5 border border-slate-200 text-slate-600">—</td><td class="p-2.5 border border-slate-200 text-slate-600">Acil servis (sarı/kırmızı alan) başvuruları muaftır</td></tr>
+</tbody></table></div>
+
+<p class="text-slate-800 leading-relaxed mb-4">Mevzuat uyarınca <strong>acil servis sarı ve kırmızı alan</strong> başvuruları, yoğun bakım hizmetleri, kanser tedavileri (kemoterapi ve radyoterapi), yanık tedavileri, organ, doku ve kök hücre nakilleri, doğumsal anomalilere yönelik cerrahi işlemler ile yenidoğan sağlık hizmetlerinden hastaneler tarafından ilave fark ücreti ve muayene katılım payı tahsil edilemez.</p>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">2026 Genel Sağlık Sigortası (GSS) Primi ve Gelir Testi Sınırı</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Herhangi bir işyerinde sigortalı çalışmayan, emekli olmayan veya anne-baba/eş üzerinden bakmakla yükümlü statüsünde bulunmayan vatandaşlar 5510 sayılı Kanun'un 60/1-g bendi kapsamında Genel Sağlık Sigortası (GSS) tesciline alınıyor. Resmî Gazete'de yayımlanan Cumhurbaşkanı Kararı ile 60/1-g GSS prim oranı brüt asgari ücretin yüzde 3'ünden <strong>yüzde 6'sına</strong> çıkarıldığı için, 2026 yılında geçerli olan <strong>33.030,00 TL</strong> brüt asgari ücret üzerinden aylık GSS primi <strong>1.981,80 TL</strong> olarak tahakkuk ediyor. Brüt ücret ve sosyal güvenlik kesintilerinin tamamını <a href="/dosya/asgari-ucret" class="text-red-600 font-semibold hover:underline">Asgari Ücret Rehberi</a> dosyamızdan inceleyebilirsiniz.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Ödeme gücü bulunmayan vatandaşlar için yasal çıkış yolu ikametgâhın bulunduğu ilçedeki Sosyal Yardımlaşma ve Dayanışma Vakfı'na (SYDV) başvurarak <strong>gelir testi</strong> yaptırmaktır. Test sonucunda hane içindeki kişi başına düşen aylık gelir, brüt asgari ücretin üçte biri olan <strong>11.010,00 TL'nin altında</strong> çıkarsa kişi 60/c-1 kapsamına alınır ve GSS priminin tamamı <strong>Devlet tarafından karşılanır (0 TL)</strong>. Gelir testi yaptırmayanların borç bakiyesi ve tescil geçmişi ise e-Devlet kapısındaki SGK GSS Tescil ve Prim Borcu Sorgulama ekranından anlık görüntülenebiliyor.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">2026 GSS Statüsü</th>
+<th class="p-2.5 border border-slate-200">Yasal Formül / Ölçüt</th>
+<th class="p-2.5 border border-slate-200">Aylık Prim Tutarı</th>
+<th class="p-2.5 border border-slate-200">Başvuru / İşlem Kanalı</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200 bg-red-50/60"><td class="p-2.5 border border-slate-200 font-bold text-slate-900">60/1-g Kendisi Ödeyen (Gelir &ge; 1/3 Brüt)</td><td class="p-2.5 border border-slate-200">33.030,00 TL &times; %6</td><td class="p-2.5 border border-slate-200 font-extrabold text-red-600">1.981,80 TL / ay</td><td class="p-2.5 border border-slate-200 text-slate-600">e-Devlet / SGK anlaşmalı bankalar</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-semibold">60/c-1 Gelir Testi Sınır Altı</td><td class="p-2.5 border border-slate-200">Hane kişi başı &lt; 11.010,00 TL</td><td class="p-2.5 border border-slate-200 font-bold text-slate-900">0 TL (Devlet Öder)</td><td class="p-2.5 border border-slate-200 text-slate-600">İkametgâh Sosyal Yardımlaşma Vakfı (SYDV)</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-semibold">Yeni Mezun Gençler (Lise / Üni.)</td><td class="p-2.5 border border-slate-200">5510 s.K. m.67 geçici koruma</td><td class="p-2.5 border border-slate-200 font-bold">Yaş ve mezuniyet şartına bağlı muafiyet</td><td class="p-2.5 border border-slate-200 text-slate-600">Mezuniyet sonrası 2 yıl süreyle (20/25 yaş sınırı dahilinde)</td></tr>
+</tbody></table></div>
+
+<h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">MHRS Onaylı Randevu Kuralı ve KETEM Ücretsiz Kanser Taramaları</h2>
+<p class="text-slate-800 leading-relaxed mb-4">Sağlık Bakanlığı'nın Merkezi Hekim Randevu Sistemi (MHRS) uygulamasında randevu sadakatini korumak amacıyla yürütülen <strong>onaylı randevu</strong> kuralına göre, hastaların randevu gününden bir önceki gün <strong>saat 20.00'ye kadar</strong> mhrs.gov.tr, mobil uygulama veya ALO 182 üzerinden "randevuma geleceğim" onayı vermesi ya da iptal etmesi gerekiyor. Saat 20.00'ye kadar onaylanmayan randevular sistem tarafından otomatik olarak boşa çıkarılıyor. Randevusunu onayladığı halde gitmeyen ve iptal etmeyen kişilere <strong>15 gün boyunca aynı branştan</strong> yeniden randevu alma kısıtlaması uygulanıyor; para cezası bulunmuyor ve <strong>65 yaş üstü vatandaşlar ile kanser hastaları</strong> bu kısıtlamadan muaf tutuluyor.</p>
+<p class="text-slate-800 leading-relaxed mb-4">Koruyucu sağlık hizmetleri tarafında ise Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü'ne bağlı Kanser Erken Teşhis, Tarama ve Eğitim Merkezleri (KETEM), Sağlıklı Hayat Merkezleri (SHM) ve Aile Sağlığı Merkezleri'nde yürütülen üç ulusal kanser tarama programı sosyal güvencesi olsun ya da olmasın tüm hedef yaş grupları için <strong>tamamen ücretsiz</strong> sunuluyor. Güncel halk sağlığı duyurularını ve tıp gelişmelerini <a href="/saglik" class="text-red-600 font-semibold hover:underline">Sağlık Haberleri</a> sayfamızdan takip edebilirsiniz.</p>
+
+<div class="overflow-x-auto my-5"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+<thead><tr class="bg-slate-100 text-slate-900 font-bold">
+<th class="p-2.5 border border-slate-200">Ulusal Tarama Programı</th>
+<th class="p-2.5 border border-slate-200">Hedef Yaş Grubu</th>
+<th class="p-2.5 border border-slate-200">Tarama Yöntemi ve Sıklığı</th>
+<th class="p-2.5 border border-slate-200">Ücret / Başvuru</th>
+</tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Meme Kanseri Taraması</td><td class="p-2.5 border border-slate-200 font-semibold">40 – 69 Yaş Kadınlar</td><td class="p-2.5 border border-slate-200">2 yılda bir mamografi çekimi ve klinik muayene</td><td class="p-2.5 border border-slate-200 text-slate-600">Ücretsiz • KETEM / SHM / MHRS</td></tr>
+<tr class="border-b border-slate-200"><td class="p-2.5 border border-slate-200 font-bold">Serviks (Rahim Ağzı) Taraması</td><td class="p-2.5 border border-slate-200 font-semibold">30 – 65 Yaş Kadınlar</td><td class="p-2.5 border border-slate-200">5 yılda bir HPV-DNA ve Smear testi</td><td class="p-2.5 border border-slate-200 text-slate-600">Ücretsiz • KETEM / ASM / SHM</td></tr>
+<tr><td class="p-2.5 border border-slate-200 font-bold">Kolorektal (Kalın Bağırsak) Taraması</td><td class="p-2.5 border border-slate-200 font-semibold">50 – 70 Yaş Kadın ve Erkek</td><td class="p-2.5 border border-slate-200">2 yılda bir Gaitada Gizli Kan Testi (GGK)</td><td class="p-2.5 border border-slate-200 text-slate-600">Ücretsiz • ASM / KETEM / SHM</td></tr>
+</tbody></table></div>""",
+    },
 ]
 
 
@@ -823,6 +895,13 @@ DOSSIER_GOV_SOURCES: Dict[str, List[tuple]] = {
         ("e-Devlet Kapısı IMEI Sorgulama ve Kayıt Hizmeti", "https://www.turkiye.gov.tr/"),
         ("Gelir İdaresi Başkanlığı (GİB) Harç Ödeme Rehberi", "https://www.gib.gov.tr/"),
     ],
+    "special_dossier_2026_12_01_saglik_gss_mhrs_ketem": [
+        ("T.C. Sağlık Bakanlığı Halk Sağlığı ve KETEM Tarama Programları", "https://www.saglik.gov.tr/"),
+        ("Merkezi Hekim Randevu Sistemi (MHRS)", "https://www.mhrs.gov.tr/"),
+        ("Sosyal Güvenlik Kurumu (SGK) SUT ve GSS Mevzuatı", "https://www.sgk.gov.tr/"),
+        ("e-Nabız Kişisel Sağlık Sistemi", "https://enabiz.gov.tr/"),
+        ("Resmî Gazete 33297 Sayılı SUT Tebliği Arşivi", "https://www.resmigazete.gov.tr/"),
+    ],
 }
 
 
@@ -933,6 +1012,12 @@ DOSSIER_FAQS: Dict[str, List[tuple]] = {
         ("Yurt dışı telefonlar Türkiye'de kayıtsız kaç gün kullanılır?", "BTK yönetmeliğine göre yurt dışından getirilen cihazın her bir IMEI yuvası 120 gün açık kalır; çift hatlı (SIM + eSIM) telefonlarda toplam 240 gün kullanım her 1 Ocak'ta yenilenir."),
         ("Pasaportla IMEI kaydında hat kısıtı kaç yıl sürer?", "IMEI kaydı yapılan telefon, kayıt yılının sonuna kadar geçen süre artı 3 takvim yılı boyunca yalnızca harcı ödeyen pasaport sahibinin T.C. kimlik numarasına kayıtlı hatlarla çalışır."),
         ("İkinci el telefonun klonlu olup olmadığı nasıl anlaşılır?", "Cihazdan *#06# tuşlanarak alınan 15 haneli IMEI numarası e-Devlet BTK IMEI Sorgulama ekranında kontrol edilerek marka-model ve ithalat/kayıt durumu doğrulanır."),
+    ],
+    "special_dossier_2026_12_01_saglik_gss_mhrs_ketem": [
+        ("2026'da devlet hastanesi ve özel hastane muayene katılım payı ne kadar?", "1 Temmuz 2026 tarihli 33297 sayılı Resmî Gazete SUT düzenlemesine göre 1. basamak aile hekimliği 0 TL, 2. basamak devlet hastanesi 50 TL, eğitim ve araştırma/devlet üniversitesi 90 TL, vakıf üniversitesi ve özel hastaneler 100 TL'dir; aile hekimi sevkiyle kamu hastanelerinde yüzde 50 indirim uygulanır."),
+        ("2026 Genel Sağlık Sigortası (GSS) primi kaç TL ve kimler muaf?", "2026 yılı brüt asgari ücretinin (33.030 TL) yüzde 6'sı esas alınarak aylık GSS primi 1.981,80 TL'dir. İkametgâhtaki SYDV'de yapılan gelir testinde hane içi kişi başı gelir 11.010,00 TL'nin altında çıkarsa prim devlet tarafından ödenir (0 TL)."),
+        ("MHRS randevusu onaylanmazsa ne olur ve 15 gün kısıtlaması kimleri kapsar?", "Randevudan bir önceki gün saat 20.00'ye kadar onaylanmayan MHRS randevuları otomatik iptal edilir; onaylayıp gitmeyenlere para cezası uygulanmaz ancak aynı branşta 15 gün yeni randevu kısıtı konur (65 yaş üstü ve kanser hastaları muaftır)."),
+        ("KETEM ücretsiz kanser taramaları hangi yaş gruplarına yapılır?", "Sağlık Bakanlığı KETEM, SHM ve ASM birimlerinde 40–69 yaş kadınlara 2 yılda bir mamografi, 30–65 yaş kadınlara 5 yılda bir HPV-DNA/Smear testi ve 50–70 yaş kadın-erkek herkese 2 yılda bir kolorektal GGK taraması ücretsiz yapılır."),
     ],
 }
 
