@@ -319,6 +319,8 @@ def clean_article_html(content: str) -> str:
         inner = re.sub(r"^(?:[A-ZÇĞİÖŞÜ0-9'’\-]+\s+){4,}[A-ZÇĞİÖŞÜ0-9'’\-]+\s*", "", inner.strip())
         inner = fix_brand_splits(inner)
         inner = soften_sensitive_terms(inner)
+        inner = re.sub(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]+", " ", inner)
+        inner = re.sub(r" {2,}", " ", inner)
         try:
             import fact_guard
             inner = fact_guard.strip_source_junk(inner)

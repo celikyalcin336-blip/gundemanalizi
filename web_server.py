@@ -4164,7 +4164,7 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
     legacy_c = m.get("content_legacy") or ""
     src_val = (m.get("source") or "").strip()
     cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
-    stripped_c = _strip_missing_videos(raw_c)
+    stripped_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
     d = {
         "id": int(m.get("id") or 0),
         "slug": slug_val,
@@ -4197,7 +4197,7 @@ def _load_index_snapshot_from_db() -> list:
     if _INDEX_CACHE.get("rows"):
         return _INDEX_CACHE["rows"]
     try:
-        raw = database.get_setting("indexable_snapshot_v4", "")
+        raw = database.get_setting("indexable_snapshot_v5", "")
         if not raw:
             return []
         import json as _json
@@ -4231,7 +4231,7 @@ def _save_index_snapshot_to_db(rows: list, max_id: int, sig: str) -> None:
             ensure_ascii=False,
             separators=(",", ":"),
         )
-        database.set_setting("indexable_snapshot_v4", payload)
+        database.set_setting("indexable_snapshot_v5", payload)
     except Exception:
         pass
 
