@@ -83,8 +83,11 @@ def _trim_process_memory(soft_limit_mb: float = 290.0) -> float:
         except Exception:
             pass
         try:
-            with _INDEX_LOCK:
-                _INDEX_MEMO.clear()
+            if _INDEX_LOCK.acquire(blocking=False):
+                try:
+                    _INDEX_MEMO.clear()
+                finally:
+                    _INDEX_LOCK.release()
         except Exception:
             pass
         try:
@@ -4040,7 +4043,7 @@ _SITEMAP_CHUNK = 1000                      # her alt haritada en fazla 1000 habe
 _SITEMAP_TTL = 3600                        # 60 dakikada bir tam tarama (yeni haberler delta ile 2ms'de eklenir)
 _INDEX_MEMO = {}                           # id -> {"slug","created_at","len","ok"}
 _INDEX_CACHE = {"ts": 0, "rows": [], "sig": "", "max_id": 0, "delta_ts": 0}
-_INDEX_LOCK = threading.Lock()
+_INDEX_LOCK = threading.RLock()
 _INDEX_REFRESHING = False
 
 
@@ -4100,6 +4103,8 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
 def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
     import gc
     with _INDEX_LOCK:
+        if _INDEX_CACHE.get("rows") and (time.time() - float(_INDEX_CACHE.get("ts") or 0)) < 60:
+            return _INDEX_CACHE["rows"]
         rows = []
         meta_max = 0
         with database.get_connection() as conn:
@@ -4174,8 +4179,8 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
         _INDEX_CACHE["sig"] = cur_sig
         _INDEX_CACHE["max_id"] = max(sig_mid, meta_max)
         _INDEX_CACHE["delta_ts"] = now_ts
-        _trim_process_memory()
-        return rows
+    _trim_process_memory()
+    return rows
 
 
 def _sync_new_indexable_rows_fast(force: bool = False) -> int:
