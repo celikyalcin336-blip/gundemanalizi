@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "trabzonspor-trendyol-super-lig-mucadelesi-icin-sahaya-indi",
-    "title": "Trabzonspor Trendyol Süper Lig Mücadelesi İçin Sahaya İndi",
-    "summary": "Trabzonspor, Trendyol Süper Lig'in 12. haftasında kendi sahasında oynayacağı Eyüpspor karşılaşmasının antrenmanlarına başladı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795030468.3076496
-  },
-  {
     "slug": "biyoelektronik-tarak-sistemi-sac-dokulmesinde-yuksek-basari-sagladi",
     "title": "Biyoelektronik Tarak Sistemi Saç Dökülmesinde Yüksek Başarı Sağladı",
     "summary": "Beihang Üniversitesi bünyesindeki bilim insanları, saç dökülmesi tedavisinde kullanılmak üzere özel bir biyoelektronik tarak sistemi geliştirdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796181578.909025
+  },
+  {
+    "slug": "rus-saldirilari-ukraynada-gizli-asbest-tehlikesini-tetikliyor",
+    "title": "Rus saldırıları Ukrayna'da gizli asbest tehlikesini tetikliyor",
+    "summary": "Rusya'nın saldırıları sonucu yıkılan binalardan çevreye yayılan asbest parçacıkları Ukrayna'da büyük bir halk sağlığı krizi riski oluşturuyor.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796184302.9162252
   }
 ]
