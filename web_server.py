@@ -4164,7 +4164,14 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
     legacy_c = m.get("content_legacy") or ""
     src_val = (m.get("source") or "").strip()
     cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
-    stripped_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
+    stripped_c = _strip_missing_videos(raw_c)
+    check_html = stripped_c
+    if cat_norm != "Analiz":
+        fast_wc = content_quality._body_word_count(stripped_c)
+        if fast_wc < 195:
+            return None
+        if fast_wc < 275:
+            check_html = content_quality.clean_article_html(stripped_c)
     d = {
         "id": int(m.get("id") or 0),
         "slug": slug_val,
@@ -4187,7 +4194,7 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
             video_url = _vs
     d["_has_video"] = has_video
     d["_video_url"] = video_url
-    if not _article_is_indexable(d, cleaned_html=stripped_c, google_slugs=google_slugs):
+    if not _article_is_indexable(d, cleaned_html=check_html, google_slugs=google_slugs):
         return None
     return d
 
@@ -4197,7 +4204,19 @@ def _load_index_snapshot_from_db() -> list:
     if _INDEX_CACHE.get("rows"):
         return _INDEX_CACHE["rows"]
     try:
-        raw = database.get_setting("indexable_snapshot_v5", "")
+        raw = ""
+        loaded_key = ""
+        for _skey in (
+            "indexable_snapshot_v5",
+            "indexable_snapshot_v4",
+            "indexable_snapshot_v3",
+            "indexable_snapshot_v2",
+            "indexable_snapshot_v1",
+        ):
+            raw = database.get_setting(_skey, "")
+            if raw:
+                loaded_key = _skey
+                break
         if not raw:
             return []
         import json as _json
@@ -4211,8 +4230,8 @@ def _load_index_snapshot_from_db() -> list:
                 _INDEX_CACHE["rows"] = rows
                 _INDEX_CACHE["max_id"] = int(snap.get("max_id") or 0)
                 _INDEX_CACHE["sig"] = str(snap.get("sig") or "")
-                # Snapshot anında servis edilir; ardından delta veya arka plan tazelemesi devreye girer
-                _INDEX_CACHE["ts"] = now_ts - max(0, _SITEMAP_TTL - 120)
+                # Güncel snapshot (v5) değilse ts=0 yapıp arka planda tam yenilemeyi hemen tetikle
+                _INDEX_CACHE["ts"] = (now_ts - max(0, _SITEMAP_TTL - 120)) if loaded_key == "indexable_snapshot_v5" else 0
                 _INDEX_CACHE["delta_ts"] = 0
         try:
             _sync_new_indexable_rows_fast(force=True)
