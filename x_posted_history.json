@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "kianin-urun-yol-haritasi-sizintisi-hidrojenli-minivan-planlarini-ortaya-cikardi",
-    "title": "Kia'nın Ürün Yol Haritası Sızıntısı Hidrojenli Minivan Planlarını Ortaya Çıkardı",
-    "summary": "Güney Koreli otomobil üreticisi Kia'nın işçi sendikasına ait dahili belgeler, markanın on yıllık stratejik planlarını ve hidrojen yakıt hücreli araç geliştirme hamlesini gözler önüne serdi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795057706.7735238
-  },
-  {
     "slug": "kars-koy-kahvesinde-penseyle-dis-cekimi-goruntuleri-tepki-cekti",
     "title": "Kars Köy Kahvesinde Penseyle Diş Çekimi Görüntüleri Tepki Çekti",
     "summary": "Kars merkezine bağlı Eşmeyazı köyünde bir vatandaş, şiddetli diş ağrısına çözüm bulmak amacıyla sağlık kuruluşuna başvurmak yerine arkadaşları tarafından kahvehanede penseyle müdahale edilmesine izin verdi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796204556.3551395
+  },
+  {
+    "slug": "cumhurbaskani-erdogan-ak-parti-grup-toplantisinda-butce-maratonu-ve-kuresel",
+    "title": "Cumhurbaşkanı Erdoğan AK parti grup toplantısında bütçe maratonu ve küresel ekonomiyi değerlendirdi",
+    "summary": "Cumhurbaşkanı Recep Tayyip Erdoğan, AK Parti TBMM Grup Toplantısı'nda yaptığı konuşmada bütçe komisyon aşamasının tamamlandığını ve gelecek hafta Genel Kurul görüşmelerine geçileceğini açıkladı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796208449.0239322
   }
 ]

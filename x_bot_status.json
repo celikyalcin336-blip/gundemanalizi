@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 12:42:36",
+  "last_check": "2026-12-02 13:47:29",
   "result": "posted",
-  "last_post": "2026-12-02 12:42:36",
-  "next_planned": "2026-12-02 13:27:36",
+  "last_post": "2026-12-02 13:47:29",
+  "next_planned": "2026-12-02 14:47:29",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 09:42:01] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Yurt dışı telefon IMEI kaydı, 120+1... (Birebir slug eşleşmesi: yurt-disi-telefon-imei-kaydi-120120-gun-kurali-ve-e-devlet-dijital-guvenlik)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Sıfır otomobil ÖTV piramidi ve elek... (Birebir slug eşleşmesi: sifir-otomobil-otv-piramidi-ve-elektrikli-vs-benzinli-yakit-maliyeti-20262027)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.39s | Skor: 300 | Başlık: Eşine harçlık vermeyen ve kombiyi açmayan koca Yargıtay tarafından tam kusurlu bulundu\n⚠️ Paylaşım hatası ({'status': 'error', 'reason': 'Tweet metin kutusu bulunamadı'}), sıradaki haber deneniyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: TBMM Başkanı Numan Kurtulmuş İzleme... (Ortak varlıklar (tbmm, i zleme, komisyonu): Meclis'teki İzleme Komisyonu için p)\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.01s | Skor: 285 | Başlık: Luigi Datome Türk basketbolunun Avrupa zirvesinde yer almayı sürdüreceğini vurguladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Luigi Datome Türk basketbolunun Avrupa zirvesinde yer almayı sürdüreceğini vurguladı\n"
+  "log_tail": "[2026-12-02 10:46:57] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.09s | Skor: 280 | Başlık: Cumhurbaşkanı Erdoğan AK parti grup toplantısında bütçe maratonu ve küresel ekonomiyi değerlendirdi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Cumhurbaşkanı Erdoğan AK parti grup toplantısında bütçe maratonu ve küresel ekonomiyi değerlendirdi\n"
 }
