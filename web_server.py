@@ -4197,7 +4197,7 @@ def _load_index_snapshot_from_db() -> list:
     if _INDEX_CACHE.get("rows"):
         return _INDEX_CACHE["rows"]
     try:
-        raw = database.get_setting("indexable_snapshot_v3", "")
+        raw = database.get_setting("indexable_snapshot_v4", "")
         if not raw:
             return []
         import json as _json
@@ -4231,7 +4231,7 @@ def _save_index_snapshot_to_db(rows: list, max_id: int, sig: str) -> None:
             ensure_ascii=False,
             separators=(",", ":"),
         )
-        database.set_setting("indexable_snapshot_v3", payload)
+        database.set_setting("indexable_snapshot_v4", payload)
     except Exception:
         pass
 

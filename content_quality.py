@@ -438,7 +438,7 @@ def visible_word_count(content: str) -> int:
 
 
 def _fast_clean_for_word_count(content: str) -> str:
-    """CPU/GIL dostu ultra hızlı kelime sayımı temizleyicisi (clean_article_html ile aynı kutu/tekrar temizliğini yapar)."""
+    """CPU/GIL dostu kelime sayımı temizleyicisi (clean_article_html ile birebir aynı kutu, paragraf ve cümle-tekrar temizliğini yapar)."""
     if not content:
         return ""
     c = _strip_raw_html_document_leak(content)
@@ -446,6 +446,14 @@ def _fast_clean_for_word_count(content: str) -> str:
     c = re.sub(r'<div[^>]*>\s*<h4[^>]*>.*?DEĞERLENDİRMESİ\s*</h4>.*?</div>', lambda m: "" if _is_generic(m.group(0).split("</h4>", 1)[-1]) else m.group(0), c, flags=re.S | re.I)
     c = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", c, flags=re.S | re.I)
     c = re.sub(r'<ul[^>]*class=["\'][^"\']*ga-sources[^"\']*["\'][^>]*>.*?</ul>', " ", c, flags=re.S | re.I)
+
+    seen_text = [""]
+    for _tldr_m in re.finditer(r'<div class="ga-box ga-tldr">.*?</div>', c, flags=re.S):
+        for _li_txt in re.findall(r"<li>(.*?)</li>", _tldr_m.group(0), flags=re.S):
+            _li_key = re.sub(r"\W+", "", _norm(_li_txt).lower())
+            if len(_li_key) > 40:
+                seen_text[0] += _li_key + "|"
+
     seen_p = set()
     seen_words_list = []
 
@@ -466,7 +474,17 @@ def _fast_clean_for_word_count(content: str) -> str:
                 if m_cnt >= 8 and (len(p_words & prev_w) / m_cnt) >= 0.65:
                     return ""
             seen_words_list.append(p_words)
-        return m.group(0)
+
+        sents = re.split(r"(?<=[.!?])\s+", inner)
+        keep = []
+        for s in sents:
+            key = re.sub(r"\W+", "", _norm(s).lower())
+            if len(key) > 40 and len(_norm(s).split()) >= 8 and key in seen_text[0]:
+                continue
+            seen_text[0] += key + "|"
+            keep.append(s)
+        kept = " ".join(keep).strip()
+        return f"<p>{kept}</p>" if kept else ""
 
     c = re.sub(r"<p[^>]*>(.*?)</p>", _keep_p, c, flags=re.S)
     return c
