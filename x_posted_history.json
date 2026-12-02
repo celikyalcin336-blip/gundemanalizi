@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "toyota-abd-piyasasindaki-binlerce-tundra-icin-servis-cagrisi-baslatti",
-    "title": "Toyota ABD Piyasasındaki Binlerce Tundra İçin Servis Çağrısı Başlattı",
-    "summary": "Japon otomobil üreticisi, motor mekanizmasındaki potansiyel bir risk nedeniyle Kuzey Amerika pazarındaki tam boyutlu kamyonetleri incelemeye alıyor.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795016840.9471045
-  },
-  {
     "slug": "nato-ittifaki-yeni-nesil-iletisim-teknolojileri-icin-ilk-askeri-stratejisini-duy",
     "title": "NATO İttifakı Yeni Nesil İletişim Teknolojileri İçin İlk Askeri Stratejisini Duyurdu",
     "summary": "NATO üye ülkelerinin savunma bakanları, 5G, 6G ve uydu iletişiminin askeri operasyonlara entegrasyonunu amaçlayan ilk stratejiyi onayladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796167938.2714822
+  },
+  {
+    "slug": "pekin-yonetiminin-yorungede-gerceklestirdigi-uzay-silahi-denemesi-washingtonda",
+    "title": "Pekin yönetiminin yörüngede gerçekleştirdiği uzay silahı denemesi Washington'da endişeye yol açtı",
+    "summary": "Çin ordusunun ekim ayının sonlarında alçak yörüngede gerçekleştirdiği yeni uzay silahı testi ABD'li yetkililerin tepkisini çekti.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796170659.116391
   }
 ]
