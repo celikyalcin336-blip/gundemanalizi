@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "nato-ittifaki-yeni-nesil-iletisim-teknolojileri-icin-ilk-askeri-stratejisini-duy",
-    "title": "NATO İttifakı Yeni Nesil İletişim Teknolojileri İçin İlk Askeri Stratejisini Duyurdu",
-    "summary": "NATO üye ülkelerinin savunma bakanları, 5G, 6G ve uydu iletişiminin askeri operasyonlara entegrasyonunu amaçlayan ilk stratejiyi onayladı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795019565.8865829
-  },
-  {
     "slug": "almanya-ve-avusturya-tarafindan-tiktok-icin-avrupalilasma-hamlesi-baslatildi",
     "title": "Almanya ve Avusturya Tarafından TikTok İçin Avrupalılaşma Hamlesi Başlatıldı",
     "summary": "Almanya ve Avusturya, veri güvenliği endişeleri ve gizlilik kuralları ihlalleri gerekçesiyle Çin merkezli sosyal medya uygulaması TikTok'un Avrupa operasyonlarının kıta içi mülkiyet yapısına devredilmesini talep",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796170659.116391
+  },
+  {
+    "slug": "avrupa-otomotiv-pazarinda-ekim-ayinda-elektrikli-araclar-yukseliste",
+    "title": "Avrupa otomotiv pazarında ekim ayında elektrikli araçlar yükselişte",
+    "summary": "Avrupa Birliği genelinde ekim ayında 939 bin 447 yeni otomobil trafiğe çıkarken, tam elektrikli araç satışları önemli bir artış kaydetti.",
+    "category": "Otomobil",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796173380.8613687
   }
 ]
