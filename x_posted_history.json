@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "polonya-ordusu-ve-guvenlik-gucleri-kaliningrad-sinirindaki-rus-provokasyonunu-on",
-    "title": "Polonya Ordusu ve Güvenlik Güçleri Kaliningrad Sınırındaki Rus Provokasyonunu Önledi",
-    "summary": "Polonya güvenlik birimleri, Rus istihbaratının Kaliningrad sınırında düzenlemeyi planladığı sahte bayrak sabotaj operasyonunu önleyici müdahaleyle engelledi.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795035916.5180047
-  },
-  {
     "slug": "tesla-cybercab-robotaksi-filosu-ilk-iki-ayinda-sekiz-kazaya-karisti",
     "title": "Tesla Cybercab Robotaksi Filosu İlk İki Ayında Sekiz Kazaya Karıştı",
     "summary": "Tesla tarafından geliştirilen Cybercab robotaksi araçları, faaliyetteki ilk iki aylık dönemde toplam sekiz kazaya karıştı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796187036.8411224
+  },
+  {
+    "slug": "emeklilik-borclanmasi-yapacaklar-icin-yil-sonu-basvuru-uyarisi",
+    "title": "Emeklilik borçlanması yapacaklar için yıl sonu başvuru uyarısı",
+    "summary": "Eksik prim günlerini tamamlamak amacıyla doğum ve askerlik borçlanması yapacak kişilerin yıl sonuna kadar başvuru yapması maliyet avantajı sağlıyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796188866.2881186
   }
 ]

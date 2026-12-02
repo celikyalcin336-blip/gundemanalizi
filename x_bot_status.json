@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 07:50:36",
+  "last_check": "2026-12-02 08:21:06",
   "result": "posted",
-  "last_post": "2026-12-02 07:50:36",
-  "next_planned": "2026-12-02 08:35:36",
+  "last_post": "2026-12-02 08:21:06",
+  "next_planned": "2026-12-02 09:06:06",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 04:50:04] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Yurt dışı telefon IMEI kaydı, 120+1... (Birebir slug eşleşmesi: yurt-disi-telefon-imei-kaydi-120120-gun-kurali-ve-e-devlet-dijital-guvenlik)\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.58s | Skor: 270 | Başlık: Pantone 2027 yılının rengi olarak su yeşili tonunu seçti\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796187006.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Pantone 2027 yılının rengi olarak su yeşili tonunu seçti\n"
+  "log_tail": "[2026-12-02 05:20:44] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.33s | Skor: 385 | Başlık: Emeklilik borçlanması yapacaklar için yıl sonu başvuru uyarısı\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796188846.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Emeklilik borçlanması yapacaklar için yıl sonu başvuru uyarısı\n"
 }
