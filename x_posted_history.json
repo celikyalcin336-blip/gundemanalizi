@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "anthropic-halka-arzinda-beklenti-ustu-fiyatlama-ve-kuresel-piyasalar",
-    "title": "Anthropic Halka Arzında Beklenti Üstü Fiyatlama ve Küresel Piyasalar",
-    "summary": "Teknoloji şirketi Anthropic PBC, halka arz sürecinde hisse başına fiyatı öngörülen aralığın üzerine çıkararak 83 dolar olarak belirledi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795044087.720856
-  },
-  {
     "slug": "tofas-almanya-deplasmaninda-niners-chemnitz-engelini-kayipsiz-gecti",
     "title": "Tofaş, Almanya deplasmanında Niners Chemnitz engelini kayıpsız geçti",
     "summary": "Tofaş Erkek Basketbol Takımı, Eurocup C Grubu sekizinci haftasında Alman temsilcisi Niners Chemnitz'i deplasmanda mağlup etti.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796192518.4655771
+  },
+  {
+    "slug": "engelleri-ve-kanseri-asarak-gorevini-surduren-noroloji-uzmaninin-yasam-oykusu",
+    "title": "Engelleri ve kanseri aşarak görevini sürdüren nöroloji uzmanının yaşam öyküsü",
+    "summary": "Doğuştan kalça çıkığı ve çocuk felci nedeniyle engelli kalan, ilerleyen yıllarda iki kez kanserle mücadele eden Nöroloji Uzmanı Dr. Gönül Çakmak, mesleğini aralıksız sürdürüyor.",
+    "category": "Sağlık",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796195557.9486861
   }
 ]
