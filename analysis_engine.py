@@ -673,9 +673,21 @@ def get_agenda_radar_data(widgets: Dict, force_refresh: bool = False) -> Dict:
             _slot_lbl = "Öğle Analizi"
         else:
             _slot_lbl = "Akşam Analizi"
+        _editor_note_ids = set()
+        try:
+            with database.get_connection() as _en_conn:
+                for _en_row in _en_conn.execute(
+                    "SELECT key, value FROM system_settings WHERE key LIKE 'editor_note_%'"
+                ).fetchall():
+                    _val = (_en_row["value"] or "").strip()
+                    if _val:
+                        _editor_note_ids.add(str(_en_row["key"]).replace("editor_note_", ""))
+        except Exception:
+            _editor_note_ids = set()
+
         _raw_body = s.get("content") or ""
         _src_cnt = max(1, _raw_body.split('class="ga-sources"', 1)[-1].split("</ul>", 1)[0].count("<li>")) if 'class="ga-sources"' in _raw_body else 1
-        _ed_note = bool((database.get_setting(f"editor_note_{s.get('id')}", "") or "").strip()) if s.get("id") else False
+        _ed_note = str(s.get("id") or "") in _editor_note_ids
         dossiers.append({
             "id": s.get("id"),
             "slug": s_slug,

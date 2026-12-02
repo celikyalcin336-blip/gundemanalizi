@@ -62,6 +62,14 @@ def _box(title: str, inner: str, link_href: str = "", link_text: str = "", note:
 # ---------------------------------------------------------------------------
 # 1) Konu kronolojisi
 # ---------------------------------------------------------------------------
+_CHRONO_UNSAFE_RE = re.compile(
+    r"\b(cinayet\w*|öldür\w*|bıçakla\w*|kurşunla\w*|intihar\w*|cinsel\s+(?:istismar|taciz)\w*|"
+    r"tecavüz\w*|uyuşturucu\w*|yasaklı\s+madde\w*|şehit\w*|terör\w*|silahlı\s+saldır\w*|"
+    r"hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*|can\s+kayb\w*|tabut\w*|cenaze\w*|fuhuş\w*)\b",
+    re.I,
+)
+
+
 def chronology_block(article: Dict, index_rows: List[Dict], max_items: int = 5) -> str:
     try:
         import multisource
@@ -81,6 +89,9 @@ def chronology_block(article: Dict, index_rows: List[Dict], max_items: int = 5) 
     scored = []
     for r in index_rows or []:
         if r.get("id") == my_id or r.get("slug") == my_slug:
+            continue
+        r_blob = f"{r.get('slug') or ''} {r.get('title') or ''}"
+        if _CHRONO_UNSAFE_RE.search(r_blob):
             continue
         try:
             r_dt = datetime.strptime(str(r.get("created_at") or "")[:10], "%Y-%m-%d")

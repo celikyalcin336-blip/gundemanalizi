@@ -45,7 +45,7 @@
 
     <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Yalnızca dizine açık ve marka güvenliğine uygun içeriklerde aktifleşir) -->
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
-    {% if not noindex and not ads_restricted %}
+    {% if not noindex and not ads_restricted and not (ad_settings and ad_settings.ads_enabled in ('0', 'false', 'False', False)) %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
     {% endif %}
 

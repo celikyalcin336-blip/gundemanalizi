@@ -1832,6 +1832,12 @@
         }
         window.quickSearchTag = quickSearchTag;
 
+        function _escSearchHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+        }
+
         function handleLiveSearch(query) {
             clearTimeout(searchDebounceTimer);
             var q = (query || '').trim();
@@ -1851,7 +1857,7 @@
             }
 
             if (resultsEl) {
-                resultsEl.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs flex items-center justify-center gap-2"><span class="animate-spin text-lg">⏳</span> Aranıyor: "' + q + '"...</div>';
+                resultsEl.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs flex items-center justify-center gap-2"><span class="animate-spin text-lg">⏳</span> Aranıyor: "' + _escSearchHtml(q) + '"...</div>';
             }
 
             searchDebounceTimer = setTimeout(function() {
@@ -1860,20 +1866,23 @@
                     .then(function(data) {
                         if (!resultsEl) return;
                         if (!data || !data.results || data.results.length === 0) {
-                            resultsEl.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs">"' + q + '" ile eşleşen haber bulunamadı.<br><span class="text-slate-500 text-[11px] mt-1 block">Farklı bir arama terimi deneyebilirsiniz.</span></div>';
+                            resultsEl.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs">"' + _escSearchHtml(q) + '" ile eşleşen haber bulunamadı.<br><span class="text-slate-500 text-[11px] mt-1 block">Farklı bir arama terimi deneyebilirsiniz.</span></div>';
                             if (footerEl) footerEl.style.display = 'none';
                             return;
                         }
 
                         resultsEl.innerHTML = data.results.map(function(item) {
-                            return '<a href="/haber/' + item.slug + '" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-red-400 hover:bg-white transition flex items-center gap-3 group block shadow-2xs">' +
-                                '<img src="' + item.image + '" alt="' + item.title + '" class="w-14 h-12 rounded-xl object-cover shrink-0 border border-slate-200 group-hover:scale-105 transition">' +
+                            var rawImg = String(item.image || '').trim();
+                            var safeImg = (/^(\/|https?:\/\/)/i.test(rawImg) ? rawImg : '/assets/logo.png');
+                            var safeSlug = encodeURIComponent(String(item.slug || '')).replace(/%2F/gi, '');
+                            return '<a href="/haber/' + safeSlug + '" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-red-400 hover:bg-white transition flex items-center gap-3 group block shadow-2xs">' +
+                                '<img src="' + _escSearchHtml(safeImg) + '" alt="' + _escSearchHtml(item.title || '') + '" class="w-14 h-12 rounded-xl object-cover shrink-0 border border-slate-200 group-hover:scale-105 transition">' +
                                 '<div class="flex-1 min-w-0">' +
                                     '<div class="flex items-center gap-2 mb-0.5">' +
-                                        '<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">' + item.category + '</span>' +
-                                        '<span class="text-[10px] text-slate-500 font-medium">' + item.date + '</span>' +
+                                        '<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">' + _escSearchHtml(item.category || '') + '</span>' +
+                                        '<span class="text-[10px] text-slate-500 font-medium">' + _escSearchHtml(item.date || '') + '</span>' +
                                     '</div>' +
-                                    '<h4 class="text-xs font-bold text-slate-900 group-hover:text-red-600 transition truncate">' + item.title + '</h4>' +
+                                    '<h4 class="text-xs font-bold text-slate-900 group-hover:text-red-600 transition truncate">' + _escSearchHtml(item.title || '') + '</h4>' +
                                 '</div>' +
                             '</a>';
                         }).join('');

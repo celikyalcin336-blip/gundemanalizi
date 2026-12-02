@@ -438,13 +438,28 @@ def visible_word_count(content: str) -> int:
 
 
 def _fast_clean_for_word_count(content: str) -> str:
-    """CPU/GIL dostu ultra hızlı kelime sayımı temizleyicisi (şablon başlık ve kaynak listesini şişirmeden dışlar)."""
+    """CPU/GIL dostu ultra hızlı kelime sayımı temizleyicisi (clean_article_html ile aynı kutu/tekrar temizliğini yapar)."""
     if not content:
         return ""
-    c = re.sub(r"<(?:head|style|script)[^>]*>.*?</(?:head|style|script)>", "", content, flags=re.S | re.I)
+    c = _strip_raw_html_document_leak(content)
+    c = re.sub(r"<(?:head|style|script)[^>]*>.*?</(?:head|style|script)>", "", c, flags=re.S | re.I)
+    c = re.sub(r'<div[^>]*>\s*<h4[^>]*>.*?DEĞERLENDİRMESİ\s*</h4>.*?</div>', lambda m: "" if _is_generic(m.group(0).split("</h4>", 1)[-1]) else m.group(0), c, flags=re.S | re.I)
     c = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", c, flags=re.S | re.I)
     c = re.sub(r'<ul[^>]*class=["\'][^"\']*ga-sources[^"\']*["\'][^>]*>.*?</ul>', " ", c, flags=re.S | re.I)
-    c = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: "" if _is_generic(m.group(1)) else m.group(0), c, flags=re.S)
+    seen_p = set()
+
+    def _keep_p(m):
+        inner = m.group(1)
+        if _is_generic(inner):
+            return ""
+        p_key = re.sub(r"\W+", "", _norm(inner).lower())
+        if len(p_key) > 35:
+            if p_key in seen_p:
+                return ""
+            seen_p.add(p_key)
+        return m.group(0)
+
+    c = re.sub(r"<p[^>]*>(.*?)</p>", _keep_p, c, flags=re.S)
     return c
 
 

@@ -25,7 +25,7 @@
     {% endif %}
     <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <script src="/assets/lucide.min.js" defer></script>
-    <script src="/assets/app.js?v=20261130_2" defer></script>
+    <script src="/assets/app.js?v=20261202_1" defer></script>
 
     {% if ad_settings and ad_settings.google_site_verification %}
         {% if "<meta" in ad_settings.google_site_verification %}
@@ -63,7 +63,7 @@
 
     <!-- Google AdSense Doğrulama & Otomatik Reklam Kodu (Resmi Standart - Arama, Sayfalama, Parametreli Kategori ve Zayıf Sayfalarda Devre Dışı) -->
     <meta name="google-adsense-account" content="ca-pub-3827167989675699">
-    {% set is_param_listing = search_query or (active_category and active_category != 'Son Dakika') or (current_page and current_page > 1) or not articles or articles|length < 3 %}
+    {% set is_param_listing = search_query or (active_category and active_category != 'Son Dakika') or (current_page and current_page > 1) or not articles or articles|length < 3 or (ad_settings and ad_settings.ads_enabled in ('0', 'false', 'False', False)) %}
     {% if not is_param_listing %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827167989675699" crossorigin="anonymous"></script>
     {% endif %}

@@ -184,6 +184,24 @@ def get_connection():
     return _Conn()
 
 
+def _to_tr_str(val) -> str:
+    """PG/SQLite UTC tarih/metin değerini daima TSİ (UTC+3) 'YYYY-MM-DD HH:MM:SS' metnine çevirir."""
+    if val is None:
+        return ""
+    if isinstance(val, datetime):
+        dt = val.replace(tzinfo=timezone.utc) if val.tzinfo is None else val
+        return dt.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    s = str(val).strip()
+    if not s:
+        return ""
+    try:
+        clean_str = s.split(".")[0].replace("T", " ")
+        dt = datetime.strptime(clean_str[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(TR_TZ)
+        return dt.strftime("%Y-%m-%d %H:%M:%S")
+    except Exception:
+        return s
+
+
 def _row_to_dict(row) -> Dict:
     d = dict(row)
     if d.get("image_path"):
@@ -208,20 +226,7 @@ def _row_to_dict(row) -> Dict:
     # created_at ve updated_at zaman damgalarını daima Türkiye Yerel Saatine (TSİ, UTC+3) dönüştür
     for _ts_key in ("created_at", "updated_at"):
         if d.get(_ts_key) is not None:
-            val = d[_ts_key]
-            if isinstance(val, datetime):
-                if val.tzinfo is None:
-                    val = val.replace(tzinfo=timezone.utc).astimezone(TR_TZ)
-                else:
-                    val = val.astimezone(TR_TZ)
-                d[_ts_key] = val.strftime("%Y-%m-%d %H:%M:%S")
-            elif isinstance(val, str) and val.strip():
-                try:
-                    clean_str = val.split(".")[0].replace("T", " ")
-                    dt = datetime.strptime(clean_str[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(TR_TZ)
-                    d[_ts_key] = dt.strftime("%Y-%m-%d %H:%M:%S")
-                except Exception:
-                    d[_ts_key] = str(val)
+            d[_ts_key] = _to_tr_str(d[_ts_key])
     return d
 
 
@@ -597,7 +602,7 @@ def cleanup_corrupted_articles():
                 # Yazar biyografisi, içindekiler ve e-ticaret çöplerini ayıkla
                 if any(j in clean_content.lower() for j in ["spk'nın", "yatırım danışmanlığı", "resmi gazete'de yayımlanan tebliği uyarınca", "içindekiler", "editör hakkında", "onur seven", "scorsese", "son haberler", "kategoriler nasıl yapılır", "donanım yazılım", "ai ile özetle"]):
                     clean_content = re.sub(r'<p[^>]*>.*?SPK(?:\'n[ıi]n)?.*?uyar[ıi].*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
-                    clean_content = re.sub(r'<p[^>]*>.*?yat[ıi]r[ıi]m\\s+dan[ıi][sş]manl[ıi][gğ][ıi]\\s+kapsam[ıi]nda\\s+de[gğ]ildir.*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
+                    clean_content = re.sub(r'<p[^>]*>.*?yat[ıi]r[ıi]m\s+dan[ıi][sş]manl[ıi][gğ][ıi]\s+kapsam[ıi]nda\s+de[gğ]ildir.*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
                     clean_content = re.sub(r'<p[^>]*>.*?içindekiler.*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
                     clean_content = re.sub(r'<p[^>]*>.*?editör hakkında.*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
                     clean_content = re.sub(r'<p[^>]*>.*?onur seven.*?</p>', '', clean_content, flags=re.DOTALL | re.IGNORECASE)
@@ -662,13 +667,6 @@ def cleanup_corrupted_articles():
                     )
                     updated_count += 1
                     continue
-
-                if clean_title != orig_title or clean_summary != orig_summary or clean_content != orig_content:
-                    conn.execute(
-                        "UPDATE articles SET title = ?, summary = ?, content = ? WHERE id = ?",
-                        (clean_title, clean_summary, clean_content, aid)
-                    )
-                    updated_count += 1
             if updated_count > 0:
                 print(f"🧹 [Veritabanı Temizliği] {updated_count} adet makale başarıyla temizlendi ve güncellendi.")
 
@@ -1096,7 +1094,7 @@ def get_last_bot_posted_time() -> Optional[str]:
     try:
         with get_connection() as conn:
             row = conn.execute("SELECT created_at FROM posted_news ORDER BY id DESC LIMIT 1").fetchone()
-            if row and row.get("created_at"):
+            if row and row["created_at"]:
                 return str(row["created_at"])
     except Exception as e:
         print(f"get_last_bot_posted_time error: {e}")
@@ -1380,6 +1378,8 @@ def get_article_by_slug(slug: str, count_view: bool = True) -> Optional[Dict]:
         row = conn.execute("SELECT * FROM articles WHERE slug = ?", (slug,)).fetchone()
         if row:
             art_id = row["id"]
+            if len(_SLUG_TO_ID_CACHE) > 5000:
+                _SLUG_TO_ID_CACHE.clear()
             _SLUG_TO_ID_CACHE[slug] = art_id
             if count_view:
                 _start_db_buffer_worker()
@@ -1494,91 +1494,101 @@ _RAM_ARTICLE_VIEWS = {}
 _RAM_ARTICLE_VIEWS_LOCK = threading.Lock()
 _DASHBOARD_CACHE = {"data": None, "ts": 0}
 _BUFFER_WORKER_STARTED = False
+_BUFFER_WORKER_LOCK = threading.Lock()
+
 
 def _start_db_buffer_worker():
     global _BUFFER_WORKER_STARTED
     if _BUFFER_WORKER_STARTED:
         return
-    _BUFFER_WORKER_STARTED = True
+    with _BUFFER_WORKER_LOCK:
+        if _BUFFER_WORKER_STARTED:
+            return
+        _BUFFER_WORKER_STARTED = True
 
-    def _worker():
-        while True:
-            time.sleep(15)
-            # A. Sayaçları Toplu Yaz
-            metrics_copy = {}
-            with _RAM_METRICS_LOCK:
-                if _RAM_METRICS:
-                    metrics_copy = dict(_RAM_METRICS)
-                    _RAM_METRICS.clear()
+        def _worker():
+            while True:
+                time.sleep(15)
+                # A. Sayaçları Toplu Yaz
+                metrics_copy = {}
+                with _RAM_METRICS_LOCK:
+                    if _RAM_METRICS:
+                        metrics_copy = dict(_RAM_METRICS)
+                        _RAM_METRICS.clear()
 
-            if metrics_copy:
-                try:
-                    with get_connection() as conn:
-                        for k, v in metrics_copy.items():
-                            if v > 0:
-                                if conn.is_pg:
+                if metrics_copy:
+                    try:
+                        with get_connection() as conn:
+                            for k, v in metrics_copy.items():
+                                if v > 0:
+                                    if conn.is_pg:
+                                        conn.execute("""
+                                            INSERT INTO site_metrics (key, val) VALUES (?, ?)
+                                            ON CONFLICT (key) DO UPDATE SET val = site_metrics.val + ?
+                                        """, (k, v, v))
+                                    else:
+                                        row = conn.execute("SELECT val FROM site_metrics WHERE key = ?", (k,)).fetchone()
+                                        new_val = (row["val"] + v) if row else v
+                                        conn.execute("INSERT OR REPLACE INTO site_metrics (key, val) VALUES (?, ?)", (k, new_val))
+                    except Exception:
+                        with _RAM_METRICS_LOCK:
+                            for k, v in metrics_copy.items():
+                                _RAM_METRICS[k] = _RAM_METRICS.get(k, 0) + v
+
+                # B. Ziyaretçi Loglarını Toplu Yaz
+                logs_copy = []
+                with _VISITOR_QUEUE_LOCK:
+                    if _VISITOR_LOG_QUEUE:
+                        logs_copy = list(_VISITOR_LOG_QUEUE)
+                        _VISITOR_LOG_QUEUE.clear()
+
+                if logs_copy:
+                    try:
+                        with get_connection() as conn:
+                            for item in logs_copy:
+                                if len(item) == 8:
+                                    v_hash, is_first, page, ref, dev, ctry, city, v_ts = item
                                     conn.execute("""
-                                        INSERT INTO site_metrics (key, val) VALUES (?, ?)
-                                        ON CONFLICT (key) DO UPDATE SET val = site_metrics.val + ?
-                                    """, (k, v, v))
+                                        INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city, created_at)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                                    """, (v_hash, is_first, page, ref, dev, ctry, city, v_ts))
+                                elif len(item) == 7:
+                                    v_hash, is_first, page, ref, dev, ctry, city = item
+                                    conn.execute("""
+                                        INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                                    """, (v_hash, is_first, page, ref, dev, ctry, city))
                                 else:
-                                    row = conn.execute("SELECT val FROM site_metrics WHERE key = ?", (k,)).fetchone()
-                                    new_val = (row["val"] + v) if row else v
-                                    conn.execute("INSERT OR REPLACE INTO site_metrics (key, val) VALUES (?, ?)", (k, new_val))
-                except Exception:
-                    pass
+                                    v_hash, page, ref, dev, ctry, city = item
+                                    is_first = 1
+                                    conn.execute("""
+                                        INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                                    """, (v_hash, is_first, page, ref, dev, ctry, city))
+                    except Exception:
+                        with _VISITOR_QUEUE_LOCK:
+                            _VISITOR_LOG_QUEUE[:] = (logs_copy + _VISITOR_LOG_QUEUE)[-2000:]
 
-            # B. Ziyaretçi Loglarını Toplu Yaz
-            logs_copy = []
-            with _VISITOR_QUEUE_LOCK:
-                if _VISITOR_LOG_QUEUE:
-                    logs_copy = list(_VISITOR_LOG_QUEUE)
-                    _VISITOR_LOG_QUEUE.clear()
+                # C. Makale Okunma Sayılarını Toplu Yaz (0 kilitlenme, 0 gecikme)
+                views_copy = {}
+                with _RAM_ARTICLE_VIEWS_LOCK:
+                    if _RAM_ARTICLE_VIEWS:
+                        views_copy = dict(_RAM_ARTICLE_VIEWS)
+                        _RAM_ARTICLE_VIEWS.clear()
 
-            if logs_copy:
-                try:
-                    with get_connection() as conn:
-                        for item in logs_copy:
-                            if len(item) == 8:
-                                v_hash, is_first, page, ref, dev, ctry, city, v_ts = item
-                                conn.execute("""
-                                    INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city, created_at)
-                                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                                """, (v_hash, is_first, page, ref, dev, ctry, city, v_ts))
-                            elif len(item) == 7:
-                                v_hash, is_first, page, ref, dev, ctry, city = item
-                                conn.execute("""
-                                    INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city)
-                                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                                """, (v_hash, is_first, page, ref, dev, ctry, city))
-                            else:
-                                v_hash, page, ref, dev, ctry, city = item
-                                is_first = 1
-                                conn.execute("""
-                                    INSERT INTO visitor_logs (visitor_hash, is_first_visit, page, referrer, device, country, city)
-                                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                                """, (v_hash, is_first, page, ref, dev, ctry, city))
-                except Exception:
-                    pass
+                if views_copy:
+                    try:
+                        with get_connection() as conn:
+                            for art_id, count in views_copy.items():
+                                if count > 0:
+                                    conn.execute("UPDATE articles SET views = views + ? WHERE id = ?", (count, art_id))
+                    except Exception:
+                        with _RAM_ARTICLE_VIEWS_LOCK:
+                            for art_id, count in views_copy.items():
+                                _RAM_ARTICLE_VIEWS[art_id] = _RAM_ARTICLE_VIEWS.get(art_id, 0) + count
 
-            # C. Makale Okunma Sayılarını Toplu Yaz (0 kilitlenme, 0 gecikme)
-            views_copy = {}
-            with _RAM_ARTICLE_VIEWS_LOCK:
-                if _RAM_ARTICLE_VIEWS:
-                    views_copy = dict(_RAM_ARTICLE_VIEWS)
-                    _RAM_ARTICLE_VIEWS.clear()
-
-            if views_copy:
-                try:
-                    with get_connection() as conn:
-                        for art_id, count in views_copy.items():
-                            if count > 0:
-                                conn.execute("UPDATE articles SET views = views + ? WHERE id = ?", (count, art_id))
-                except Exception:
-                    pass
-
-    t = threading.Thread(target=_worker, daemon=True)
-    t.start()
+        t = threading.Thread(target=_worker, daemon=True)
+        t.start()
 
 def record_visit(key: str = "home_visits"):
     """Genel sayfa ziyaret sayacını RAM'de toplar (0 ms bekleme, 0 DB kilidi)."""
@@ -1698,7 +1708,7 @@ def get_dashboard_summary() -> Dict:
                 home_row = conn.execute(
                     "SELECT val FROM site_metrics WHERE key = ?", ("home_visits",)
                 ).fetchone()
-                home_visits = int(home_row["val"]) if (home_row and home_row.get("val")) else 0
+                home_visits = int(home_row["val"]) if (home_row and home_row["val"]) else 0
             except Exception as e:
                 if hasattr(conn.raw, "rollback"):
                     try: conn.raw.rollback()

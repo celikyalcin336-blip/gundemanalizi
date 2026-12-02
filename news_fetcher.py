@@ -176,11 +176,13 @@ def is_valueless_clickbait(title: str, text: str) -> bool:
     if sum(1 for w in bio_spam_words if w in t_low) >= 2 or ("kimdir" in t_low and any(w in t_low for w in ["nereli", "yaşında", "tutuklandı", "servet", "sahibi"])):
         return True
 
-    # 2. Market Broşür & Aktüel Katalog Çöpleri (BİM, A101, ŞOK katalogları haber değildir)
+    # 2. Market Broşür, Aktüel Katalog & Reklam/Teknik Servis Rehberi Çöpleri
     catalog_spam = [
         "aktüel", "katalog", "kataloğu", "fırsat kataloğu", "broşür", "aldın aldın",
         "bim 1-", "bim'in yeni", "a101", "şok market", "haftanın fırsatları", "katalogda neler var",
-        "indirim kataloğu", "aktüel ürünler", "aktüel kataloğu"
+        "indirim kataloğu", "aktüel ürünler", "aktüel kataloğu",
+        "teknik servis ve onarım rehberi", "onarım rehberi", "kullanıcıları için teknik servis",
+        "yılın rengi", "pantone",
     ]
     if any(cs in t_low for cs in catalog_spam):
         return True
@@ -587,8 +589,13 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                 if matched_prev is not None:
                     # Mükerrer yayınlanmasın ama Çok Kaynaklı Sentez Motoru için kardeş kaynak olarak saklansın
                     sibs = matched_prev.setdefault("siblings", [])
+                    was_stale = matched_prev.get("age_hours", 99.0) > 6.0
                     if age_hours < matched_prev.get("age_hours", 99.0):
                         matched_prev["age_hours"] = round(age_hours, 2)
+                        if was_stale and age_hours <= 6.0:
+                            matched_prev["score"] = max(int(matched_prev.get("score") or 0), calculate_virality_score(title, summary, feed_name) + (220 if age_hours <= 1.0 else 140))
+                            if matched_prev not in unposted_news:
+                                unposted_news.append(matched_prev)
                     if feed_name != matched_prev.get("source") and len(sibs) < 5 and all(s.get("source") != feed_name for s in sibs):
                         sibs.append({
                             "hash": news_hash,

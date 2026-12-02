@@ -18,9 +18,23 @@ from datetime import datetime, timezone, timedelta
 import bs4
 from typing import Dict, List, Optional
 
-_SSL_CTX = ssl.create_default_context()
-_SSL_CTX.check_hostname = False
-_SSL_CTX.verify_mode = ssl.CERT_NONE
+_SSL_VERIFIED_CTX = ssl.create_default_context()
+_SSL_FALLBACK_CTX = ssl.create_default_context()
+_SSL_FALLBACK_CTX.check_hostname = False
+_SSL_FALLBACK_CTX.verify_mode = ssl.CERT_NONE
+_LIVE_CACHE_LOCK = threading.Lock()
+
+
+def _open_https(req, timeout: int = 6):
+    """Önce tam TLS sertifika doğrulamasıyla açar; yalnızca ara sertifika hatasında uyarı ile yedek bağlama geçer."""
+    try:
+        return urllib.request.urlopen(req, timeout=timeout, context=_SSL_VERIFIED_CTX)
+    except urllib.error.URLError as e:
+        if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+            print(f"⚠️ TLS ara sertifika doğrulama fallback ({getattr(req, 'full_url', '')[:60]}): {e.reason}")
+            return urllib.request.urlopen(req, timeout=timeout, context=_SSL_FALLBACK_CTX)
+        raise
+
 
 # RAM Önbellekleri
 _PHARMACY_CACHE: Dict[str, dict] = {}  # {city: {"data": [...], "ts": 12345, "date": "YYYY-MM-DD"}}
@@ -30,7 +44,7 @@ _81_PHARMACIES_DB = None
 
 def _cap_cache(cache_dict: dict, max_items: int = 16) -> None:
     """512 MB RAM koruması: şehir önbelleklerini en fazla max_items il ile sınırlar."""
-    while len(cache_dict) >= max_items:
+    while len(cache_dict) >= max_items and cache_dict:
         oldest_key = min(cache_dict.keys(), key=lambda k: float((cache_dict[k] or {}).get("ts", 0)))
         cache_dict.pop(oldest_key, None)
 
@@ -378,7 +392,8 @@ def get_live_pharmacies(city: str = "istanbul") -> List[Dict]:
         shift_date_str = now_tr.strftime("%Y-%m-%d")
 
     now = time.time()
-    cached = _PHARMACY_CACHE.get(slug)
+    with _LIVE_CACHE_LOCK:
+        cached = _PHARMACY_CACHE.get(slug)
     shift = get_current_shift_info()
 
     if cached and cached.get("date") == shift_date_str and (now - cached["ts"]) < 3600 and cached.get("data"):
@@ -403,7 +418,7 @@ def get_live_pharmacies(city: str = "istanbul") -> List[Dict]:
     try:
         ht_url = f"https://www.haberturk.com/nobetci-eczaneler/{slug}"
         req_ht = urllib.request.Request(ht_url, headers=headers)
-        with urllib.request.urlopen(req_ht, timeout=5, context=_SSL_CTX) as r:
+        with _open_https(req_ht, timeout=5) as r:
             html_ht = r.read().decode("utf-8", errors="ignore")
             parsed_ht = _parse_haberturk_pharmacies(html_ht, city, shift)
             if parsed_ht:
@@ -416,7 +431,7 @@ def get_live_pharmacies(city: str = "istanbul") -> List[Dict]:
         try:
             target_url = f"https://www.eczaneler.gen.tr/nobetci-{slug}"
             req = urllib.request.Request(target_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=3, context=_SSL_CTX) as r:
+            with _open_https(req, timeout=3) as r:
                 html = r.read().decode("utf-8", errors="ignore")
                 parsed = _parse_eczaneler_html(html, city, shift)
                 if parsed:
@@ -426,8 +441,9 @@ def get_live_pharmacies(city: str = "istanbul") -> List[Dict]:
 
     # ÖNEMLİ: Canlı nöbet listesi alınamazsa ASLA tahmini/rastgele liste gösterilmez.
     # Negatif sonucu da 15 dk önbellekle ki kullanıcı her tıkladığında beklemesin, anında e-Devlet/Harita ekranı açılsın.
-    _cap_cache(_PHARMACY_CACHE, 16)
-    _PHARMACY_CACHE[slug] = {"data": results, "ts": now, "date": shift_date_str}
+    with _LIVE_CACHE_LOCK:
+        _cap_cache(_PHARMACY_CACHE, 16)
+        _PHARMACY_CACHE[slug] = {"data": results, "ts": now, "date": shift_date_str}
     return results
 
 _MONTH_TR = {
@@ -493,7 +509,7 @@ def get_live_superlig() -> Dict:
     current_week = 11
 
     try:
-        with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as r:
+        with _open_https(req, timeout=10) as r:
             raw_bytes = r.read()
             try:
                 html = raw_bytes.decode("windows-1254", errors="ignore")
@@ -743,7 +759,8 @@ def get_city_prayer_times(city: str = "istanbul") -> Dict:
     ym_key = now_tr.strftime("%Y-%m")
     cache_key = f"{slug}:{ym_key}"
 
-    cached = _PRAYER_CACHE.get(cache_key)
+    with _LIVE_CACHE_LOCK:
+        cached = _PRAYER_CACHE.get(cache_key)
     month_days = cached.get("days") if cached else None
 
     if not month_days:
@@ -753,7 +770,7 @@ def get_city_prayer_times(city: str = "istanbul") -> Dict:
                 f"?latitude={info['lat']}&longitude={info['lon']}&method=13"
             )
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6, context=_SSL_CTX) as r:
+            with _open_https(req, timeout=6) as r:
                 payload = json.loads(r.read().decode("utf-8", errors="ignore"))
                 raw_days = payload.get("data") or []
                 parsed_days = []
@@ -787,8 +804,9 @@ def get_city_prayer_times(city: str = "istanbul") -> Dict:
                     })
                 if parsed_days:
                     month_days = parsed_days
-                    _cap_cache(_PRAYER_CACHE, 16)
-                    _PRAYER_CACHE[cache_key] = {"days": month_days, "ts": time.time()}
+                    with _LIVE_CACHE_LOCK:
+                        _cap_cache(_PRAYER_CACHE, 16)
+                        _PRAYER_CACHE[cache_key] = {"days": month_days, "ts": time.time()}
         except Exception as e:
             print(f"⚠️ Canlı namaz vakti çekme uyarısı ({slug}): {e}")
 
@@ -932,7 +950,8 @@ def get_city_weather(city: str = "istanbul") -> Dict:
     info = get_city_info(city) or CITY_BY_SLUG["istanbul"]
     slug = info["slug"]
     now = time.time()
-    cached = _CITY_WEATHER_CACHE.get(slug)
+    with _LIVE_CACHE_LOCK:
+        cached = _CITY_WEATHER_CACHE.get(slug)
     if cached and (now - cached["ts"]) < 1800 and cached.get("data"):
         return cached["data"]
 
@@ -950,7 +969,7 @@ def get_city_weather(city: str = "istanbul") -> Dict:
             f"&timezone=Europe%2FIstanbul&forecast_days=7"
         )
         req = urllib.request.Request(url, headers={"User-Agent": "GundemAnalizi/1.0"})
-        with urllib.request.urlopen(req, timeout=6, context=_SSL_CTX) as r:
+        with _open_https(req, timeout=6) as r:
             payload = json.loads(r.read().decode("utf-8", errors="ignore"))
 
         cur = payload.get("current") or {}
@@ -1034,8 +1053,9 @@ def get_city_weather(city: str = "istanbul") -> Dict:
             "hourly_24": hourly_24,
             "daily_7": daily_7,
         }
-        _cap_cache(_CITY_WEATHER_CACHE, 16)
-        _CITY_WEATHER_CACHE[slug] = {"ts": now, "data": res}
+        with _LIVE_CACHE_LOCK:
+            _cap_cache(_CITY_WEATHER_CACHE, 16)
+            _CITY_WEATHER_CACHE[slug] = {"ts": now, "data": res}
         return res
     except Exception as e:
         print(f"⚠️ Hava durumu çekme uyarısı ({slug}): {e}")

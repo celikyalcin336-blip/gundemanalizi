@@ -21,7 +21,7 @@ import threading
 _BOT_PROCESS_LOCK = threading.Lock()
 _LAST_HOT_CHECK_TS = 0.0
 
-def process_single_news(item: dict, pool: list = None) -> bool:
+def process_single_news(item: dict, pool: list = None, hot_only: bool = False) -> bool:
     """
     Tek bir haberi işler:
     1. AI veya şablon ile metin ve hashtag üretir.
@@ -166,8 +166,8 @@ def process_single_news(item: dict, pool: list = None) -> bool:
         telegram_caption = ai_writer.generate_telegram_post(final_title, summary, source)
     print(f"   [Kategori: {category} | {content_quality.visible_word_count(clean_c)} Kelime Özgün Makale Hazır]")
 
-    # 2.5. DOĞAL YAYIN TEMPOSU: gündüz sık, gece seyrek (günlük toplam ~40 haber korunur)
-    TARGET_MINUTES = get_publish_interval_minutes()
+    # 2.5. DOĞAL YAYIN TEMPOSU: gündüz sık, gece seyrek; hot_only sıcak şeritte 12 dk taban kilidi
+    TARGET_MINUTES = 12.0 if hot_only else get_publish_interval_minutes()
     while True:
         mins_now = get_minutes_since_last_article()
         if mins_now >= TARGET_MINUTES:
@@ -420,7 +420,7 @@ def _run_bot_internal(max_items: int = 1, force: bool = False):
         score = round(item.get('importance', 0))
         print(f"🎯 [Otonom Bot] Önem sırasına göre seçilen haber ({tried_count}/{MAX_CANDIDATE_ATTEMPTS}): [{cat}] {title_snippet}... (Önem: {score})")
         try:
-            success = process_single_news(item, pool=news_items)
+            success = process_single_news(item, pool=news_items, hot_only=hot_only)
             if success:
                 processed_count += 1
                 database.set_setting("last_bot_category", cat)

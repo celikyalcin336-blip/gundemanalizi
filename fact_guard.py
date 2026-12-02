@@ -628,8 +628,33 @@ _TR_MONTH_LOC_RE = re.compile(
 )
 
 
+_TR_ONES_GT1 = {
+    "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
+}
+_TR_ALL_ONES = {"bir": 1, **_TR_ONES_GT1}
+_TR_TENS = {
+    "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40,
+    "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90,
+}
+_TR_SPELLED_NUMS = {}
+for _k1, _v1 in _TR_ONES_GT1.items():
+    _TR_SPELLED_NUMS[_k1] = str(_v1)
+for _kt, _vt in _TR_TENS.items():
+    _TR_SPELLED_NUMS[_kt] = str(_vt)
+    for _k1, _v1 in _TR_ALL_ONES.items():
+        _TR_SPELLED_NUMS[f"{_kt} {_k1}"] = str(_vt + _v1)
+
+_TR_QUANT_NUM_RE = re.compile(
+    r"\b(" + "|".join(sorted(_TR_SPELLED_NUMS.keys(), key=len, reverse=True)) + r")\s+"
+    r"(bin\w*|milyon\w*|milyar\w*|kişi\w*|turist\w*|yatırım\w*|fon\w*|şüpheli\w*|"
+    r"gözaltı\w*|tutuklu\w*|yaralı\w*|ölü\b|yıl\w*|koltuk\w*|ekran\w*|araç\w*|"
+    r"uçak\w*|maç\w*|gol\w*|puan\w*|derece\w*|lira\w*|dolar\w*|euro\w*)\b",
+    re.I,
+)
+
+
 def sanitize_ai_translation_leaks(text: str) -> str:
-    """AI çeviri/kalıp kalıntılarını ('BM büromuzun', 'ofisimiz', 'iki aralıkta') doğal Türkçeye düzeltir."""
+    """AI çeviri/kalıp kalıntılarını ('BM büromuzun', 'ofisimiz', 'iki aralıkta', nicelik rakamları) doğal Türkçeye düzeltir."""
     if not text:
         return text
     s = text
@@ -651,4 +676,13 @@ def sanitize_ai_translation_leaks(text: str) -> str:
         return f"{day_num} {mon_cap}'{suf}" if suf else f"{day_num} {mon_cap}"
 
     s = _TR_MONTH_LOC_RE.sub(_repl_day, s)
+
+    def _repl_quant(m):
+        num_w = _tr_lower(m.group(1))
+        digit = _TR_SPELLED_NUMS.get(num_w)
+        if not digit:
+            return m.group(0)
+        return f"{digit} {m.group(2)}"
+
+    s = _TR_QUANT_NUM_RE.sub(_repl_quant, s)
     return s

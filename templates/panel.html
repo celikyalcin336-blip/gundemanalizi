@@ -1531,11 +1531,11 @@
                 const countryBadge = (countryMap[c] || ('🌐 ' + c)) + (lv.city ? ' (' + lv.city + ')' : '');
 
                 return `<tr class="hover:bg-slate-900/50 transition">
-                    <td class="p-2.5 text-slate-400 whitespace-nowrap">${timeStr}</td>
-                    <td class="p-2.5 font-sans font-bold text-white truncate max-w-[200px]" title="${lv.page}">${lv.page}</td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${refClass}">${ref}</span></td>
+                    <td class="p-2.5 text-slate-400 whitespace-nowrap">${_escPanelHtml(timeStr)}</td>
+                    <td class="p-2.5 font-sans font-bold text-white truncate max-w-[200px]" title="${_escPanelHtml(lv.page)}">${_escPanelHtml(lv.page)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${refClass}">${_escPanelHtml(ref)}</span></td>
                     <td class="p-2.5 whitespace-nowrap font-sans">${deviceHtml}</td>
-                    <td class="p-2.5 whitespace-nowrap">${countryBadge}</td>
+                    <td class="p-2.5 whitespace-nowrap">${_escPanelHtml(countryBadge)}</td>
                     <td class="p-2.5 whitespace-nowrap">${userBadge}</td>
                 </tr>`;
             }).join('');
@@ -1975,31 +1975,32 @@
                     return;
                 }
                 list.innerHTML = videos.map(v => {
-                    const isX = v.source.includes('X');
+                    const srcTxt = String(v.source || '');
+                    const isX = srcTxt.includes('X');
                     const badgeCol = isX ? 'bg-slate-800 text-white border-slate-600' : 'bg-blue-950 text-blue-300 border-blue-600/40';
-                    const safeUrl = v.url.replace(/'/g, "\\'");
-                    const safeTitle = v.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                    const safeSource = v.source.replace(/'/g, "\\'");
+                    const rawUrl = String(v.url || '').trim();
+                    const safeHref = /^https?:\/\//i.test(rawUrl) ? _escPanelHtml(rawUrl) : '#';
+                    const safeDate = _escPanelHtml(v.date ? String(v.date).slice(11, 16) : '');
                     return `
                     <div class="p-3 rounded-xl bg-slate-900 border border-brand-border hover:border-red-600/50 transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div class="space-y-1 max-w-md">
                             <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeCol}">${v.source}</span>
-                                <span class="text-[10px] text-slate-500">${v.date ? v.date.slice(11, 16) : ''}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeCol}">${_escPanelHtml(srcTxt)}</span>
+                                <span class="text-[10px] text-slate-500">${safeDate}</span>
                             </div>
-                            <div class="font-bold text-white text-xs line-clamp-2">${v.title}</div>
-                            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-red-400 hover:underline">
+                            <div class="font-bold text-white text-xs line-clamp-2">${_escPanelHtml(v.title || '')}</div>
+                            <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-red-400 hover:underline">
                                 <span>🔗 Orijinal Gönderiyi İzle ↗</span>
                             </a>
                         </div>
-                        <button type="button" onclick="pickRadarVideo('${safeUrl}', '${safeTitle}', '${safeSource}')"
+                        <button type="button" data-url="${_escPanelHtml(rawUrl)}" data-title="${_escPanelHtml(v.title || '')}" data-source="${_escPanelHtml(srcTxt)}" onclick="pickRadarVideoBtn(this)"
                             class="shrink-0 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow transition">
                             ⚡ Stüdyoya Aktar
                         </button>
                     </div>`;
                 }).join('');
             } catch (e) {
-                list.innerHTML = `<div class="p-4 text-center text-red-400">Videolar yüklenirken hata oluştu: ${e}</div>`;
+                list.innerHTML = `<div class="p-4 text-center text-red-400">Videolar yüklenirken hata oluştu: ${_escPanelHtml(e)}</div>`;
             }
         }
 
@@ -2020,6 +2021,15 @@
                 btn.disabled = false;
                 btn.innerHTML = orig;
             }
+        }
+
+        function pickRadarVideoBtn(btn) {
+            if (!btn) return;
+            pickRadarVideo(
+                btn.getAttribute('data-url') || '',
+                btn.getAttribute('data-title') || '',
+                btn.getAttribute('data-source') || ''
+            );
         }
 
         function pickRadarVideo(url, title, source) {

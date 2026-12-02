@@ -73,13 +73,18 @@ def _get_process_rss_mb() -> float:
     return 0.0
 
 
+_TURBO_LOCK = threading.RLock()
+_IMAGE_MEM_LOCK = threading.RLock()
+
+
 def _trim_process_memory(soft_limit_mb: float = 290.0) -> float:
     import gc
     gc.collect()
     rss = _get_process_rss_mb()
     if rss >= soft_limit_mb:
         try:
-            _IMAGE_MEM_CACHE.clear()
+            with _IMAGE_MEM_LOCK:
+                _IMAGE_MEM_CACHE.clear()
         except Exception:
             pass
         try:
@@ -91,17 +96,19 @@ def _trim_process_memory(soft_limit_mb: float = 290.0) -> float:
         except Exception:
             pass
         try:
-            if len(_TURBO_PAGE_CACHE) > 4:
-                _old_k = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[: len(_TURBO_PAGE_CACHE) // 2]
-                for _k in _old_k:
-                    _TURBO_PAGE_CACHE.pop(_k, None)
+            with _TURBO_LOCK:
+                if len(_TURBO_PAGE_CACHE) > 4:
+                    _old_k = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[: len(_TURBO_PAGE_CACHE) // 2]
+                    for _k in _old_k:
+                        _TURBO_PAGE_CACHE.pop(_k, None)
         except Exception:
             pass
         try:
             import live_services as _ls_trim
-            _ls_trim._PHARMACY_CACHE.clear()
-            _ls_trim._PRAYER_CACHE.clear()
-            _ls_trim._CITY_WEATHER_CACHE.clear()
+            with getattr(_ls_trim, "_LIVE_CACHE_LOCK", threading.Lock()):
+                _ls_trim._PHARMACY_CACHE.clear()
+                _ls_trim._PRAYER_CACHE.clear()
+                _ls_trim._CITY_WEATHER_CACHE.clear()
         except Exception:
             pass
         gc.collect()
@@ -133,16 +140,14 @@ _BRAND_SAFETY_RE = re.compile(
     r"\b(intihar\w*|canına\s+kıydı|cinsel\s+(?:istismar|taciz)\w*|çocuk\s+istismar\w*|istismar\s+rapor\w*|"
     r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasaklı\s+madde\w*|yasa\s*dışı\s+bahis\w*|"
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
-    r"(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldırı\w*|"
-    r"terör\s+örgüt\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
+    r"silahli-saldiri\w*|(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldır\w*|otobüsüne\s+düzenlenen\s+saldır\w*|"
+    r"terör\s+örgüt\w*|trafik\s+terör\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
     r"şehit\s+(?:oldu|düştü|(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*|komutan\w*|er\b))|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|cesed\w*|ceset\w*|ölü\s+bulundu|"
     r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybe[td]\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
-    r"\d+\s+ölü\b|hayatını\s+kaybe[td]\w*\s+çocuk\w*|"
-    r"(?:saldırı\w*|vurul\w*|bıçaklan\w*)[^.]{0,80}(?:yaşamını\s+yitirdi|hayatını\s+kaybe[td]\w*|öldü)|"
-    r"ebola\w*|salgın\w*[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
-    r"(?:yangın\w*|sel\w*|patlama\w*|çökme\w*|göçük\w*)[^.]{0,80}(?:can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*)|"
-    r"trafik\s+kazas\w*[^.\n]{0,80}(?:yaşamını\s+yitir\w*|hayatını\s+kaybe[td]\w*|öldü\b|ölü\b)|"
-    r"(?:yaşamını\s+yitir\w*|hayatını\s+kaybe[td]\w*)[^.\n]{0,80}trafik\s+kazas\w*|"
+    r"\d+\s+ölü\b|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*|\b(?:bir|iki|\d+)\s+can\s+aldı\b|"
+    r"trafik\s+kazas\w*[^.\n]{0,80}can\s+aldı|\b\d+\s+can\s+kayb\w*|"
+    r"can\s+kayb(?:ı|ının|ına|ını|ında|ından)?\b(?!\s*(?:yaşanmad\w*|yasanmad\w*|olmad\w*|bildirilmed\w*|yok\b))|"
+    r"ebola\w*|"
     r"tabut\w*|cenaze\w*|"
     r"askeri\s+(?:ve\s+\w+\s+)?tesis\w*\s+vurdu)\b",
     re.I,
@@ -448,14 +453,40 @@ def _is_internal_bot_request(request: Request) -> bool:
     return bool(tok and tok == config.INTERNAL_BOT_TOKEN)
 
 
+def _is_valid_admin_session(request: Request) -> bool:
+    """Sunucu taraflı aktif yönetici oturumunu doğrular (yalnızca client-side ga_admin çerezine güvenmez)."""
+    tok = request.cookies.get("ga_panel_auth", "")
+    return bool(ADMIN_PIN and tok and _PANEL_SESSIONS.get(tok, 0) > time.time())
+
+
+def _is_safe_public_http_url(raw_url: str) -> bool:
+    """SSRF koruması: yalnızca kamuya açık http/https URL'lere izin verir; iç/özel IP'leri reddeder."""
+    try:
+        from urllib.parse import urlparse
+        import ipaddress
+        import socket
+        parsed = urlparse((raw_url or "").strip())
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            return False
+        host = parsed.hostname.strip().lower()
+        if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0") or host.endswith(".local"):
+            return False
+        infos = socket.getaddrinfo(host, None)
+        for info in infos:
+            ip_str = info[4][0].split("%")[0]
+            ip_obj = ipaddress.ip_address(ip_str)
+            if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved or ip_obj.is_unspecified:
+                return False
+        return bool(infos)
+    except Exception:
+        return False
+
+
 def _is_exempt_from_rate_limit(request: Request) -> bool:
     """Yönetici oturumlarını, iç servis botlarımızı ve resmi arama/reklam motoru botlarını (Googlebot, AdSense vb.) hız sınırından muaf tutar."""
     if _is_internal_bot_request(request):
         return True
-    if request.cookies.get("ga_admin") == "1":
-        return True
-    tok = request.cookies.get("ga_panel_auth", "")
-    if ADMIN_PIN and tok and _PANEL_SESSIONS.get(tok, 0) > time.time():
+    if _is_valid_admin_session(request):
         return True
     ua_low = (request.headers.get("user-agent") or "").lower()
     return any(b in ua_low for b in (
@@ -617,8 +648,9 @@ async def track_visitors_middleware(request: Request, call_next):
         return RedirectResponse(url="/kullanim-sartlari", status_code=301)
     if path != "/" and path.endswith("/") and not path.startswith(("/api/", "/assets/", "/images/")):
         from fastapi.responses import RedirectResponse
+        clean_path = re.sub(r"^/+", "/", path.rstrip("/")) or "/"
         _q = ("?" + request.url.query) if request.url.query else ""
-        return RedirectResponse(url=path.rstrip("/") + _q, status_code=301)
+        return RedirectResponse(url=clean_path + _q, status_code=301)
     if request.method == "HEAD":
         request.scope["method"] = "GET"
 
@@ -638,7 +670,7 @@ async def track_visitors_middleware(request: Request, call_next):
         return PlainTextResponse("Not Found", status_code=404)
 
     # 0. Yönetici (Admin) kendi tarayıcısından gezerken ziyaretçi listesine ve okunma sayacına ASLA ekleme
-    if request.cookies.get("ga_admin") == "1":
+    if _is_valid_admin_session(request):
         request.state.is_human_visitor = False
         resp = await call_next(request)
         return _apply_security_headers(resp)
@@ -860,8 +892,9 @@ async def serve_image(filename: str, request: Request):
     if os.path.exists(local_path) and os.path.getsize(local_path) >= 6000:
         return FileResponse(local_path, headers=_img_headers)
 
-    # 3. Hafif RAM önbelleğinde (en fazla 32 görsel, ~2 MB) varsa anında sun
-    cached_bytes = _IMAGE_MEM_CACHE.get(safe_name)
+    # 3. Hafif RAM önbelleğinde (en fazla 16 görsel) varsa anında sun
+    with _IMAGE_MEM_LOCK:
+        cached_bytes = _IMAGE_MEM_CACHE.get(safe_name)
     if cached_bytes:
         mtype = "image/png" if safe_name.lower().endswith(".png") else ("image/webp" if safe_name.lower().endswith(".webp") else "image/jpeg")
         return Response(content=cached_bytes, media_type=mtype, headers=_img_headers)
@@ -870,9 +903,10 @@ async def serve_image(filename: str, request: Request):
     try:
         data = await asyncio.wait_for(asyncio.to_thread(database.get_image, safe_name), timeout=12.0)
         if data and len(data) >= 6000:
-            if len(_IMAGE_MEM_CACHE) >= 16:
-                _IMAGE_MEM_CACHE.pop(next(iter(_IMAGE_MEM_CACHE)), None)
-            _IMAGE_MEM_CACHE[safe_name] = data
+            with _IMAGE_MEM_LOCK:
+                if len(_IMAGE_MEM_CACHE) >= 16 and _IMAGE_MEM_CACHE:
+                    _IMAGE_MEM_CACHE.pop(next(iter(_IMAGE_MEM_CACHE)), None)
+                _IMAGE_MEM_CACHE[safe_name] = data
             mtype = "image/png" if safe_name.lower().endswith(".png") else ("image/webp" if safe_name.lower().endswith(".webp") else "image/jpeg")
             return Response(content=data, media_type=mtype, headers=_img_headers)
     except Exception:
@@ -1359,15 +1393,16 @@ _TURBO_FRESH_TTL = 300
 _TURBO_STALE_MAX = 1800
 
 def get_turbo_page_swr(key: str):
-    item = _TURBO_PAGE_CACHE.get(key)
-    if not item:
+    with _TURBO_LOCK:
+        item = _TURBO_PAGE_CACHE.get(key)
+        if not item:
+            return None, True
+        age = time.time() - item["ts"]
+        if age < _TURBO_FRESH_TTL:
+            return item["html"], False
+        if age < _TURBO_STALE_MAX:
+            return item["html"], True
         return None, True
-    age = time.time() - item["ts"]
-    if age < _TURBO_FRESH_TTL:
-        return item["html"], False
-    if age < _TURBO_STALE_MAX:
-        return item["html"], True
-    return None, True
 
 def get_turbo_page(key: str):
     html, needs_refresh = get_turbo_page_swr(key)
@@ -1376,14 +1411,15 @@ def get_turbo_page(key: str):
 def set_turbo_page(key: str, html: str):
     global _TURBO_PAGE_CACHE
     now = time.time()
-    if len(_TURBO_PAGE_CACHE) >= 16:
-        # Render 512MB RAM koruması: en fazla 16 aktif sayfayı RAM'de tut (<3 MB)
-        _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < _TURBO_STALE_MAX}
-        if len(_TURBO_PAGE_CACHE) >= 14:
-            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:6]
-            for k in oldest_keys:
-                _TURBO_PAGE_CACHE.pop(k, None)
-    _TURBO_PAGE_CACHE[key] = {"html": html, "ts": now}
+    with _TURBO_LOCK:
+        if len(_TURBO_PAGE_CACHE) >= 16:
+            # Render 512MB RAM koruması: en fazla 16 aktif sayfayı RAM'de tut (<3 MB)
+            _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < _TURBO_STALE_MAX}
+            if len(_TURBO_PAGE_CACHE) >= 14:
+                oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:6]
+                for k in oldest_keys:
+                    _TURBO_PAGE_CACHE.pop(k, None)
+        _TURBO_PAGE_CACHE[key] = {"html": html, "ts": now}
 
 def _spawn_turbo_refresh(key: str, builder_fn):
     with _TURBO_REFRESH_LOCK:
@@ -1404,8 +1440,9 @@ def clear_turbo_cache(refresh_now: bool = False):
     global _TURBO_PAGE_CACHE, _CATEGORY_WIDGETS_CACHE, _CATEGORY_WIDGETS_CACHE_TIME
     # Bayatlayan kopyaları silmek yerine FRESH TTL dışına çekip SWR ile 0 ms hizmet verirken arka planda tazele
     stale_ts = time.time() - _TURBO_FRESH_TTL - 5
-    for _v in _TURBO_PAGE_CACHE.values():
-        _v["ts"] = min(float(_v.get("ts") or stale_ts), stale_ts)
+    with _TURBO_LOCK:
+        for _v in _TURBO_PAGE_CACHE.values():
+            _v["ts"] = min(float(_v.get("ts") or stale_ts), stale_ts)
     _CATEGORY_WIDGETS_CACHE_TIME = 0
     _INDEX_CACHE["delta_ts"] = 0
     try:
@@ -1416,8 +1453,9 @@ def clear_turbo_cache(refresh_now: bool = False):
         with _WIDGETS_REFRESH_LOCK:
             _refresh_category_widgets_sync()
         stale_ts2 = time.time() - _TURBO_FRESH_TTL - 5
-        for _v in _TURBO_PAGE_CACHE.values():
-            _v["ts"] = min(float(_v.get("ts") or stale_ts2), stale_ts2)
+        with _TURBO_LOCK:
+            for _v in _TURBO_PAGE_CACHE.values():
+                _v["ts"] = min(float(_v.get("ts") or stale_ts2), stale_ts2)
 
 def _indexable_id_set():
     """RAM'de hazır dizinlenebilir ID kümesini döner; boşsa arka plan taramasını tetikler."""
@@ -1892,7 +1930,6 @@ def _is_panel_session_valid(tok: str) -> bool:
 
 # /panel herkese açık adresi güvenlik için kapatıldı; yalnızca gizli yönetim adresi aktiftir.
 @app.get(f"/{PANEL_SECRET_SLUG}", response_class=HTMLResponse)
-@app.get("/yonetim-71453", response_class=HTMLResponse)
 def admin_panel(request: Request):
     is_authed = _is_panel_session_valid(request.cookies.get("ga_panel_auth", ""))
     if is_authed:
@@ -1971,7 +2008,7 @@ def admin_panel(request: Request):
         context={"stats": stats, "panel_slug": PANEL_SECRET_SLUG, "ad_settings": ad_settings, "panel_authed": is_authed}
     )
     if is_authed:
-        response.set_cookie(key="ga_admin", value="1", max_age=3600*24*30, httponly=False)
+        response.set_cookie(key="ga_admin", value="1", max_age=3600*24*30, httponly=False, secure=True, samesite="lax", path="/")
     return response
 
 @app.post("/api/panel/verify-pin")
@@ -1981,6 +2018,7 @@ async def panel_verify_pin(request: Request):
     tok = _new_panel_session()
     if tok:
         resp.set_cookie(key="ga_panel_auth", value=tok, max_age=3600*24*30, httponly=True, secure=True, samesite="lax", path="/")
+        resp.set_cookie(key="ga_admin", value="1", max_age=3600*24*30, httponly=False, secure=True, samesite="lax", path="/")
     return resp
 
 @app.post("/api/panel/logout")
@@ -1988,6 +2026,7 @@ async def panel_logout(request: Request):
     _PANEL_SESSIONS.pop(request.cookies.get("ga_panel_auth", ""), None)
     resp = JSONResponse({"ok": True})
     resp.delete_cookie(key="ga_panel_auth", path="/")
+    resp.delete_cookie(key="ga_admin", path="/")
     return resp
 
 @app.post("/api/panel/fetch-now")
@@ -2017,14 +2056,25 @@ def panel_publish_breaking(
 
     img_path = ""
     if image_url:
+        if not _is_safe_public_http_url(image_url):
+            raise HTTPException(status_code=400, detail="Geçersiz veya izin verilmeyen görsel adresi.")
         try:
-            r = requests.get(image_url, timeout=10)
+            r = requests.get(image_url, timeout=10, stream=True, allow_redirects=False)
             if r.status_code == 200:
+                chunks = []
+                total_bytes = 0
+                for chunk in r.iter_content(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    total_bytes += len(chunk)
+                    if total_bytes > 10 * 1024 * 1024:
+                        raise ValueError("Görsel 10 MB sınırını aşıyor.")
+                    chunks.append(chunk)
                 import hashlib
                 fname = f"post_{hashlib.md5(title.encode()).hexdigest()[:10]}.jpg"
                 img_path = os.path.join(OUTPUT_DIR, fname)
                 with open(img_path, "wb") as f:
-                    f.write(r.content)
+                    f.write(b"".join(chunks))
         except Exception as e:
             print(f"Görsel indirme hatası: {e}")
 
@@ -2036,12 +2086,15 @@ def panel_publish_breaking(
         source=source.strip(),
         category=category.strip()
     )
+    if not slug:
+        return JSONResponse({"ok": False, "error": "Makale kaydedilemedi (geçerli görsel gerekli veya mükerrer haber)."}, status_code=400)
     site_url = f"{config.SITE_URL}/haber/{slug}"
     global _CATEGORY_WIDGETS_CACHE_TIME
     clear_turbo_cache()
     _CATEGORY_WIDGETS_CACHE_TIME = 0
 
     try:
+        import telegram_notifier
         tg_text = f"🚨 <b>{title}</b>\n\n{summary}"
         if img_path and os.path.exists(img_path):
             telegram_notifier.send_telegram_news(img_path, tg_text, site_url)
@@ -2297,9 +2350,12 @@ def _process_viral_video_job(
             "step_text": "📲 5/5: Telegram kanalına ve web sitesine yayınlanıyor..."
         })
 
+        clean_caption = (ai_cap.get("caption") or "").strip() if isinstance(ai_cap, dict) else ""
+
         tg_ok = False
         if pub_tg:
             try:
+                import telegram_notifier
                 tg_res = telegram_notifier.send_telegram_video(res["video_path"], clean_caption, news_link="")
                 tg_ok = (tg_res is not False)
             except Exception as e:
@@ -2371,12 +2427,27 @@ async def panel_viral_video(
 
     has_uploaded_file = False
     if video_file and video_file.filename:
-        import shutil
-        with open(raw_path, "wb") as f:
-            shutil.copyfileobj(video_file.file, f)
+        def _save_upload_limited():
+            written = 0
+            max_bytes = 100 * 1024 * 1024
+            with open(raw_path, "wb") as f:
+                while True:
+                    chunk = video_file.file.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    written += len(chunk)
+                    if written > max_bytes:
+                        raise HTTPException(status_code=413, detail="Video boyutu en fazla 100 MB olabilir.")
+                    f.write(chunk)
+        await asyncio.to_thread(_save_upload_limited)
         has_uploaded_file = True
     elif not video_url.strip():
         raise HTTPException(status_code=400, detail="Lütfen bir video dosyası seçin veya video linki girin.")
+
+    if len(VIDEO_JOBS) >= 50:
+        old_jobs = sorted(VIDEO_JOBS.keys(), key=lambda k: float((VIDEO_JOBS[k] or {}).get("started_at", 0)))[:15]
+        for ok_id in old_jobs:
+            VIDEO_JOBS.pop(ok_id, None)
 
     VIDEO_JOBS[vid_id] = {
         "job_id": vid_id,
@@ -2517,6 +2588,8 @@ async def save_panel_ad_settings(request: Request):
             if k in data:
                 database.set_setting(k, str(data[k]))
         _ADS_TXT_CACHE["ts"] = 0.0
+        _AD_SETTINGS_CACHE["ts"] = 0.0
+        clear_turbo_cache()
     await asyncio.to_thread(_save_all)
     return {"ok": True, "message": "Reklam ve Google ayarları başarıyla kaydedildi!"}
 
@@ -2569,19 +2642,20 @@ async def submit_ihbar(
             if not (content[4:8] == b"ftyp" or content[:4] == b"\x1a\x45\xdf\xa3"):
                 raise HTTPException(status_code=400, detail="Geçersiz video dosyası.")
         else:
-            # Gerçek resim mi? Pillow ile doğrula ve temiz JPEG olarak yeniden kaydet
-            # (gizli kod/çift format temizlenir, ihbarcının GPS/EXIF konum bilgisi silinir)
+            # Gerçek resim mi? Pillow ile doğrula ve temiz JPEG olarak yeniden kaydet (event loop bloklanmaz)
             try:
                 from io import BytesIO
                 from PIL import Image
-                with Image.open(BytesIO(content)) as probe:
-                    probe.verify()
-                with Image.open(BytesIO(content)) as im:
-                    im = im.convert("RGB")
-                    im.thumbnail((2400, 2400))
-                    buf = BytesIO()
-                    im.save(buf, format="JPEG", quality=88)
-                    content = buf.getvalue()
+                def _sanitize_img(raw_bytes: bytes) -> bytes:
+                    with Image.open(BytesIO(raw_bytes)) as probe:
+                        probe.verify()
+                    with Image.open(BytesIO(raw_bytes)) as im:
+                        im = im.convert("RGB")
+                        im.thumbnail((2400, 2400))
+                        buf = BytesIO()
+                        im.save(buf, format="JPEG", quality=88)
+                        return buf.getvalue()
+                content = await asyncio.to_thread(_sanitize_img, content)
             except HTTPException:
                 raise
             except Exception:
@@ -2597,8 +2671,10 @@ async def submit_ihbar(
                 saved_path = os.path.join(OUTPUT_DIR, out_name)
                 media_type = "photo"
                 studio_link_line = f"\n\n🖼️ Görsel Linki:\n{config.PUBLIC_MEDIA_BASE}/images/{out_name}"
-            with open(saved_path, "wb") as f:
-                f.write(content)
+            def _write_ihbar():
+                with open(saved_path, "wb") as f:
+                    f.write(content)
+            await asyncio.to_thread(_write_ihbar)
 
     report_text = (
         f"🚨 [YENİ OKUYUCU İHBARI GELDİ!]\n\n"
@@ -2941,7 +3017,7 @@ def article_detail(request: Request, slug: str):
             threading.Thread(target=get_live_earthquakes, args=(100,), daemon=True).start()
         if not _vb_sl and (article.get("category") or "") == "Spor":
             threading.Thread(target=_ls_vb.get_live_superlig, daemon=True).start()
-        _vb_html = value_blocks.build(article, raw_content, _indexable_articles(), market=_vb_market, superlig=_vb_sl, quakes=_vb_quakes)
+        _vb_html = value_blocks.build(article, raw_content, (_INDEX_CACHE.get("rows") or []), market=_vb_market, superlig=_vb_sl, quakes=_vb_quakes)
         if _vb_html:
             raw_content = raw_content + "\n" + _vb_html
     except Exception as _vb_e:
@@ -3407,10 +3483,10 @@ async def hava_city_page(request: Request, city_slug: str):
     return await asyncio.to_thread(_render_hava, request, city_slug, True)
 
 @app.api_route("/super-lig-puan-durumu", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def superlig_page(request: Request):
+def superlig_page(request: Request):
     """Canlı Trendyol Süper Lig Puan Durumu (Genel / İç Saha / Deplasman) ve 34 Haftalık Tam Fikstür Sayfası."""
     import live_services
-    superlig = await asyncio.to_thread(live_services.get_live_superlig)
+    superlig = live_services.get_live_superlig()
     widgets = get_cached_category_widgets()
     sport_articles = widgets.get("sports_articles") or database.get_articles(limit=9, category="Spor")
     if len(sport_articles) < 6:
@@ -3923,10 +3999,10 @@ async def robots(request: Request):
     )
 
 @app.get("/site-haritasi", response_class=HTMLResponse)
-async def html_sitemap(request: Request):
+def html_sitemap(request: Request):
     """Ziyaretçiler için sade, hızlı yüklenen (~35 KB) HTML Site Haritası: tüm bölümler, rehberler ve her kategoriden son 15 haber.
     Tam arşiv arama motoru botları için /sitemap.xml içinde eksiksiz yer alır."""
-    articles = await asyncio.to_thread(_indexable_articles)
+    articles = _indexable_articles()
     if not articles:
         articles = database.get_articles(limit=120)
     cat_order = ["Gündem", "Ekonomi", "Teknoloji", "Spor", "Otomobil", "Sağlık", "Eğitim", "Dünya"]
@@ -3970,17 +4046,24 @@ def _is_human_browser_request(request: Request) -> bool:
     return "text/html" in accept and "mozilla" in ua
 
 def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_path: str) -> HTMLResponse:
+    import html as _html_mod
+    safe_title = _html_mod.escape(title or "")
+    safe_subtitle = _html_mod.escape(subtitle or "")
     rows_html = []
     for i, r in enumerate(rows, 1):
+        safe_label = _html_mod.escape(str(r.get("label") or ""))
+        safe_loc = _html_mod.escape(str(r.get("loc") or ""))
+        safe_date = _html_mod.escape(str(r.get("date") or "-"))
+        safe_prio = _html_mod.escape(str(r.get("prio") or "0.8"))
         rows_html.append(f"""
         <tr class="hover:bg-slate-50 transition border-b border-slate-200">
             <td class="py-3.5 px-4 text-xs font-extrabold text-slate-700">{i}</td>
             <td class="py-3.5 px-4">
-                <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-0.5">{r.get('label', '')}</div>
-                <a href="{r['loc']}" target="_blank" class="text-xs font-semibold text-blue-600 hover:text-red-600 hover:underline break-all">{r['loc']}</a>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-0.5">{safe_label}</div>
+                <a href="{safe_loc}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:text-red-600 hover:underline break-all">{safe_loc}</a>
             </td>
-            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">{r.get('date', '-')}</td>
-            <td class="py-3.5 px-4 text-right"><span class="px-2.5 py-1 rounded-md bg-slate-900 text-xs font-bold text-white">{r.get('prio', '0.8')}</span></td>
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">{safe_date}</td>
+            <td class="py-3.5 px-4 text-right"><span class="px-2.5 py-1 rounded-md bg-slate-900 text-xs font-bold text-white">{safe_prio}</span></td>
         </tr>""")
     html_str = f"""<!DOCTYPE html>
 <html lang="tr">
@@ -3988,7 +4071,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
-    <title>{title} | Gündem Analizi</title>
+    <title>{safe_title} | Gündem Analizi</title>
     <link rel="icon" type="image/png" href="/assets/logo-128.png">
     <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <style>
@@ -3999,8 +4082,8 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
 <body class="min-h-screen py-10 px-4">
     <div class="max-w-5xl mx-auto space-y-6">
         <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-md">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">{title}</h1>
-            <p class="text-xs sm:text-sm text-slate-600 mb-5">{subtitle}</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">{safe_title}</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">{safe_subtitle}</p>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow transition">← Gündem Analizi Anasayfasına Dön</a>
             </div>
@@ -4081,8 +4164,8 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
         "source": src_val,
         "category": cat_norm,
         "image_path": m.get("image_path") or "",
-        "created_at": str(m.get("created_at") or ""),
-        "updated_at": str(m.get("updated_at") or ""),
+        "created_at": database._to_tr_str(m.get("created_at")),
+        "updated_at": database._to_tr_str(m.get("updated_at")),
     }
     combined_v = raw_c + "\n" + legacy_c
     _vs = _extract_valid_video_src(combined_v)
@@ -4105,7 +4188,7 @@ def _load_index_snapshot_from_db() -> list:
     if _INDEX_CACHE.get("rows"):
         return _INDEX_CACHE["rows"]
     try:
-        raw = database.get_setting("indexable_snapshot_v1", "")
+        raw = database.get_setting("indexable_snapshot_v2", "")
         if not raw:
             return []
         import json as _json
@@ -4139,7 +4222,7 @@ def _save_index_snapshot_to_db(rows: list, max_id: int, sig: str) -> None:
             ensure_ascii=False,
             separators=(",", ":"),
         )
-        database.set_setting("indexable_snapshot_v1", payload)
+        database.set_setting("indexable_snapshot_v2", payload)
     except Exception:
         pass
 
