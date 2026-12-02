@@ -172,10 +172,12 @@ def sleep_until(target_ts: float, allow_flash: bool = False):
         if allow_flash and not _xp_sleep.is_quiet_hours() and (now_s - last_flash_check) >= 600:
             last_flash_check = now_s
             last = last_posted_ts()
-            if (now_s - last) >= 20 * 60:
+            elapsed = now_s - last
+            if elapsed >= 25 * 60:
                 try:
                     import run_x_cycle as _rxc
-                    if _rxc.has_flash_breaking_candidate():
+                    has_market = bool(_rxc._due_market_slot(_rxc.load_history()))
+                    if has_market or (elapsed >= 35 * 60 and _rxc.has_flash_breaking_candidate()):
                         print("⚡ [X Flaş Şerit] Sıcak kırılma / piyasa bülteni tespit edildi, bekleme kesiliyor.")
                         return
                 except Exception:
@@ -203,7 +205,7 @@ def main():
                 break
 
         last = last_posted_ts()
-        jitter_sec = random.uniform(-360.0, 360.0)
+        jitter_sec = random.uniform(-300.0, 300.0)
         due = (last + INTERVAL_MIN * 60 + jitter_sec) if last else time.time()
         if due > time.time():
             if due > deadline:
@@ -253,7 +255,7 @@ def main():
         print(f"🔁 Paylaşım yapılamadı, {RETRY_MIN} dk sonra tekrar denenecek ({tr(retry_ts)}).")
         sleep_until(retry_ts)
 
-    print(f"🏁 [X 45dk Döngüsü] Bitti: {tr(time.time())}")
+    print(f"🏁 [X Gündüz Akışı] Bitti: {tr(time.time())}")
 
 
 if __name__ == "__main__":

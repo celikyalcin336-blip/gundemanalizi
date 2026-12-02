@@ -410,16 +410,38 @@ _X_BORING_CORP_RE = re.compile(
     r"sermaye\s+artırım\w*|tahvil\s+ihrac\w*|konferansında\s+konuştu|finansal\s+sonuçlarını\s+açıkladı)\b",
     re.I,
 )
+_X_TR_RELEVANCE_RE = re.compile(
+    r"\b(türkiye\w*|türk\w*|istanbul\w*|ankara\w*|izmir\w*|tbmm|erdoğan|tcmb|meb|ösym|sgk|tüik)\b",
+    re.I,
+)
+_X_FOREIGN_ONLY_RE = re.compile(
+    r"\b(ingiltere\w*|fransa\w*|almanya\w*|japonya\w*|avustralya\w*|kanada\w*|pekin\w*|tokyo\w*|londra\w*)\b",
+    re.I,
+)
+_X_GLOBAL_MACRO_RE = re.compile(
+    r"\b(altın\w*|dolar\w*|bitcoin\w*|fed\b|nato\b|trump|putin|savaş\w*)\b",
+    re.I,
+)
+_X_TRUE_FLASH_RE = re.compile(
+    r"\b(şehit\w*|terör\s+saldır\w*|bombalı\s+saldır\w*|deprem\w*|sokağa\s+çıkma|olağanüstü\s+hal|"
+    r"faiz\s+karar\w*|asgari\s+ücret\s+(?:belli\s+oldu|açıklandı)|enflasyon\s+açıklandı|"
+    r"büyük\s+operasyon\w*|tutuklandı|gözaltına\s+alındı|istifa\s+etti|görevden\s+alındı)\b",
+    re.I,
+)
 
 
 def _social_priority_adjustment(title: str, summary: str = "") -> int:
-    """Sosyal medya (X) etkileşim önceliği: cüzdan ekonomisi + acil asayiş/şehit/operasyon artı, boş KAP/şirket eksi."""
+    """Sosyal medya (X) etkileşim önceliği: Türkiye + cüzdan ekonomisi + acil asayiş/şehit artı, boş KAP/uzak dış eksi."""
     text = f"{title or ''} {summary or ''}"
     delta = 0
     if _X_WALLET_BOOST_RE.search(text):
         delta += 55
     if _X_BREAKING_SOCIAL_BOOST_RE.search(text):
         delta += 95
+    if _X_TR_RELEVANCE_RE.search(text):
+        delta += 45
+    elif _X_FOREIGN_ONLY_RE.search(text) and not _X_GLOBAL_MACRO_RE.search(text):
+        delta -= 70
     if _X_BORING_CORP_RE.search(text):
         delta -= 65
     return delta
@@ -427,9 +449,9 @@ def _social_priority_adjustment(title: str, summary: str = "") -> int:
 
 def has_flash_breaking_candidate() -> bool:
     """
-    20 dakikalık X Flaş Hızlı Şeridi kontrolü:
+    Gerçek ulusal kırılma & piyasa özeti flaş kontrolü:
     - Bekleyen hafta içi 09:30 / 18:15 piyasa özeti varsa veya
-    - Son 36 dk (<=0.60 saat) içinde yayınlanmış, hiç paylaşılmamış yüksek puanlı (>=280) haber varsa True döner.
+    - Son 30 dk (<=0.50 saat) içinde yayınlanmış, _X_TRUE_FLASH_RE eşleşen ve ham skoru >=160 olan haber varsa True döner.
     """
     if x_poster.is_quiet_hours():
         return False
@@ -443,7 +465,7 @@ def has_flash_breaking_candidate() -> bool:
         import news_fetcher
         for art in pool[:15]:
             age_h = _article_age_hours(art.get("created_at", ""))
-            if age_h > 0.60:
+            if age_h > 0.50:
                 continue
             title = (art.get("title") or "").strip()
             summary = (art.get("summary") or "").strip()
@@ -454,8 +476,10 @@ def has_flash_breaking_candidate() -> bool:
             eff_cat = detect_effective_category(title, summary, art.get("category", "Gündem"))
             if not x_poster.is_worthy_for_x(title, summary, eff_cat)[0]:
                 continue
-            sc = news_fetcher.calculate_virality_score(title, summary, eff_cat) + _social_priority_adjustment(title, summary) + 180
-            if sc >= 280:
+            if not _X_TRUE_FLASH_RE.search(f"{title} {summary}"):
+                continue
+            raw_sc = news_fetcher.calculate_virality_score(title, summary, eff_cat) + _social_priority_adjustment(title, summary)
+            if raw_sc >= 160:
                 return True
     except Exception:
         return False
@@ -566,7 +590,8 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
                 print(f"⏩ [Mükerrer Haber Kalkanı] Atlandı: {title[:35]}... ({dup_reason})")
             continue
 
-        worthy, w_reason = x_poster.is_worthy_for_x(title, summary, category)
+        eff_cat = art.get("effective_category") or detect_effective_category(title, summary, category)
+        worthy, w_reason = x_poster.is_worthy_for_x(title, summary, eff_cat)
         if not worthy:
             history.append({"slug": slug, "title": title, "status": "skipped", "reason": w_reason, "ts": time.time()})
             save_history(history)
@@ -595,7 +620,6 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
             print(f"⏩ [Görsel Zorunlu] Gerçek fotoğrafı olmayan (yazılı kart) haber atlandı: {title[:40]}")
             continue
 
-        eff_cat = art.get("effective_category") or category
         is_special = bool(art.get("is_special"))
         attempts += 1
         print(f"🎯 [X Paylaşım Adayı] Kategori: {eff_cat} | Yaş: {art.get('age_hours', '?')}s | Skor: {art.get('virality_score', 0)} | Başlık: {title}")

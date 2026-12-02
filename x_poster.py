@@ -23,9 +23,8 @@ TWITTER_CT0 = os.getenv("TWITTER_CT0", "").strip()
 
 TR_TZ = timezone(timedelta(hours=3))
 
-# Tweet sıklığı (Saatte 1 tweet - Tam saat başı kilit tamponu: 45 dk)
-# Tweet sıklığı (Tam 45 dakikalık ritim - Kilit tamponu: 38.0 dk)
-X_COOLDOWN_MINUTES = float(os.getenv("X_COOLDOWN_MINUTES", 45.0))
+# Tweet sıklığı (Tam 50 dakikalık alt kilit tamponu)
+X_COOLDOWN_MINUTES = float(os.getenv("X_COOLDOWN_MINUTES", 50.0))
 
 _X_HARD_BAN_RE = re.compile(
     r"\b(intihar\w*|cinsel\s+(?:istismar|taciz)\w*)\b",
@@ -37,6 +36,12 @@ _X_NO_QUESTION_RE = re.compile(
     r"gözaltı\w*|tutuklan\w*|kara\s+para|vurgun\w*|operasyon\w*|kaza\w*|deprem\w*)\b",
     re.I,
 )
+_X_FOREIGN_SCIENCE_FILLER_RE = re.compile(
+    r"\b(ingiltere|fransa|almanya|japonya|avustralya|kanada|isveç|norveç|finlandiya)"
+    r"'(?:da|de)\s+(?:geliştirilen|yapılan\s+araştırma|bilim\s+insanları|araştırmacılar)\b",
+    re.I,
+)
+_X_TR_CONTEXT_RE = re.compile(r"\b(türkiye\w*|türk\w*|ankara\w*|istanbul\w*)\b", re.I)
 
 # -------------------------------------------------------------
 # 🛡️ ÇÖP & TIK TUZAĞI (CLICKBAIT) ENGELLEYİCİ LİSTESİ
@@ -62,6 +67,7 @@ JUNK_KEYWORDS = [
     "teknik servis", "onarım rehberi", "laptop kullanıcıları", "nasıl yapılır",
     "tayland'da tanıttı", "asbest", "kongo", "ebola",
     "avustralya'da", "kolombiya", "şili", "peru",
+    "yaşam öyküsü", "yılın rengi", "pantone", "dergisinde", "dergisine konuştu", "uzay silahı",
 ]
 
 # X'te Yüksek Etkileşim ve Tıklama Getiren Öncelikli Konular
@@ -87,7 +93,7 @@ def is_worthy_for_x(title: str, summary: str = "", category: str = "Gündem") ->
     - Çöp/magazin/tık tuzağı içerikleri eler.
     - Sadece X okuyucusunun ilgisini çekecek yüksek değerli haberlere onay verir.
     """
-    clean_text = f"{title} {summary}".lower()
+    clean_text = f"{title} {summary}".replace("İ", "i").replace("I", "ı").lower()
 
     if len(title.strip()) < 22:
         return False, "Başlık çok kısa veya özensiz."
@@ -98,6 +104,9 @@ def is_worthy_for_x(title: str, summary: str = "", category: str = "Gündem") ->
 
     if _X_HARD_BAN_RE.search(clean_text):
         return False, "Platform kırmızı çizgisi (intihar/istismar) nedeniyle atlandı."
+
+    if _X_FOREIGN_SCIENCE_FILLER_RE.search(clean_text) and not _X_TR_CONTEXT_RE.search(clean_text):
+        return False, "Türkiye ilgisi olmayan yabancı bilim/sağlık dolgu haberi atlandı."
 
     norm_cat = category.strip().title()
 
@@ -211,15 +220,115 @@ def _maybe_append_discussion_question(title: str, is_special: bool = False) -> s
     return ""
 
 
-def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: bool = False, max_chars: int = 255) -> str:
+_X_HASHTAG_RULES = (
+    (r"\bfenerbahçe\w*\b", "#Fenerbahçe"),
+    (r"\bgalatasaray\w*\b", "#Galatasaray"),
+    (r"\bbeşiktaş\w*\b", "#Beşiktaş"),
+    (r"\btrabzonspor\w*\b", "#Trabzonspor"),
+    (r"\bsüper\s+lig\w*\b", "#SüperLig"),
+    (r"\bmilli\s+takım\w*\b", "#MilliTakım"),
+    (r"\basgari\s+ücret\w*\b", "#AsgariÜcret"),
+    (r"\bemekli\w*\b", "#Emekli"),
+    (r"\benflasyon\w*|\btüfe\b|\btüik\b", "#Enflasyon"),
+    (r"\bdolar\w*\b", "#Dolar"),
+    (r"\baltın\w*|\bgram\s+altın\b|\bçeyrek\b", "#Altın"),
+    (r"\bborsa\w*|\bbist\s*100?\b", "#Borsa"),
+    (r"\bakaryakıt\w*|\bbenzin\w*|\bmotorin\w*|\blpg\b", "#Akaryakıt"),
+    (r"\bfaiz\w*|\btcmb\b|\bmerkez\s+bankası\b", "#Faiz"),
+    (r"\bkira\w*\b", "#Kira"),
+    (r"\bvergi\w*|\bötv\b|\bkdv\b|\bmtv\b", "#Vergi"),
+    (r"\bmemur\w*\b", "#Memur"),
+    (r"\bdeprem\w*\b", "#Deprem"),
+    (r"\bşehit\w*\b", "#Şehit"),
+    (r"\bterör\w*\b", "#Terör"),
+    (r"\bbeyoğlu\w*\b", "#Beyoğlu"),
+    (r"\bistanbul\w*\b", "#İstanbul"),
+    (r"\bankara\w*\b", "#Ankara"),
+    (r"\bizmir\w*\b", "#İzmir"),
+    (r"\bmeb\b|\bmill[iî]\s+eğitim\w*\b", "#MEB"),
+    (r"\bösym\b", "#ÖSYM"),
+    (r"\byks\b", "#YKS"),
+    (r"\bkpss\b", "#KPSS"),
+    (r"\btbmm\b|\bmeclis\w*\b", "#TBMM"),
+    (r"\bnato\b", "#NATO"),
+    (r"\btogg\b", "#TOGG"),
+    (r"\bbaykar\b|\bkızılelma\b|\bkaan\b", "#Baykar"),
+    (r"\byapay\s+zeka\w*\b", "#YapayZeka"),
+    (r"\botomobil\w*|\belektrikli\s+araç\w*\b", "#Otomobil"),
+    (r"\bsağlık\w*|\bhastane\w*|\bmhrs\b", "#Sağlık"),
+)
+
+_X_CAT_HASHTAG_MAP = {
+    "ekonomi": "#Ekonomi",
+    "dünya": "#Dünya",
+    "dunya": "#Dünya",
+    "spor": "#Spor",
+    "teknoloji": "#Teknoloji",
+    "otomobil": "#Otomobil",
+    "sağlık": "#Sağlık",
+    "saglik": "#Sağlık",
+    "eğitim": "#Eğitim",
+    "egitim": "#Eğitim",
+    "gündem": "#Gündem",
+    "gundem": "#Gündem",
+}
+
+
+def _build_smart_x_hashtags(
+    title: str,
+    category: str = "Gündem",
+    is_special: bool = False,
+    is_market: bool = False,
+) -> str:
+    """18+ takipçili organik büyüme için daima tam 2 adet yüksek aramalı temiz konu etiketi döner."""
+    if is_market:
+        return "#Dolar #Altın"
+
+    low = (title or "").replace("İ", "i").replace("I", "ı").lower()
+    cat_low = (category or "Gündem").replace("İ", "i").replace("I", "ı").strip().lower()
+    cat_tag = _X_CAT_HASHTAG_MAP.get(cat_low, "#Gündem")
+
+    topic_tag = ""
+    for pat, tag in _X_HASHTAG_RULES:
+        if re.search(pat, low, re.I):
+            topic_tag = tag
+            break
+    if not topic_tag:
+        topic_tag = cat_tag
+
+    if is_special:
+        first = "#Analiz"
+        second = topic_tag if topic_tag != first else "#Ekonomi"
+        return f"{first} {second}"
+
+    first = "#SonDakika"
+    second = topic_tag if topic_tag != first else cat_tag
+    if second == first:
+        second = "#Türkiye"
+    return f"{first} {second}"
+
+
+def _compose_crisp_x_post(
+    title: str,
+    candidate_sentences: list,
+    category: str = "Gündem",
+    is_special: bool = False,
+    max_chars: int = 255,
+) -> str:
     """
-    X algoritmasına uygun, hashtagsiz ve "Daha fazla göster"e takılmayan tek bakışta okunan paylaşım kurar:
+    X algoritmasına uygun, "Daha fazla göster"e takılmayan tek bakışta okunan paylaşım kurar:
     - Başlık üstte (Özel Dosyada 📊, güncel haberde 🔴)
-    - Altına başlığı tekrar etmeyen, somut bilgi veren 1-2 tam cümle (asla ... ile yarıda kesilmez).
+    - Altına başlığı tekrar etmeyen, somut bilgi veren 1-2 tam cümle (asla ... ile yarıda kesilmez)
+    - En sonda 2 adet yüksek aramalı konu etiketi (#SonDakika + #Konu).
     """
     clean_title = _clean_x_headline(title)
     icon = "📊" if is_special else "🔴"
     head = f"{icon} {clean_title}" if clean_title else icon
+    tags = _build_smart_x_hashtags(clean_title, category=category, is_special=is_special)
+    hard_cap = 275
+    tags_reserve = (len(tags) + 2) if tags else 0
+    eff_limit = min(max_chars, hard_cap - tags_reserve)
+
     chosen = []
     cur_len = len(head) + 2  # + "\n\n"
     title_low = clean_title.lower()
@@ -233,11 +342,11 @@ def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: boo
         if not s_clean.endswith((".", "!", "?")):
             s_clean += "."
         add_len = len(s_clean) + (1 if chosen else 0)
-        if chosen and (len(chosen) >= 2 or cur_len + add_len > max_chars):
+        if chosen and (len(chosen) >= 2 or cur_len + add_len > eff_limit):
             break
-        if not chosen and cur_len + add_len > max_chars:
-            # 1. cümle biraz uzunsa ama başlık + cümle 275'i geçmiyorsa yine de tek cümle olarak al
-            if cur_len + add_len <= 275:
+        if not chosen and cur_len + add_len > eff_limit:
+            # 1. cümle biraz uzunsa ama etiketlerle beraber 275'i geçmiyorsa yine de tek cümle olarak al
+            if cur_len + add_len + tags_reserve <= hard_cap:
                 chosen.append(s_clean)
             break
         chosen.append(s_clean)
@@ -246,15 +355,17 @@ def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: boo
     body = " ".join(chosen).strip()
     post = f"{head}\n\n{body}".strip() if body else head
     hook_q = _maybe_append_discussion_question(clean_title, is_special=is_special)
-    if hook_q and len(post) + len(hook_q) + 2 <= 275:
+    if hook_q and len(post) + len(hook_q) + 2 + tags_reserve <= hard_cap:
         post = f"{post}\n\n{hook_q}"
+    if tags and len(post) + len(tags) + 2 <= hard_cap:
+        post = f"{post}\n\n{tags}"
     return post
 
 
 def format_x_tweet(title: str, summary: str, site_url: str = "", category: str = "Gündem", is_special: bool = False) -> str:
-    """X akışında tek bakışta okunan, hashtagsiz ve cümleleri tam biten haber metni üretir."""
+    """X akışında tek bakışta okunan, 2 akıllı etiketli ve cümleleri tam biten haber metni üretir."""
     sents = smart_sentence_split(strip_all_urls(summary)) if summary else []
-    return _compose_crisp_x_post(title, sents, is_special=is_special, max_chars=255)
+    return _compose_crisp_x_post(title, sents, category=category, is_special=is_special, max_chars=255)
 
 
 _UI_NOISE_PATTERNS = (
@@ -341,14 +452,14 @@ def fetch_full_article_text(site_url: str) -> str:
 
 
 def format_x_long_post(title: str, full_text: str, category: str = "Gündem", max_chars: int = 255, is_special: bool = False) -> str:
-    """X (Twitter) akışında göz yormayan, hashtagsiz ve tek bakışta okunan vurucu haber formatı."""
+    """X (Twitter) akışında göz yormayan, 2 akıllı etiketli ve tek bakışta okunan vurucu haber formatı."""
     clean_title = _clean_x_headline(title)
     paras = [strip_all_urls(p).strip() for p in (full_text or "").split("\n\n")]
     paras = [p for p in paras if p and p.lower() != clean_title.lower() and not _is_ui_noise_paragraph(p)]
     lead_sents = smart_sentence_split(paras[0]) if paras else []
     if not lead_sents and len(paras) > 1:
         lead_sents = smart_sentence_split(paras[1])
-    return _compose_crisp_x_post(title, lead_sents, is_special=is_special, max_chars=max_chars)
+    return _compose_crisp_x_post(title, lead_sents, category=category, is_special=is_special, max_chars=max_chars)
 
 
 def _pack_sentences_to_limit(sentences: list, prefix: str = "", suffix: str = "", limit: int = 265, max_sents: int = 2) -> str:
@@ -371,9 +482,9 @@ def _pack_sentences_to_limit(sentences: list, prefix: str = "", suffix: str = ""
     return f"{prefix}{' '.join(chosen)}{suffix}".strip()
 
 
-def build_special_dossier_thread(title: str, full_text: str, summary: str = "") -> list:
+def build_special_dossier_thread(title: str, full_text: str, summary: str = "", category: str = "Gündem") -> list:
     """
-    Yalçın Çelik Özel Dosyaları için %100 linksiz & hashtagsiz 3 tweetlik bilgi zinciri (🧵) üretir.
+    Yalçın Çelik Özel Dosyaları için %100 linksiz & 2 akıllı etiketli 3 tweetlik bilgi zinciri (🧵) üretir.
     Yeterli gövde cümlesi çıkmazsa tek tweetlik liste döner.
     """
     clean_title = _clean_x_headline(title)
@@ -387,14 +498,18 @@ def build_special_dossier_thread(title: str, full_text: str, summary: str = "") 
                 all_sents.append(s)
 
     if len(all_sents) < 4:
-        return [format_x_long_post(clean_title, full_text, is_special=True) if paras else format_x_tweet(clean_title, summary, is_special=True)]
+        return [format_x_long_post(clean_title, full_text, category=category, is_special=True) if paras else format_x_tweet(clean_title, summary, category=category, is_special=True)]
 
+    spec_tags = _build_smart_x_hashtags(clean_title, category=category, is_special=True)
     t1_head = f"📊 {clean_title}\n\n"
-    t1_tail = "\n\nÖne çıkan resmi detaylar 🧵👇"
-    t1 = _pack_sentences_to_limit(all_sents[:2], prefix=t1_head, suffix=t1_tail, limit=270, max_sents=1)
+    t1_tail = f"\n\nÖne çıkan resmi detaylar 🧵👇\n\n{spec_tags}"
+    t1 = _pack_sentences_to_limit(all_sents[:2], prefix=t1_head, suffix=t1_tail, limit=275, max_sents=1)
     used_t1_first = bool(t1)
     if not t1:
-        t1 = f"📊 {clean_title}\n\nÖne çıkan resmi detaylar 🧵👇"[:270]
+        fallback_t1 = f"📊 {clean_title}\n\nÖne çıkan resmi detaylar 🧵👇\n\n{spec_tags}"
+        if len(fallback_t1) > 275:
+            fallback_t1 = f"📊 {clean_title}\n\n{spec_tags}"[:275]
+        t1 = fallback_t1
 
     rest = all_sents[1:] if used_t1_first else all_sents
     t2 = _pack_sentences_to_limit(rest[:3], prefix="1/ ", suffix="", limit=265, max_sents=2)
@@ -411,12 +526,12 @@ def build_special_dossier_thread(title: str, full_text: str, summary: str = "") 
 
     if t1 and t2 and t3 and t2 != t3:
         return [strip_all_urls(t) for t in (t1, t2, t3)]
-    return [format_x_long_post(clean_title, full_text, is_special=True)]
+    return [format_x_long_post(clean_title, full_text, category=category, is_special=True)]
 
 
 def build_market_brief_tweet(slot: str = "open") -> str:
     """
-    Canlı /api/market-rates verisiyle %100 linksiz, hashtagsiz sabah (09:30) / akşam (18:15) piyasa özeti üretir.
+    Canlı /api/market-rates verisiyle %100 linksiz, 2 akıllı etiketli sabah (09:30) / akşam (18:15) piyasa özeti üretir.
     """
     resp = requests.get("https://xn--gndemanalizi-dlb.com.tr/api/market-rates", timeout=12)
     if resp.status_code != 200:
@@ -453,6 +568,7 @@ def build_market_brief_tweet(slot: str = "open") -> str:
 
     now_tr = datetime.now(TR_TZ)
     date_lbl = now_tr.strftime("%d.%m.%Y")
+    tags = _build_smart_x_hashtags("", is_market=True)
     if slot == "close":
         head = f"🔔 Piyasalar Günü Nasıl Kapattı? ({date_lbl} • 18:15)"
         tail = "Yarın piyasalar sizce nasıl açılır?"
@@ -460,7 +576,10 @@ def build_market_brief_tweet(slot: str = "open") -> str:
         head = f"📊 Piyasalarda Güne Başlarken ({date_lbl} • 09:30)"
         tail = "Gün sonu kapanış verileri 18:15'te paylaşılacak."
 
-    tweet = f"{head}\n\n" + "\n".join(lines) + f"\n\n{tail}"
+    body = "\n".join(lines)
+    tweet = f"{head}\n\n{body}\n\n{tail}\n\n{tags}"
+    if len(tweet) > 275:
+        tweet = f"{head}\n\n{body}\n\n{tags}"
     return strip_all_urls(tweet)[:275].strip()
 
 
@@ -734,6 +853,31 @@ def post_market_brief_to_x(slot: str = "open", force: bool = False) -> dict:
     return res
 
 
+def _prepare_clean_x_photo(image_path: str) -> str:
+    """
+    X akışı için ham haber fotoğrafını metin/bant bindirmeden temiz RGB JPEG olarak hazırlar.
+    (Büyük X haber hesapları gibi görseli kirletmeden tıklanabilir doğal görünüm sağlar.)
+    """
+    if not image_path or not os.path.exists(image_path):
+        return ""
+    try:
+        out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+        os.makedirs(out_dir, exist_ok=True)
+        out_path = os.path.join(out_dir, f"x_clean_{int(time.time() * 1000)}.jpg")
+        with Image.open(image_path) as img:
+            rgb = img.convert("RGB")
+            w, h = rgb.size
+            if w > 1600:
+                new_h = max(1, int(round(h * (1600.0 / float(w)))))
+                rgb = rgb.resize((1600, new_h), Image.Resampling.LANCZOS)
+            rgb.save(out_path, format="JPEG", quality=92, optimize=True)
+        if os.path.exists(out_path) and os.path.getsize(out_path) > 4000:
+            return out_path
+    except Exception as e:
+        print(f"⚠️ X temiz fotoğraf hazırlama istisnası: {e}")
+    return image_path
+
+
 def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optional[str] = None,
                       category: str = "Gündem", force: bool = False, is_special: bool = False) -> dict:
     """
@@ -754,26 +898,10 @@ def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optio
     if not allowed:
         return {"status": "skipped", "reason": f"Zamanlama: {time_reason}"}
 
-    # 3. Görseli Editoryal Haber Kartına Dönüştür
-    final_media = image_path
-    try:
-        import image_generator
-        card_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-        os.makedirs(card_dir, exist_ok=True)
-        card_out = os.path.join(card_dir, f"x_card_{int(time.time())}.jpg")
-        created_card = image_generator.create_x_editorial_card(
-            image_input=image_path,
-            title=title,
-            category=category,
-            output_path=card_out
-        )
-        if created_card and os.path.exists(created_card):
-            final_media = created_card
-            print(f"🎨 [X Editoryal Kart Hazırlandı: {final_media}]")
-    except Exception as e:
-        print(f"⚠️ X editoryal kart oluşturma istisnası: {e}")
+    # 3. Ham Haber Fotoğrafını Temiz JPEG Olarak Hazırla (Üstüne bant/rozet basmadan)
+    final_media = _prepare_clean_x_photo(image_path) or image_path
 
-    # 4. Tweet Metnini Hazırla: Özel Dosyalarda 3'lü linksiz zincir, haberlerde tek bakışta vurucu tweet (<= 255 krk)
+    # 4. Tweet Metnini Hazırla: Özel Dosyalarda 3'lü linksiz zincir, haberlerde tek bakışta vurucu tweet (<= 275 krk)
     short_text = format_x_tweet(title, summary, site_url, category, is_special=is_special)
     full_text = fetch_full_article_text(site_url)
     tweet_text = format_x_long_post(title, full_text, category, is_special=is_special) if len(full_text) > len(summary or "") else short_text
@@ -782,7 +910,7 @@ def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optio
     if not final_media or not os.path.exists(final_media):
         return {"status": "error", "reason": "Görsel üretilemedi - görselsiz tweet atılmaz"}
     if is_special and len(full_text) >= 350:
-        thread_tweets = build_special_dossier_thread(title, full_text, summary=summary)
+        thread_tweets = build_special_dossier_thread(title, full_text, summary=summary, category=category)
         res = post_thread_playwright(thread_tweets, media_path=final_media, title=title, fallback_text=short_text)
     else:
         res = post_tweet_playwright(tweet_text, media_path=final_media, title=title, fallback_text=short_text)
