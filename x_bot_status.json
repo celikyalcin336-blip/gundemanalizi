@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 21:21:43",
+  "last_check": "2026-12-02 22:17:07",
   "result": "posted",
-  "last_post": "2026-12-02 21:21:43",
-  "next_planned": "2026-12-02 22:21:43",
+  "last_post": "2026-12-02 22:17:07",
+  "next_planned": "2026-12-02 23:17:07",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 18:21:19] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.87s | Skor: 265 | Başlık: Adalet Bakanlığı bünyesindeki birim geçmiş yıllara ait cinayet dosyalarını aydınlattı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Adalet Bakanlığı bünyesindeki birim geçmiş yıllara ait cinayet dosyalarını aydınlattı\n"
+  "log_tail": "[2026-12-02 19:16:45] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.11s | Skor: 400 | Başlık: İflas eden yapay zeka platformu kullanıcı verilerini satmaya hazırlanıyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İflas eden yapay zeka platformu kullanıcı verilerini satmaya hazırlanıyor\n"
 }

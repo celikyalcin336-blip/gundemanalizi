@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "mason-greenwood-transfer-soylentileri-ve-avrupa-kuluplerinin-ilgisi",
-    "title": "Mason Greenwood Transfer Söylentileri ve Avrupa Kulüplerinin İlgisi",
-    "summary": "Fenerbahçe forması giyen Mason Greenwood, sergilediği gol ve asist performansıyla Avrupa devlerinin transfer listesinde yer alıyor. Oyuncunun devre arasında takımdan ayrılıp ayrılmayacağı futbol kamuoyunda tartışılıyor.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795082216.4875655
-  },
-  {
     "slug": "kpss-ortaogretim-sinavi-aday-cevaplari-ve-kitapciklari-erisime-acildi",
     "title": "KPSS Ortaöğretim Sınavı Aday Cevapları ve Kitapçıkları Erişime Açıldı",
     "summary": "ÖSYM, 25 Ekim tarihinde uygulanan 2026-KPSS Ortaöğretim Sınavı katılımcıları için değerlendirme sonuçlarını ve optik okuyucu verilerini çevrim içi platformda erişime sundu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796235703.368388
+  },
+  {
+    "slug": "iflas-eden-yapay-zeka-platformu-kullanici-verilerini-satmaya-hazirlaniyor",
+    "title": "İflas eden yapay zeka platformu kullanıcı verilerini satmaya hazırlanıyor",
+    "summary": "Yapay zeka sohbet platformu Character. AI iflas sürecinde kullanıcı verilerini satışa çıkararak ABD'deki milyonlarca hesabı risk altına soktu.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796239027.453657
   }
 ]
