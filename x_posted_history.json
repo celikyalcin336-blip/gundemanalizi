@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "nvidia-cin-piyasasinda-h200-sevkiyatini-tamamen-durdurdu",
-    "title": "Nvidia Çin Piyasasında H200 Sevkiyatını Tamamen Durdurdu",
-    "summary": "Nvidia, Çin'e yönelik lisanslı Hopper mimarili veri merkezi ürünleri ile H200 yapay zeka çiplerinin sevkiyatına son verdiğini duyurdu.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795025011.2351897
-  },
-  {
     "slug": "aston-martin-dijital-tasarimi-dakar-rallisi-icin-gercege-donusturuyor",
     "title": "Aston Martin Dijital Tasarımı Dakar Rallisi İçin Gerçeğe Dönüştürüyor",
     "summary": "Lüks otomobil üreticisi Aston Martin, video oyunu için tasarlanan kurgusal arazi aracını gerçeğe uyarlayarak çöl yarışına katılma kararı aldı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796176105.2238014
+  },
+  {
+    "slug": "turk-f-16-savas-ucaklari-romanya-hava-sahasinda-gorev-ustlendi",
+    "title": "Türk F-16 savaş uçakları Romanya hava sahasında görev üstlendi",
+    "summary": "Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, Ankara'daki Romanya Milli Günü resepsiyonunda Türkiye'ye ait beş adet F-16 savaş uçağının NATO görevi kapsamında Romanya'da uçmaya başladığını açıkladı.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796178857.2640347
   }
 ]
