@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "mevsimsel-depresyon-belirtileri-ve-gun-isigi-azalmasinin-etkileri",
-    "title": "Mevsimsel Depresyon Belirtileri Ve Gün Işığı Azalmasının Etkileri",
-    "summary": "Uzmanlar sonbahar ve kış aylarında gün ışığının azalmasıyla ortaya çıkan mevsimsel depresyon belirtilerine karşı uyarıda bulunuyor.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795049535.1250083
-  },
-  {
     "slug": "suudi-arabistan-baskenti-riyad-hedef-alinan-saldirilarla-sarsildi",
     "title": "Suudi Arabistan Başkenti Riyad Hedef Alınan Saldırılarla Sarsıldı",
     "summary": "Yemen merkezli Husilerin füzelerle düzenlediği saldırılar Suudi Arabistan'ın başkenti Riyad'da şiddetli patlamalara yol açtı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796198333.2609398
+  },
+  {
+    "slug": "ingilterede-gelistirilen-yapay-zeka-yazilimi-kalp-krizini-on-yil-onceden",
+    "title": "İngiltere'de geliştirilen yapay zeka yazılımı kalp krizini on yıl önceden öngörebiliyor",
+    "summary": "Oxford Üniversitesi araştırmacıları tarafından geliştirilen Ca Ri-Heart isimli yazılım, koroner damarları çevreleyen yağ dokusundaki iltihabı tespit ederek kalp krizi riskini yıllar öncesinden ortaya çıkarıyor.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796200759.3628054
   }
 ]
