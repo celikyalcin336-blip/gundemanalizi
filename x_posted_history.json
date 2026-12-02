@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "modern-surucu-teknolojilerinde-kritik-donanim-tercihleri-ve-cozunurluk-kriterler",
-    "title": "Modern Sürücü Teknolojilerinde Kritik Donanım Tercihleri ve Çözünürlük Kriterleri",
-    "summary": "Araç içi kayıt cihazları basit ön cam donanımı olmaktan çıkarak çift yönlü takip ve park güvenliği sağlayan gelişmiş sistemlere dönüştü.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795041364.773488
-  },
-  {
     "slug": "anthropic-halka-arzinda-beklenti-ustu-fiyatlama-ve-kuresel-piyasalar",
     "title": "Anthropic Halka Arzında Beklenti Üstü Fiyatlama ve Küresel Piyasalar",
     "summary": "Teknoloji şirketi Anthropic PBC, halka arz sürecinde hisse başına fiyatı öngörülen aralığın üzerine çıkararak 83 dolar olarak belirledi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796190692.5778244
+  },
+  {
+    "slug": "market_open_2026-12-02",
+    "title": "Canlı Piyasa Özeti (open)",
+    "summary": "📊 Piyasalarda Güne Başlarken (02.12.2026 • 09:30)\n\n💵 Dolar: 50,90 TL (▲ %0,20)\n💶 Euro: 55,27 TL (▼ %0,63)\n🪙 Gram Altın: 6.053,38 TL (▼ %0,08)\n₿ Bitcoin: $59.931 (▼ %0,79)\n\nGün sonu kapanış verileri 18:15'te paylaşılacak.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796192518.4655771
   }
 ]

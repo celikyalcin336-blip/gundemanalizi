@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 08:51:32",
+  "last_check": "2026-12-02 09:21:58",
   "result": "posted",
-  "last_post": "2026-12-02 08:51:32",
-  "next_planned": "2026-12-02 09:36:32",
+  "last_post": "2026-12-02 09:21:58",
+  "next_planned": "2026-12-02 10:06:58",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 05:51:12] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Yurt dışı telefon IMEI kaydı, 120+1... (Birebir slug eşleşmesi: yurt-disi-telefon-imei-kaydi-120120-gun-kurali-ve-e-devlet-dijital-guvenlik)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Emeklilik borçlanması yapacaklar iç... (Birebir slug eşleşmesi: emeklilik-borclanmasi-yapacaklar-icin-yil-sonu-basvuru-uyarisi)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.11s | Skor: 290 | Başlık: Japon yeni dolar karşısında temmuz ayından bu yana en düşük seviyeye geriledi\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796190673.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Japon yeni dolar karşısında temmuz ayından bu yana en düşük seviyeye geriledi\n"
+  "log_tail": "[2026-12-02 06:21:40] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Piyasa özeti (open) paylaşıldı: @gndmanalizi\n"
 }
