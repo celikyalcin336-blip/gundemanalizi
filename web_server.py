@@ -175,7 +175,7 @@ def bot_background_worker():
     - Harici subprocess açmaz (Render 512MB RAM sınırını aşmamak için bellek içi çalışır).
     - 60 saniyede bir kontrol eder, haber yayını sonrası gc.collect() ile RAM'i tamamen temizler.
     """
-    time.sleep(8)
+    time.sleep(30)
     print("🚀 [Otonom Bot] Arka plan haber işçisi aktif edildi (Hafif Bellek-İçi Mod)...")
     import gc
 
@@ -794,7 +794,7 @@ async def serve_image(filename: str, request: Request):
     try:
         data = await asyncio.wait_for(asyncio.to_thread(database.get_image, safe_name), timeout=12.0)
         if data and len(data) >= 6000:
-            if len(_IMAGE_MEM_CACHE) >= 32:
+            if len(_IMAGE_MEM_CACHE) >= 16:
                 _IMAGE_MEM_CACHE.pop(next(iter(_IMAGE_MEM_CACHE)), None)
             _IMAGE_MEM_CACHE[safe_name] = data
             mtype = "image/png" if safe_name.lower().endswith(".png") else ("image/webp" if safe_name.lower().endswith(".webp") else "image/jpeg")
@@ -1297,11 +1297,11 @@ def get_turbo_page(key: str):
 def set_turbo_page(key: str, html: str):
     global _TURBO_PAGE_CACHE
     now = time.time()
-    if len(_TURBO_PAGE_CACHE) >= 48:
-        # Render 512MB RAM koruması: en fazla 48 aktif sayfayı RAM'de tut (<10 MB)
+    if len(_TURBO_PAGE_CACHE) >= 24:
+        # Render 512MB RAM koruması: en fazla 24 aktif sayfayı RAM'de tut (<5 MB)
         _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < _TURBO_STALE_MAX}
-        if len(_TURBO_PAGE_CACHE) >= 40:
-            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:16]
+        if len(_TURBO_PAGE_CACHE) >= 20:
+            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:8]
             for k in oldest_keys:
                 _TURBO_PAGE_CACHE.pop(k, None)
     _TURBO_PAGE_CACHE[key] = {"html": html, "ts": now}
@@ -3961,7 +3961,7 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
 
 # ==================== SİTE HARİTASI (SINIRSIZ, ÖNBELLEKLİ) ====================
 _SITEMAP_CHUNK = 1000                      # her alt haritada en fazla 1000 haber (Google sınırı 50.000)
-_SITEMAP_TTL = 900                         # 15 dakikada bir tazelenir
+_SITEMAP_TTL = 3600                        # 60 dakikada bir tam tarama (yeni haberler delta ile 2ms'de eklenir)
 _INDEX_MEMO = {}                           # id -> {"slug","created_at","len","ok"}
 _INDEX_CACHE = {"ts": 0, "rows": [], "sig": "", "max_id": 0, "delta_ts": 0}
 _INDEX_LOCK = threading.Lock()
@@ -4022,7 +4022,10 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
 
 
 def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
+    import gc
     with _INDEX_LOCK:
+        rows = []
+        meta_max = 0
         with database.get_connection() as conn:
             if not cur_sig:
                 try:
@@ -4040,26 +4043,55 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
                 }
             except Exception:
                 google_slugs = set()
-            try:
-                meta = [dict(r) for r in conn.execute(
-                    "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content, "
-                    "CASE WHEN LOWER(COALESCE(content_legacy, '')) LIKE '%<video%' THEN content_legacy ELSE '' END AS content_legacy "
-                    "FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
-                ).fetchall()]
-            except Exception:
-                meta = [dict(r) for r in conn.execute(
-                    "SELECT id, slug, title, summary, source, category, image_path, created_at, content FROM articles WHERE COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200 ORDER BY id DESC"
-                ).fetchall()]
-        rows = []
-        for m in meta:
-            d = _build_indexable_row(m, google_slugs=google_slugs)
-            if d is not None:
-                rows.append(d)
+
+            cursor_id = 10 ** 9
+            chunk_size = 150
+            use_legacy_col = True
+            while True:
+                if use_legacy_col:
+                    try:
+                        chunk = [dict(r) for r in conn.execute(
+                            "SELECT id, slug, title, summary, source, category, image_path, created_at, updated_at, content, "
+                            "CASE WHEN LOWER(COALESCE(content_legacy, '')) LIKE '%<video%' THEN content_legacy ELSE '' END AS content_legacy "
+                            "FROM articles WHERE (COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200) "
+                            "AND id < ? ORDER BY id DESC LIMIT ?",
+                            (cursor_id, chunk_size),
+                        ).fetchall()]
+                    except Exception:
+                        use_legacy_col = False
+                        chunk = [dict(r) for r in conn.execute(
+                            "SELECT id, slug, title, summary, source, category, image_path, created_at, content "
+                            "FROM articles WHERE (COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200) "
+                            "AND id < ? ORDER BY id DESC LIMIT ?",
+                            (cursor_id, chunk_size),
+                        ).fetchall()]
+                else:
+                    chunk = [dict(r) for r in conn.execute(
+                        "SELECT id, slug, title, summary, source, category, image_path, created_at, content "
+                        "FROM articles WHERE (COALESCE(category, '') = 'Analiz' OR LENGTH(COALESCE(content, '')) >= 1200) "
+                        "AND id < ? ORDER BY id DESC LIMIT ?",
+                        (cursor_id, chunk_size),
+                    ).fetchall()]
+                if not chunk:
+                    break
+                for m in chunk:
+                    mid = int(m.get("id") or 0)
+                    if mid > meta_max:
+                        meta_max = mid
+                    d = _build_indexable_row(m, google_slugs=google_slugs)
+                    if d is not None:
+                        rows.append(d)
+                next_cursor = min((int(m.get("id") or 0) for m in chunk), default=0)
+                is_last = len(chunk) < chunk_size or next_cursor <= 0 or next_cursor >= cursor_id
+                cursor_id = next_cursor
+                del chunk
+                if is_last:
+                    break
+        gc.collect()
         try:
             sig_mid = int(str(cur_sig).split("_", 1)[0]) if "_" in str(cur_sig) else 0
         except Exception:
             sig_mid = 0
-        meta_max = max((int(m.get("id") or 0) for m in meta), default=0)
         now_ts = time.time()
         _INDEX_CACHE["rows"] = rows
         _INDEX_CACHE["ts"] = now_ts

@@ -350,7 +350,7 @@ def _run_bot_internal(max_items: int = 1, force: bool = False):
             return 0
         if minutes_passed < prep_start_minute:
             now_ts = time.time()
-            if (now_ts - _LAST_HOT_CHECK_TS) < 300.0:
+            if (now_ts - _LAST_HOT_CHECK_TS) < 600.0:
                 return 0
             _LAST_HOT_CHECK_TS = now_ts
             hot_only = True

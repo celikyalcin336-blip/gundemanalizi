@@ -514,7 +514,11 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
         feed_url = feed_info["url"]
 
         try:
-            parsed = feedparser.parse(feed_url)
+            _rss_resp = requests.get(feed_url, timeout=6, headers={"User-Agent": "Mozilla/5.0 (compatible; GundemAnaliziBot/1.0)"})
+            if _rss_resp.status_code != 200 or not _rss_resp.content:
+                continue
+            parsed = feedparser.parse(_rss_resp.content[:1_500_000])
+            del _rss_resp
             for entry in parsed.entries[:limit_per_feed]:
                 title = sanitize_news_text(clean_html(entry.get("title", "")))
                 link = entry.get("link", "")
@@ -650,6 +654,7 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                     unposted_news.append(new_item)
                 else:
                     backup_6_10h.append(new_item)
+            del parsed
         except Exception as e:
             print(f"[{feed_name}] RSS okunurken hata oluştu: {e}")
 
@@ -659,6 +664,8 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
 
     # En taze ve en çok aranan/merak edilen haberi en başa al
     unposted_news.sort(key=lambda x: x.get("score", 0), reverse=True)
+    import gc
+    gc.collect()
     return unposted_news
 
 if __name__ == "__main__":
