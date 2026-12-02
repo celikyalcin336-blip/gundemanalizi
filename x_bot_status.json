@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 00:14:51",
+  "last_check": "2026-12-03 01:15:14",
   "result": "posted",
-  "last_post": "2026-12-03 00:14:51",
-  "next_planned": "2026-12-03 01:14:51",
+  "last_post": "2026-12-03 01:15:14",
+  "next_planned": "2026-12-03 02:15:14",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 21:14:21] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: İflas eden yapay zeka platformu kul... (Birebir slug eşleşmesi: iflas-eden-yapay-zeka-platformu-kullanici-verilerini-satmaya-hazirlaniyor)\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.42s | Skor: 245 | Başlık: Uluslararası ceza Mahkemesi Filistin soruşturmasında delil toplama faaliyetlerini sürdürüyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Uluslararası ceza Mahkemesi Filistin soruşturmasında delil toplama faaliyetlerini sürdürüyor\n"
+  "log_tail": "[2026-12-02 22:14:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.75s | Skor: 290 | Başlık: Limon fiyatlarında tarladan markete uzanan fiyat uçurumu ortaya çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Limon fiyatlarında tarladan markete uzanan fiyat uçurumu ortaya çıktı\n"
 }
