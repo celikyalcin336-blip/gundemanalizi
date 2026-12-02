@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "yapay-zeka-yanilgisi-baltimore-okulunda-polis-baskinina-yol-acti",
-    "title": "Yapay Zeka Yanılgısı Baltimore Okulunda Polis Baskınına Yol Açtı",
-    "summary": "ABD'nin Maryland eyaletinde yer alan Kenwood Lisesi önünde cips paketini silah sanan yapay zeka sisteminin tetiklediği polis baskını nedeniyle mahkemeye başvuruldu.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795065877.101324
-  },
-  {
     "slug": "giresunda-ehliyetsiz-surus-egitimi-trajediyle-sonlandi-otomobil-ucuruma-yuvarlan",
     "title": "Giresun'da Ehliyetsiz Sürüş Eğitimi Trajediyle Sonlandı: Otomobil Uçuruma Yuvarlandı",
     "summary": "Giresun'un Teyyaredüzü Mahallesi'nde eşinden direksiyon dersi alan ehliyetsiz sürücünün kullandığı aracın şarampole devrilmesi sonucu ağır bir kaza yaşandı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796215593.4133809
+  },
+  {
+    "slug": "ankaradaki-ortopedik-engelli-okulu-ogrencileri-gelecege-hazirliyor",
+    "title": "Ankara'daki ortopedik engelli okulu öğrencileri geleceğe hazırlıyor",
+    "summary": "Ankara Altındağ'da faaliyet gösteren ortopedik engellilere yönelik okulda ilkokuldan meslek lisesine kadar farklı kademelerde eğitim veriliyor.",
+    "category": "Eğitim",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796218999.3481357
   }
 ]
