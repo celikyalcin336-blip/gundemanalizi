@@ -492,12 +492,12 @@
     <!-- ÜST HEADER (BEYAZ KURUMSAL ÜST BAR + KIRMIZI KATEGORİ ŞERİDİ) -->
     <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm transition-all relative" style="background-color: #ffffff !important;">
         <div id="reading-progress" class="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-red-600 via-rose-500 to-amber-400 transition-all duration-75 w-0 shadow-sm shadow-red-500/80 z-50"></div>
-        <div class="max-w-6xl mx-auto px-4 py-2.5 sm:py-3 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Logo & Marka -->
-            <a href="/" class="flex items-center gap-3 group shrink-0">
-                <img src="/assets/logo-128.png" width="40" height="40" alt="Logo" class="w-10 h-10 rounded-full border-2 border-red-600 shadow-sm group-hover:scale-105 transition" onerror="this.onerror=null;this.src='/assets/logo.png';">
-                <div>
-                    <span class="text-xl font-black tracking-tight flex items-center gap-1" style="color: #0f172a !important;">
+            <a href="/" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+                <img src="/assets/logo-128.png" width="40" height="40" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-red-600 shadow-sm group-hover:scale-105 transition shrink-0" onerror="this.onerror=null;this.src='/assets/logo.png';">
+                <div class="min-w-0">
+                    <span class="text-base sm:text-xl font-black tracking-tight flex items-center gap-1 whitespace-nowrap" style="color: #0f172a !important;">
                         <span style="color: #0f172a !important;">GÜNDEM</span> <span style="color: #dc2626 !important;">ANALİZİ</span>
                     </span>
                     <p class="text-[9px] font-bold tracking-wider uppercase hidden sm:block" style="color: #64748b !important;">
@@ -507,17 +507,17 @@
             </a>
 
             <!-- Sağ Taraf: Arama, Ana Sayfa & Erişilebilirlik Butonları -->
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <form action="/" method="GET" class="relative hidden sm:flex items-center">
                     <input type="text" name="q" placeholder="Haber ara..." 
                            class="bg-slate-50 border border-slate-300 hover:border-slate-400 rounded-full pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-red-600 focus:bg-white w-36 md:w-48 transition shadow-xs"
                            style="background-color: #f8fafc !important; color: #0f172a !important;">
                     <span class="absolute left-2.5 text-slate-500 text-xs">🔍</span>
                 </form>
-                <a href="/" class="text-xs font-extrabold text-slate-900 hover:text-red-600 px-3 py-1.5 rounded-full border border-slate-300 bg-slate-100 hover:bg-slate-200 transition" style="color: #0f172a !important;">
+                <a href="/" class="text-[11px] sm:text-xs font-extrabold text-slate-900 hover:text-red-600 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-300 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap" style="color: #0f172a !important;">
                     ← Ana Sayfa
                 </a>
-                <button type="button" onclick="openA11yModal()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 font-bold text-xs px-3 py-1.5 rounded-full transition shadow-xs cursor-pointer" style="background-color: #2563eb !important; color: #ffffff !important;" title="Erişilebilirlik ve Kolay Okuma Modu" aria-label="Erişilebilirlik Menüsü">
+                <button type="button" onclick="openA11yModal()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-full transition shadow-xs cursor-pointer shrink-0" style="background-color: #2563eb !important; color: #ffffff !important;" title="Erişilebilirlik ve Kolay Okuma Modu" aria-label="Erişilebilirlik Menüsü">
                     <span class="text-sm" style="color: #ffffff !important;">♿</span>
                     <span class="hidden sm:inline" style="color: #ffffff !important;">Erişilebilirlik</span>
                 </button>

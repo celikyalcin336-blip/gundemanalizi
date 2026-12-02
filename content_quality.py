@@ -447,16 +447,25 @@ def _fast_clean_for_word_count(content: str) -> str:
     c = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", c, flags=re.S | re.I)
     c = re.sub(r'<ul[^>]*class=["\'][^"\']*ga-sources[^"\']*["\'][^>]*>.*?</ul>', " ", c, flags=re.S | re.I)
     seen_p = set()
+    seen_words_list = []
 
     def _keep_p(m):
         inner = m.group(1)
         if _is_generic(inner):
             return ""
-        p_key = re.sub(r"\W+", "", _norm(inner).lower())
+        p_norm = _norm(inner).lower()
+        p_key = re.sub(r"\W+", "", p_norm)
         if len(p_key) > 35:
             if p_key in seen_p:
                 return ""
             seen_p.add(p_key)
+        p_words = {w for w in re.findall(r"\w+", p_norm) if len(w) >= 4}
+        if len(p_words) >= 6:
+            for prev_w in seen_words_list:
+                m_cnt = min(len(p_words), len(prev_w))
+                if m_cnt >= 8 and (len(p_words & prev_w) / m_cnt) >= 0.65:
+                    return ""
+            seen_words_list.append(p_words)
         return m.group(0)
 
     c = re.sub(r"<p[^>]*>(.*?)</p>", _keep_p, c, flags=re.S)
@@ -495,13 +504,55 @@ def is_thin_article(
     return _body_word_count(content) < threshold
 
 
+_TEMPLATE_H2_VARIANTS = {
+    "öne çıkan veriler": (
+        "Gelişmenin Ayrıntıları",
+        "Sürecin Öne Çıkan Noktaları",
+        "İlk Bilgiler ve Resmi Çerçeve",
+        "Düzenlemenin Kapsamı",
+        "Kararın Ayrıntıları",
+        "Masadaki Temel Başlıklar",
+        "Saha Verileri ve Güncel Durum",
+        "Resmi Açıklamanın Detayları",
+        "Dikkat Çeken Unsurlar",
+        "Sektör ve Kamuoyu Yansımaları",
+    ),
+    "kaynakların öne çıkardığı detaylar": (
+        "Farklı Kaynaklardan Gelen Bilgiler",
+        "Açıklamalarda Öne Çıkan Başlıklar",
+        "Ajanslara Yansıyan Ayrıntılar",
+        "Kurumlardan Paylaşılan Notlar",
+    ),
+    "gündemde öne çıkan diğer başlıklar": (
+        "Gündemin Öne Çıkan Diğer Gelişmeleri",
+        "Öne Çıkan Yan Başlıklar",
+        "Sürece Eşlik Eden Gelişmeler",
+        "İlgili Diğer Gelişmeler",
+    ),
+}
+
+
 def diversify_article_layout(content: str, article_id: int = 0) -> str:
     """
-    Hiçbir ara başlığı (<h3>) silmeden, makalenin anlamsal bütünlüğünü ve tüm ara başlıklarını korur.
+    Aşırı tekrarlanan kalıp ara başlıkları ('Öne çıkan veriler' vb.) article_id'ye göre
+    deterministik olarak doğal gazetecilik alt başlıklarına dağıtır.
     """
     if not content:
         return content
-    return content
+
+    idx_counter = [0]
+
+    def _repl_h(m):
+        tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+        plain = _norm(inner).strip().replace("İ", "i").replace("I", "ı").lower()
+        choices = _TEMPLATE_H2_VARIANTS.get(plain)
+        if not choices:
+            return m.group(0)
+        pick = choices[(abs(int(article_id or 0)) + idx_counter[0]) % len(choices)]
+        idx_counter[0] += 1
+        return f"<{tag}{attrs}>{_html.escape(pick)}</{tag}>"
+
+    return re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", _repl_h, content, flags=re.S | re.I)
 
 
 def clean_source_name(source: str) -> str:

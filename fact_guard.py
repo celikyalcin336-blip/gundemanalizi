@@ -628,6 +628,19 @@ _TR_MONTH_LOC_RE = re.compile(
 )
 
 
+_TR_YEAR_WORD_DIGITS = {
+    "sıfır": "0", "bir": "1", "iki": "2", "üç": "3", "dört": "4",
+    "beş": "5", "altı": "6", "yedi": "7", "sekiz": "8", "dokuz": "9",
+}
+_TR_YEAR_202X_RE = re.compile(
+    r"\b(?:yirmi\s+yirmi|iki\s+bin\s+yirmi)\s+(sıfır|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz)\b",
+    re.I,
+)
+_TR_YEAR_201X_RE = re.compile(
+    r"\biki\s+bin\s+on\s+(sıfır|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz)\b",
+    re.I,
+)
+
 _TR_ONES_GT1 = {
     "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
 }
@@ -636,6 +649,12 @@ _TR_TENS = {
     "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40,
     "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90,
 }
+_TR_HUNDREDS_RE = re.compile(
+    r"\b(?:(?P<hmult>iki|üç|dört|beş|altı|yedi|sekiz|dokuz)\s+)?yüz"
+    r"(?:\s+(?P<tens>on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan))?"
+    r"(?:\s+(?P<ones>bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz))?\b",
+    re.I,
+)
 _TR_SPELLED_NUMS = {}
 for _k1, _v1 in _TR_ONES_GT1.items():
     _TR_SPELLED_NUMS[_k1] = str(_v1)
@@ -645,6 +664,7 @@ for _kt, _vt in _TR_TENS.items():
         _TR_SPELLED_NUMS[f"{_kt} {_k1}"] = str(_vt + _v1)
 
 _TR_QUANT_NUM_RE = re.compile(
+    r"(?P<prev>\b(?:yüz|bin|milyon|milyar|\d+)\s+)?"
     r"\b(" + "|".join(sorted(_TR_SPELLED_NUMS.keys(), key=len, reverse=True)) + r")\s+"
     r"(bin\w*|milyon\w*|milyar\w*|kişi\w*|turist\w*|yatırım\w*|fon\w*|şüpheli\w*|"
     r"gözaltı\w*|tutuklu\w*|yaralı\w*|ölü\b|yıl\w*|koltuk\w*|ekran\w*|araç\w*|"
@@ -654,7 +674,7 @@ _TR_QUANT_NUM_RE = re.compile(
 
 
 def sanitize_ai_translation_leaks(text: str) -> str:
-    """AI çeviri/kalıp kalıntılarını ('BM büromuzun', 'ofisimiz', 'iki aralıkta', nicelik rakamları) doğal Türkçeye düzeltir."""
+    """AI çeviri/kalıp kalıntılarını ('BM büromuzun', 'ofisimiz', 'iki aralıkta', nicelik rakamları/yıllar) doğal Türkçeye düzeltir."""
     if not text:
         return text
     s = text
@@ -664,6 +684,22 @@ def sanitize_ai_translation_leaks(text: str) -> str:
     s = re.sub(r"\bbüromuz\b", "kurum", s, flags=re.I)
     s = re.sub(r"\bofisimizin\b", "ilgili ofisin", s, flags=re.I)
     s = re.sub(r"\bajansımızın\b", "ajansın", s, flags=re.I)
+
+    # 1) Yazıyla açılmış yılları önce tam sayıya çevir (örn. 'yirmi yirmi beş' -> '2025')
+    s = _TR_YEAR_202X_RE.sub(lambda m: f"202{_TR_YEAR_WORD_DIGITS.get(_tr_lower(m.group(1)), '')}", s)
+    s = _TR_YEAR_201X_RE.sub(lambda m: f"201{_TR_YEAR_WORD_DIGITS.get(_tr_lower(m.group(1)), '')}", s)
+
+    # 2) Açık çok-kelimelik yüzlük sayıları çevir (çıplak tek 'yüz' korunur)
+    def _repl_hundred(m):
+        hm = _tr_lower(m.group("hmult") or "")
+        tm = _tr_lower(m.group("tens") or "")
+        om = _tr_lower(m.group("ones") or "")
+        if not hm and not tm and not om:
+            return m.group(0)
+        val = (_TR_ONES_GT1.get(hm, 1) * 100) + _TR_TENS.get(tm, 0) + _TR_ALL_ONES.get(om, 0)
+        return str(val)
+
+    s = _TR_HUNDREDS_RE.sub(_repl_hundred, s)
 
     def _repl_day(m):
         num_w = _tr_lower(m.group(1))
@@ -678,11 +714,13 @@ def sanitize_ai_translation_leaks(text: str) -> str:
     s = _TR_MONTH_LOC_RE.sub(_repl_day, s)
 
     def _repl_quant(m):
-        num_w = _tr_lower(m.group(1))
+        if m.group("prev"):
+            return m.group(0)
+        num_w = _tr_lower(m.group(2))
         digit = _TR_SPELLED_NUMS.get(num_w)
         if not digit:
             return m.group(0)
-        return f"{digit} {m.group(2)}"
+        return f"{digit} {m.group(3)}"
 
     s = _TR_QUANT_NUM_RE.sub(_repl_quant, s)
     return s

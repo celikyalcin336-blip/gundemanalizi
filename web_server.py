@@ -141,7 +141,8 @@ _BRAND_SAFETY_RE = re.compile(
     r"tecavüz\w*|fuhuş\w*|pornograf\w*|uyuşturucu\w*|yasaklı\s+madde\w*|yasa\s*dışı\s+bahis\w*|"
     r"kafa\s+kesti\w*|kanlı\s+bir\s+trajedi\w*|bir-kadina-kiydilar|kumsali-da-kaybettik|"
     r"silahli-saldiri\w*|(?:silahlı|terör|bombalı|bıçaklı|yumruklu|hava|füze|roket)\s+saldır\w*|otobüsüne\s+düzenlenen\s+saldır\w*|"
-    r"terör\s+örgüt\w*|trafik\s+terör\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|boğazını\s+kes\w*|bıçaklan\w*|kurşunlan\w*|"
+    r"terör\s+örgüt\w*|trafik\s+terör\w*|katliam\w*|cinayet\w*|vahşet\w*|öldürül\w*|öldürdü\w*|öldüreceğ\w*|kasten\s+öldürme\w*|boğazını\s+kes\w*|bıçakla\w*|silahla\s+yarala\w*|kurşunlan\w*|"
+    r"organize\s+suç\s+örgüt\w*\s+elebaş\w*|"
     r"şehit\s+(?:oldu|düştü|(?:\w+\s+){0,3}(?:asker\w*|polis\w*|jandarma\w*|komutan\w*|er\b))|helikopter\s+kazas\w*[^.]{0,60}şehit\w*|cesed\w*|ceset\w*|ölü\s+bulundu|"
     r"bebek\s+ölüm\w*|karnındaki\s+bebe\w*|bebeğini\s+kaybe[td]\w*|çocu(?:k|ğun)\w*\s+ölüm\w*|şüpheli\s+ölüm\w*|hayvan\w*\s+ölüm\w*|"
     r"\d+\s+ölü\b|hayatını\s+kaybe[td]\w*|yaşamını\s+yitir\w*|\b(?:bir|iki|\d+)\s+can\s+aldı\b|"
@@ -2925,6 +2926,14 @@ def article_detail(request: Request, slug: str):
         article["title"] = content_quality.clean_title_text(article.get("title") or "")
     article["summary"] = content_quality.clean_summary_text(article.get("summary") or "", article["title"])
     raw_content = content_quality.clean_article_html(raw_content)
+    if len((article.get("summary") or "").strip()) < 60:
+        for _pm in re.findall(r"<p[^>]*>(.*?)</p>", raw_content or "", flags=re.S | re.I):
+            _pt = content_quality._norm(_pm)
+            if len(_pt) >= 70 and "DEĞERLENDİRMESİ" not in _pt and "gundemanalizi" not in _pt.lower():
+                if len(_pt) > 155:
+                    _pt = _pt[:155].rsplit(" ", 1)[0].rstrip(".,;:") + "."
+                article["summary"] = _pt
+                break
     # Tek ortak dizin/sitemap kapısı: sayfa ile sitemap arasında ayrışma oluşmaz
     is_thin_article = not _article_is_indexable(article, cleaned_html=raw_content)
     # Google AdSense Yayıncı Kısıtlamaları (Marka Güvenliği): intihar, cinsel/çocuk istismarı, tecavüz, terör veya silahlı
@@ -4188,7 +4197,7 @@ def _load_index_snapshot_from_db() -> list:
     if _INDEX_CACHE.get("rows"):
         return _INDEX_CACHE["rows"]
     try:
-        raw = database.get_setting("indexable_snapshot_v2", "")
+        raw = database.get_setting("indexable_snapshot_v3", "")
         if not raw:
             return []
         import json as _json
@@ -4222,7 +4231,7 @@ def _save_index_snapshot_to_db(rows: list, max_id: int, sig: str) -> None:
             ensure_ascii=False,
             separators=(",", ":"),
         )
-        database.set_setting("indexable_snapshot_v2", payload)
+        database.set_setting("indexable_snapshot_v3", payload)
     except Exception:
         pass
 
