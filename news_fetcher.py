@@ -187,7 +187,11 @@ def is_valueless_clickbait(title: str, text: str) -> bool:
 
     # 3. Salt Soru Tuzakları (Bilgi vermeyen boş SEO tık tuzağı başlıkları)
     # Not: KPSS/YKS/sınav tercih tarihleri veya araç/ürün değerlendirmeleri gövdede veri taşıdığı için burada erken elenmez.
-    question_bait = ["saat kaçta", "yok satar", "hangi kanalda", "kaç gün kaldı", "nasıl yapılır?", "nedir, ne zaman"]
+    question_bait = [
+        "saat kaçta", "yok satar", "hangi kanalda", "kaç gün kaldı",
+        "nasıl yapılır?", "nedir, ne zaman", "okullar tatil mi", "var mı yok mu",
+        "deprem mi oldu", "az önce deprem",
+    ]
     if (title or "").count("?") >= 2 or any(qb in t_low for qb in question_bait):
         return True
     if (title or "").strip().endswith("?") and len((title or "").strip()) < 45 and not re.search(r'\b(lösev\w*|lösemi\w*|kanser\w*|verem\w*|tüberküloz\w*|tümör\w*|onkoloji\w*|kemoterapi\w*|diyabet\w*|tansiyon\w*|kolesterol\w*|kalp krizi\w*|inme\w*|felç\w*|alzheimer\w*|demans\w*|parkinson\w*|epilepsi\w*|sma\w*|otizm\w*|koah\w*|astım\w*|zatürre\w*|bronşit\w*|enfeksiyon\w*|virüs\w*|bakteri\w*|kızamık\w*|hepatit\w*|menenjit\w*|tiroid\w*|guatr\w*|anemi\w*|kansızlık\w*|kemik erimesi\w*)\b', f"{t_low} {(text or '').lower()}", re.I):
@@ -493,6 +497,7 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
     Çapraz RSS mükerrerlik koruması ve 5 katmanlı dedup içerir.
     """
     unposted_news = []
+    backup_6_10h = []
     seen_slug_map = {}
     seen_batch_items = []
     import difflib
@@ -520,16 +525,16 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                 if not title or not link:
                     continue
 
-                # 36 Saat Tazelik Kalkanı ve Anlık Haber Tazelik Puanı (UTC doğru saat hesabıyla)
-                age_hours = 4.0
+                # 6 Saat Sert Tazelik Kalkanı (6-10 saat yedek havuzda, >10 saat kesinlikle atlanır)
+                age_hours = 2.0
                 if entry.get('published_parsed'):
                     try:
                         pub_ts = calendar.timegm(entry.published_parsed)
                         age_hours = max(0.0, (time.time() - pub_ts) / 3600.0)
-                        if age_hours > 36.0:
+                        if age_hours > 10.0:
                             continue
                     except Exception:
-                        age_hours = 4.0
+                        age_hours = 2.0
 
                 # Somut veri/fiyat içermeyen, yalnızca soru sorup duran arama motoru tuzaklarını baştan ele
                 if is_valueless_clickbait(title, summary):
@@ -571,13 +576,15 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                             inter = len(w1 & w2)
                             ratio = inter / max(1, min(len(w1), len(w2)))
                             diff_c = bool(real_cat and prev_it.get("category") and real_cat != prev_it.get("category"))
-                            if (inter >= 4 and ratio >= 0.55) if diff_c else (inter >= 3 and ratio >= 0.50):
+                            if (inter >= 3 and ratio >= 0.45) if diff_c else (inter >= 3 and ratio >= 0.48):
                                 matched_prev = prev_it
                                 break
 
                 if matched_prev is not None:
                     # Mükerrer yayınlanmasın ama Çok Kaynaklı Sentez Motoru için kardeş kaynak olarak saklansın
                     sibs = matched_prev.setdefault("siblings", [])
+                    if age_hours < matched_prev.get("age_hours", 99.0):
+                        matched_prev["age_hours"] = round(age_hours, 2)
                     if feed_name != matched_prev.get("source") and len(sibs) < 5 and all(s.get("source") != feed_name for s in sibs):
                         sibs.append({
                             "hash": news_hash,
@@ -590,25 +597,33 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                         })
                     continue
 
-                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla + anlık tazelik + Google Trends TR bonusu
+                # Haberin viral/tüketici/cüzdan ilgi puanını hesapla + birincil tazelik + Google Trends TR bonusu
                 score = calculate_virality_score(title, summary, feed_name)
                 t_low_tr = title.replace("İ", "i").replace("I", "ı").lower()
-                if trend_entries and not _UNSAFE_PRIORITY_RE.search(t_low_tr):
+                is_trending = False
+                if age_hours <= 4.0 and trend_entries and not _UNSAFE_PRIORITY_RE.search(t_low_tr):
                     title_toks = _trend_tokens(title)
                     for tr_it in trend_entries:
                         kw_s = tr_it.get("kw") or ""
                         shared = len(title_toks & (tr_it.get("tokens") or set()))
                         if shared >= 2 or (len(kw_s) >= 6 and " " in kw_s and kw_s in t_low_tr):
-                            score += 85
+                            score += 160
+                            is_trending = True
                             break
-                if age_hours <= 2.0:
-                    score += 35
+                if age_hours <= 0.5:
+                    score += 260
+                elif age_hours <= 1.0:
+                    score += 220
+                elif age_hours <= 2.0:
+                    score += 165
+                elif age_hours <= 3.0:
+                    score += 110
+                elif age_hours <= 4.5:
+                    score += 55
                 elif age_hours <= 6.0:
-                    score += 20
-                elif age_hours > 24.0:
-                    score -= 40
-                elif age_hours > 12.0:
-                    score -= 20
+                    score += 10
+                else:
+                    score -= 80
                 # Görseli olan haberlere +10 avantaj puanı
                 if image_url:
                     score += 10
@@ -622,6 +637,8 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                     "source": feed_name,
                     "category": real_cat,
                     "published": published,
+                    "age_hours": round(age_hours, 2),
+                    "is_trending": is_trending,
                     "score": score,
                     "siblings": [],
                     "living_target": living_target,
@@ -629,11 +646,18 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
                 }
                 seen_slug_map[norm_slug] = new_item
                 seen_batch_items.append(new_item)
-                unposted_news.append(new_item)
+                if age_hours <= 6.0:
+                    unposted_news.append(new_item)
+                else:
+                    backup_6_10h.append(new_item)
         except Exception as e:
             print(f"[{feed_name}] RSS okunurken hata oluştu: {e}")
 
-    # En yüksek puanlı (en çok merak edilen, halkın cebine dokunan) haberi en başa al
+    # <= 6 saat içinde hiç yeni haber yoksa (çok nadir) 6-10 saatlik yedekten beslen
+    if not unposted_news and backup_6_10h:
+        unposted_news = backup_6_10h
+
+    # En taze ve en çok aranan/merak edilen haberi en başa al
     unposted_news.sort(key=lambda x: x.get("score", 0), reverse=True)
     return unposted_news
 

@@ -20,6 +20,7 @@ import telegram_notifier
 import threading
 
 _BOT_PROCESS_LOCK = threading.Lock()
+_LAST_HOT_CHECK_TS = 0.0
 
 def process_single_news(item: dict, pool: list = None) -> bool:
     """
@@ -264,16 +265,15 @@ def is_commodity_news(title: str) -> bool:
 
 def get_publish_interval_minutes() -> float:
     """
-    Doğal yayın temposu (Türkiye saati):
-    - 07:00-23:59 arası ~32 dk (okurun en yoğun olduğu saatler)
-    - 00:00-06:59 arası ~60 dk (gece seyrek)
-    Saatlik sabit küçük sapma (±3 dk) eklenir; robot gibi dakikası dakikasına aynı aralık oluşmaz.
-    Günlük toplam ~40 haber (17 saat x ~1,9 + 7 saat x 1).
+    Sıcağı sıcağına haber temposu (Türkiye saati):
+    - 07:00-23:59 arası ~22 dk (gündüz yoğun akış)
+    - 00:00-06:59 arası ~40 dk (gece dengeli akış)
+    Not: Google Trends TR veya >=2 kaynakta patlayan taze haberlerde 12 dk sıcak şerit devreye girer.
     """
     import random
     now_tr = datetime.now(database.TR_TZ)
-    base = 60.0 if now_tr.hour < 7 else 32.0
-    jitter = random.Random(now_tr.strftime("%Y%m%d%H")).uniform(-3.0, 3.0)
+    base = 40.0 if now_tr.hour < 7 else 22.0
+    jitter = random.Random(now_tr.strftime("%Y%m%d%H")).uniform(-2.0, 2.0)
     return base + jitter
 
 
@@ -323,17 +323,40 @@ def run_bot(max_items: int = 1, force: bool = False):
     finally:
         _BOT_PROCESS_LOCK.release()
 
-def _run_bot_internal(max_items: int = 1, force: bool = False):
-    if not force:
-        # Hazırlık, yayın aralığından ~4 dk önce başlar (kaynak tarama + AI metin + görsel)
-        prep_start_minute = max(5.0, get_publish_interval_minutes() - 4.0)
-        minutes_passed = get_minutes_since_last_article()
-        if minutes_passed < prep_start_minute:
-            remaining = round(prep_start_minute - minutes_passed, 1)
-            print(f"⏳ [Zaman Kilidi] Son haber {round(minutes_passed, 1)} dk önce paylaşıldı. Hazırlık başlangıcı için {remaining} dk bekleniyor.")
-            return 0
+def _is_hot_fastlane_candidate(item: dict) -> bool:
+    """Son 2.5 saat içinde Google Trends TR veya >=2 kaynakta öne çıkan AdSense-güvenli sıcak haber mi?"""
+    try:
+        age_h = float(item.get("age_hours", 99.0))
+    except Exception:
+        return False
+    if age_h > 2.5:
+        return False
+    is_hot = bool(item.get("is_trending")) or (1 + len(item.get("siblings") or [])) >= 2
+    if not is_hot:
+        return False
+    blob = f"{item.get('title', '')} {item.get('summary', '')}"
+    return not bool(news_fetcher._UNSAFE_PRIORITY_RE.search(blob))
 
-    print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 🔍 Güncel haberler önceden hazırlanmak üzere taranıyor...")
+
+def _run_bot_internal(max_items: int = 1, force: bool = False):
+    global _LAST_HOT_CHECK_TS
+    hot_only = False
+    if not force:
+        prep_start_minute = max(12.0, get_publish_interval_minutes() - 3.0)
+        minutes_passed = get_minutes_since_last_article()
+        if minutes_passed < 12.0:
+            remaining = round(12.0 - minutes_passed, 1)
+            print(f"⏳ [Zaman Kilidi] Son haber {round(minutes_passed, 1)} dk önce paylaşıldı. Sıcak şerit için {remaining} dk bekleniyor.")
+            return 0
+        if minutes_passed < prep_start_minute:
+            now_ts = time.time()
+            if (now_ts - _LAST_HOT_CHECK_TS) < 300.0:
+                return 0
+            _LAST_HOT_CHECK_TS = now_ts
+            hot_only = True
+
+    mode_label = "🔥 [Sıcak Şerit]" if hot_only else "🔍"
+    print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {mode_label} Güncel haberler taranıyor...")
     news_items = news_fetcher.fetch_latest_news(limit_per_feed=10)
 
     if not news_items:
@@ -348,17 +371,17 @@ def _run_bot_internal(max_items: int = 1, force: bool = False):
     fresh_news = [item for item in fresh_news if not is_commodity_news(item.get("title", ""))]
     if _before != len(fresh_news):
         print(f"🧹 [İçerik Filtresi] {_before - len(fresh_news)} sıradan haber (loto sonucu, maç yayın saati, burç vb.) atlandı.")
+    if hot_only:
+        fresh_news = [item for item in fresh_news if _is_hot_fastlane_candidate(item)]
+        if not fresh_news:
+            return 0
     if not fresh_news:
         print("ℹ️  Tüm haberler daha önce paylaşılmış. Yeni taze haber bekleniyor.")
         return 0
 
     print(f"📡 Paylaşılmaya hazır {len(fresh_news)} adet taze ve benzersiz haber tespit edildi.")
 
-    # 🎯 ÖNEM PUANI İLE HABER SEÇİMİ (Genel Yayın Yönetmeni mantığı)
-    # 1. Aynı olayı kaç farklı kaynak yazdı (en güçlü gündem sinyali)
-    # 2. Okur ilgisi / cüzdan / sıcak gündem puanı (news_fetcher)
-    # 3. Kategori dengesi YALNIZCA ikinci kriter: son haberlerde hiç olmayan kategoriye destek,
-    #    art arda aynı kategoriye hafif ceza (sabit sıralı rotasyon kaldırıldı)
+    # 🎯 TAZELİK + ÖNEM PUANI İLE HABER SEÇİMİ ("Sıcağı Sıcağına" Öncelik Kuralı)
     recent_arts = database.get_articles(limit=24)
     recent_cats = [a.get("category", "") for a in recent_arts if a.get("category")]
     last_cat = recent_cats[0] if recent_cats else ""
@@ -370,13 +393,13 @@ def _run_bot_internal(max_items: int = 1, force: bool = False):
         imp = float(item.get("score", 0))
         imp += 65.0 * min(coverage - 1, 4)          # her ek kaynak: +65 (en fazla +260)
         if cat not in recent_cats:
-            imp += 70.0                             # 24 haberdir hiç yoksa denge desteği
+            imp += 30.0                             # kategori dengesi yalnızca hafif destek; tazeliği ezmez
         elif cat not in last8:
-            imp += 25.0
+            imp += 12.0
         if cat == last_cat:
-            imp -= 35.0                             # art arda aynı kategori
+            imp -= 15.0
         if last8.count(cat) >= 3:
-            imp -= 30.0                             # son 8 haberin 3'ü aynı kategoriyse
+            imp -= 15.0
         return imp
 
     for _it in fresh_news:
