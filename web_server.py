@@ -176,7 +176,7 @@ def _article_is_indexable(article: dict, cleaned_html: str = None, google_slugs:
     cleaned = (
         cleaned_html
         if cleaned_html is not None
-        else content_quality.clean_article_html(_strip_missing_videos(article.get("content") or ""))
+        else _strip_missing_videos(article.get("content") or "")
     )
     created_day = str(article.get("created_at") or "")[:10]
     src_raw = (article.get("source") or "").strip()
@@ -2786,7 +2786,9 @@ def article_detail(request: Request, slug: str):
     used_rel_slugs = {slug} | {a.get("slug") for a in fresh_rel if a.get("slug")}
     arch_rel = []
     try:
-        idx_pool = _INDEX_CACHE.get("rows") or _indexable_articles()
+        idx_pool = _INDEX_CACHE.get("rows") or []
+        if not idx_pool:
+            _indexable_id_set()
         same_cat_arch = [a for a in idx_pool if (a.get("category") or "Gündem") == category and a.get("slug") not in used_rel_slugs]
         if len(same_cat_arch) < 6:
             same_cat_arch = [a for a in idx_pool if a.get("slug") not in used_rel_slugs]
@@ -4070,18 +4072,18 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
     legacy_c = m.get("content_legacy") or ""
     src_val = (m.get("source") or "").strip()
     cat_norm = database.normalize_category_name(m.get("category") or "Gündem") or "Gündem"
-    d = database._row_to_dict({
-        "id": m["id"],
+    stripped_c = _strip_missing_videos(raw_c)
+    d = {
+        "id": int(m.get("id") or 0),
         "slug": slug_val,
         "title": content_quality.clean_title_text(m.get("title") or ""),
-        "summary": m.get("summary") or "",
+        "summary": (m.get("summary") or "")[:180],
         "source": src_val,
         "category": cat_norm,
         "image_path": m.get("image_path") or "",
         "created_at": str(m.get("created_at") or ""),
-        "updated_at": m.get("updated_at"),
-        "content": raw_c,
-    })
+        "updated_at": str(m.get("updated_at") or ""),
+    }
     combined_v = raw_c + "\n" + legacy_c
     _vs = _extract_valid_video_src(combined_v)
     has_video = bool(_vs)
@@ -4091,13 +4093,55 @@ def _build_indexable_row(m: dict, google_slugs: Optional[set] = None) -> Optiona
             video_url = f"https://xn--gndemanalizi-dlb.com.tr{_vs}"
         elif _vs.startswith("http://") or _vs.startswith("https://"):
             video_url = _vs
-    d.pop("content", None)
     d["_has_video"] = has_video
     d["_video_url"] = video_url
-    cleaned_c = content_quality.clean_article_html(_strip_missing_videos(raw_c))
-    if not _article_is_indexable(d, cleaned_html=cleaned_c, google_slugs=google_slugs):
+    if not _article_is_indexable(d, cleaned_html=stripped_c, google_slugs=google_slugs):
         return None
     return d
+
+
+def _load_index_snapshot_from_db() -> list:
+    """Soğuk restart sonrası 1.350 makale gövdesi taramadan PG'deki hazır snapshot'ı ~5 ms'de RAM'e yükler."""
+    if _INDEX_CACHE.get("rows"):
+        return _INDEX_CACHE["rows"]
+    try:
+        raw = database.get_setting("indexable_snapshot_v1", "")
+        if not raw:
+            return []
+        import json as _json
+        snap = _json.loads(raw)
+        rows = snap.get("rows") or []
+        if not isinstance(rows, list) or not rows:
+            return []
+        with _INDEX_LOCK:
+            if not _INDEX_CACHE.get("rows"):
+                now_ts = time.time()
+                _INDEX_CACHE["rows"] = rows
+                _INDEX_CACHE["max_id"] = int(snap.get("max_id") or 0)
+                _INDEX_CACHE["sig"] = str(snap.get("sig") or "")
+                # Snapshot anında servis edilir; ardından delta veya arka plan tazelemesi devreye girer
+                _INDEX_CACHE["ts"] = now_ts - max(0, _SITEMAP_TTL - 120)
+                _INDEX_CACHE["delta_ts"] = 0
+        try:
+            _sync_new_indexable_rows_fast(force=True)
+        except Exception:
+            pass
+        return _INDEX_CACHE.get("rows") or rows
+    except Exception:
+        return []
+
+
+def _save_index_snapshot_to_db(rows: list, max_id: int, sig: str) -> None:
+    try:
+        import json as _json
+        payload = _json.dumps(
+            {"max_id": int(max_id or 0), "sig": str(sig or ""), "rows": rows},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        database.set_setting("indexable_snapshot_v1", payload)
+    except Exception:
+        pass
 
 
 def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
@@ -4107,28 +4151,30 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
             return _INDEX_CACHE["rows"]
         rows = []
         meta_max = 0
-        with database.get_connection() as conn:
-            if not cur_sig:
-                try:
+        if not cur_sig:
+            try:
+                with database.get_connection() as conn:
                     chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
                     cur_sig = f"{chk['mid']}_{chk['cnt']}"
-                except Exception:
-                    cur_sig = _INDEX_CACHE.get("sig", "")
-            try:
+            except Exception:
+                cur_sig = _INDEX_CACHE.get("sig", "")
+        try:
+            with database.get_connection() as conn:
                 google_slugs = {
                     str(r["page"])[7:].split("?")[0]
                     for r in conn.execute(
-                        "SELECT DISTINCT page FROM visitor_logs WHERE page LIKE '/haber/%' AND referrer = 'Google' AND device IN ('Mobil', 'Masaüstü', 'Tablet')"
+                        "SELECT DISTINCT page FROM visitor_logs WHERE page LIKE '/haber/%' AND referrer = 'Google' AND device IN ('Mobil', 'Masaüstü', 'Tablet') LIMIT 5000"
                     ).fetchall()
                     if r["page"]
                 }
-            except Exception:
-                google_slugs = set()
+        except Exception:
+            google_slugs = set()
 
-            cursor_id = 10 ** 9
-            chunk_size = 150
-            use_legacy_col = True
-            while True:
+        cursor_id = 10 ** 9
+        chunk_size = 150
+        use_legacy_col = True
+        while True:
+            with database.get_connection() as conn:
                 if use_legacy_col:
                     try:
                         chunk = [dict(r) for r in conn.execute(
@@ -4153,32 +4199,34 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
                         "AND id < ? ORDER BY id DESC LIMIT ?",
                         (cursor_id, chunk_size),
                     ).fetchall()]
-                if not chunk:
-                    break
-                for m in chunk:
-                    mid = int(m.get("id") or 0)
-                    if mid > meta_max:
-                        meta_max = mid
-                    d = _build_indexable_row(m, google_slugs=google_slugs)
-                    if d is not None:
-                        rows.append(d)
-                next_cursor = min((int(m.get("id") or 0) for m in chunk), default=0)
-                is_last = len(chunk) < chunk_size or next_cursor <= 0 or next_cursor >= cursor_id
-                cursor_id = next_cursor
-                del chunk
-                if is_last:
-                    break
+            if not chunk:
+                break
+            for m in chunk:
+                mid = int(m.get("id") or 0)
+                if mid > meta_max:
+                    meta_max = mid
+                d = _build_indexable_row(m, google_slugs=google_slugs)
+                if d is not None:
+                    rows.append(d)
+            next_cursor = min((int(m.get("id") or 0) for m in chunk), default=0)
+            is_last = len(chunk) < chunk_size or next_cursor <= 0 or next_cursor >= cursor_id
+            cursor_id = next_cursor
+            del chunk
+            if is_last:
+                break
         gc.collect()
         try:
             sig_mid = int(str(cur_sig).split("_", 1)[0]) if "_" in str(cur_sig) else 0
         except Exception:
             sig_mid = 0
         now_ts = time.time()
+        final_max = max(sig_mid, meta_max)
         _INDEX_CACHE["rows"] = rows
         _INDEX_CACHE["ts"] = now_ts
         _INDEX_CACHE["sig"] = cur_sig
-        _INDEX_CACHE["max_id"] = max(sig_mid, meta_max)
+        _INDEX_CACHE["max_id"] = final_max
         _INDEX_CACHE["delta_ts"] = now_ts
+        _save_index_snapshot_to_db(rows, final_max, cur_sig)
     _trim_process_memory()
     return rows
 
@@ -4241,10 +4289,12 @@ def _sync_new_indexable_rows_fast(force: bool = False) -> int:
 
 def _indexable_articles() -> list:
     """Veritabanındaki tüm temiz haberleri (%100 kapsam) en yeniden eskiye hafif meta sözlükleri olarak döner.
-    Önbellek doluyken okur/Googlebot isteklerini bloklamaz (stale-while-revalidate)."""
+    Önbellek doluyken veya PG snapshot hazırken okur/Googlebot isteklerini bloklamaz (stale-while-revalidate)."""
     global _INDEX_REFRESHING
     now = time.time()
     cached = _INDEX_CACHE.get("rows") or []
+    if not cached:
+        cached = _load_index_snapshot_from_db()
     try:
         with database.get_connection() as conn:
             chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
@@ -4338,6 +4388,9 @@ _STATIC_SITEMAP_PAGES = [
 _SITEMAP_CATEGORIES = ("Gündem", "Ekonomi", "Eğitim", "Teknoloji", "Otomobil", "Sağlık", "Dünya", "Spor")
 
 
+_SITEMAP_XML_CACHE = {"sig": "", "ts": 0.0, "xml": ""}
+
+
 @app.get("/sitemap.xml")
 async def sitemap(request: Request):
     """Tek parça doğrudan Google Sitemap (<urlset> + Google Image Sitemap):
@@ -4359,6 +4412,9 @@ async def sitemap(request: Request):
             rows,
             "/sitemap.xml"
         )
+    cur_sig = f"{len(articles)}_{articles[0].get('id') if articles else 0}_{_INDEX_CACHE.get('max_id', 0)}"
+    if _SITEMAP_XML_CACHE.get("xml") and _SITEMAP_XML_CACHE.get("sig") == cur_sig and (time.time() - float(_SITEMAP_XML_CACHE.get("ts") or 0)) < 120:
+        return HTMLResponse(content=_SITEMAP_XML_CACHE["xml"], media_type="application/xml; charset=utf-8")
     xml = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
@@ -4377,7 +4433,11 @@ async def sitemap(request: Request):
             img_tag = f'<image:image><image:loc>{base_url}/images/{escape(img_name)}</image:loc><image:title>{title_esc}</image:title></image:image>'
         xml.append(f'  <url><loc>{base_url}/haber/{a["slug"]}</loc><lastmod>{lastmod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority>{img_tag}</url>')
     xml.append('</urlset>')
-    return HTMLResponse(content="\n".join(xml), media_type="application/xml; charset=utf-8")
+    xml_str = "\n".join(xml)
+    _SITEMAP_XML_CACHE["sig"] = cur_sig
+    _SITEMAP_XML_CACHE["ts"] = time.time()
+    _SITEMAP_XML_CACHE["xml"] = xml_str
+    return HTMLResponse(content=xml_str, media_type="application/xml; charset=utf-8")
 
 
 @app.get("/sitemap-sayfalar.xml")
