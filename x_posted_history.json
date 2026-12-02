@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "aston-martin-dijital-tasarimi-dakar-rallisi-icin-gercege-donusturuyor",
-    "title": "Aston Martin Dijital Tasarımı Dakar Rallisi İçin Gerçeğe Dönüştürüyor",
-    "summary": "Lüks otomobil üreticisi Aston Martin, video oyunu için tasarlanan kurgusal arazi aracını gerçeğe uyarlayarak çöl yarışına katılma kararı aldı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795027744.4215157
-  },
-  {
     "slug": "trabzonspor-trendyol-super-lig-mucadelesi-icin-sahaya-indi",
     "title": "Trabzonspor Trendyol Süper Lig Mücadelesi İçin Sahaya İndi",
     "summary": "Trabzonspor, Trendyol Süper Lig'in 12. haftasında kendi sahasında oynayacağı Eyüpspor karşılaşmasının antrenmanlarına başladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796178857.2640347
+  },
+  {
+    "slug": "disisleri-bakani-fidan-brukseldeki-nato-disisleri-bakanlari-toplantisina-gidiyor",
+    "title": "Dışişleri Bakanı Fidan Brüksel'deki NATO Dışişleri Bakanları Toplantısı'na gidiyor",
+    "summary": "Dışişleri Bakanı Hakan Fidan, Belçika'nın başkenti Brüksel'de gerçekleştirilecek NATO Dışişleri Bakanları Toplantısı'na iştirak edecek.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796181578.909025
   }
 ]
