@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "tesla-cybercab-robotaksi-filosu-ilk-iki-ayinda-sekiz-kazaya-karisti",
-    "title": "Tesla Cybercab Robotaksi Filosu İlk İki Ayında Sekiz Kazaya Karıştı",
-    "summary": "Tesla tarafından geliştirilen Cybercab robotaksi araçları, faaliyetteki ilk iki aylık dönemde toplam sekiz kazaya karıştı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795038641.6749578
-  },
-  {
     "slug": "modern-surucu-teknolojilerinde-kritik-donanim-tercihleri-ve-cozunurluk-kriterler",
     "title": "Modern Sürücü Teknolojilerinde Kritik Donanım Tercihleri ve Çözünürlük Kriterleri",
     "summary": "Araç içi kayıt cihazları basit ön cam donanımı olmaktan çıkarak çift yönlü takip ve park güvenliği sağlayan gelişmiş sistemlere dönüştü.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796188866.2881186
+  },
+  {
+    "slug": "japon-yeni-dolar-karsisinda-temmuz-ayindan-bu-yana-en-dusuk-seviyeye-geriledi",
+    "title": "Japon yeni dolar karşısında temmuz ayından bu yana en düşük seviyeye geriledi",
+    "summary": "Japon yeninin dolar karşısında temmuz ayından bu yana en düşük seviyeye inmesi piyasalarda döviz müdahalesi beklentilerini yeniden gündeme taşıdı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796190692.5778244
   }
 ]
