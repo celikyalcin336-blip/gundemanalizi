@@ -25,7 +25,13 @@ TR_TZ = timezone(timedelta(hours=3))
 
 # Tweet sıklığı (Saatte 1 tweet - Tam saat başı kilit tamponu: 45 dk)
 # Tweet sıklığı (Tam 45 dakikalık ritim - Kilit tamponu: 38.0 dk)
-X_COOLDOWN_MINUTES = float(os.getenv("X_COOLDOWN_MINUTES", 28.0))
+X_COOLDOWN_MINUTES = float(os.getenv("X_COOLDOWN_MINUTES", 45.0))
+
+_X_SKIP_SENSITIVE_RE = re.compile(
+    r"\b(cinayet\w*|bıçakla\w*|öldür\w*|intihar\w*|cinsel\s+(?:istismar|taciz)\w*|"
+    r"tabut\w*|cenaze\w*|can\s+kayb\w*|\d+\s+ölü\b)\b",
+    re.I,
+)
 
 # -------------------------------------------------------------
 # 🛡️ ÇÖP & TIK TUZAĞI (CLICKBAIT) ENGELLEYİCİ LİSTESİ
@@ -45,7 +51,12 @@ JUNK_KEYWORDS = [
     "sokak köpeği kovaladı", "pazarcı kavgası", "apartmanda yangın paniği",
 
     # Reklam ve Tanıtım Tuzakları
-    "sponsorlu", "tanıtım bülteni", "indirim kodu", "fırsatı kaçırma", "tıkla izle"
+    "sponsorlu", "tanıtım bülteni", "indirim kodu", "fırsatı kaçırma", "tıkla izle",
+
+    # X'te Sıfır Etkileşim Getiren Niş / Teknik Servis / Uzak Dolgu Konular
+    "teknik servis", "onarım rehberi", "laptop kullanıcıları", "nasıl yapılır",
+    "tayland'da tanıttı", "asbest", "kongo", "ebola",
+    "avustralya'da", "kolombiya", "şili", "peru",
 ]
 
 # X'te Yüksek Etkileşim ve Tıklama Getiren Öncelikli Konular
@@ -77,8 +88,11 @@ def is_worthy_for_x(title: str, summary: str = "", category: str = "Gündem") ->
         return False, "Başlık çok kısa veya özensiz."
 
     for junk in JUNK_KEYWORDS:
-        if re.search(rf"\b{re.escape(junk)}\b", clean_text):
+        if re.search(rf"\b{re.escape(junk)}\w*\b", clean_text):
             return False, f"Çöp/Magazin filtresine takıldı: '{junk}'"
+
+    if _X_SKIP_SENSITIVE_RE.search(clean_text):
+        return False, "Adli/hassas içerik X erişim koruması nedeniyle atlandı."
 
     norm_cat = category.strip().title()
 
@@ -98,19 +112,24 @@ def is_worthy_for_x(title: str, summary: str = "", category: str = "Gündem") ->
     return True, "Genel kalite onayından geçti."
 
 
+def is_quiet_hours(now_tr: Optional[datetime] = None) -> bool:
+    """01:00–07:30 TSİ arası sıfır etkileşimli gece tweetlerini durdurur."""
+    cur = now_tr or datetime.now(TR_TZ)
+    h_dec = cur.hour + (cur.minute / 60.0)
+    return 1.0 <= h_dec < 7.5
+
+
 def can_post_to_x(force: bool = False) -> Tuple[bool, str]:
     """
-    Zaman kilidi ve sessiz saat kontrolü yapar.
-    - Gece 01:30 - 07:30 arası sessiz mod (uyku saatlerinde kotayı tüketmez).
+    Zaman kilidi ve gece sessiz saat kontrolü yapar.
+    - Gece 01:00 - 07:30 TSİ arası sessiz mod (0 etkileşimli tweetlerin hesap puanını düşürmesini önler).
     - İki tweet arasında en az X_COOLDOWN_MINUTES (varsayılan: 45 dk) süre olmalıdır.
     """
     if force:
         return True, "Manuel zorlama (Force modu aktif)."
 
-    now_tr = datetime.now(TR_TZ)
-    hour_decimal = now_tr.hour + (now_tr.minute / 60.0)
-
-    # 1. 7/24 Kesintisiz Saat Başı Paylaşım Aktif (Gece kilidi kaldırıldı)
+    if is_quiet_hours():
+        return False, "Gece sessiz saatleri (01:00–07:30 TSİ) aktif; paylaşım 07:30 sonrasına ertelendi."
 
     # 2. Zaman Kilidi (Cooldown) Kontrolü
     try:
@@ -159,50 +178,52 @@ def smart_sentence_split(text: str) -> list:
             clean_sents.append(restored)
     return clean_sents
 
-def format_x_tweet(title: str, summary: str, site_url: str = "", category: str = "Gündem") -> str:
+def _clean_x_headline(title: str) -> str:
+    """Başlıktaki yalnızca sonda duran ' - Ajans' ekini temizler; 'F-16' veya 'e-Devlet' tirelerine dokunmaz."""
+    t = (title or "").strip()
+    return re.sub(r'\s+-\s+(?:AA|İHA|DHA|TRT\s+Haber|NTV|CNN\s+Türk|Hürriyet|Sözcü|Mynet|Bloomberg\s+HT|Sabah|Milliyet|Gündem\s+Analizi)$', '', t, flags=re.I).strip()
+
+
+def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: bool = False, max_chars: int = 255) -> str:
     """
-    X Premium (Mavi Tik) uyumlu, hiçbir cümlesi yarıda kesilmeyen, doyurucu ve profesyonel tweet metni üretir.
-    - Cümleler ASLA ortasından bölünmez ve '...' ile kesilmez.
-    - Her cümle tam ve eksiksiz şekilde noktayla biter.
-    - BPT / Pusholder editoryal standardında haberin özünü ve detayını tam aktarır.
+    X algoritmasına uygun, hashtagsiz ve "Daha fazla göster"e takılmayan tek bakışta okunan paylaşım kurar:
+    - Başlık üstte (Özel Dosyada 📊, güncel haberde 🔴)
+    - Altına başlığı tekrar etmeyen, somut bilgi veren 1-2 tam cümle (asla ... ile yarıda kesilmez).
     """
-    cat_tag = f"#{category}" if category in ("Ekonomi", "Teknoloji", "Gündem", "Otomobil", "Spor", "Dünya", "Sağlık") else "#Gündem"
-    tags = f"{cat_tag} #SonDakika #Haber"
+    clean_title = _clean_x_headline(title)
+    icon = "📊" if is_special else "🔴"
+    head = f"{icon} {clean_title}" if clean_title else icon
+    chosen = []
+    cur_len = len(head) + 2  # + "\n\n"
+    title_low = clean_title.lower()
 
-    clean_title = title.strip()
-    clean_title = re.sub(r'\s*-\s*[A-Za-z0-9ğüşıöçĞÜŞİÖÇ\s\.]+$', '', clean_title).strip()
+    for s in candidate_sentences:
+        s_clean = strip_all_urls((s or "").strip())
+        if not s_clean or _is_ui_noise_paragraph(s_clean):
+            continue
+        if s_clean.lower() == title_low or (len(s_clean) > 25 and title_low in s_clean.lower()):
+            continue
+        if not s_clean.endswith((".", "!", "?")):
+            s_clean += "."
+        add_len = len(s_clean) + (1 if chosen else 0)
+        if chosen and (len(chosen) >= 2 or cur_len + add_len > max_chars):
+            break
+        if not chosen and cur_len + add_len > max_chars:
+            # 1. cümle biraz uzunsa ama başlık + cümle 275'i geçmiyorsa yine de tek cümle olarak al
+            if cur_len + add_len <= 275:
+                chosen.append(s_clean)
+            break
+        chosen.append(s_clean)
+        cur_len += add_len
 
-    chosen_sents = []
-    if summary:
-        clean_summary = strip_all_urls(summary)
-        sentences = smart_sentence_split(clean_summary)
-        for s in sentences:
-            s_clean = s.strip()
-            if not s_clean:
-                continue
-            # Başlıkla neredeyse aynı olan cümleyi mükerrer ekleme
-            if s_clean.lower() == clean_title.lower() or (len(s_clean) > 30 and clean_title.lower() in s_clean.lower()):
-                continue
-            # Cümlenin sonunun düzgün bittiğinden emin ol
-            if not s_clean.endswith(('.', '!', '?')):
-                s_clean += '.'
-            
-            chosen_sents.append(s_clean)
-            
-            # X Premium ile en akıcı ve doyurucu okuma için 3-4 tam cümle
-            if len(chosen_sents) >= 4:
-                break
+    body = " ".join(chosen).strip()
+    return f"{head}\n\n{body}".strip() if body else head
 
-    body = " ".join(chosen_sents).strip()
-    
-    # Eğer özet yoksa veya çok kısaysa başlığı tam ve eksiksiz olarak al
-    if not body or len(body) < 25:
-        body = clean_title
-        if not body.endswith(('.', '!', '?')):
-            body += '.'
 
-    tweet = f"{body}\n\n{tags}"
-    return tweet.strip()
+def format_x_tweet(title: str, summary: str, site_url: str = "", category: str = "Gündem", is_special: bool = False) -> str:
+    """X akışında tek bakışta okunan, hashtagsiz ve cümleleri tam biten haber metni üretir."""
+    sents = smart_sentence_split(strip_all_urls(summary)) if summary else []
+    return _compose_crisp_x_post(title, sents, is_special=is_special, max_chars=255)
 
 
 _UI_NOISE_PATTERNS = (
@@ -288,34 +309,15 @@ def fetch_full_article_text(site_url: str) -> str:
         return ""
 
 
-def format_x_long_post(title: str, full_text: str, category: str = "Gündem", max_chars: int = 520) -> str:
-    """X (Twitter) akışında göz yormayan, tek bakışta okunan vurucu haber formatı:
-    🔴 Başlık + haberin en can alıcı 1 öz paragrafı (3-4 tam cümle) + etiketler."""
-    cat_tag = f"#{category}" if category in ("Ekonomi", "Teknoloji", "Gündem", "Otomobil", "Spor", "Dünya", "Sağlık", "Eğitim") else "#Gündem"
-    tags = f"{cat_tag} #SonDakika #Haber"
-    clean_title = re.sub(r'\s*-\s*[A-Za-z0-9ğüşıöçĞÜŞİÖÇ\s\.]+$', '', title.strip()).strip()
-    paras = [strip_all_urls(p).strip() for p in full_text.split("\n\n")]
+def format_x_long_post(title: str, full_text: str, category: str = "Gündem", max_chars: int = 255, is_special: bool = False) -> str:
+    """X (Twitter) akışında göz yormayan, hashtagsiz ve tek bakışta okunan vurucu haber formatı."""
+    clean_title = _clean_x_headline(title)
+    paras = [strip_all_urls(p).strip() for p in (full_text or "").split("\n\n")]
     paras = [p for p in paras if p and p.lower() != clean_title.lower() and not _is_ui_noise_paragraph(p)]
-    if not paras:
-        return f"🔴 {clean_title}\n\n{tags}".strip()
-
-    # İlk giriş paragrafından en fazla 3-4 tam cümle al (asla cümle ortasında kesme)
-    lead_sents = smart_sentence_split(paras[0])
-    chosen = []
-    char_count = 0
-    for s in lead_sents:
-        s_clean = s.strip()
-        if not s_clean or s_clean.lower() == clean_title.lower():
-            continue
-        if not s_clean.endswith((".", "!", "?")):
-            s_clean += "."
-        if chosen and (len(chosen) >= 3 or char_count + len(s_clean) > 420):
-            break
-        chosen.append(s_clean)
-        char_count += len(s_clean) + 1
-
-    body = " ".join(chosen).strip() if chosen else paras[0]
-    return f"🔴 {clean_title}\n\n{body}\n\n{tags}".strip()
+    lead_sents = smart_sentence_split(paras[0]) if paras else []
+    if not lead_sents and len(paras) > 1:
+        lead_sents = smart_sentence_split(paras[1])
+    return _compose_crisp_x_post(title, lead_sents, is_special=is_special, max_chars=max_chars)
 
 
 def strip_all_urls(text: str) -> str:
@@ -540,7 +542,7 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
 
 
 def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optional[str] = None,
-                      category: str = "Gündem", force: bool = False) -> dict:
+                      category: str = "Gündem", force: bool = False, is_special: bool = False) -> dict:
     """
     Sitede yayınlanan bir haberi X (Twitter) hesabına fotoğraflı tweet olarak gönderir.
     - Zaman kilidi ve çöp filtrelerini otomatik kontrol eder.
@@ -578,10 +580,10 @@ def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optio
     except Exception as e:
         print(f"⚠️ X editoryal kart oluşturma istisnası: {e}")
 
-    # 4. Tweet Metnini Hazırla: haberin TAM metni (mavi tik uzun gönderi); alınamazsa kısa özet
-    short_text = format_x_tweet(title, summary, site_url, category)
+    # 4. Tweet Metnini Hazırla: tek bakışta okunan hashtagsiz vurucu format (<= 255 krk)
+    short_text = format_x_tweet(title, summary, site_url, category, is_special=is_special)
     full_text = fetch_full_article_text(site_url)
-    tweet_text = format_x_long_post(title, full_text, category) if len(full_text) > len(summary or "") else short_text
+    tweet_text = format_x_long_post(title, full_text, category, is_special=is_special) if len(full_text) > len(summary or "") else short_text
 
     # 5. Playwright ile Tweeti Gönder
     if not final_media or not os.path.exists(final_media):
@@ -605,8 +607,7 @@ def post_video_to_x(video_path: str, title: str, link: str = "") -> dict:
     if not is_configured():
         return {"status": "error", "reason": "X oturum çerezleri eksik."}
 
-    tags = " #Gündem #SonDakika"
     text = title.strip()
-    tweet_text = f"🎥 {text}\n\n{tags}"
+    tweet_text = f"🎥 {text}"
 
     return post_tweet_playwright(tweet_text, media_path=video_path)

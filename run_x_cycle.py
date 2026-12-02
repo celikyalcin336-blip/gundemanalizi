@@ -85,6 +85,8 @@ def get_latest_articles_pool() -> list:
                 "slug": slug,
                 "site_url": f"https://xn--gndemanalizi-dlb.com.tr/haber/{slug}",
                 "image_url": img_url,
+                "created_at": str(a.get("created_at") or "").strip(),
+                "article_source": (a.get("source") or "").strip(),
                 "source": "api"
             })
     except Exception as e:
@@ -104,12 +106,38 @@ def get_latest_articles_pool() -> list:
                     "slug": slug,
                     "site_url": entry.link,
                     "image_url": img_url,
+                    "created_at": getattr(entry, "published", "") or "",
+                    "article_source": "",
                     "source": "rss"
                 })
         except Exception as e:
             print(f"⚠️ RSS okunamadı: {e}")
 
     return articles
+
+
+def _article_age_hours(created_at_str: str) -> float:
+    """TSİ (UTC+3) created_at veya RFC822 tarihten makalenin kaç saatlik olduğunu döner (bilinmiyorsa 3.0)."""
+    from datetime import datetime, timezone, timedelta
+    raw = (created_at_str or "").strip()
+    if not raw:
+        return 3.0
+    tr_tz = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tr_tz)
+    try:
+        clean = raw.split(".")[0].replace("T", " ")[:19]
+        dt = datetime.strptime(clean, "%Y-%m-%d %H:%M:%S").replace(tzinfo=tr_tz)
+        return max(0.0, (now_tr - dt).total_seconds() / 3600.0)
+    except Exception:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        dt2 = parsedate_to_datetime(raw)
+        if dt2.tzinfo is None:
+            dt2 = dt2.replace(tzinfo=tr_tz)
+        return max(0.0, (now_tr - dt2).total_seconds() / 3600.0)
+    except Exception:
+        return 3.0
 
 
 def normalize_text_loose(t: str) -> str:
@@ -128,11 +156,52 @@ _AUTO_TOPIC_REGEX = re.compile(
 )
 
 
+_WORLD_DIPLOMACY_RE = re.compile(
+    r'\b(dışişleri\s+bakan\w*|nato|brüksel|birleşmiş\s+milletler|bm\b|kremlin|beyaz\s+saray|'
+    r'ukrayna|lübnan|gazze|israil|iran|rusya|çin\b|trump|putin|avrupa\s+birliği)\b',
+    re.I,
+)
+_ECONOMY_X_RE = re.compile(
+    r'\b(enflasyon|tüfe|tüik|asgari\s+ücret\w*|emekli\w*|memur\s+zamm\w*|tcmb|merkez\s+bankası|'
+    r'faiz\w*|altın\w*|dolar\w*|euro\b|borsa|bist\b|vergi\w*|ötv|mtv|kira\s+artış\w*|kredi\w*|mevduat\w*|sgk\b)\b',
+    re.I,
+)
+_SPORTS_X_RE = re.compile(
+    r'\b(fenerbahçe\w*|galatasaray\w*|beşiktaş\w*|trabzonspor\w*|süper\s+lig\w*|şampiyonlar\s+ligi|uefa|milli\s+takım\w*)\b',
+    re.I,
+)
+_TECH_X_RE = re.compile(
+    r'\b(yapay\s+zeka|openai|chatgpt|nvidia|apple|iphone\w*|btk\b|imei\b|siber\s+güvenlik)\b',
+    re.I,
+)
+_HEALTH_X_RE = re.compile(
+    r'\b(sağlık\s+bakanlığ\w*|mhrs|ketem|gss\b|katılım\s+pay\w*|kanser\w*|enfeksiyon\w*|hpv|aşı\b|hastane\w*)\b',
+    re.I,
+)
+_EDU_X_RE = re.compile(
+    r'\b(meb|mill[iî]\s+eğitim\w*|ösym|yks|lgs|kpss|yarıyıl\s+tatil\w*|ara\s+tatil)\b',
+    re.I,
+)
+
+
 def detect_effective_category(title: str, summary: str, raw_cat: str = "Gündem") -> str:
-    """Teknoloji sitelerinden gelen Ferrari/Mercedes/SUV haberlerini de Otomobil rotasyonuna dahil eder."""
-    combined = f"{title or ''} {summary or ''}"
-    if _AUTO_TOPIC_REGEX.search(combined):
+    """Karttaki kategori rozetinin içerikle %100 uyuşmasını sağlar (örn. NATO/Dışişleri -> Dünya)."""
+    t_only = (title or "").strip()
+    combined = f"{t_only} {(summary or '')[:180]}"
+    if _SPORTS_X_RE.search(t_only):
+        return "Spor"
+    if _AUTO_TOPIC_REGEX.search(combined) and not _ECONOMY_X_RE.search(t_only):
         return "Otomobil"
+    if _WORLD_DIPLOMACY_RE.search(t_only) and not _ECONOMY_X_RE.search(t_only):
+        return "Dünya"
+    if _HEALTH_X_RE.search(t_only):
+        return "Sağlık"
+    if _EDU_X_RE.search(t_only):
+        return "Eğitim"
+    if _ECONOMY_X_RE.search(t_only):
+        return "Ekonomi"
+    if _TECH_X_RE.search(t_only):
+        return "Teknoloji"
     return (raw_cat or "Gündem").strip().title()
 
 
@@ -300,13 +369,23 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
         for h in recent_posted
     ]
 
-    # 🚀 VİRALLİK + KATEGORİ ROTASYONU SIRALAMASI:
-    # - Son 3 paylaşımda Otomobil varsa Otomobil adaylarına -80 rotasyon cezası verir (üst üste araba paylaşılmasını önler).
-    # - Bir önceki paylaşımla aynı kategorideki adaylara -40, 2 öncekiyle aynı olanlara -20 rotasyon cezası verir.
-    # - Böylece Gündem -> Ekonomi -> Dünya -> Teknoloji -> Spor -> Sağlık dengeli döner; havuz boşsa yine de paylaşım durmaz.
+    # 🚀 X BÜYÜME SIRALAMASI (Sert <=6 Saat Tazelik + Özel Dosya Önceliği + Kategori Rotasyonu):
+    # - Normal haberlerde >6 saat bayat haberler X'e çıkarılmaz (17 saatlik bayat gündem sonlandırıldı).
+    # - Yalçın Çelik Özel Dosyaları ("Gündem Analizi Özel") <=72 saat içinde +120 Bookmark/Repost önceliği alır.
+    fresh_articles = []
     try:
         import news_fetcher
         for art in articles:
+            age_h = _article_age_hours(art.get("created_at", ""))
+            art["age_hours"] = round(age_h, 2)
+            is_special = (art.get("article_source") or "").strip() == "Gündem Analizi Özel"
+            art["is_special"] = is_special
+            if is_special:
+                if age_h > 72.0:
+                    continue
+            elif age_h > 6.0:
+                continue
+
             eff_cat = detect_effective_category(
                 art.get("title", ""),
                 art.get("summary", ""),
@@ -318,6 +397,16 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
                 art.get("summary", ""),
                 eff_cat
             )
+            if is_special:
+                score += 120
+            if age_h <= 1.0:
+                score += 180
+            elif age_h <= 2.0:
+                score += 130
+            elif age_h <= 3.0:
+                score += 80
+            elif age_h <= 5.0:
+                score += 20
             if eff_cat in ("Gündem", "Ekonomi", "Dünya"):
                 score += 15
             if eff_cat == "Otomobil" and "Otomobil" in recent_cats[-3:]:
@@ -327,9 +416,15 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
             elif len(recent_cats) >= 2 and eff_cat == recent_cats[-2]:
                 score -= 20
             art["virality_score"] = score
-        articles.sort(key=lambda x: x.get("virality_score", 0), reverse=True)
+            fresh_articles.append(art)
+        fresh_articles.sort(key=lambda x: x.get("virality_score", 0), reverse=True)
+        articles = fresh_articles
     except Exception as e:
         print(f"⚠️ Virallik puanı sıralama uyarısı: {e}")
+
+    if not articles:
+        print("ℹ️ Son 6 saat içinde X paylaşımına uygun taze haber bulunamadı.")
+        return False
 
     posted_slugs = {h.get("slug") for h in history if isinstance(h, dict)}
     posted_titles = {h.get("title") for h in history if isinstance(h, dict)}
@@ -380,16 +475,19 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
             print(f"⏩ [Görsel Zorunlu] Gerçek fotoğrafı olmayan (yazılı kart) haber atlandı: {title[:40]}")
             continue
 
+        eff_cat = art.get("effective_category") or category
+        is_special = bool(art.get("is_special"))
         attempts += 1
-        print(f"🎯 [X Paylaşım Adayı] Kategori: {category} | Virallik/Duygu Skoru: {art.get('virality_score', 0)} | Başlık: {title}")
+        print(f"🎯 [X Paylaşım Adayı] Kategori: {eff_cat} | Yaş: {art.get('age_hours', '?')}s | Skor: {art.get('virality_score', 0)} | Başlık: {title}")
 
         res = x_poster.post_article_to_x(
             title=title,
             summary=summary,
             site_url=site_url,
             image_path=local_img,
-            category=category,
-            force=force
+            category=eff_cat,
+            force=force,
+            is_special=is_special,
         )
 
         if res.get("status") == "success":

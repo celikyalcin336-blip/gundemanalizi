@@ -18,6 +18,7 @@ Her turun sonucu x_bot_status.json dosyasına yazılır ve push edilir (uzaktan 
 import io
 import json
 import os
+import random
 import subprocess
 import sys
 import time
@@ -33,7 +34,7 @@ try:
 except Exception:
     pass
 
-INTERVAL_MIN = float(os.getenv("X_INTERVAL_MINUTES", "45"))
+INTERVAL_MIN = float(os.getenv("X_INTERVAL_MINUTES", "60"))
 RETRY_MIN = float(os.getenv("X_RETRY_MINUTES", "5"))
 MAX_RUNTIME_MIN = float(os.getenv("X_LOOP_MAX_MINUTES", "335"))
 PUSH_ENABLED = os.getenv("X_LOOP_PUSH", "1") == "1"
@@ -176,8 +177,20 @@ def main():
         return
 
     while True:
+        import x_poster as _xp_loop
+        now_tr = datetime.now(TR_TZ)
+        if _xp_loop.is_quiet_hours(now_tr):
+            wake_tr = now_tr.replace(hour=7, minute=30, second=0, microsecond=0)
+            wake_ts = min(wake_tr.timestamp(), deadline)
+            if wake_ts > time.time():
+                print(f"🌙 Gece sessiz modu (01:00–07:30 TSİ): {tr(wake_ts)} tarihine kadar bekleniyor.")
+                sleep_until(wake_ts)
+            if time.time() >= deadline:
+                break
+
         last = last_posted_ts()
-        due = last + INTERVAL_MIN * 60 if last else time.time()
+        jitter_sec = random.uniform(-360.0, 360.0)
+        due = (last + INTERVAL_MIN * 60 + jitter_sec) if last else time.time()
         if due > time.time():
             if due > deadline:
                 print(f"⏹️ Sonraki paylaşım ({tr(due)}) bu çalıştırmanın süresini aşıyor; devir teslim ediliyor.")
@@ -208,7 +221,7 @@ def main():
         if ok:
             next_ts = last_posted_ts() + INTERVAL_MIN * 60
             write_status("posted", log, next_ts)
-            if not push_state("chore: x posted (45dk döngüsü)"):
+            if not push_state("chore: x posted (gündüz akışı)"):
                 # GÜVENLİK: Paylaşım geçmişi kaydedilemediyse ASLA yeni tweet atma
                 # (aksi halde bir sonraki çalıştırma aynı haberi tekrar paylaşabilir).
                 print("🛑 Geçmiş kaydedilemedi; mükerrer paylaşımı önlemek için döngü durduruldu.")
