@@ -15,7 +15,6 @@ import database
 import news_fetcher
 import ai_writer
 import image_generator
-import meta_poster
 import telegram_notifier
 import threading
 

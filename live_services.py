@@ -27,6 +27,13 @@ _PHARMACY_CACHE: Dict[str, dict] = {}  # {city: {"data": [...], "ts": 12345, "da
 _SUPERLIG_CACHE: Dict[str, dict] = {"data": None, "ts": 0}
 _81_PHARMACIES_DB = None
 
+
+def _cap_cache(cache_dict: dict, max_items: int = 16) -> None:
+    """512 MB RAM koruması: şehir önbelleklerini en fazla max_items il ile sınırlar."""
+    while len(cache_dict) >= max_items:
+        oldest_key = min(cache_dict.keys(), key=lambda k: float((cache_dict[k] or {}).get("ts", 0)))
+        cache_dict.pop(oldest_key, None)
+
 CITY_SLUGS = {
     "adana": "adana", "adıyaman": "adiyaman", "afyonkarahisar": "afyonkarahisar", "afyon": "afyonkarahisar", "ağrı": "agri",
     "amasya": "amasya", "ankara": "ankara", "antalya": "antalya", "artvin": "artvin",
@@ -419,6 +426,7 @@ def get_live_pharmacies(city: str = "istanbul") -> List[Dict]:
 
     # ÖNEMLİ: Canlı nöbet listesi alınamazsa ASLA tahmini/rastgele liste gösterilmez.
     # Negatif sonucu da 15 dk önbellekle ki kullanıcı her tıkladığında beklemesin, anında e-Devlet/Harita ekranı açılsın.
+    _cap_cache(_PHARMACY_CACHE, 16)
     _PHARMACY_CACHE[slug] = {"data": results, "ts": now, "date": shift_date_str}
     return results
 
@@ -779,6 +787,7 @@ def get_city_prayer_times(city: str = "istanbul") -> Dict:
                     })
                 if parsed_days:
                     month_days = parsed_days
+                    _cap_cache(_PRAYER_CACHE, 16)
                     _PRAYER_CACHE[cache_key] = {"days": month_days, "ts": time.time()}
         except Exception as e:
             print(f"⚠️ Canlı namaz vakti çekme uyarısı ({slug}): {e}")
@@ -1025,6 +1034,7 @@ def get_city_weather(city: str = "istanbul") -> Dict:
             "hourly_24": hourly_24,
             "daily_7": daily_7,
         }
+        _cap_cache(_CITY_WEATHER_CACHE, 16)
         _CITY_WEATHER_CACHE[slug] = {"ts": now, "data": res}
         return res
     except Exception as e:

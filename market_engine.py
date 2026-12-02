@@ -526,7 +526,7 @@ def _fetch_single_yahoo_quote(defn: tuple) -> Optional[Dict[str, Any]]:
 
 def fetch_yahoo_bundle(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
     now = time.time()
-    if not force and _YAHOO_CACHE["indices"] and (now - float(_YAHOO_CACHE["ts"])) < 180:
+    if not force and _YAHOO_CACHE["indices"] and (now - float(_YAHOO_CACHE["ts"])) < 300:
         return {
             "indices": list(_YAHOO_CACHE["indices"]),
             "commodities": list(_YAHOO_CACHE["commodities"]),
@@ -540,7 +540,7 @@ def fetch_yahoo_bundle(force: bool = False) -> Dict[str, List[Dict[str, Any]]]:
     )
     grouped: Dict[str, List[Dict[str, Any]]] = {"indices": [], "commodities": [], "stocks": []}
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
             results = list(ex.map(lambda pair: (pair[0], _fetch_single_yahoo_quote(pair[1])), all_defs))
         for grp, item in results:
             if item:
@@ -965,7 +965,7 @@ def fetch_yahoo_history_pool(pool: str = "daily", force: bool = False) -> Dict[s
 
     out: Dict[str, List[Dict[str, Any]]] = {}
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
             results = list(ex.map(lambda s: _fetch_single_yahoo_history(s, rng, interval), _HISTORY_YAHOO_SYMS))
             for sym, pts in results:
                 if pts:
@@ -2212,7 +2212,7 @@ def get_market_scorecard(force: bool = False) -> Dict[str, Any]:
     missing = [s for s in scorecard_syms if s not in hmap]
     if missing:
         try:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
                 list(ex.map(lambda s: _get_symbol_series(s, "daily", hmap), missing))
         except Exception:
             pass

@@ -19,6 +19,7 @@ def smart_sentence_split(text: str) -> list:
 
 import re
 import os
+import sys
 import time
 from typing import Optional
 import mimetypes
@@ -39,6 +40,78 @@ from starlette.middleware.gzip import GZipMiddleware
 import database
 import config
 import main
+
+# ---------------------------------------------------------------------------
+# 🛡️ LINUX GLIBC & 512 MB RENDER STARTER BELLEK YÖNETİCİSİ (OOM KALKANI)
+# - M_ARENA_MAX=2 + M_MMAP_THRESHOLD=128KB: çok-işçili thread arenalarının RAM şişmesini önler
+# - malloc_trim(0) + soft_limit_mb=290 MB Governor: Python GC sonrası boş heap'i çekirdeğe iade eder
+# ---------------------------------------------------------------------------
+_LIBC = None
+if sys.platform.startswith("linux"):
+    try:
+        import ctypes as _ctypes
+        _LIBC = _ctypes.CDLL("libc.so.6")
+        try:
+            # M_ARENA_MAX = -8, M_MMAP_THRESHOLD = -3
+            _LIBC.mallopt(-8, 2)
+            _LIBC.mallopt(-3, 131072)
+        except Exception:
+            pass
+    except Exception:
+        _LIBC = None
+
+
+def _get_process_rss_mb() -> float:
+    if sys.platform.startswith("linux"):
+        try:
+            with open("/proc/self/status", "r", encoding="utf-8") as _f:
+                for _ln in _f:
+                    if _ln.startswith("VmRSS:"):
+                        return round(int(_ln.split()[1]) / 1024.0, 1)
+        except Exception:
+            pass
+    return 0.0
+
+
+def _trim_process_memory(soft_limit_mb: float = 290.0) -> float:
+    import gc
+    gc.collect()
+    rss = _get_process_rss_mb()
+    if rss >= soft_limit_mb:
+        try:
+            _IMAGE_MEM_CACHE.clear()
+        except Exception:
+            pass
+        try:
+            with _INDEX_LOCK:
+                _INDEX_MEMO.clear()
+        except Exception:
+            pass
+        try:
+            if len(_TURBO_PAGE_CACHE) > 4:
+                _old_k = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[: len(_TURBO_PAGE_CACHE) // 2]
+                for _k in _old_k:
+                    _TURBO_PAGE_CACHE.pop(_k, None)
+        except Exception:
+            pass
+        try:
+            import live_services as _ls_trim
+            _ls_trim._PHARMACY_CACHE.clear()
+            _ls_trim._PRAYER_CACHE.clear()
+            _ls_trim._CITY_WEATHER_CACHE.clear()
+        except Exception:
+            pass
+        gc.collect()
+    if _LIBC is not None:
+        try:
+            _LIBC.malloc_trim(0)
+        except Exception:
+            pass
+    if rss >= soft_limit_mb:
+        after_rss = _get_process_rss_mb()
+        print(f"🧹 [RAM Governor] Bellek temizlendi: {rss} MB -> {after_rss} MB")
+        return after_rss
+    return rss
 
 BASE_DIR = os.path.dirname(__file__)
 TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
@@ -190,7 +263,7 @@ def bot_background_worker():
             import special_dossiers
             if special_dossiers.seed_special_dossiers(max_publish=1):
                 clear_turbo_cache(refresh_now=True)
-            gc.collect()
+            _trim_process_memory()
         except Exception as e:
             print(f"⚠️ [Otonom Bot İstisnası]: {e}")
         time.sleep(60)
@@ -337,7 +410,7 @@ async def lifespan(app: FastAPI):
         except Exception:
             pass
         _warmup_turbo_cache()
-        gc.collect()
+        _trim_process_memory()
     threading.Thread(target=_bg_startup_pipeline, daemon=True).start()
     # Otonom haber botunu arka planda baslat
     threading.Thread(target=bot_background_worker, daemon=True).start()
@@ -1024,34 +1097,37 @@ def get_live_weather() -> list:
     return _WEATHER_CACHE["data"]
 
 def market_rates_background_worker():
-    """Harem Altın piyasa kurlarını (30 sn) ve canlı hava durumunu (15 dk) arka planda günceller."""
-    time.sleep(2)
+    """Harem Altın piyasa kurlarını (90 sn) ve canlı hava durumunu (15 dk) arka planda günceller."""
+    time.sleep(4)
     _fetch_fresh_weather()
     loop_count = 0
     while True:
         try:
             _fetch_fresh_market_rates()
             loop_count += 1
-            # Her 15 dakikada bir hava durumunu tazele (30 döngü * 30 sn = 900 sn)
-            if loop_count % 30 == 0:
+            # Her 15 dakikada bir hava durumunu tazele (10 döngü * 90 sn = 900 sn)
+            if loop_count % 10 == 0:
                 _fetch_fresh_weather()
+            if loop_count % 4 == 0:
+                _trim_process_memory()
         except Exception:
             pass
-        time.sleep(30)
+        time.sleep(90)
 
 def keep_alive_background_worker():
     """
     Render Free Tier 15 dakika hareketsizlikte uykuya (cold-sleep) geçer.
-    Bu arka plan işçisi her 3 dakikada bir doğrudan Render origin (/health) adresine hafif bir istek atarak
+    Bu arka plan işçisi her 5 dakikada bir doğrudan Render origin (/health) adresine hafif bir istek atarak
     Cloudflare önbelleğine takılmadan sunucunun uyanık kalmasına yardımcı olur (ek olarak GitHub Actions dıştan ping atar).
     """
     time.sleep(30)
     while True:
         try:
-            requests.get("https://gundemanalizi.onrender.com/health", headers=config.get_internal_bot_headers(), timeout=10)
+            r = requests.get("https://gundemanalizi.onrender.com/health", headers=config.get_internal_bot_headers(), timeout=10)
+            r.close()
         except Exception:
             pass
-        time.sleep(180)
+        time.sleep(300)
 
 def get_market_rates() -> dict:
     """
@@ -1297,11 +1373,11 @@ def get_turbo_page(key: str):
 def set_turbo_page(key: str, html: str):
     global _TURBO_PAGE_CACHE
     now = time.time()
-    if len(_TURBO_PAGE_CACHE) >= 24:
-        # Render 512MB RAM koruması: en fazla 24 aktif sayfayı RAM'de tut (<5 MB)
+    if len(_TURBO_PAGE_CACHE) >= 16:
+        # Render 512MB RAM koruması: en fazla 16 aktif sayfayı RAM'de tut (<3 MB)
         _TURBO_PAGE_CACHE = {k: v for k, v in _TURBO_PAGE_CACHE.items() if (now - v["ts"]) < _TURBO_STALE_MAX}
-        if len(_TURBO_PAGE_CACHE) >= 20:
-            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:8]
+        if len(_TURBO_PAGE_CACHE) >= 14:
+            oldest_keys = sorted(_TURBO_PAGE_CACHE.keys(), key=lambda k: _TURBO_PAGE_CACHE[k]["ts"])[:6]
             for k in oldest_keys:
                 _TURBO_PAGE_CACHE.pop(k, None)
     _TURBO_PAGE_CACHE[key] = {"html": html, "ts": now}
@@ -4098,6 +4174,7 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
         _INDEX_CACHE["sig"] = cur_sig
         _INDEX_CACHE["max_id"] = max(sig_mid, meta_max)
         _INDEX_CACHE["delta_ts"] = now_ts
+        _trim_process_memory()
         return rows
 
 

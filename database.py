@@ -59,21 +59,25 @@ if USE_PG:
 
     def _get_pg_pool():
         global _PG_POOL, _PG_LAST_ERROR, _PG_POOL_LAST_TRY
-        now = time.time()
-        if _PG_POOL is None:
+        if _PG_POOL is not None:
+            return _PG_POOL
+        with _PG_POOL_LOCK:
+            if _PG_POOL is not None:
+                return _PG_POOL
+            now = time.time()
             if now - _PG_POOL_LAST_TRY < 5:
                 return None
             _PG_POOL_LAST_TRY = now
             try:
                 _PG_POOL = psycopg2.pool.ThreadedConnectionPool(
-                    minconn=1, maxconn=8, dsn=DATABASE_URL, connect_timeout=5
+                    minconn=1, maxconn=6, dsn=DATABASE_URL, connect_timeout=5
                 )
                 _PG_LAST_ERROR = None
                 print("✅ [PostgreSQL] Connection Pool başarıyla kuruldu.")
             except Exception as e:
                 _PG_LAST_ERROR = f"{type(e).__name__}: {str(e)}"
                 print(f"⚠️ [PostgreSQL] Pool başlatma hatası: {e}")
-        return _PG_POOL
+            return _PG_POOL
 
 
 class _Conn:
@@ -144,12 +148,14 @@ class _Conn:
         return self
 
     def __exit__(self, exc_type, exc, tb):
+        broken = exc_type is not None
         try:
             if exc_type is None:
                 self.raw.commit()
             else:
                 self.raw.rollback()
         except Exception:
+            broken = True
             try:
                 self.raw.rollback()
             except Exception:
@@ -159,7 +165,7 @@ class _Conn:
                 pool = _get_pg_pool()
                 if pool:
                     try:
-                        pool.putconn(self.raw)
+                        pool.putconn(self.raw, close=broken)
                     except Exception:
                         pass
                 else:
