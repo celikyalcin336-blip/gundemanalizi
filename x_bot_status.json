@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 13:47:29",
+  "last_check": "2026-12-02 14:50:40",
   "result": "posted",
-  "last_post": "2026-12-02 13:47:29",
-  "next_planned": "2026-12-02 14:47:29",
+  "last_post": "2026-12-02 14:50:40",
+  "next_planned": "2026-12-02 15:50:40",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 10:46:57] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.09s | Skor: 280 | Başlık: Cumhurbaşkanı Erdoğan AK parti grup toplantısında bütçe maratonu ve küresel ekonomiyi değerlendirdi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Cumhurbaşkanı Erdoğan AK parti grup toplantısında bütçe maratonu ve küresel ekonomiyi değerlendirdi\n"
+  "log_tail": "[2026-12-02 11:50:20] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.05s | Skor: 310 | Başlık: Yükseköğretim Kurulu Başkanı Özvar'a İslam iktisadı alanında ödül verildi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Yükseköğretim Kurulu Başkanı Özvar'a İslam iktisadı alanında ödül verildi\n"
 }
