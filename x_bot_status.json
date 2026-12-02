@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-02 11:39:19",
+  "last_check": "2026-12-02 11:59:43",
   "result": "posted",
-  "last_post": "2026-12-02 11:39:19",
-  "next_planned": "2026-12-02 12:24:19",
+  "last_post": "2026-12-02 11:59:43",
+  "next_planned": "2026-12-02 12:44:43",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 08:38:58] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.1s | Skor: 395 | Başlık: İngiltere'de geliştirilen yapay zeka yazılımı kalp krizini on yıl önceden öngörebiliyor\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796200739.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İngiltere'de geliştirilen yapay zeka yazılımı kalp krizini on yıl önceden öngörebiliyor\n"
+  "log_tail": "[2026-12-02 08:59:23] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: İngiltere'de geliştirilen yapay zek... (Birebir slug eşleşmesi: ingilterede-gelistirilen-yapay-zeka-yazilimi-kalp-krizini-on-yil-onceden)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Yurt dışı telefon IMEI kaydı, 120+1... (Birebir slug eşleşmesi: yurt-disi-telefon-imei-kaydi-120120-gun-kurali-ve-e-devlet-dijital-guvenlik)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Sıfır otomobil ÖTV piramidi ve elek... (Birebir slug eşleşmesi: sifir-otomobil-otv-piramidi-ve-elektrikli-vs-benzinli-yakit-maliyeti-20262027)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Kira artışı, konut kredisi ve vadel... (Birebir slug eşleşmesi: kira-artisi-konut-kredisi-ve-vadeli-mevduat-rehberi-2026-yasal-formuller-ve)\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.06s | Skor: 280 | Başlık: Ertuğrul Doğan Trabzonspor Dergisi'nde teknik direktör Thomas Reis ile yakalanan çıkışı değerlendirdi\n🎨 [X Editoryal Kart Hazırlandı: /home/runner/work/gundemanalizi/gundemanalizi/output/x_card_1796201964.jpg]\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Ertuğrul Doğan Trabzonspor Dergisi'nde teknik direktör Thomas Reis ile yakalanan çıkışı değerlendirdi\n"
 }
