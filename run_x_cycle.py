@@ -393,6 +393,38 @@ def _maybe_post_market_brief(history: list, force: bool = False) -> bool:
     return False
 
 
+_X_WALLET_BOOST_RE = re.compile(
+    r"\b(emekli\w*|asgari\s+ücret\w*|maaş\w*|memur\s+zamm\w*|sgk\b|gss\b|prim\w*|"
+    r"akaryakıt\w*|benzin\w*|motorin\w*|lpg\b|kredi\s+faiz\w*|mevduat\s+faiz\w*|"
+    r"ötv\b|kdv\b|vergi\w*|kira\w*|enflasyon\w*|elektrik\s+zamm\w*|doğalgaz\w*)\b",
+    re.I,
+)
+_X_BREAKING_SOCIAL_BOOST_RE = re.compile(
+    r"\b(şehit\w*|terör\w*|kara\s+para|vurgun\w*|yasa\s*dışı\s+bahis\w*|dolandırıcılık\w*|"
+    r"cinayet\w*|silahlı\s+kavga\w*|bıçaklı\s+kavga\w*|silahlı\s+saldırı\w*|"
+    r"gözaltı\w*|tutuklan\w*|büyük\s+operasyon\w*|deprem\w*)\b",
+    re.I,
+)
+_X_BORING_CORP_RE = re.compile(
+    r"\b(kap\s+bildirim\w*|genel\s+kurul\w*|temettü\s+dağıt\w*|pay\s+geri\s+alım\w*|"
+    r"sermaye\s+artırım\w*|tahvil\s+ihrac\w*|konferansında\s+konuştu|finansal\s+sonuçlarını\s+açıkladı)\b",
+    re.I,
+)
+
+
+def _social_priority_adjustment(title: str, summary: str = "") -> int:
+    """Sosyal medya (X) etkileşim önceliği: cüzdan ekonomisi + acil asayiş/şehit/operasyon artı, boş KAP/şirket eksi."""
+    text = f"{title or ''} {summary or ''}"
+    delta = 0
+    if _X_WALLET_BOOST_RE.search(text):
+        delta += 55
+    if _X_BREAKING_SOCIAL_BOOST_RE.search(text):
+        delta += 95
+    if _X_BORING_CORP_RE.search(text):
+        delta -= 65
+    return delta
+
+
 def has_flash_breaking_candidate() -> bool:
     """
     20 dakikalık X Flaş Hızlı Şeridi kontrolü:
@@ -422,7 +454,7 @@ def has_flash_breaking_candidate() -> bool:
             eff_cat = detect_effective_category(title, summary, art.get("category", "Gündem"))
             if not x_poster.is_worthy_for_x(title, summary, eff_cat)[0]:
                 continue
-            sc = news_fetcher.calculate_virality_score(title, summary, eff_cat) + 180
+            sc = news_fetcher.calculate_virality_score(title, summary, eff_cat) + _social_priority_adjustment(title, summary) + 180
             if sc >= 280:
                 return True
     except Exception:
@@ -481,6 +513,9 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
                 art.get("title", ""),
                 art.get("summary", ""),
                 eff_cat
+            ) + _social_priority_adjustment(
+                art.get("title", ""),
+                art.get("summary", ""),
             )
             if is_special:
                 score += 120

@@ -27,9 +27,14 @@ TR_TZ = timezone(timedelta(hours=3))
 # Tweet sıklığı (Tam 45 dakikalık ritim - Kilit tamponu: 38.0 dk)
 X_COOLDOWN_MINUTES = float(os.getenv("X_COOLDOWN_MINUTES", 45.0))
 
-_X_SKIP_SENSITIVE_RE = re.compile(
-    r"\b(cinayet\w*|bıçakla\w*|öldür\w*|intihar\w*|cinsel\s+(?:istismar|taciz)\w*|"
-    r"tabut\w*|cenaze\w*|can\s+kayb\w*|\d+\s+ölü\b)\b",
+_X_HARD_BAN_RE = re.compile(
+    r"\b(intihar\w*|cinsel\s+(?:istismar|taciz)\w*)\b",
+    re.I,
+)
+_X_NO_QUESTION_RE = re.compile(
+    r"\b(şehit\w*|terör\w*|cinayet\w*|bıçakla\w*|öldür\w*|ölüm\w*|intihar\w*|"
+    r"tabut\w*|cenaze\w*|can\s+kayb\w*|\d+\s+ölü\b|kavga\w*|saldırı\w*|"
+    r"gözaltı\w*|tutuklan\w*|kara\s+para|vurgun\w*|operasyon\w*|kaza\w*|deprem\w*)\b",
     re.I,
 )
 
@@ -47,7 +52,7 @@ JUNK_KEYWORDS = [
 
     # Önemsiz Küçük Yerel Asayiş / Basit Trafik Olayları
     "kaldırıma çıktı", "tır devrildi", "direğe çarptı", "hafif ticari araç",
-    "maddi hasarlı kaza", "kavga çıktı", "komşuların kavgası", "balkondan düştü",
+    "maddi hasarlı kaza", "komşuların kavgası", "balkondan düştü",
     "sokak köpeği kovaladı", "pazarcı kavgası", "apartmanda yangın paniği",
 
     # Reklam ve Tanıtım Tuzakları
@@ -91,8 +96,8 @@ def is_worthy_for_x(title: str, summary: str = "", category: str = "Gündem") ->
         if re.search(rf"\b{re.escape(junk)}\w*\b", clean_text):
             return False, f"Çöp/Magazin filtresine takıldı: '{junk}'"
 
-    if _X_SKIP_SENSITIVE_RE.search(clean_text):
-        return False, "Adli/hassas içerik X erişim koruması nedeniyle atlandı."
+    if _X_HARD_BAN_RE.search(clean_text):
+        return False, "Platform kırmızı çizgisi (intihar/istismar) nedeniyle atlandı."
 
     norm_cat = category.strip().title()
 
@@ -189,7 +194,7 @@ def _maybe_append_discussion_question(title: str, is_special: bool = False) -> s
     if is_special or not title:
         return ""
     low = title.replace("İ", "i").replace("I", "ı").lower()
-    if _X_SKIP_SENSITIVE_RE.search(low):
+    if _X_NO_QUESTION_RE.search(low):
         return ""
     if "asgari ücret" in low or "asgari ucret" in low:
         return "Sizce 2027 asgari ücreti ne kadar olmalı?"
