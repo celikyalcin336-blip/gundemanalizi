@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "besiktas-fuzul-basantrenoru-dusan-alimpijevic-real-madrid-macini-degerlendirdi",
-    "title": "Beşiktaş Fuzul Başantrenörü Dusan Alimpijevic Real Madrid Maçını Değerlendirdi",
-    "summary": "Beşiktaş Fuzul, Euro League'in on ikinci haftasında Real Madrid'i seksen üç ila yetmiş dokuz mağlup etti.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795063152.7877645
-  },
-  {
     "slug": "yapay-zeka-yanilgisi-baltimore-okulunda-polis-baskinina-yol-acti",
     "title": "Yapay Zeka Yanılgısı Baltimore Okulunda Polis Baskınına Yol Açtı",
     "summary": "ABD'nin Maryland eyaletinde yer alan Kenwood Lisesi önünde cips paketini silah sanan yapay zeka sisteminin tetiklediği polis baskını nedeniyle mahkemeye başvuruldu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796212240.4885147
+  },
+  {
+    "slug": "fujifilm-x-t6-aynasiz-fotograf-makinesi-resmen-gorucuye-cikti",
+    "title": "Fujifilm x-T6 aynasız fotoğraf makinesi resmen görücüye çıktı",
+    "summary": "Fujifilm, gelişmiş sensör ve işlemci altyapısına sahip yeni aynasız fotoğraf makinesi x-t6 modelini duyurdu. Cihazın yurt dışı satış fiyatı ve Türkiye pazarı için belirlenen rakamlar da netleşti.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796215593.4133809
   }
 ]
