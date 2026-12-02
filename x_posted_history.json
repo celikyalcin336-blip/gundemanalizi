@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "almanya-ve-avusturya-tarafindan-tiktok-icin-avrupalilasma-hamlesi-baslatildi",
-    "title": "Almanya ve Avusturya Tarafından TikTok İçin Avrupalılaşma Hamlesi Başlatıldı",
-    "summary": "Almanya ve Avusturya, veri güvenliği endişeleri ve gizlilik kuralları ihlalleri gerekçesiyle Çin merkezli sosyal medya uygulaması TikTok'un Avrupa operasyonlarının kıta içi mülkiyet yapısına devredilmesini talep",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795022288.3650627
-  },
-  {
     "slug": "nvidia-cin-piyasasinda-h200-sevkiyatini-tamamen-durdurdu",
     "title": "Nvidia Çin Piyasasında H200 Sevkiyatını Tamamen Durdurdu",
     "summary": "Nvidia, Çin'e yönelik lisanslı Hopper mimarili veri merkezi ürünleri ile H200 yapay zeka çiplerinin sevkiyatına son verdiğini duyurdu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796173380.8613687
+  },
+  {
+    "slug": "fransadan-sanayi-yasasinda-turkiye-ve-asya-ulkeleri-cikisi",
+    "title": "Fransa'dan sanayi yasasında Türkiye ve Asya ülkeleri çıkışı",
+    "summary": "Avrupa Birliği'nin yerli üretimi destekleme düzenlemesi üye ülkeler arasında görüş ayrılıklarına neden olurken, Fransa dışarıdaki ülkelerin kapsama alınmasına karşı çıkıyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796176105.2238014
   }
 ]
