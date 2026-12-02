@@ -1,4 +1,4 @@
-        if (window.lucide) window.lucide.createIcons();
+        if (window.lucide && !window.__gaLucideDone) { window.__gaLucideDone = true; window.lucide.createIcons(); }
 
         // 1..14 NUMARALI MANŞET SLIDER ENGINE (TOUCH SWIPE & MOUSE DRAG DESTEKLİ)
         (function() {
@@ -10,10 +10,21 @@
             const total = slides.length;
             let autoTimer = null;
 
+            function hydrateSlide(el) {
+                if (!el) return;
+                const im = el.querySelector('img[data-src]');
+                if (im) {
+                    im.setAttribute('src', im.getAttribute('data-src'));
+                    im.removeAttribute('data-src');
+                }
+            }
+
             function showSlide(idx) {
                 if (idx < 0) idx = total - 1;
                 if (idx >= total) idx = 0;
                 curIndex = idx;
+                hydrateSlide(slides[curIndex]);
+                hydrateSlide(slides[(curIndex + 1) % total]);
 
                 slides.forEach((s, i) => {
                     if (i === curIndex) {

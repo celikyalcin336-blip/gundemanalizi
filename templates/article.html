@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% set _t = article.title or 'Gündem Analizi' %}
-    <title>{% if _t|length <= 52 %}{{ _t }} | Gündem Analizi{% else %}{{ _t|truncate(70, False, '…', 0) }}{% endif %}</title>
+    <title>{{ _t }} | Gündem Analizi</title>
     <meta name="description" content="{{ (article.summary or '')|striptags|truncate(158, False, '…', 0) }}">
     <link rel="canonical" href="{{ canonical_url or ('https://xn--gndemanalizi-dlb.com.tr/haber/' ~ article.slug) }}">
     {% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
@@ -100,10 +100,14 @@
           }{% endif %},
           "publisher": {
             "@type": "NewsMediaOrganization",
+            "@id": "https://xn--gndemanalizi-dlb.com.tr/#organization",
             "name": "Gündem Analizi",
+            "url": "https://xn--gndemanalizi-dlb.com.tr/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://xn--gndemanalizi-dlb.com.tr/assets/logo.png"
+              "url": "https://xn--gndemanalizi-dlb.com.tr/assets/logo.png",
+              "width": 512,
+              "height": 512
             }
           }
         },

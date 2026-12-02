@@ -874,6 +874,7 @@ def _assemble_candidate(data: Dict, sources: List[Dict], primary: Dict, category
     for hw in fact_guard.hype_violations(title, src_blob):
         title = re.sub(rf"(?i)\b{re.escape(hw)}\s+", "", title).strip()
     try:
+        title = fact_guard.sanitize_ai_translation_leaks(title)
         title = fact_guard.to_turkish_sentence_case(title, src_blob)
     except Exception:
         pass

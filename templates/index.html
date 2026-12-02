@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="application-name" content="Gündem Analizi">
     <title>{{ (active_category + ' Haberleri - Gündem Analizi' if active_category else ('Arama: ' + search_query + ' - Gündem Analizi' if search_query else 'Gündem Analizi | Doğru Haber • Tarafsız Analiz')) ~ (' (Sayfa ' ~ current_page ~ ')' if current_page and current_page > 1 else '') }}</title>
     
         <!-- Hız & LCP Optimizasyonu: Preconnect -->
@@ -25,7 +26,7 @@
     {% endif %}
     <link rel="stylesheet" href="/assets/style.min.css?v=20261201_6">
     <script src="/assets/lucide.min.js" defer></script>
-    <script src="/assets/app.js?v=20261202_1" defer></script>
+    <script src="/assets/app.js?v=20261202_2" defer></script>
 
     {% if ad_settings and ad_settings.google_site_verification %}
         {% if "<meta" in ad_settings.google_site_verification %}
@@ -119,7 +120,17 @@
           "@type": "NewsMediaOrganization",
           "@id": "https://xn--gndemanalizi-dlb.com.tr/#organization",
           "name": "Gündem Analizi",
+          "alternateName": ["gündemanalizi.com.tr", "gundemanalizi.com.tr", "Gündem Analizi Haber"],
           "url": "https://xn--gndemanalizi-dlb.com.tr/",
+          "description": "Türkiye ve dünyadan doğrulanmış son dakika haberleri, ekonomi, eğitim, otomobil, teknoloji, spor gelişmeleri ve birincil resmi kaynaklara dayalı özel analiz dosyaları.",
+          "email": "iletisim@gündemanalizi.com.tr",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Mecidiyeköy Mah.",
+            "addressLocality": "Şişli",
+            "addressRegion": "İstanbul",
+            "addressCountry": "TR"
+          },
           "logo": {
             "@type": "ImageObject",
             "url": "https://xn--gndemanalizi-dlb.com.tr/assets/logo.png",
@@ -149,15 +160,11 @@
           "@id": "https://xn--gndemanalizi-dlb.com.tr/#website",
           "url": "https://xn--gndemanalizi-dlb.com.tr/",
           "name": "Gündem Analizi",
+          "alternateName": ["gündemanalizi.com.tr", "gundemanalizi.com.tr", "Gündem Analizi Haber"],
           "publisher": {
             "@id": "https://xn--gndemanalizi-dlb.com.tr/#organization"
           },
-          "inLanguage": "tr-TR",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://xn--gndemanalizi-dlb.com.tr/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
+          "inLanguage": "tr-TR"
         }
       ]
     }
@@ -469,11 +476,20 @@
                         <div class="manset-slide absolute inset-0 transition-opacity duration-300 {% if loop.first %}opacity-100 z-10 pointer-events-auto{% else %}opacity-0 z-0 pointer-events-none{% endif %}" data-index="{{ loop.index0 }}">
                             <a href="/haber/{{ a.slug }}" class="block w-full h-full relative">
                                 {% if a.image_path %}
-                                    <img width="800" height="450" src="/images/{{ a.image_path.replace('\\', '/').split('/')[-1] }}" alt="{{ a.title }}"
-                                         fetchpriority="{% if loop.first %}high{% else %}low{% endif %}"
-                                         loading="{% if loop.first %}eager{% else %}lazy{% endif %}"
+                                    {% set _slide_img = a.image_path.replace('\\', '/').split('/')[-1] %}
+                                    {% if loop.first %}
+                                    <img width="800" height="450" src="/images/{{ _slide_img }}" alt="{{ a.title }}"
+                                         fetchpriority="high"
+                                         loading="eager"
                                          decoding="async"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out select-none">
+                                    {% else %}
+                                    <img width="800" height="450" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/images/{{ _slide_img }}" alt="{{ a.title }}"
+                                         fetchpriority="low"
+                                         loading="lazy"
+                                         decoding="async"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out select-none">
+                                    {% endif %}
                                 {% else %}
                                     <div class="w-full h-full bg-slate-900 flex items-center justify-center text-slate-600">
                                         <i data-lucide="image" class="w-16 h-16"></i>
@@ -2124,7 +2140,7 @@
         applyA11ySettings();
         document.addEventListener('DOMContentLoaded', function() {
             applyA11ySettings();
-            if (window.lucide) window.lucide.createIcons();
+            if (window.lucide && !window.__gaLucideDone) { window.__gaLucideDone = true; window.lucide.createIcons(); }
             if (!localStorage.getItem('ga_cookie_consent')) {
                 var cb = document.getElementById('cookie-banner');
                 if (cb) cb.classList.remove('hidden');

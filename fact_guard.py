@@ -210,10 +210,16 @@ def restore_acronyms(title: str, source_text: str = "") -> str:
             return w.upper() + (_tr_lower(suf) if suf else "")
         return m.group(0)
 
-    return re.sub(
+    out = re.sub(
         r"(?<![\wçğıöşüÇĞİÖŞÜ])([A-Za-zÇĞİÖŞÜçğıöşü]{2,9}|[A-Za-z]{1,3}\d{1,3}[A-Za-z]?)(['’][A-Za-zÇĞİÖŞÜçğıöşü]+)?(?![\wçğıöşüÇĞİÖŞÜ])",
         fix,
         title,
+    )
+    # Tireli model kodları: x-T6 -> X-T6, f-35 -> F-35, e-t16 -> E-T16 (normal Türkçe kelimelere dokunmaz)
+    return re.sub(
+        r"(?<![A-Za-zÇĞİÖŞÜçğıöşü0-9])([A-Za-z])-([A-Za-z]\d{1,3}|\d{1,3}[A-Za-z]?)(?![A-Za-z0-9çğıöşüÇĞİÖŞÜ])",
+        lambda m: f"{m.group(1).upper()}-{m.group(2).upper()}",
+        out,
     )
 
 
@@ -614,7 +620,7 @@ def strip_source_junk(text: str) -> str:
 
 
 _TR_WORD_NUM_DAYS = {
-    "bir": "1", "iki": "2", "üç": "3", "dört": "4", "beş": "5",
+    "bir": "1", "birinci": "1", "iki": "2", "üç": "3", "dört": "4", "beş": "5",
     "altı": "6", "yedi": "7", "sekiz": "8", "dokuz": "9", "on": "10",
     "on bir": "11", "on iki": "12", "on üç": "13", "on dört": "14", "on beş": "15",
     "on altı": "16", "on yedi": "17", "on sekiz": "18", "on dokuz": "19", "yirmi": "20",
@@ -678,6 +684,7 @@ def sanitize_ai_translation_leaks(text: str) -> str:
     if not text:
         return text
     s = text
+    s = re.sub(r"\bVaşington(?=['’\s,.:;!?)]|$)", "Washington", s)
     s = re.sub(r"\bBM\s+büromuzun\b", "BM ofisinin", s, flags=re.I)
     s = re.sub(r"\b([a-zçğıöşüA-ZÇĞİÖŞÜ]+)\s+büromuzun\b", r"\1 ofisinin", s, flags=re.I)
     s = re.sub(r"\bbüromuzun\b", "kurumun", s, flags=re.I)
