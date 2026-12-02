@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "giresunda-ehliyetsiz-surus-egitimi-trajediyle-sonlandi-otomobil-ucuruma-yuvarlan",
-    "title": "Giresun'da Ehliyetsiz Sürüş Eğitimi Trajediyle Sonlandı: Otomobil Uçuruma Yuvarlandı",
-    "summary": "Giresun'un Teyyaredüzü Mahallesi'nde eşinden direksiyon dersi alan ehliyetsiz sürücünün kullandığı aracın şarampole devrilmesi sonucu ağır bir kaza yaşandı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795068599.9521341
-  },
-  {
     "slug": "kuresel-doviz-piyasalarinda-fed-tutanaklarinin-etkisiyle-yasanan-tarihi-sicrama",
     "title": "Küresel Döviz Piyasalarında Fed Tutanaklarının Etkisiyle Yaşanan Tarihi Sıçrama",
     "summary": "Amerikan Merkez Bankası ekim toplantı tutanaklarında sıkı para politikası vurgusu yapılmasının ardından döviz piyasalarında sert hareketler görüldü.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796218999.3481357
+  },
+  {
+    "slug": "eyupspordan-galatasaray-ve-besiktas-maclari-icin-stat-degisikligi-hamlesi",
+    "title": "Eyüpspor'dan Galatasaray ve Beşiktaş maçları için stat değişikliği hamlesi",
+    "summary": "Eyüpspor, kapasitesi sınırlı olan stadyumu nedeniyle Galatasaray ve Beşiktaş müsabakalarını büyük statlarda oynamak için iki kulüple görüştü.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796222750.2394938
   }
 ]
