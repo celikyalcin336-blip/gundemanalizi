@@ -23,5 +23,7 @@ tiktok_profile/
 bulletin_publish_log.json
 reels_schedule_state.json
 used_bulletin_stories.json
+social_posted_history.json
+social_scheduler_state.json
 GEMINI.md
 ADSENSE_VE_SITE_PLANI.md
