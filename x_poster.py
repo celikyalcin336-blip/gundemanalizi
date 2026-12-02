@@ -184,6 +184,28 @@ def _clean_x_headline(title: str) -> str:
     return re.sub(r'\s+-\s+(?:AA|İHA|DHA|TRT\s+Haber|NTV|CNN\s+Türk|Hürriyet|Sözcü|Mynet|Bloomberg\s+HT|Sabah|Milliyet|Gündem\s+Analizi)$', '', t, flags=re.I).strip()
 
 
+def _maybe_append_discussion_question(title: str, is_special: bool = False) -> str:
+    """Seçili halk/cüzdan/derbi haberlerinde yorum etkileşimi için tek, doğal soru döner."""
+    if is_special or not title:
+        return ""
+    low = title.replace("İ", "i").replace("I", "ı").lower()
+    if _X_SKIP_SENSITIVE_RE.search(low):
+        return ""
+    if "asgari ücret" in low or "asgari ucret" in low:
+        return "Sizce 2027 asgari ücreti ne kadar olmalı?"
+    if "emekli" in low and any(k in low for k in ("maaş", "zam", "aylık")):
+        return "Emekli zammında beklentiniz ne yönde?"
+    if "poşet" in low and any(k in low for k in ("ücret", "zam", "fiyat")):
+        return "Sizce market poşeti ücreti ne kadar olmalı?"
+    if "kira" in low and any(k in low for k in ("artış", "zam", "tavan")):
+        return "Sizin bölgenizde kira artışları ne durumda?"
+    if any(k in low for k in ("ötv", "akaryakıt", "benzin", "motorin")):
+        return "Bu değişim bütçenizi nasıl etkiler?"
+    if "derbi" in low or ("süper lig" in low and any(c in low for c in ("fenerbahçe", "galatasaray", "beşiktaş", "trabzonspor"))):
+        return "Sizce bu karşılaşmada favori kim?"
+    return ""
+
+
 def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: bool = False, max_chars: int = 255) -> str:
     """
     X algoritmasına uygun, hashtagsiz ve "Daha fazla göster"e takılmayan tek bakışta okunan paylaşım kurar:
@@ -217,7 +239,11 @@ def _compose_crisp_x_post(title: str, candidate_sentences: list, is_special: boo
         cur_len += add_len
 
     body = " ".join(chosen).strip()
-    return f"{head}\n\n{body}".strip() if body else head
+    post = f"{head}\n\n{body}".strip() if body else head
+    hook_q = _maybe_append_discussion_question(clean_title, is_special=is_special)
+    if hook_q and len(post) + len(hook_q) + 2 <= 275:
+        post = f"{post}\n\n{hook_q}"
+    return post
 
 
 def format_x_tweet(title: str, summary: str, site_url: str = "", category: str = "Gündem", is_special: bool = False) -> str:
@@ -320,6 +346,119 @@ def format_x_long_post(title: str, full_text: str, category: str = "Gündem", ma
     return _compose_crisp_x_post(title, lead_sents, is_special=is_special, max_chars=max_chars)
 
 
+def _pack_sentences_to_limit(sentences: list, prefix: str = "", suffix: str = "", limit: int = 265, max_sents: int = 2) -> str:
+    """Tam cümleleri sınır içinde birleştirir; asla cümle ortasından kesmez."""
+    chosen = []
+    used = len(prefix) + len(suffix)
+    for s in sentences:
+        sc = strip_all_urls((s or "").strip())
+        if not sc or _is_ui_noise_paragraph(sc):
+            continue
+        if not sc.endswith((".", "!", "?")):
+            sc += "."
+        add = len(sc) + (1 if chosen else 0)
+        if len(chosen) >= max_sents or used + add > limit:
+            break
+        chosen.append(sc)
+        used += add
+    if not chosen:
+        return ""
+    return f"{prefix}{' '.join(chosen)}{suffix}".strip()
+
+
+def build_special_dossier_thread(title: str, full_text: str, summary: str = "") -> list:
+    """
+    Yalçın Çelik Özel Dosyaları için %100 linksiz & hashtagsiz 3 tweetlik bilgi zinciri (🧵) üretir.
+    Yeterli gövde cümlesi çıkmazsa tek tweetlik liste döner.
+    """
+    clean_title = _clean_x_headline(title)
+    paras = [strip_all_urls(p).strip() for p in (full_text or "").split("\n\n")]
+    paras = [p for p in paras if p and p.lower() != clean_title.lower() and not _is_ui_noise_paragraph(p)]
+
+    all_sents = []
+    for p in paras:
+        for s in smart_sentence_split(p):
+            if clean_title.lower() not in s.lower() and s not in all_sents:
+                all_sents.append(s)
+
+    if len(all_sents) < 4:
+        return [format_x_long_post(clean_title, full_text, is_special=True) if paras else format_x_tweet(clean_title, summary, is_special=True)]
+
+    t1_head = f"📊 {clean_title}\n\n"
+    t1_tail = "\n\nÖne çıkan resmi detaylar 🧵👇"
+    t1 = _pack_sentences_to_limit(all_sents[:2], prefix=t1_head, suffix=t1_tail, limit=270, max_sents=1)
+    used_t1_first = bool(t1)
+    if not t1:
+        t1 = f"📊 {clean_title}\n\nÖne çıkan resmi detaylar 🧵👇"[:270]
+
+    rest = all_sents[1:] if used_t1_first else all_sents
+    t2 = _pack_sentences_to_limit(rest[:3], prefix="1/ ", suffix="", limit=265, max_sents=2)
+    if not t2 and rest:
+        # Tek cümle 265'i aşıyorsa bir sonraki daha kısa cümleleri dene
+        t2 = _pack_sentences_to_limit(rest[1:4], prefix="1/ ", suffix="", limit=265, max_sents=2)
+
+    rem_idx = 2 if (len(rest) >= 4 and len(t2) > 40) else 1
+    tail_sents = [s for s in rest[rem_idx:] if s not in t2] or all_sents[-2:]
+    t3_suffix = "\n\nİhtiyaç duyduğunuzda dönüp bakmak için kaydedebilirsiniz."
+    t3 = _pack_sentences_to_limit(tail_sents, prefix="2/ ", suffix=t3_suffix, limit=270, max_sents=2)
+    if not t3:
+        t3 = _pack_sentences_to_limit(tail_sents, prefix="2/ ", suffix="", limit=265, max_sents=2)
+
+    if t1 and t2 and t3 and t2 != t3:
+        return [strip_all_urls(t) for t in (t1, t2, t3)]
+    return [format_x_long_post(clean_title, full_text, is_special=True)]
+
+
+def build_market_brief_tweet(slot: str = "open") -> str:
+    """
+    Canlı /api/market-rates verisiyle %100 linksiz, hashtagsiz sabah (09:30) / akşam (18:15) piyasa özeti üretir.
+    """
+    resp = requests.get("https://xn--gndemanalizi-dlb.com.tr/api/market-rates", timeout=12)
+    if resp.status_code != 200:
+        return ""
+    data = resp.json() if resp.content else {}
+    rates = {str(r.get("key") or "").lower(): r for r in (data.get("rates") or []) if isinstance(r, dict)}
+    if not rates:
+        return ""
+
+    def _fmt_line(key: str, icon: str, label: str, suffix: str = " TL") -> str:
+        item = rates.get(key)
+        if not item or not item.get("price"):
+            return ""
+        chg = item.get("change")
+        chg_str = ""
+        try:
+            cval = float(chg)
+            arrow = "▲" if cval > 0 else ("▼" if cval < 0 else "•")
+            chg_str = f" ({arrow} %{abs(cval):.2f}".replace(".", ",") + ")"
+        except Exception:
+            pass
+        val_txt = str(item.get("price")).strip()
+        unit = "" if val_txt.startswith("$") else suffix
+        return f"{icon} {label}: {val_txt}{unit}{chg_str}"
+
+    lines = [x for x in (
+        _fmt_line("dolar", "💵", "Dolar"),
+        _fmt_line("euro", "💶", "Euro"),
+        _fmt_line("altin", "🪙", "Gram Altın"),
+        _fmt_line("btc", "₿", "Bitcoin", suffix=""),
+    ) if x]
+    if len(lines) < 3:
+        return ""
+
+    now_tr = datetime.now(TR_TZ)
+    date_lbl = now_tr.strftime("%d.%m.%Y")
+    if slot == "close":
+        head = f"🔔 Piyasalar Günü Nasıl Kapattı? ({date_lbl} • 18:15)"
+        tail = "Yarın piyasalar sizce nasıl açılır?"
+    else:
+        head = f"📊 Piyasalarda Güne Başlarken ({date_lbl} • 09:30)"
+        tail = "Gün sonu kapanış verileri 18:15'te paylaşılacak."
+
+    tweet = f"{head}\n\n" + "\n".join(lines) + f"\n\n{tail}"
+    return strip_all_urls(tweet)[:275].strip()
+
+
 def strip_all_urls(text: str) -> str:
     """X algoritması için tweet metnindeki tüm linkleri tamamen temizler."""
     if not text:
@@ -338,25 +477,23 @@ def strip_all_urls(text: str) -> str:
     return text.strip()
 
 
-def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: str = "", fallback_text: str = "") -> dict:
+def post_thread_playwright(tweets: list, media_path: Optional[str] = None, title: str = "", fallback_text: str = "") -> dict:
     """
-    Playwright Chromium motoruyla X'te (%100 ücretsiz) tweet yayınlar.
-    Görsel ve video eklerini destekler.
+    Playwright Chromium motoruyla X'te 1 veya 2-3 tweetlik (%100 linksiz) zincir yayınlar.
+    Zincir düğmesi bulunamazsa tek tweetlik güvenli paylaşıma düşer.
     """
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         return {"status": "error", "reason": "Playwright kurulu değil"}
 
-    # KESİN KURAL: %100 Linksiz tweet güvencesi
-    text = strip_all_urls(text)
-    if not text:
+    clean_tweets = [strip_all_urls(t) for t in (tweets or []) if strip_all_urls(t)]
+    if not clean_tweets:
         return {"status": "error", "reason": "Metin boş kalamaz"}
+    text = clean_tweets[0]
 
     try:
-
         with sync_playwright() as p:
-            # Video H.264/AAC donanım codec desteği için öncelikle sistemdeki Google Chrome'u başlat
             launch_args = [
                 "--no-sandbox",
                 "--disable-setuid-sandbox",
@@ -364,7 +501,6 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
                 "--disable-gpu",
                 "--disable-blink-features=AutomationControlled"
             ]
-            browser = None
             try:
                 browser = p.chromium.launch(channel="chrome", headless=True, args=launch_args)
             except Exception:
@@ -378,7 +514,8 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
                 {"name": "ct0", "value": TWITTER_CT0, "domain": ".x.com", "path": "/", "secure": True, "httpOnly": False}
             ])
             page = context.new_page()
-                        # 🛡️ CANLI PROFİL ÇİFT PAYLAŞIM KALKANI (Hem Metin Hem Başlık Taraması)
+
+            # 🛡️ CANLI PROFİL ÇİFT PAYLAŞIM KALKANI
             try:
                 page.goto("https://x.com/gndmanalizi", wait_until="domcontentloaded", timeout=20000)
                 page.wait_for_timeout(2500)
@@ -395,7 +532,7 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
 
                 for tw_text in tweet_elements[:6]:
                     norm_tw = _clean(tw_text)
-                    if (body_prefix and len(body_prefix) >= 15 and body_prefix in norm_tw) or                        (clean_body and len(clean_body) > 30 and clean_body[:40] in norm_tw) or                        (clean_title and len(clean_title) >= 15 and clean_title in norm_tw) or                        (title_prefix and len(title_prefix) >= 15 and title_prefix in norm_tw):
+                    if (body_prefix and len(body_prefix) >= 15 and body_prefix in norm_tw) or (clean_body and len(clean_body) > 30 and clean_body[:40] in norm_tw) or (clean_title and len(clean_title) >= 15 and clean_title in norm_tw) or (title_prefix and len(title_prefix) >= 15 and title_prefix in norm_tw):
                         print(f"🛑 [Canlı Kalkan] Bu haber veya metin @gndmanalizi canlı profilinde zaten tespit edildi: {title or text[:30]}")
                         browser.close()
                         return {"status": "already_posted", "reason": "Haber canlı profilde mevcut"}
@@ -405,7 +542,6 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
             page.goto("https://x.com/compose/post", wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(3000)
 
-            # Tweet metin editörünü bul
             editor = page.locator('div[role="textbox"][data-testid="tweetTextarea_0"]')
             if not editor.count():
                 editor = page.locator('div[role="textbox"]')
@@ -414,43 +550,58 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
                 browser.close()
                 return {"status": "error", "reason": "Tweet metin kutusu bulunamadı"}
 
-            # 1. GÖRSEL/VİDEO YÜKLEME KİLİDİ (Metinden Önce Kesin Yükleme)
+            # 1. GÖRSEL/VİDEO YÜKLEME KİLİDİ (İlk tweete kesin ekle)
             if not media_path or not os.path.exists(media_path):
                 browser.close()
                 return {"status": "error", "reason": "Görsel yok - görselsiz tweet atılmaz"}
-            if media_path and os.path.exists(media_path):
-                file_input = page.locator('input[data-testid="fileInput"]').first
-                if not file_input.count():
-                    browser.close()
-                    return {"status": "error", "reason": "Görsel yükleme alanı bulunamadı (oturum/çerez sorunu olabilir)"}
-                if file_input.count():
-                    file_input.set_input_files(media_path)
-                    is_video = media_path.lower().endswith(('.mp4', '.mov', '.avi'))
-                    print(f"⏳ Medya X'e yükleniyor ({'Video' if is_video else 'Görsel'})...")
+            file_input = page.locator('input[data-testid="fileInput"]').first
+            if not file_input.count():
+                browser.close()
+                return {"status": "error", "reason": "Görsel yükleme alanı bulunamadı (oturum/çerez sorunu olabilir)"}
+            file_input.set_input_files(media_path)
+            is_video = media_path.lower().endswith(('.mp4', '.mov', '.avi'))
+            print(f"⏳ Medya X'e yükleniyor ({'Video' if is_video else 'Görsel'})...")
 
-                    # Görselin/Videonun yüklenip DOM'da belirmesini KESİN OLARAK BEKLE
-                    media_ready = False
-                    for sec in range(1, 45 if is_video else 20):
-                        page.wait_for_timeout(1000)
-                        has_img = page.locator('div[data-testid="attachments"] img').count() > 0
-                        has_remove = page.locator('button[aria-label="Remove media"], div[aria-label="Remove media"], button[data-testid="removeMedia"]').count() > 0
-                        has_video_preview = is_video and page.locator('div[data-testid="attachments"] video').count() > 0
+            media_ready = False
+            for sec in range(1, 45 if is_video else 20):
+                page.wait_for_timeout(1000)
+                has_img = page.locator('div[data-testid="attachments"] img').count() > 0
+                has_remove = page.locator('button[aria-label="Remove media"], div[aria-label="Remove media"], button[data-testid="removeMedia"]').count() > 0
+                has_video_preview = is_video and page.locator('div[data-testid="attachments"] video').count() > 0
+                if (has_img or has_remove or has_video_preview) and (not is_video or sec >= 6):
+                    media_ready = True
+                    print(f"✅ Medya başarıyla yüklendi ve doğrulandı ({sec}. saniye).")
+                    page.wait_for_timeout(1000)
+                    break
 
-                        if (has_img or has_remove or has_video_preview) and (not is_video or sec >= 6):
-                            media_ready = True
-                            print(f"✅ Medya başarıyla yüklendi ve doğrulandı ({sec}. saniye).")
-                            page.wait_for_timeout(1000)
-                            break
+            if not media_ready:
+                print("❌ KRİTİK: Medya Twitter'a yüklenemedi! Görselsiz tweet atılmaması için işlem İPTAL EDİLDİ.")
+                browser.close()
+                return {"status": "error", "reason": "Medya yüklemesi başarısız oldu, görselsiz gönderim engellendi"}
 
-                    if not media_ready:
-                        print("❌ KRİTİK: Medya Twitter'a yüklenemedi! Görselsiz tweet atılmaması için işlem İPTAL EDİLDİ.")
-                        browser.close()
-                        return {"status": "error", "reason": "Medya yüklemesi başarısız oldu, görselsiz gönderim engellendi"}
-
-            # 2. METNİ DOLDUR
+            # 2. METİNLERİ DOLDUR (Tekli veya 2-3 Tweetlik Zincir)
             editor.first.click()
             editor.first.fill(text)
-            page.wait_for_timeout(1500)
+            page.wait_for_timeout(1200)
+
+            if len(clean_tweets) > 1:
+                for idx, next_txt in enumerate(clean_tweets[1:], start=1):
+                    add_btn = page.locator('button[data-testid="addButton"]').last
+                    if not add_btn.count():
+                        browser.close()
+                        fb = strip_all_urls(fallback_text or text)
+                        return post_thread_playwright([fb], media_path=media_path, title=title)
+                    add_btn.click()
+                    page.wait_for_timeout(1000)
+                    next_ed = page.locator(f'div[role="textbox"][data-testid="tweetTextarea_{idx}"]')
+                    if not next_ed.count():
+                        browser.close()
+                        fb = strip_all_urls(fallback_text or text)
+                        return post_thread_playwright([fb], media_path=media_path, title=title)
+                    next_ed.first.click()
+                    next_ed.first.fill(next_txt)
+                    page.wait_for_timeout(900)
+                print(f"🧵 [X Zinciri] {len(clean_tweets)} tweetlik bağlantısız bilgi zinciri hazırlandı.")
 
             # Tweeti Gönder butonu referansı
             post_btn = page.locator('button[data-testid="tweetButton"]').first
@@ -459,25 +610,22 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
 
             # 3. SON GÜVENLİK KONTROLÜ: Eğer medya istendiyse ekranda görsel var mı?
             if media_path and os.path.exists(media_path):
-                has_attachment = page.locator('div[data-testid="attachments"]').count() > 0
-                if not has_attachment:
+                if page.locator('div[data-testid="attachments"]').count() <= 0:
                     print("🛑 KRİTİK KORUMA: Görsel ekten düştü! Görselsiz tweet kesinlikle atılmıyor.")
                     browser.close()
                     return {"status": "error", "reason": "Görsel doğrulanamadı"}
 
-            # Butonun aktifleştiğini son kez doğrula
             for _ in range(10):
                 aria_dis = post_btn.get_attribute("aria-disabled") if post_btn.count() else "true"
                 if aria_dis != "true":
                     break
                 page.wait_for_timeout(1000)
 
-            # Uzun gönderi kabul edilmediyse (buton pasif kaldıysa) kısa metne düş
             try:
                 still_dis = (post_btn.get_attribute("aria-disabled") if post_btn.count() else "true") == "true"
             except Exception:
                 still_dis = False
-            if still_dis and fallback_text and len(text) > 280:
+            if still_dis and fallback_text and len(clean_tweets) == 1 and len(text) > 280:
                 print("⚠️ Uzun gönderi kabul edilmedi, kısa metinle devam ediliyor.")
                 editor.first.click()
                 page.keyboard.press("Control+A")
@@ -490,38 +638,26 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
                         break
                     page.wait_for_timeout(1000)
 
-            # Güvenli gönderim: JS Evaluate click + Control+Enter + dispatchEvent
-            sent = False
             try:
                 page.evaluate('''() => {
                     const btn = document.querySelector('button[data-testid="tweetButton"]') || document.querySelector('button[data-testid="tweetButtonInline"]');
                     if (btn) btn.click();
                 }''')
-                sent = True
             except Exception:
                 pass
-
             page.wait_for_timeout(1000)
-
             try:
-                editor.first.focus()
-                page.wait_for_timeout(300)
                 page.keyboard.press("Control+Enter")
-                sent = True
             except Exception:
                 pass
-
             page.wait_for_timeout(3000)
 
-            # Buton hala görünürse event click tetikle
             if post_btn.count() and post_btn.is_visible():
                 try:
                     post_btn.dispatch_event("click")
-                    sent = True
                 except Exception:
                     pass
 
-            # Modalın kapanmasını bekle
             for _ in range(10):
                 if not post_btn.count() or not post_btn.is_visible():
                     break
@@ -539,6 +675,58 @@ def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: st
             return {"status": "success"}
     except Exception as e:
         return {"status": "error", "reason": str(e)}
+
+
+def post_tweet_playwright(text: str, media_path: Optional[str] = None, title: str = "", fallback_text: str = "") -> dict:
+    """Playwright Chromium motoruyla X'te tekil tweet yayınlar."""
+    return post_thread_playwright([text], media_path=media_path, title=title, fallback_text=fallback_text)
+
+
+def post_market_brief_to_x(slot: str = "open", force: bool = False) -> dict:
+    """Hafta içi 09:30 (açılış) / 18:15 (kapanış) canlı piyasa özetini %100 linksiz olarak X'te paylaşır."""
+    if not is_configured():
+        return {"status": "skipped", "reason": "X oturum çerezleri eksik."}
+    allowed, time_reason = can_post_to_x(force=force)
+    if not allowed:
+        return {"status": "skipped", "reason": f"Zamanlama: {time_reason}"}
+
+    tweet_text = build_market_brief_tweet(slot=slot)
+    if not tweet_text:
+        return {"status": "skipped", "reason": "Canlı piyasa verisi alınamadı"}
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    img_in = ""
+    for cand_rel in ("assets/post_ozel_20261119_tl2.jpg", "assets/post_ozel_20261125_ydo.jpg"):
+        p_cand = os.path.join(base_dir, cand_rel)
+        if os.path.exists(p_cand) and os.path.getsize(p_cand) >= 8000:
+            img_in = p_cand
+            break
+    if not img_in:
+        return {"status": "error", "reason": "Piyasa özeti kart görseli bulunamadı"}
+
+    card_title = "Piyasalarda günün kapanış verileri" if slot == "close" else "Piyasalarda günün açılış verileri"
+    final_media = img_in
+    try:
+        import image_generator
+        card_dir = os.path.join(base_dir, "output")
+        os.makedirs(card_dir, exist_ok=True)
+        card_out = os.path.join(card_dir, f"x_market_{slot}_{int(time.time())}.jpg")
+        created_card = image_generator.create_x_editorial_card(
+            image_input=img_in,
+            title=card_title,
+            category="Ekonomi",
+            output_path=card_out,
+        )
+        if created_card and os.path.exists(created_card):
+            final_media = created_card
+    except Exception as e:
+        print(f"⚠️ Piyasa özeti kart oluşturma uyarısı: {e}")
+
+    res = post_tweet_playwright(tweet_text, media_path=final_media, title=card_title)
+    if res.get("status") == "success":
+        print(f"✅ [X/Twitter] Piyasa özeti ({slot}) paylaşıldı: @gndmanalizi")
+        return {"status": "success", "url": "https://x.com/gndmanalizi", "text": tweet_text}
+    return res
 
 
 def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optional[str] = None,
@@ -580,15 +768,19 @@ def post_article_to_x(title: str, summary: str, site_url: str, image_path: Optio
     except Exception as e:
         print(f"⚠️ X editoryal kart oluşturma istisnası: {e}")
 
-    # 4. Tweet Metnini Hazırla: tek bakışta okunan hashtagsiz vurucu format (<= 255 krk)
+    # 4. Tweet Metnini Hazırla: Özel Dosyalarda 3'lü linksiz zincir, haberlerde tek bakışta vurucu tweet (<= 255 krk)
     short_text = format_x_tweet(title, summary, site_url, category, is_special=is_special)
     full_text = fetch_full_article_text(site_url)
     tweet_text = format_x_long_post(title, full_text, category, is_special=is_special) if len(full_text) > len(summary or "") else short_text
 
-    # 5. Playwright ile Tweeti Gönder
+    # 5. Playwright ile Tweet veya Zincir Gönder
     if not final_media or not os.path.exists(final_media):
         return {"status": "error", "reason": "Görsel üretilemedi - görselsiz tweet atılmaz"}
-    res = post_tweet_playwright(tweet_text, media_path=final_media, title=title, fallback_text=short_text)
+    if is_special and len(full_text) >= 350:
+        thread_tweets = build_special_dossier_thread(title, full_text, summary=summary)
+        res = post_thread_playwright(thread_tweets, media_path=final_media, title=title, fallback_text=short_text)
+    else:
+        res = post_tweet_playwright(tweet_text, media_path=final_media, title=title, fallback_text=short_text)
     if res.get("status") == "success":
         print(f"✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi")
         if site_url:

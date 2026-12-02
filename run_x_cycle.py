@@ -348,6 +348,88 @@ def is_placeholder_image(path: str) -> bool:
         return False
 
 
+def _due_market_slot(history: list) -> str:
+    """Hafta içi 09:20-10:15 ('open') ve 18:05-18:55 ('close') TSİ arası bekleyen piyasa özet slotunu döner."""
+    from datetime import datetime, timezone, timedelta
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    if now_tr.weekday() >= 5:
+        return ""
+    hm = now_tr.hour * 60 + now_tr.minute
+    day_str = now_tr.strftime("%Y-%m-%d")
+    slot = ""
+    if 9 * 60 + 20 <= hm <= 10 * 60 + 15:
+        slot = "open"
+    elif 18 * 60 + 5 <= hm <= 18 * 60 + 55:
+        slot = "close"
+    if not slot:
+        return ""
+    slug_key = f"market_{slot}_{day_str}"
+    if any(isinstance(h, dict) and h.get("slug") == slug_key and h.get("status") == "posted" for h in (history or [])):
+        return ""
+    return slot
+
+
+def _maybe_post_market_brief(history: list, force: bool = False) -> bool:
+    """Hafta içi 09:30 / 18:15 canlı piyasa özetini %100 linksiz paylaşır."""
+    from datetime import datetime, timezone, timedelta
+    slot = _due_market_slot(history)
+    if not slot:
+        return False
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    slug_key = f"market_{slot}_{now_tr.strftime('%Y-%m-%d')}"
+    res = x_poster.post_market_brief_to_x(slot=slot, force=force)
+    if res.get("status") == "success":
+        history.append({
+            "slug": slug_key,
+            "title": f"Canlı Piyasa Özeti ({slot})",
+            "summary": (res.get("text") or "")[:240],
+            "category": "Ekonomi",
+            "status": "posted",
+            "url": res.get("url", "https://x.com/gndmanalizi"),
+            "ts": time.time(),
+        })
+        save_history(history)
+        return True
+    return False
+
+
+def has_flash_breaking_candidate() -> bool:
+    """
+    20 dakikalık X Flaş Hızlı Şeridi kontrolü:
+    - Bekleyen hafta içi 09:30 / 18:15 piyasa özeti varsa veya
+    - Son 36 dk (<=0.60 saat) içinde yayınlanmış, hiç paylaşılmamış yüksek puanlı (>=280) haber varsa True döner.
+    """
+    if x_poster.is_quiet_hours():
+        return False
+    history = load_history()
+    if _due_market_slot(history):
+        return True
+    try:
+        pool = get_latest_articles_pool()
+        if not pool:
+            return False
+        import news_fetcher
+        for art in pool[:15]:
+            age_h = _article_age_hours(art.get("created_at", ""))
+            if age_h > 0.60:
+                continue
+            title = (art.get("title") or "").strip()
+            summary = (art.get("summary") or "").strip()
+            slug = (art.get("slug") or "").strip()
+            dup, _ = is_duplicate_story(title, summary, slug, history)
+            if dup:
+                continue
+            eff_cat = detect_effective_category(title, summary, art.get("category", "Gündem"))
+            if not x_poster.is_worthy_for_x(title, summary, eff_cat)[0]:
+                continue
+            sc = news_fetcher.calculate_virality_score(title, summary, eff_cat) + 180
+            if sc >= 280:
+                return True
+    except Exception:
+        return False
+    return False
+
+
 def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
     now_str = time.strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{now_str}] 🚀 [X Auto-Poster] Kontrol başlatılıyor...")
@@ -357,12 +439,15 @@ def run_cycle(force: bool = False, max_attempts: int = 3) -> bool:
         print(f"⏳ [X Auto-Poster] {reason}")
         return False
 
+    history = load_history()
+    if _maybe_post_market_brief(history, force=force):
+        return True
+
     articles = get_latest_articles_pool()
     if not articles:
         print("ℹ️ Şu an taranacak haber bulunamadı.")
         return False
 
-    history = load_history()
     recent_posted = [h for h in history if isinstance(h, dict) and h.get("status") == "posted"][-4:]
     recent_cats = [
         detect_effective_category(h.get("title", ""), h.get("summary", ""), h.get("category", "Gündem"))

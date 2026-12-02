@@ -160,12 +160,26 @@ def _ping_render_origin():
         pass
 
 
-def sleep_until(target_ts: float):
+def sleep_until(target_ts: float, allow_flash: bool = False):
+    import x_poster as _xp_sleep
+    last_flash_check = time.time()
     while True:
         _ping_render_origin()
-        remaining = target_ts - time.time()
+        now_s = time.time()
+        remaining = target_ts - now_s
         if remaining <= 0:
             return
+        if allow_flash and not _xp_sleep.is_quiet_hours() and (now_s - last_flash_check) >= 600:
+            last_flash_check = now_s
+            last = last_posted_ts()
+            if (now_s - last) >= 20 * 60:
+                try:
+                    import run_x_cycle as _rxc
+                    if _rxc.has_flash_breaking_candidate():
+                        print("⚡ [X Flaş Şerit] Sıcak kırılma / piyasa bülteni tespit edildi, bekleme kesiliyor.")
+                        return
+                except Exception:
+                    pass
         time.sleep(min(remaining, 60))
 
 
@@ -196,7 +210,7 @@ def main():
                 print(f"⏹️ Sonraki paylaşım ({tr(due)}) bu çalıştırmanın süresini aşıyor; devir teslim ediliyor.")
                 break
             print(f"😴 Sonraki paylaşım zamanı: {tr(due)} (son paylaşım: {tr(last)})")
-            sleep_until(due)
+            sleep_until(due, allow_flash=True)
 
         if time.time() > deadline:
             break
