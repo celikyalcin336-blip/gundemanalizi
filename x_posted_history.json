@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "bulent-korkmaz-ve-hakan-unsaldan-galatasaray-teknik-direktoru-okan-buruka-destek",
-    "title": "Bülent Korkmaz ve Hakan Ünsal'dan Galatasaray teknik Direktörü Okan Buruk'a destek",
-    "summary": "Galatasaraylı eski futbolcular Bülent Korkmaz ve Hakan Ünsal, katıldıkları GSYİAD Talks etkinliğinde sarı-kırmızılı kulübün eski günlerini ve güncel durumunu değerlendirdi.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795139438.5652237
-  },
-  {
     "slug": "inveonai-yapay-zeka-destekli-sesli-alisveris-cozumunu-kullanima-sundu",
     "title": "Inveon.ai yapay zeka destekli sesli alışveriş çözümünü kullanıma sundu",
     "summary": "Inveon bünyesinden doğan inveon.ai, kullanıcıların markaların web siteleri ve mobil uygulamaları üzerinden sesli komutlarla alışveriş yapmasını sağlayan ASA Voice Shopping çözümünü hayata geçirdi.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796323751.7962997
+  },
+  {
+    "slug": "oecd-ulkelerinde-enerji-krizinin-etkisiyle-yillik-enflasyon-oranlari-yukseldi",
+    "title": "OECD ülkelerinde enerji krizinin etkisiyle yıllık enflasyon oranları yükseldi",
+    "summary": "Ekonomik İşbirliği ve Kalkınma Örgütü tarafından açıklanan son verilere göre, üye ülkelerin yaklaşık yarısında yıllık tüketici enflasyonu artış gösterdi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796327239.4366376
   }
 ]

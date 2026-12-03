@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 21:49:11",
+  "last_check": "2026-12-03 22:47:19",
   "result": "posted",
-  "last_post": "2026-12-03 21:49:11",
-  "next_planned": "2026-12-03 22:49:11",
+  "last_post": "2026-12-03 22:47:19",
+  "next_planned": "2026-12-03 23:47:19",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 18:48:52] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.44s | Skor: 385 | Başlık: Gazze'de sağanak yağış ve fırtına nedeniyle binlerce çadır sular altında kaldı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Gazze'de sağanak yağış ve fırtına nedeniyle binlerce çadır sular altında kaldı\n"
+  "log_tail": "[2026-12-03 19:46:59] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Gazze'de sağanak yağış ve fırtına n... (Birebir slug eşleşmesi: gazzede-saganak-yagis-ve-firtina-nedeniyle-binlerce-cadir-sular-altinda-kaldi)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Cafer Mahiroğlu soruşturmasında esk... (Birebir slug eşleşmesi: cafer-mahiroglu-sorusturmasinda-eski-haber-koordinatoru-gozaltina-alindi)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 2.53s | Skor: 245 | Başlık: OECD ülkelerinde enerji krizinin etkisiyle yıllık enflasyon oranları yükseldi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: OECD ülkelerinde enerji krizinin etkisiyle yıllık enflasyon oranları yükseldi\n"
 }
