@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 23:48:31",
+  "last_check": "2026-12-04 00:53:17",
   "result": "posted",
-  "last_post": "2026-12-03 23:48:31",
-  "next_planned": "2026-12-04 00:48:31",
+  "last_post": "2026-12-04 00:53:17",
+  "next_planned": "2026-12-04 01:53:17",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 20:48:11] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Otomobil | Yaş: 0.9s | Skor: 370 | Başlık: Adana'daki feci kazada 5 aylık bebeğini yitiren babadan adalet çağrısı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Adana'daki feci kazada 5 aylık bebeğini yitiren babadan adalet çağrısı\n"
+  "log_tail": "[2026-12-03 21:52:58] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.54s | Skor: 275 | Başlık: Çin Sanayi ve Bilgi Teknolojileri Bakanlığı robot etkileşimlerinde duygusal bağı sınırlıyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Çin Sanayi ve Bilgi Teknolojileri Bakanlığı robot etkileşimlerinde duygusal bağı sınırlıyor\n"
 }
