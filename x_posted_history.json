@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "irandan-abdnin-olasi-kara-harekatina-yonelik-savunma-hazirligi-aciklamasi",
-    "title": "İran'dan ABD'nin olası kara harekâtına yönelik savunma hazırlığı açıklaması",
-    "summary": "İran Devrim Muhafızları Ordusu Sözcüsü Hüseyin Muhibbi, ülkesinin ABD'nin olası kara saldırısına karşı hazırlıklarının hava ve deniz savunmasına göre çok daha ileri düzeyde olduğunu açıkladı.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795123098.0372987
-  },
-  {
     "slug": "toyotanin-yeni-pikap-modeli-corolla-deck-tanitildi",
     "title": "Toyota'nın yeni pikap modeli Corolla Deck tanıtıldı",
     "summary": "Toyota, Corolla Cross modelini temel alan yeni yekpare gövdeli pikap modeli Corolla Deck'i tanıttı. Brezilya'daki Sorocaba 2 fabrikasında üretilecek olan araç, Güney Amerika pazarındaki rekabetçi segmente giriş yapıyor.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796305092.6587112
+  },
+  {
+    "slug": "ajet-kabin-ekipleri-dezavantajli-yolcular-icin-turk-isaret-dili-egitimi-aliyor",
+    "title": "AJet kabin ekipleri dezavantajlı yolcular için Türk işaret dili eğitimi alıyor",
+    "summary": "AJet, uçuş sırasında işitme engelli yolcularla etkili iletişim kurulabilmesi amacıyla kabin memurlarına Türk işaret dili eğitimi veriyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796308443.5143209
   }
 ]
