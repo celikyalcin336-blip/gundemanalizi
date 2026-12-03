@@ -3300,7 +3300,7 @@ async def portfolio_page(request: Request):
         await asyncio.to_thread(_market_engine.refresh_market_cache, False)
     mdata = _market_engine.get_market_cache()
     if not mdata or not mdata.get("gold"):
-        mdata = get_market_rates()
+        mdata = await asyncio.to_thread(get_market_rates)
     return templates.TemplateResponse(
         request=request,
         name="portfolio.html",
@@ -3634,47 +3634,47 @@ def _render_calc(request: Request, tool: str):
     )
 
 @app.api_route("/hesaplama", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_hub(request: Request):
+def calc_hub(request: Request):
     return _render_calc(request, "hub")
 
 @app.api_route("/hesaplama/mevduat-faizi", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_mevduat(request: Request):
+def calc_mevduat(request: Request):
     return _render_calc(request, "mevduat")
 
 @app.api_route("/hesaplama/kredi-hesaplama", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_kredi(request: Request):
+def calc_kredi(request: Request):
     return _render_calc(request, "kredi")
 
 @app.api_route("/hesaplama/kira-artisi", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_kira(request: Request):
+def calc_kira(request: Request):
     return _render_calc(request, "kira")
 
 @app.api_route("/hesaplama/yakit-otv", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_yakit_otv(request: Request):
+def calc_yakit_otv(request: Request):
     return _render_calc(request, "yakit_otv")
 
 @app.api_route("/hesaplama/sinav-puani", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_sinav(request: Request):
+def calc_sinav(request: Request):
     return _render_calc(request, "sinav")
 
 @app.api_route("/hesaplama/resmi-tatiller", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_tatil(request: Request):
+def calc_tatil(request: Request):
     return _render_calc(request, "tatil")
 
 @app.api_route("/hesaplama/maas", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_maas(request: Request):
+def calc_maas(request: Request):
     return _render_calc(request, "maas")
 
 @app.api_route("/hesaplama/kidem-tazminati", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_kidem(request: Request):
+def calc_kidem(request: Request):
     return _render_calc(request, "kidem")
 
 @app.api_route("/hesaplama/emekli-zammi", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def calc_emekli(request: Request):
+def calc_emekli(request: Request):
     return _render_calc(request, "emekli")
 
 @app.api_route("/dosya", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def topic_hubs_index(request: Request):
+def topic_hubs_index(request: Request):
     import topic_hubs
     hubs = list(topic_hubs.get_hubs().values())
     return templates.TemplateResponse(
@@ -4135,8 +4135,9 @@ def _render_pretty_sitemap_html(title: str, subtitle: str, rows: list, raw_xml_p
 # ==================== SİTE HARİTASI (SINIRSIZ, ÖNBELLEKLİ) ====================
 _SITEMAP_CHUNK = 1000                      # her alt haritada en fazla 1000 haber (Google sınırı 50.000)
 _SITEMAP_TTL = 3600                        # 60 dakikada bir tam tarama (yeni haberler delta ile 2ms'de eklenir)
+_INDEX_SIG_TTL = 60                        # COUNT(*)/MAX(id) imzası en fazla 60 sn'de bir yoklanır (Neon CU tasarrufu)
 _INDEX_MEMO = {}                           # id -> {"slug","created_at","len","ok"}
-_INDEX_CACHE = {"ts": 0, "rows": [], "sig": "", "max_id": 0, "delta_ts": 0}
+_INDEX_CACHE = {"ts": 0, "rows": [], "sig": "", "max_id": 0, "delta_ts": 0, "sig_ts": 0.0}
 _INDEX_LOCK = threading.RLock()
 _INDEX_REFRESHING = False
 
@@ -4233,6 +4234,7 @@ def _load_index_snapshot_from_db() -> list:
                 # Güncel snapshot (v5) değilse ts=0 yapıp arka planda tam yenilemeyi hemen tetikle
                 _INDEX_CACHE["ts"] = (now_ts - max(0, _SITEMAP_TTL - 120)) if loaded_key == "indexable_snapshot_v5" else 0
                 _INDEX_CACHE["delta_ts"] = 0
+                _INDEX_CACHE["sig_ts"] = now_ts
         try:
             _sync_new_indexable_rows_fast(force=True)
         except Exception:
@@ -4337,6 +4339,7 @@ def _rebuild_indexable_articles_sync(cur_sig: str = "") -> list:
         _INDEX_CACHE["sig"] = cur_sig
         _INDEX_CACHE["max_id"] = final_max
         _INDEX_CACHE["delta_ts"] = now_ts
+        _INDEX_CACHE["sig_ts"] = now_ts
         _save_index_snapshot_to_db(rows, final_max, cur_sig)
     _trim_process_memory()
     return rows
@@ -4391,6 +4394,7 @@ def _sync_new_indexable_rows_fast(force: bool = False) -> int:
         if added_rows:
             _INDEX_CACHE["rows"] = added_rows + cached_rows
         _INDEX_CACHE["max_id"] = new_max
+        _INDEX_CACHE["sig_ts"] = time.time()
         return len(added_rows)
     except Exception:
         return 0
@@ -4406,16 +4410,20 @@ def _indexable_articles() -> list:
     cached = _INDEX_CACHE.get("rows") or []
     if not cached:
         cached = _load_index_snapshot_from_db()
+    ttl_valid = (now - float(_INDEX_CACHE.get("ts") or 0.0)) < _SITEMAP_TTL
+    sig_fresh = (now - float(_INDEX_CACHE.get("sig_ts") or 0.0)) < _INDEX_SIG_TTL
+    if cached and ttl_valid and sig_fresh:
+        return cached
     try:
         with database.get_connection() as conn:
             chk = conn.execute("SELECT COALESCE(MAX(id), 0) AS mid, COUNT(*) AS cnt FROM articles").fetchone()
             cur_sig = f"{chk['mid']}_{chk['cnt']}"
             cur_cnt = int(chk["cnt"] or 0)
+            _INDEX_CACHE["sig_ts"] = now
     except Exception:
         cur_sig = _INDEX_CACHE.get("sig", "")
         cur_cnt = None
     old_sig = _INDEX_CACHE.get("sig", "")
-    ttl_valid = (now - _INDEX_CACHE["ts"]) < _SITEMAP_TTL
     if cached and old_sig == cur_sig and ttl_valid:
         return cached
     if cached and old_sig != cur_sig and ttl_valid:

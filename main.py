@@ -190,6 +190,9 @@ def process_single_news(item: dict, pool: list = None, hot_only: bool = False) -
     if not is_created:
         print(f"⚠️ [Mükerrer Haber Engellendi] '{title[:50]}' sitemizde zaten mevcut ({slug}). İkinci kez eklenmedi ve Telegram'a bildirim GÖNDERİLMEDİ.")
         return False
+    _now_pub = time.time()
+    _LAST_AUTO_ART_CACHE["epoch"] = _now_pub
+    _LAST_AUTO_ART_CACHE["fetched_ts"] = _now_pub
 
     # Çok kaynaklı birleştirmede kullanılan kardeş kaynak haberleri de işlenmiş işaretle (sonraki döngüde aynı olayı tekrar yazmasın)
     for _sib in (article_data.get("sibling_items") or []):
@@ -276,13 +279,20 @@ def get_publish_interval_minutes() -> float:
     return base + jitter
 
 
+_LAST_AUTO_ART_CACHE = {"epoch": None, "fetched_ts": 0.0}
+
+
 def get_minutes_since_last_article() -> float:
     """
     Veritabanındaki en son yayınlanan OTONOM BOT haberinin üzerinden kaç dakika geçtiğini hesaplar.
     (Panelden manuel yüklenen videolar veya son dakika girişleri otonom 15 dk sayacını sıfırlamaz!)
     """
+    now_mono = time.time()
+    cached_ep = _LAST_AUTO_ART_CACHE.get("epoch")
+    if cached_ep is not None and (now_mono - float(_LAST_AUTO_ART_CACHE.get("fetched_ts") or 0.0)) < 180.0:
+        return max(0.0, (now_mono - float(cached_ep)) / 60.0)
     try:
-        articles = database.get_articles(limit=6)
+        articles = database.get_articles(limit=6, include_content=False)
         if not articles:
             return 999.0
         target_art = None
@@ -303,6 +313,8 @@ def get_minutes_since_last_article() -> float:
         dt = datetime.strptime(clean_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=database.TR_TZ)
         now_tr = datetime.now(database.TR_TZ)
         diff_sec = (now_tr - dt).total_seconds()
+        _LAST_AUTO_ART_CACHE["epoch"] = now_mono - max(0.0, diff_sec)
+        _LAST_AUTO_ART_CACHE["fetched_ts"] = now_mono
         return max(0.0, diff_sec / 60.0)
     except Exception as e:
         print(f"Son haber zamanı kontrolü hatası: {e}")

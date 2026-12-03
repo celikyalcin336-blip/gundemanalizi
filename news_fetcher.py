@@ -669,6 +669,14 @@ def fetch_latest_news(limit_per_feed: int = 12) -> List[Dict]:
     if not unposted_news and backup_6_10h:
         unposted_news = backup_6_10h
 
+    # Çok kaynaklı sentez bonusu: 2+ bağımsız kaynağın doğruladığı AdSense-güvenli taze olaylar öne çıkarılır
+    for _it in unposted_news:
+        _sib_n = len(_it.get("siblings") or [])
+        if _sib_n > 0 and float(_it.get("age_hours", 99.0)) <= 4.0:
+            _blob = f"{_it.get('title', '')} {_it.get('summary', '')}".replace("İ", "i").replace("I", "ı").lower()
+            if not _UNSAFE_PRIORITY_RE.search(_blob):
+                _it["score"] = int(_it.get("score") or 0) + min(110, _sib_n * 45)
+
     # En taze ve en çok aranan/merak edilen haberi en başa al
     unposted_news.sort(key=lambda x: x.get("score", 0), reverse=True)
     import gc

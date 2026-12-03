@@ -1867,7 +1867,11 @@ _EXTRA_HIST_CACHE: Dict[str, Dict[str, Any]] = {}
 _EXTRA_HIST_LOCK = threading.Lock()
 _SCORECARD_CACHE: Dict[str, Any] = {"ts": 0.0, "ttl": 3600, "data": None}
 _SCORECARD_LOCK = threading.Lock()
+_SCORECARD_REFRESHING = False
 _SCORECARD_DB_KEY = "market_scorecard_cache_v2_json"
+_COMPARE_CACHE: Dict[tuple, Dict[str, Any]] = {}
+_COMPARE_LOCK = threading.Lock()
+_COMPARE_REFRESHING: set = set()
 
 COMPARE_RANGES = ("1a", "3a", "6a", "ybb", "1y", "3y", "5y", "10y")
 
@@ -2009,12 +2013,10 @@ def _range_cutoff_date(range_key: str) -> str:
 
 
 def get_compare_bundle(codes: Optional[List[str]] = None, range_key: str = "5y") -> Dict[str, Any]:
-    """Seçilen yatırım araçlarının TL bazlı geçmiş performansını ortak zaman ekseninde kıyaslar."""
+    """Seçilen yatırım araçlarının TL bazlı geçmiş performansını ortak zaman ekseninde kıyaslar (SWR RAM önbellekli)."""
     rk = (range_key or "5y").lower()
     if rk not in COMPARE_RANGES:
         rk = "5y"
-    pool = "weekly" if rk in ("3y", "5y", "10y") else "daily"
-
     wanted: List[str] = []
     for c in (codes or []):
         cu = str(c or "").strip().upper()
@@ -2024,6 +2026,55 @@ def get_compare_bundle(codes: Optional[List[str]] = None, range_key: str = "5y")
             break
     if not wanted:
         wanted = [x["code"] for x in COMPARE_CATALOG if x.get("default")]
+
+    cache_key = (tuple(wanted), rk)
+    now = time.time()
+    stale_data = None
+    with _COMPARE_LOCK:
+        entry = _COMPARE_CACHE.get(cache_key)
+        if entry:
+            age = now - float(entry.get("ts") or 0.0)
+            if age < 3600:
+                return entry["data"]
+            if age < 86400:
+                stale_data = entry["data"]
+
+    if stale_data is not None:
+        with _COMPARE_LOCK:
+            should_spawn = cache_key not in _COMPARE_REFRESHING
+            if should_spawn:
+                _COMPARE_REFRESHING.add(cache_key)
+        if should_spawn:
+            def _bg_cmp():
+                try:
+                    fresh = _compute_compare_bundle(wanted, rk)
+                    if fresh and fresh.get("items"):
+                        with _COMPARE_LOCK:
+                            if len(_COMPARE_CACHE) >= 24:
+                                oldest = min(_COMPARE_CACHE, key=lambda k: float(_COMPARE_CACHE[k].get("ts") or 0.0))
+                                _COMPARE_CACHE.pop(oldest, None)
+                            _COMPARE_CACHE[cache_key] = {"ts": time.time(), "data": fresh}
+                except Exception:
+                    pass
+                finally:
+                    with _COMPARE_LOCK:
+                        _COMPARE_REFRESHING.discard(cache_key)
+            threading.Thread(target=_bg_cmp, daemon=True).start()
+        return stale_data
+
+    fresh = _compute_compare_bundle(wanted, rk)
+    if fresh and fresh.get("items"):
+        with _COMPARE_LOCK:
+            if len(_COMPARE_CACHE) >= 24:
+                oldest = min(_COMPARE_CACHE, key=lambda k: float(_COMPARE_CACHE[k].get("ts") or 0.0))
+                _COMPARE_CACHE.pop(oldest, None)
+            _COMPARE_CACHE[cache_key] = {"ts": time.time(), "data": fresh}
+    return fresh
+
+
+def _compute_compare_bundle(wanted: List[str], rk: str = "5y") -> Dict[str, Any]:
+    """Kıyaslayıcı verisini hesaplar."""
+    pool = "weekly" if rk in ("3y", "5y", "10y") else "daily"
 
     mdata = get_market_cache()
     if not mdata or not mdata.get("gold"):
@@ -2175,25 +2226,57 @@ def _pct_from_lookback(pts: List[Dict[str, Any]], live_v: float, target_date: st
 
 
 def get_market_scorecard(force: bool = False) -> Dict[str, Any]:
-    """27 varlığın 1G, 1H, 1A, YBB, 1Y performansını ve 52H bant konumunu hesaplar (1 saat önbellek + DB yedek)."""
+    """27 varlığın 1G, 1H, 1A, YBB, 1Y performansını ve 52H bant konumunu hesaplar (1 saat taze, 24 saat SWR önbellek + DB yedek)."""
+    global _SCORECARD_REFRESHING
     now = time.time()
+    stale_data = None
     with _SCORECARD_LOCK:
-        if not force and _SCORECARD_CACHE.get("data") and (now - float(_SCORECARD_CACHE.get("ts") or 0.0)) < int(_SCORECARD_CACHE.get("ttl") or 3600):
-            return _SCORECARD_CACHE["data"]
+        cached = _SCORECARD_CACHE.get("data")
+        if cached:
+            age = now - float(_SCORECARD_CACHE.get("ts") or 0.0)
+            ttl = int(_SCORECARD_CACHE.get("ttl") or 3600)
+            if not force and age < ttl:
+                return cached
+            if not force and age < 86400:
+                stale_data = cached
 
-    if not force:
+    if not force and stale_data is None:
         try:
             import database
             saved = database.get_setting(_SCORECARD_DB_KEY, "")
             if saved:
                 parsed = json.loads(saved)
-                if isinstance(parsed, dict) and parsed.get("rows") and (now - float(parsed.get("_ts") or 0.0)) < 3600:
-                    with _SCORECARD_LOCK:
-                        _SCORECARD_CACHE["data"] = parsed
-                        _SCORECARD_CACHE["ts"] = float(parsed.get("_ts") or now)
-                    return parsed
+                if isinstance(parsed, dict) and parsed.get("rows"):
+                    saved_ts = float(parsed.get("_ts") or 0.0)
+                    db_age = now - saved_ts
+                    if db_age < 86400:
+                        with _SCORECARD_LOCK:
+                            _SCORECARD_CACHE["data"] = parsed
+                            _SCORECARD_CACHE["ts"] = saved_ts
+                        if db_age < 3600:
+                            return parsed
+                        stale_data = parsed
         except Exception:
             pass
+
+    if not force and stale_data is not None:
+        should_spawn = False
+        with _SCORECARD_LOCK:
+            if not _SCORECARD_REFRESHING:
+                _SCORECARD_REFRESHING = True
+                should_spawn = True
+        if should_spawn:
+            def _bg_sc():
+                global _SCORECARD_REFRESHING
+                try:
+                    get_market_scorecard(force=True)
+                except Exception:
+                    pass
+                finally:
+                    with _SCORECARD_LOCK:
+                        _SCORECARD_REFRESHING = False
+            threading.Thread(target=_bg_sc, daemon=True).start()
+        return stale_data
 
     mdata = get_market_cache()
     if not mdata or not mdata.get("gold"):

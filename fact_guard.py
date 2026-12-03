@@ -412,6 +412,8 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\b[uü]luslararas[ıi]\s+adalet\s+divan[ıi]((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Uluslararası Adalet Divanı" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\b[uü]luslararas[ıi]\s+para\s+fonu((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Uluslararası Para Fonu" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\b(NATO|BM)\s+genel\s+sekreteri((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: _tr_upper(m.group(1)) + " Genel Sekreteri" + _tr_lower(m.group(2) or "")),
+    (re.compile(r"\bvaşington((?:['’]\w+)?)\b", re.I), lambda m: "Washington" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\byirmibir\s+(milyon\w*|milyar\w*|bin\w*|kişi\w*|euro\w*|dolar\w*|lira\w*)\b", re.I), r"21 \1"),
 ]
 
 _INSTITUTION_TAIL_STEMS = {
@@ -700,7 +702,7 @@ def sanitize_ai_translation_leaks(text: str) -> str:
     if not text:
         return text
     s = text
-    s = re.sub(r"\bVaşington(?=['’\s,.:;!?)]|$)", "Washington", s)
+    s = re.sub(r"\bvaşington(?=['’\s,.:;!?)]|$)", "Washington", s, flags=re.I)
     s = re.sub(r"\bBM\s+büromuzun\b", "BM ofisinin", s, flags=re.I)
     s = re.sub(r"\b([a-zçğıöşüA-ZÇĞİÖŞÜ]+)\s+büromuzun\b", r"\1 ofisinin", s, flags=re.I)
     s = re.sub(r"\bbüromuzun\b", "kurumun", s, flags=re.I)
