@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "uzmanlardan-cocuklarda-omega-3-eksikligi-ve-tuketim-uyarisi",
-    "title": "Uzmanlardan çocuklarda omega-3 eksikliği ve tüketim uyarısı",
-    "summary": "Uzmanlar, çocuklarda omega-3 yetersizliğine karşı haftada iki öğün balık tüketimini önerirken, eksikliğin çeşitli sağlık sorunlarıyla ilişkili olabileceğini belirtiyor.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795109466.923484
-  },
-  {
     "slug": "polonya-basbakani-donald-tusk-putin-aciklamasi-yapti",
     "title": "Polonya Başbakanı Donald Tusk'tan Trump ve Putin açıklaması",
     "summary": "Polonya Başbakanı Donald Tusk, Varşova'daki basın toplantısında ABD ile Rusya arasındaki yakınlaşmayı değerlendirdi. Tusk, Vladimir Putin'in dostları olmadığını vurguladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796287514.6459115
+  },
+  {
+    "slug": "sahte-toki-internet-sitesi-kurarak-yuzlerce-kisiyi-dolandiran-supheliler",
+    "title": "Sahte TOKİ internet sitesi kurarak yüzlerce kişiyi dolandıran şüpheliler yakalandı",
+    "summary": "İstanbul'da Toplu Konut İdaresi Başkanlığı adını taklit eden bir internet sitesi üzerinden çok sayıda vatandaşı dolandıran 3 şüpheli düzenlenen operasyonla gözaltına alındı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796291140.5906744
   }
 ]
