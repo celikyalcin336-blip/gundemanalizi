@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 12:45:40",
+  "last_check": "2026-12-03 13:49:58",
   "result": "posted",
-  "last_post": "2026-12-03 12:45:40",
-  "next_planned": "2026-12-03 13:45:40",
+  "last_post": "2026-12-03 13:49:58",
+  "next_planned": "2026-12-03 14:49:58",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 09:45:21] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.17s | Skor: 450 | Başlık: Sahte TOKİ internet sitesi kurarak yüzlerce kişiyi dolandıran şüpheliler yakalandı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Sahte TOKİ internet sitesi kurarak yüzlerce kişiyi dolandıran şüpheliler yakalandı\n"
+  "log_tail": "[2026-12-03 10:49:39] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Sahte TOKİ internet sitesi kurarak ... (Birebir slug eşleşmesi: sahte-toki-internet-sitesi-kurarak-yuzlerce-kisiyi-dolandiran-supheliler)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.87s | Skor: 345 | Başlık: Vergi dairelerine olan borçlar için yeni yapılandırma dönemi başladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Vergi dairelerine olan borçlar için yeni yapılandırma dönemi başladı\n"
 }

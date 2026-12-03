@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "polonya-basbakani-donald-tusk-putin-aciklamasi-yapti",
-    "title": "Polonya Başbakanı Donald Tusk'tan Trump ve Putin açıklaması",
-    "summary": "Polonya Başbakanı Donald Tusk, Varşova'daki basın toplantısında ABD ile Rusya arasındaki yakınlaşmayı değerlendirdi. Tusk, Vladimir Putin'in dostları olmadığını vurguladı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795112191.4158487
-  },
-  {
     "slug": "bayraktar-kizilelma-insansiz-savas-ucagi-turk-silahli-kuvvetleri-envanterine",
     "title": "Bayraktar Kızılelma insansız savaş uçağı Türk Silahlı Kuvvetleri envanterine girdi",
     "summary": "Bayraktar Kızılelma insansız savaş uçağı, kabul testlerini tamamlamasının ardından Türk Silahlı Kuvvetleri envanterine alındı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796291140.5906744
+  },
+  {
+    "slug": "vergi-dairelerine-olan-borclar-icin-yeni-yapilandirma-donemi-basladi",
+    "title": "Vergi dairelerine olan borçlar için yeni yapılandırma dönemi başladı",
+    "summary": "Hazine ve Maliye Bakanlığı tarafından hazırlanan yeni tebliğle vergi borçlarına yıllık yüzde 18 faiz oranıyla taksit imkanı getirildi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796294998.33071
   }
 ]
