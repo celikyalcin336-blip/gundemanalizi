@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 09:39:46",
+  "last_check": "2026-12-03 10:43:58",
   "result": "posted",
-  "last_post": "2026-12-03 09:39:46",
-  "next_planned": "2026-12-03 10:39:46",
+  "last_post": "2026-12-03 10:43:58",
+  "next_planned": "2026-12-03 11:43:58",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 06:39:28] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Piyasa özeti (open) paylaşıldı: @gndmanalizi\n"
+  "log_tail": "[2026-12-03 07:43:31] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.14s | Skor: 390 | Başlık: Kasım ayı enflasyonu sonrası memur ve emekli maaş zamları şekilleniyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Kasım ayı enflasyonu sonrası memur ve emekli maaş zamları şekilleniyor\n"
 }

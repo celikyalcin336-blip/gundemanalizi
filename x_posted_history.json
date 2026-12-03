@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "yumurtaliklarindan-kalbine-ulasan-otuz-iki-santimlik-kitle-basarili-operasyonla",
-    "title": "Yumurtalıklarından kalbine ulaşan otuz iki santimlik kitle başarılı operasyonla alındı",
-    "summary": "Balıkesir'de yaşayan Filiz İnal'ın yumurtalık bölgesinden başlayarak kalbine kadar uzanan otuz iki santimlik tümör, Bursa Şehir Hastanesi'nde gerçekleştirilen operasyonla çıkarıldı.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795104017.743235
-  },
-  {
     "slug": "tuik-4-aylik-enflasyon-verisiyle-ocak-2027-emekli-ve-memur-maas-tablosu-kok",
     "title": "TÜİK 4 aylık enflasyon verisiyle Ocak 2027 emekli ve memur maaş tablosu: Kök aylıklarda kesinleşen hesap",
     "summary": "TÜİK'in Temmuz–Ekim 2026 dönemine ait dört aylık TÜFE verileriyle SSK ve Bağ-Kur emeklileri için yüzde 8,29 artış şimdiden oluştu; memur ve memur emeklilerinde ise toplu sözleşmeye eklenecek enflasyon farkı...",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796279986.8876991
+  },
+  {
+    "slug": "kasim-ayi-enflasyonu-sonrasi-memur-ve-emekli-maas-zamlari-sekilleniyor",
+    "title": "Kasım ayı enflasyonu sonrası memur ve emekli maaş zamları şekilleniyor",
+    "summary": "Türkiye İstatistik Kurumu tarafından açıklanan kasım ayı verileriyle birlikte ocak ayında yapılacak maaş artışlarına yönelik hesaplamalar yenilendi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796283838.8723948
   }
 ]
