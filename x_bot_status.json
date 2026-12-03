@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 19:15:38",
+  "last_check": "2026-12-03 20:11:05",
   "result": "posted",
-  "last_post": "2026-12-03 19:15:38",
-  "next_planned": "2026-12-03 20:15:38",
+  "last_post": "2026-12-03 20:11:05",
+  "next_planned": "2026-12-03 21:11:05",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 16:15:18] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.1s | Skor: 325 | Başlık: İstanbul'da mesai bitimiyle birlikte trafik yoğunluğu yüzde 81 seviyesine çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İstanbul'da mesai bitimiyle birlikte trafik yoğunluğu yüzde 81 seviyesine çıktı\n"
+  "log_tail": "[2026-12-03 17:10:45] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Kalite Filtresi] Atlandı (Galatasaray ve Reges Elektrik şort ...): Çöp/Magazin filtresine takıldı: 'sponsorlu'\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.3s | Skor: 295 | Başlık: Türk Kızılay Bangladeş'teki Arakanlı mültecilere yardım faaliyetlerini sürdürüyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Türk Kızılay Bangladeş'teki Arakanlı mültecilere yardım faaliyetlerini sürdürüyor\n"
 }

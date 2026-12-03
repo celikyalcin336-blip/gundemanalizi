@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "shenzhen-kentinde-insansi-robotlar-ayni-anda-dans-ederek-rekor-kirdi",
-    "title": "Shenzhen kentinde insansı robotlar aynı anda dans ederek rekor kırdı",
-    "summary": "Çin'in teknoloji başkenti Shenzhen'de düzenlenen etkinlikte 151 insansı robot aynı anda dans ederek Guinness dünya rekoru kırdı. Gösteride farklı modeller yer alırken robotların adımları milisaniye düzeyinde eşleşti.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795131269.2992463
-  },
-  {
     "slug": "osym-2026-ales-3-sinav-yeri-belgelerini-internet-adresinde-adaylarin-erisimine-a",
     "title": "ÖSYM 2026 ALES 3 sınav yeri belgelerini internet adresinde adayların erişimine açtı",
     "summary": "Ölçme, Seçme ve Yerleştirme Merkezi tarafından düzenlenecek yılın son akademik sınavı öncesinde adayların salon atama süreçleri tamamlanarak belgeler yayımlandı.",
@@ -3899,5 +3890,21 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796314538.1276793
+  },
+  {
+    "slug": "galatasaray-ve-reges-elektrik-sort-on-sponsorlugu-icin-imza-toreni-duzenledi",
+    "title": "Galatasaray ve Reges Elektrik şort ön sponsorluğu için imza töreni düzenledi",
+    "status": "skipped",
+    "reason": "Çöp/Magazin filtresine takıldı: 'sponsorlu'",
+    "ts": 1796317846.7026124
+  },
+  {
+    "slug": "turk-kizilay-bangladesteki-arakanli-multecilere-yardim-faaliyetlerini-surduruyor",
+    "title": "Türk Kızılay Bangladeş'teki Arakanlı mültecilere yardım faaliyetlerini sürdürüyor",
+    "summary": "Türk Kızılay, Bangladeş'teki Cox's Bazar kamplarında barınan Arakanlı mültecilere yönelik gıda, sağlık, barınma ve eğitim alanlarında insani yardım faaliyetleri yürütüyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796317865.273977
   }
 ]
