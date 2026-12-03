@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 01:15:14",
+  "last_check": "2026-12-03 07:30:30",
   "result": "posted",
-  "last_post": "2026-12-03 01:15:14",
-  "next_planned": "2026-12-03 02:15:14",
+  "last_post": "2026-12-03 07:30:30",
+  "next_planned": "2026-12-03 08:30:30",
   "runner": "github-actions",
-  "log_tail": "[2026-12-02 22:14:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.75s | Skor: 290 | Başlık: Limon fiyatlarında tarladan markete uzanan fiyat uçurumu ortaya çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Limon fiyatlarında tarladan markete uzanan fiyat uçurumu ortaya çıktı\n"
+  "log_tail": "[2026-12-03 04:30:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.47s | Skor: 365 | Başlık: Beşiktaş'tan Dodi Lukebakio için yirmibir milyon Euro'luk temas\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Beşiktaş'tan Dodi Lukebakio için yirmibir milyon Euro'luk temas\n"
 }
