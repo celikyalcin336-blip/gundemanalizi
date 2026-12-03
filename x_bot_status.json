@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 20:11:05",
+  "last_check": "2026-12-03 20:52:42",
   "result": "posted",
-  "last_post": "2026-12-03 20:11:05",
-  "next_planned": "2026-12-03 21:11:05",
+  "last_post": "2026-12-03 20:52:42",
+  "next_planned": "2026-12-03 21:52:42",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 17:10:45] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Kalite Filtresi] Atlandı (Galatasaray ve Reges Elektrik şort ...): Çöp/Magazin filtresine takıldı: 'sponsorlu'\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.3s | Skor: 295 | Başlık: Türk Kızılay Bangladeş'teki Arakanlı mültecilere yardım faaliyetlerini sürdürüyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Türk Kızılay Bangladeş'teki Arakanlı mültecilere yardım faaliyetlerini sürdürüyor\n"
+  "log_tail": "[2026-12-03 17:52:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.61s | Skor: 385 | Başlık: OECD ülkelerinde enerji krizinin etkisiyle yıllık enflasyon oranları yükseldi\n⚠️ Paylaşım hatası ({'status': 'error', 'reason': 'Tweet metin kutusu bulunamadı'}), sıradaki haber deneniyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.21s | Skor: 345 | Başlık: Cafer Mahiroğlu soruşturmasında eski Haber Koordinatörü gözaltına alındı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Cafer Mahiroğlu soruşturmasında eski Haber Koordinatörü gözaltına alındı\n"
 }
