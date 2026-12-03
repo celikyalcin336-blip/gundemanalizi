@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 18:14:23",
+  "last_check": "2026-12-03 19:15:38",
   "result": "posted",
-  "last_post": "2026-12-03 18:14:23",
-  "next_planned": "2026-12-03 19:14:23",
+  "last_post": "2026-12-03 19:15:38",
+  "next_planned": "2026-12-03 20:15:38",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 15:14:07] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Piyasa özeti (close) paylaşıldı: @gndmanalizi\n"
+  "log_tail": "[2026-12-03 16:15:18] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.1s | Skor: 325 | Başlık: İstanbul'da mesai bitimiyle birlikte trafik yoğunluğu yüzde 81 seviyesine çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İstanbul'da mesai bitimiyle birlikte trafik yoğunluğu yüzde 81 seviyesine çıktı\n"
 }

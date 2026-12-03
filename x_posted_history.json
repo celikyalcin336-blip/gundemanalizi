@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "abdden-bolgedeki-vatandaslarina-yonelik-yuksek-teyakkuz-cagrisi",
-    "title": "ABD'den bölgedeki vatandaşlarına yönelik yüksek teyakkuz çağrısı",
-    "summary": "ABD'nin Kuveyt Büyükelçiliği, İran ve Husilerin Körfez'deki hedeflere yönelik saldırılarının tırmanabileceği uyarısında bulundu.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795128545.1349492
-  },
-  {
     "slug": "shenzhen-kentinde-insansi-robotlar-ayni-anda-dans-ederek-rekor-kirdi",
     "title": "Shenzhen kentinde insansı robotlar aynı anda dans ederek rekor kırdı",
     "summary": "Çin'in teknoloji başkenti Shenzhen'de düzenlenen etkinlikte 151 insansı robot aynı anda dans ederek Guinness dünya rekoru kırdı. Gösteride farklı modeller yer alırken robotların adımları milisaniye düzeyinde eşleşti.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796310863.716616
+  },
+  {
+    "slug": "istanbulda-mesai-bitimiyle-birlikte-trafik-yogunlugu-yuzde-81-seviyesine-cikti",
+    "title": "İstanbul'da mesai bitimiyle birlikte trafik yoğunluğu yüzde 81 seviyesine çıktı",
+    "summary": "İstanbul'da akşam saatlerinde iş çıkış saatlerinin başlamasıyla birlikte ana arterler, köprü bağlantıları ve sahil yollarında araçlar güçlükle ilerliyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796314538.1276793
   }
 ]
