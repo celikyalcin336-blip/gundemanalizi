@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 10:43:58",
+  "last_check": "2026-12-03 11:45:14",
   "result": "posted",
-  "last_post": "2026-12-03 10:43:58",
-  "next_planned": "2026-12-03 11:43:58",
+  "last_post": "2026-12-03 11:45:14",
+  "next_planned": "2026-12-03 12:45:14",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 07:43:31] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.14s | Skor: 390 | Başlık: Kasım ayı enflasyonu sonrası memur ve emekli maaş zamları şekilleniyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Kasım ayı enflasyonu sonrası memur ve emekli maaş zamları şekilleniyor\n"
+  "log_tail": "[2026-12-03 08:44:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Kasım ayı enflasyonu sonrası memur ... (Birebir slug eşleşmesi: kasim-ayi-enflasyonu-sonrasi-memur-ve-emekli-maas-zamlari-sekilleniyor)\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 2.15s | Skor: 320 | Başlık: Göçmenleri estetik ameliyatla pasaport fotoğraflarına benzeten şebekeye operasyon\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Göçmenleri estetik ameliyatla pasaport fotoğraflarına benzeten şebekeye operasyon\n"
 }
