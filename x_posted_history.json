@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "abdde-issizlik-maasi-basvurulari-beklentilerin-uzerinde-aciklandi",
-    "title": "ABD'de işsizlik maaşı başvuruları beklentilerin üzerinde açıklandı",
-    "summary": "Amerika Birleşik Devletleri'nde ilk kez işsizlik maaşı başvurusunda bulunanların sayısı 14 Kasım'da sona eren haftada 203 bine yükseldi.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795101293.077536
-  },
-  {
     "slug": "yumurtaliklarindan-kalbine-ulasan-otuz-iki-santimlik-kitle-basarili-operasyonla",
     "title": "Yumurtalıklarından kalbine ulaşan otuz iki santimlik kitle başarılı operasyonla alındı",
     "summary": "Balıkesir'de yaşayan Filiz İnal'ın yumurtalık bölgesinden başlayarak kalbine kadar uzanan otuz iki santimlik tümör, Bursa Şehir Hastanesi'nde gerçekleştirilen operasyonla çıkarıldı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796278165.3445487
+  },
+  {
+    "slug": "market_open_2026-12-03",
+    "title": "Canlı Piyasa Özeti (open)",
+    "summary": "📊 Piyasalarda Güne Başlarken (03.12.2026 • 09:30)\n\n💵 Dolar: 50,95 TL (▲ %0,29)\n💶 Euro: 55,12 TL (▼ %0,91)\n🪙 Gram Altın: 6.142,70 TL (▲ %1,39)\n₿ Bitcoin: $57.580 (▼ %3,79)\n\nGün sonu kapanış verileri 18:15'te paylaşılacak.\n\n#Dolar #Altın",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796279986.8876991
   }
 ]
