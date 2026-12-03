@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "toyotanin-yeni-pikap-modeli-corolla-deck-tanitildi",
-    "title": "Toyota'nın yeni pikap modeli Corolla Deck tanıtıldı",
-    "summary": "Toyota, Corolla Cross modelini temel alan yeni yekpare gövdeli pikap modeli Corolla Deck'i tanıttı. Brezilya'daki Sorocaba 2 fabrikasında üretilecek olan araç, Güney Amerika pazarındaki rekabetçi segmente giriş yapıyor.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795125821.7375839
-  },
-  {
     "slug": "abdden-bolgedeki-vatandaslarina-yonelik-yuksek-teyakkuz-cagrisi",
     "title": "ABD'den bölgedeki vatandaşlarına yönelik yüksek teyakkuz çağrısı",
     "summary": "ABD'nin Kuveyt Büyükelçiliği, İran ve Husilerin Körfez'deki hedeflere yönelik saldırılarının tırmanabileceği uyarısında bulundu.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796308443.5143209
+  },
+  {
+    "slug": "market_close_2026-12-03",
+    "title": "Canlı Piyasa Özeti (close)",
+    "summary": "🔔 Piyasalar Günü Nasıl Kapattı? (03.12.2026 • 18:15)\n\n💵 Dolar: 50,92 TL (▲ %0,24)\n💶 Euro: 55,05 TL (▼ %1,03)\n🪙 Gram Altın: 6.267,30 TL (▲ %3,45)\n₿ Bitcoin: $52.920 (▼ %10,80)\n\nYarın piyasalar sizce nasıl açılır?\n\n#Dolar #Altın",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796310863.716616
   }
 ]
