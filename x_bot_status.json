@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-03 15:42:32",
+  "last_check": "2026-12-03 16:38:12",
   "result": "posted",
-  "last_post": "2026-12-03 15:42:32",
-  "next_planned": "2026-12-03 16:42:32",
+  "last_post": "2026-12-03 16:38:12",
+  "next_planned": "2026-12-03 17:38:12",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 12:42:05] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Sahte TOKİ internet sitesi kurarak ... (Birebir slug eşleşmesi: sahte-toki-internet-sitesi-kurarak-yuzlerce-kisiyi-dolandiran-supheliler)\n🎯 [X Paylaşım Adayı] Kategori: Sağlık | Yaş: 0.73s | Skor: 275 | Başlık: Jinekolojik kanserlerde erken tanının önemi ve dikkat edilmesi gereken belirtiler\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Jinekolojik kanserlerde erken tanının önemi ve dikkat edilmesi gereken belirtiler\n"
+  "log_tail": "[2026-12-03 13:37:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Sahte TOKİ internet sitesi kurarak ... (Birebir slug eşleşmesi: sahte-toki-internet-sitesi-kurarak-yuzlerce-kisiyi-dolandiran-supheliler)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.89s | Skor: 260 | Başlık: Lagarde ve steinmeier Berlin etkinliğinde Avrupa'nın geleceğini değerlendirdi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Lagarde ve steinmeier Berlin etkinliğinde Avrupa'nın geleceğini değerlendirdi\n"
 }

@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "avrupa-birliginden-urdun-ekonomisine-yuz-milyonlarca-avroluk-destek-hamlesi",
-    "title": "Avrupa Birliği'nden Ürdün ekonomisine yüz milyonlarca avroluk destek hamlesi",
-    "summary": "Avrupa Komisyonu Başkanı Ursula von der Leyen, Ürdün'de gerçekleştirilen yatırım konferansında ülkenin ekonomik kalkınması ve reform gündemi için altı yüz yetmiş milyon avroyu aşan finansman sağlanacağını açıkladı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795120365.8699222
-  },
-  {
     "slug": "irandan-abdnin-olasi-kara-harekatina-yonelik-savunma-hazirligi-aciklamasi",
     "title": "İran'dan ABD'nin olası kara harekâtına yönelik savunma hazırlığı açıklaması",
     "summary": "İran Devrim Muhafızları Ordusu Sözcüsü Hüseyin Muhibbi, ülkesinin ABD'nin olası kara saldırısına karşı hazırlıklarının hava ve deniz savunmasına göre çok daha ileri düzeyde olduğunu açıkladı.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796301752.553466
+  },
+  {
+    "slug": "lagarde-ve-steinmeier-berlin-etkinliginde-avrupanin-gelecegini-degerlendirdi",
+    "title": "Lagarde ve steinmeier Berlin etkinliğinde Avrupa'nın geleceğini değerlendirdi",
+    "summary": "Avrupa Merkez Bankası Başkanı Christine Lagarde, Almanya'nın başkenti Berlin'deki Forum Bellevue etkinliğinde Almanya Cumhurbaşkanı Frank-Walter Steinmeier'in sorularını yanıtladı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796305092.6587112
   }
 ]
