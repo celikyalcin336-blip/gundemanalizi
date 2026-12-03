@@ -256,7 +256,7 @@ _UNAMBIGUOUS_PROPER = {
     "Bahçeli", "Devlet", "İmamoğlu", "Ekrem", "Mansur", "Trump", "Donald", "Putin", "Vladimir", "Zelenski",
     "Biden", "Macron", "Scholz", "Merz", "Starmer", "Meloni", "Orban", "Tusk", "Netanyahu", "Pezeşkiyan",
     "Hamaney", "Şara", "Dibeybe", "Hafter", "Sisi", "Miçotakis", "Aliyev", "Paşinyan", "Modi", "Jinping",
-    "Witkoff", "Kushner", "Lavrov", "Rubio", "Musk", "Elon", "Markle",
+    "Witkoff", "Kushner", "Lavrov", "Rubio", "Musk", "Elon", "Markle", "Rutte", "Guterres",
     # Spor kulüpleri, ligler, sporcular, teknik direktörler
     "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor", "Göztepe", "Eyüpspor",
     "Konyaspor", "Antalyaspor", "Alanyaspor", "Sivasspor", "Kasımpaşa", "Rizespor", "Gaziantepspor", "Kayserispor",
@@ -408,6 +408,10 @@ _COMPOUND_PROPER_SUBS = [
     (re.compile(r"\btoplu\s+konut\s+idaresi((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Toplu Konut İdaresi" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bNATO\s+dışişleri\s+bakanları\s+toplantısı((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "NATO Dışişleri Bakanları Toplantısı" + _tr_lower(m.group(1) or "")),
     (re.compile(r"\bdışişleri\s+bakanları\b", re.I), "Dışişleri Bakanları"),
+    (re.compile(r"\b[uü]luslararas[ıi]\s+ceza\s+mahkemesi((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Uluslararası Ceza Mahkemesi" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\b[uü]luslararas[ıi]\s+adalet\s+divan[ıi]((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Uluslararası Adalet Divanı" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\b[uü]luslararas[ıi]\s+para\s+fonu((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: "Uluslararası Para Fonu" + _tr_lower(m.group(1) or "")),
+    (re.compile(r"\b(NATO|BM)\s+genel\s+sekreteri((?:['’]\w+)|(?:n\w+))?\b", re.I), lambda m: _tr_upper(m.group(1)) + " Genel Sekreteri" + _tr_lower(m.group(2) or "")),
 ]
 
 _INSTITUTION_TAIL_STEMS = {
@@ -519,6 +523,14 @@ def to_turkish_sentence_case(title: str, source_text: str = "") -> str:
                 new_core = _tr_cap_word(stem) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
             else:
                 new_core = _tr_lower_word(stem) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
+        # 1.b) Tamamı büyük yazılmış bilinen kişi/yer adı (ARDA -> Arda, İSTANBUL -> İstanbul); kısaltmalara dokunmaz
+        elif (
+            len(stem) >= 4
+            and stem.isalpha()
+            and stem.isupper()
+            and _tr_cap_word(stem) in (_UNAMBIGUOUS_PROPER | _CONTEXTUAL_PROPER)
+        ):
+            new_core = _tr_cap_word(stem) + (ap_sep + _tr_lower(ap_suf) if has_apostrophe else "")
         elif len(stem) > 1 and (
             stem.isupper()
             or sum(1 for c in stem if c.isupper()) >= 2
@@ -674,7 +686,11 @@ _TR_QUANT_NUM_RE = re.compile(
     r"\b(" + "|".join(sorted(_TR_SPELLED_NUMS.keys(), key=len, reverse=True)) + r")\s+"
     r"(bin\w*|milyon\w*|milyar\w*|kişi\w*|turist\w*|yatırım\w*|fon\w*|şüpheli\w*|"
     r"gözaltı\w*|tutuklu\w*|yaralı\w*|ölü\b|yıl\w*|koltuk\w*|ekran\w*|araç\w*|"
-    r"uçak\w*|maç\w*|gol\w*|puan\w*|derece\w*|lira\w*|dolar\w*|euro\w*)\b",
+    r"uçak\w*|maç\w*|gol\w*|puan\w*|derece\w*|lira\w*|dolar\w*|euro\w*|il\b|ilde\b|ilin\b|ilçe\w*)\b",
+    re.I,
+)
+_TR_JOINED_TENS_RE = re.compile(
+    r"\b(yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)(bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz)\b",
     re.I,
 )
 
@@ -727,7 +743,12 @@ def sanitize_ai_translation_leaks(text: str) -> str:
         digit = _TR_SPELLED_NUMS.get(num_w)
         if not digit:
             return m.group(0)
+        # "iki il", "üç ilçe" gibi küçük sayılar yazıyla kalır; "on dokuz il" -> "19 il"
+        if _tr_lower(m.group(3)).startswith("il") and int(digit) < 10:
+            return m.group(0)
         return f"{digit} {m.group(3)}"
 
+    # Bitişik yazılmış onluk+birlik sayıları ayır ("yirmibir milyon" -> "yirmi bir milyon" -> "21 milyon")
+    s = _TR_JOINED_TENS_RE.sub(lambda m: f"{m.group(1)} {m.group(2)}", s)
     s = _TR_QUANT_NUM_RE.sub(_repl_quant, s)
     return s

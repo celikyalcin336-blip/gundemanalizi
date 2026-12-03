@@ -936,21 +936,32 @@ def build_article(primary: Dict, primary_body: str, pool: List[Dict], category: 
         return None
     cand = _assemble_candidate(data, sources, primary, category, mode)
 
-    # Ortak indeks eşiği (<200 saf gövde) veya kaynakla >%18 5-gram kopya örtüşmesinde aynı kaynaklarla 1 kez yeniden sentezle
-    if cand["is_thin"] or cand["overlap"] > 0.18:
+    # Ortak indeks eşiği (<200 saf gövde) veya kaynakla >%18 5-gram kopya örtüşmesinde en fazla 2 kez yeniden sentezle;
+    # her turda ince olmayan ve kaynağa en az benzeyen aday seçilir.
+    def _better(a, b):
+        if a["is_thin"] != b["is_thin"]:
+            return a if not a["is_thin"] else b
+        if abs(a["overlap"] - b["overlap"]) >= 0.03:
+            return a if a["overlap"] < b["overlap"] else b
+        return a if a["pure_words"] >= b["pure_words"] else b
+
+    for _attempt in range(2):
+        if not (cand["is_thin"] or cand["overlap"] > 0.18):
+            break
         hint = (
             "Yalnızca verilen kaynaklardaki doğrulanmış olguları kullanarak tüm cümle yapılarını sıfırdan özgün biçimde yeniden kurgula, "
             "kaynakla birebir 5 kelimelik dizilim bırakma ve ara başlıklar ile kaynak listesi hariç gövde paragraflarını en az 250 kelimelik doğal, tekrarsız haber akışıyla tamamla."
         )
+        if _attempt == 1:
+            hint += (
+                f" Önceki denemede metnin yaklaşık %{int(cand['overlap'] * 100)} kadarı kaynakla aynı kelime dizilimini taşıyordu. "
+                "Olayı farklı bir sırayla anlat: önce okur için ne anlama geldiğini, sonra gelişmenin kendisini, en sonda arka planı yaz; "
+                "kaynaktaki cümleleri asla sırasıyla takip etme, alıntılar dışında hiçbir cümleyi kaynaktaki kelime düzeniyle kurma."
+            )
         data2 = generate(sources, category=category, mode=mode, extra_hint=hint)
-        if data2:
-            cand2 = _assemble_candidate(data2, sources, primary, category, mode)
-            # İnce eşiği geçeni, ikisi de geçiyorsa/kalıyorsa daha düşük 5-gram + daha dolgun saf gövdeyi seç
-            if (not cand2["is_thin"] and cand["is_thin"]) or (
-                cand2["is_thin"] == cand["is_thin"]
-                and (cand2["overlap"] < cand["overlap"] - 0.03 or cand2["pure_words"] > cand["pure_words"])
-            ):
-                cand = cand2
+        if not data2:
+            break
+        cand = _better(cand, _assemble_candidate(data2, sources, primary, category, mode))
 
     if mode == "analysis":
         too_short = cand["words"] < 380
