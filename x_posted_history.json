@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "ilayda-yasar-wushu-bransinda-balkan-sampiyonluguna-ulasti",
-    "title": "İlayda Yaşar Wushu Branşında Balkan Şampiyonluğuna Ulaştı",
-    "summary": "Milli sporcu İlayda Yaşar, Bolu'da gerçekleştirilen uluslararası organizasyonda altın madalya kazandı. Genç sporcunun başarısı memleketi Ordu'da büyük bir gurur yaşattı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795098566.4084752
-  },
-  {
     "slug": "abdde-issizlik-maasi-basvurulari-beklentilerin-uzerinde-aciklandi",
     "title": "ABD'de işsizlik maaşı başvuruları beklentilerin üzerinde açıklandı",
     "summary": "Amerika Birleşik Devletleri'nde ilk kez işsizlik maaşı başvurusunda bulunanların sayısı 14 Kasım'da sona eren haftada 203 bine yükseldi.",
@@ -3899,5 +3890,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796274653.6159525
+  },
+  {
+    "slug": "sibirya-kokenli-soguk-hava-dalgasi-yurdu-sararken-on-dokuz-il-icin-sari-kodlu",
+    "title": "Sibirya kökenli soğuk hava dalgası yurdu sararken on dokuz il için sarı kodlu uyarı yapıldı",
+    "summary": "Türkiye genelinde etkisini sürdüren Sibirya kökenli soğuk hava dalgası nedeniyle Meteoroloji Genel Müdürlüğü on dokuz il için sarı kodlu uyarı yayınladı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796278165.3445487
   }
 ]
