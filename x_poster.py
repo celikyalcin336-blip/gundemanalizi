@@ -762,41 +762,94 @@ def post_thread_playwright(tweets: list, media_path: Optional[str] = None, title
                         break
                     page.wait_for_timeout(1000)
 
-            try:
-                page.evaluate('''() => {
-                    const btn = document.querySelector('button[data-testid="tweetButton"]') || document.querySelector('button[data-testid="tweetButtonInline"]');
-                    if (btn) btn.click();
-                }''')
-            except Exception:
-                pass
-            page.wait_for_timeout(1000)
-            try:
-                page.keyboard.press("Control+Enter")
-            except Exception:
-                pass
-            page.wait_for_timeout(3000)
+            submit_state = {"sent": 0, "ok": False, "err": False}
 
-            if post_btn.count() and post_btn.is_visible():
+            def _on_req(req):
                 try:
-                    post_btn.dispatch_event("click")
+                    u = (req.url or "").lower()
+                    if "createtweet" in u or "create_tweet" in u:
+                        submit_state["sent"] += 1
                 except Exception:
                     pass
 
-            for _ in range(10):
-                if not post_btn.count() or not post_btn.is_visible():
-                    break
-                page.wait_for_timeout(1000)
+            def _on_resp(resp):
+                try:
+                    u = (resp.url or "").lower()
+                    if "createtweet" in u or "create_tweet" in u:
+                        if 200 <= resp.status < 300:
+                            submit_state["ok"] = True
+                        elif resp.status >= 400:
+                            submit_state["err"] = True
+                except Exception:
+                    pass
 
-            page.wait_for_timeout(3000)
+            page.on("request", _on_req)
+            page.on("response", _on_resp)
+
+            # Yalnızca TEK atışlı gönderim: çift tıklama / Control+Enter çift basımını kesinlikle önle
+            clicked_once = False
+            try:
+                if post_btn.count() and post_btn.is_visible():
+                    post_btn.click(timeout=4000)
+                    clicked_once = True
+            except Exception:
+                clicked_once = False
+
+            if not clicked_once:
+                try:
+                    page.evaluate('''() => {
+                        const btn = document.querySelector('button[data-testid="tweetButton"]') || document.querySelector('button[data-testid="tweetButtonInline"]');
+                        if (btn) btn.click();
+                    }''')
+                except Exception:
+                    pass
+
+            for _ in range(7):
+                page.wait_for_timeout(500)
+                if submit_state["sent"] > 0 or submit_state["ok"] or ("/compose/" not in (page.url or "")):
+                    break
+                try:
+                    if not post_btn.count() or not post_btn.is_visible():
+                        break
+                except Exception:
+                    break
+
+            # YALNIZCA CreateTweet isteği hiç gitmemişse ve buton hâlâ aktifse tek yedek kısayol dene
+            if submit_state["sent"] == 0 and not submit_state["ok"] and ("/compose/" in (page.url or "")):
+                try:
+                    btn_vis = bool(post_btn.count() and post_btn.is_visible())
+                    btn_dis = (post_btn.get_attribute("aria-disabled") == "true") if btn_vis else True
+                    if btn_vis and not btn_dis:
+                        page.keyboard.press("Control+Enter")
+                except Exception:
+                    pass
+
+            for _ in range(24):
+                if submit_state["ok"] or submit_state["err"]:
+                    break
+                if "/compose/" not in (page.url or ""):
+                    break
+                try:
+                    if not post_btn.count() or not post_btn.is_visible():
+                        break
+                except Exception:
+                    break
+                page.wait_for_timeout(500)
+
+            page.wait_for_timeout(1000)
             still_open = False
             try:
-                still_open = bool(post_btn.count() and post_btn.is_visible())
+                still_open = bool(post_btn.count() and post_btn.is_visible()) and ("/compose/" in (page.url or ""))
             except Exception:
                 still_open = False
             browser.close()
-            if still_open:
-                return {"status": "uncertain", "reason": "Gönder tuşuna basıldı ama pencere kapanmadı"}
-            return {"status": "success"}
+            if submit_state["ok"] or (not still_open and not submit_state["err"] and submit_state["sent"] > 0):
+                return {"status": "success"}
+            if not still_open and not submit_state["err"]:
+                return {"status": "success"}
+            if submit_state["sent"] > 0:
+                return {"status": "uncertain", "reason": "CreateTweet isteği gitti ama onay netleşmedi; çift paylaşımı önlemek için tekrarlanmadı"}
+            return {"status": "error", "reason": "Gönder tuşu CreateTweet isteğini tetiklemedi"}
     except Exception as e:
         return {"status": "error", "reason": str(e)}
 

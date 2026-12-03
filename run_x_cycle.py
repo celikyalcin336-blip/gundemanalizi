@@ -378,8 +378,9 @@ def _maybe_post_market_brief(history: list, force: bool = False) -> bool:
     now_tr = datetime.now(timezone(timedelta(hours=3)))
     slug_key = f"market_{slot}_{now_tr.strftime('%Y-%m-%d')}"
     res = x_poster.post_market_brief_to_x(slot=slot, force=force)
-    if res.get("status") == "success":
-        history.append({
+    st = res.get("status")
+    if st in ("success", "already_posted", "uncertain"):
+        rec = {
             "slug": slug_key,
             "title": f"Canlı Piyasa Özeti ({slot})",
             "summary": (res.get("text") or "")[:240],
@@ -387,7 +388,10 @@ def _maybe_post_market_brief(history: list, force: bool = False) -> bool:
             "status": "posted",
             "url": res.get("url", "https://x.com/gndmanalizi"),
             "ts": time.time(),
-        })
+        }
+        if st != "success":
+            rec["note"] = st
+        history.append(rec)
         save_history(history)
         return True
     return False
