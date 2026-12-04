@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "ozel-otoyol-sirketlerinin-hizli-gecis-sistemi-icra-takipleri-durduruldu",
-    "title": "Özel otoyol şirketlerinin hızlı geçiş sistemi icra takipleri durduruldu",
-    "summary": "Ulaştırma ve Altyapı Bakanlığı, hızlı geçiş sistemi geçişlerindeki süreyi aşan tahsilatlar nedeniyle özel otoyol şirketlerinin yürüttüğü icra takiplerini durdurdu.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795185741.6618319
-  },
-  {
     "slug": "yeni-nesil-yerli-uretim-fiat-doblo-turkiye-bayilerinde-satista",
     "title": "Yeni nesil yerli üretim Fiat dobló Türkiye bayilerinde satışta",
     "summary": "Türkiye otomotiv sanayisinin önemli modellerinden olan yenilenen FIAT Dobló, üç yıllık aranın ardından yeniden Bursa'daki fabrikada üretilerek bayilerdeki yerini aldı.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796400810.5110836
+  },
+  {
+    "slug": "vincenzo-montella-kariyer-planini-ve-a-milli-takim-donemini-anlatti",
+    "title": "Vincenzo Montella kariyer planını ve a milli Takım dönemini anlattı",
+    "summary": "A Milli Takım teknik direktörü Vincenzo Montella, ülkesinde yaptığı açıklamalarda kariyerine dair değerlendirmelerde bulundu ve genç oyuncu Kenan Yıldız'dan övgüyle bahsetti.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796404301.6170924
   }
 ]
