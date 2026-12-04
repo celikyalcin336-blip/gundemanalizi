@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 18:08:50",
+  "last_check": "2026-12-04 19:13:30",
   "result": "posted",
-  "last_post": "2026-12-04 18:08:50",
-  "next_planned": "2026-12-04 19:08:50",
+  "last_post": "2026-12-04 19:13:30",
+  "next_planned": "2026-12-04 20:13:30",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 15:08:34] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Piyasa özeti (close) paylaşıldı: @gndmanalizi\n"
+  "log_tail": "[2026-12-04 16:13:12] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.3s | Skor: 345 | Başlık: Schengen vizesi ve oturma izni düzenlemeleri komisyonda ele alındı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Schengen vizesi ve oturma izni düzenlemeleri komisyonda ele alındı\n"
 }
