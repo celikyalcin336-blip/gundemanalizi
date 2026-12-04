@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 21:07:17",
+  "last_check": "2026-12-04 22:06:47",
   "result": "posted",
-  "last_post": "2026-12-04 21:07:17",
-  "next_planned": "2026-12-04 22:07:17",
+  "last_post": "2026-12-04 22:06:47",
+  "next_planned": "2026-12-04 23:06:47",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 18:06:58] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.14s | Skor: 330 | Başlık: Deutsche Bank yetkilisinden küresel piyasalar ve faiz politikası değerlendirmesi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Deutsche Bank yetkilisinden küresel piyasalar ve faiz politikası değerlendirmesi\n"
+  "log_tail": "[2026-12-04 19:06:27] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.73s | Skor: 275 | Başlık: Pakistan'dan ABD ve İran'a İslamabad'da görüşme çağrısı yapıldı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Pakistan'dan ABD ve İran'a İslamabad'da görüşme çağrısı yapıldı\n"
 }
