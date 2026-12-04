@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 12:26:15",
+  "last_check": "2026-12-04 13:29:31",
   "result": "posted",
-  "last_post": "2026-12-04 12:26:15",
-  "next_planned": "2026-12-04 13:26:15",
+  "last_post": "2026-12-04 13:29:31",
+  "next_planned": "2026-12-04 14:29:31",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 09:25:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.02s | Skor: 315 | Başlık: İzmir'de görev yaptığı ilkokulda 51 yaşında okuma yazma öğrendi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İzmir'de görev yaptığı ilkokulda 51 yaşında okuma yazma öğrendi\n"
+  "log_tail": "[2026-12-04 10:29:12] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.26s | Skor: 385 | Başlık: Borçlarını taksitlendiren araç sahipleri tüm tutarı ödemeden muayene yaptırabilecek\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Borçlarını taksitlendiren araç sahipleri tüm tutarı ödemeden muayene yaptırabilecek\n"
 }

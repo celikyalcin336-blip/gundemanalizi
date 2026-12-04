@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "ingiltere-ve-avrupa-birligi-iliskileri-bruksel-zirvesiyle-masada",
-    "title": "İngiltere ve Avrupa Birliği ilişkileri Brüksel zirvesiyle masada",
-    "summary": "İngiltere ve Avrupa Birliği, Brüksel'de düzenlenen zirvede ilişkileri yeniden şekillendirmek için bir araya geliyor.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795166676.5579095
-  },
-  {
     "slug": "avrupa-tahvil-ihraclari-iki-trilyon-euro-sinirini-asti",
     "title": "Avrupa tahvil ihraçları iki trilyon euro sınırını aştı",
     "summary": "Avrupa genelinde gerçekleştirilen tahvil ihraçları ilk defa iki trilyon euro barajını geride bırakarak rekor seviyeye ulaştı.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796376375.1387482
+  },
+  {
+    "slug": "borclarini-taksitlendiren-arac-sahipleri-tum-tutari-odemeden-muayene",
+    "title": "Borçlarını taksitlendiren araç sahipleri tüm tutarı ödemeden muayene yaptırabilecek",
+    "summary": "Hazine ve Maliye Bakanlığı tarafından yürürlüğe konulan tebliğ doğrultusunda vergi borçlarını yapılandıran sürücüler, ödemelerinin tamamlanmasını beklemeden TÜVTÜRK muayenesinden faydalanabilecek.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796380171.3986657
   }
 ]
