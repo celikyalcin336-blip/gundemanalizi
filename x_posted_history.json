@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "trabzonsporun-transfer-gundemindeki-yegor-yarmolyuk-hamlesi",
-    "title": "Trabzonspor'un transfer gündemindeki Yegor Yarmolyuk hamlesi",
-    "summary": "Trabzonspor, teknik direktör Thomas Reis'in raporu doğrultusunda Brentford forması giyen Yegor Yarmolyuk'u transfer listesine aldı.",
-    "category": "Spor",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795161231.9652834
-  },
-  {
     "slug": "pasalimani-adasinda-sogutmali-tabut-bozulunca-vefat-eden-vatandas-dondurma",
     "title": "Paşalimanı Adası'nda soğutmalı tabut bozulunca vefat eden vatandaş dondurma dolabına konuldu",
     "summary": "Marmara Denizi'ndeki Paşalimanı Adası'nda kalp krizi geçiren Mahmut S., sağlık imkanlarının yetersizliği ve soğutmalı tabutun arızalanması nedeniyle defnedilene kadar dondurma dolabında muhafaza edildi.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796369128.2628634
+  },
+  {
+    "slug": "meteoroloji-genel-mudurlugu-raporuna-gore-ekim-ayi-yagislari-akdeniz-ve-turkiye",
+    "title": "Meteoroloji genel Müdürlüğü raporuna göre ekim ayı yağışları Akdeniz ve Türkiye genelinde yükseldi",
+    "summary": "Meteoroloji Genel Müdürlüğü tarafından yayımlanan 2026 yılı ekim ayı alansal yağış raporuna göre ülke geneline düşen ortalama yağış miktarı 96,4 milimetre olarak ölçüldü.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796372517.6991165
   }
 ]

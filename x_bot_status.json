@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 10:25:28",
+  "last_check": "2026-12-04 11:21:57",
   "result": "posted",
-  "last_post": "2026-12-04 10:25:28",
-  "next_planned": "2026-12-04 11:25:28",
+  "last_post": "2026-12-04 11:21:57",
+  "next_planned": "2026-12-04 12:21:57",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 07:25:09] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.84s | Skor: 315 | Başlık: Nvidia Üst yöneticisi Jensen Huang Washington oturumunda soruları yanıtladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Nvidia Üst yöneticisi Jensen Huang Washington oturumunda soruları yanıtladı\n"
+  "log_tail": "[2026-12-04 08:21:39] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.09s | Skor: 345 | Başlık: Meteoroloji genel Müdürlüğü raporuna göre ekim ayı yağışları Akdeniz ve Türkiye genelinde yükseldi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Meteoroloji genel Müdürlüğü raporuna göre ekim ayı yağışları Akdeniz ve Türkiye genelinde yükseldi\n"
 }
