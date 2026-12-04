@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "bordeaux-universitesi-kronik-yalnizligin-demans-riskini-artirdigini-belirledi",
-    "title": "Bordeaux Üniversitesi kronik yalnızlığın demans riskini artırdığını belirledi",
-    "summary": "Fransa'da gerçekleştirilen uzun soluklu bir araştırmada, kronik yalnızlığın 65 yaş üstü bireylerde demans riskini yükselttiği tespit edildi.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795153060.3607764
-  },
-  {
     "slug": "oruc-reis-arastirma-gemisi-ikinci-kitalar-arasi-gorev-icin-pakistanda",
     "title": "Oruç Reis araştırma Gemisi ikinci kıtalar arası görev için Pakistan'da",
     "summary": "Oruç Reis Sismik Araştırma Gemisi, Somali'deki ilk kıtalar arası görevinin ardından yeni hidrokarbon arama operasyonları için Pakistan'a ulaştı.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796358632.6636646
+  },
+  {
+    "slug": "olasi-dort-yeni-ittifak-ve-secim-kulislerinde-konusulan-aday-senaryolari",
+    "title": "Olası dört yeni ittifak ve seçim kulislerinde konuşulan aday senaryoları",
+    "summary": "Önümüzdeki seçimlerde ekonomi başat rol oynarken, siyasi kulislerde dört farklı ittifak modeli ve olası cumhurbaşkanı adayları tartışılıyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796362377.8930314
   }
 ]

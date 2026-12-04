@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 07:30:32",
+  "last_check": "2026-12-04 08:32:57",
   "result": "posted",
-  "last_post": "2026-12-04 07:30:32",
-  "next_planned": "2026-12-04 08:30:32",
+  "last_post": "2026-12-04 08:32:57",
+  "next_planned": "2026-12-04 09:32:57",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 04:30:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.46s | Skor: 255 | Başlık: Küresel sıcaklıklar kasım ayında sanayi öncesi dönemin üzerine çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Küresel sıcaklıklar kasım ayında sanayi öncesi dönemin üzerine çıktı\n"
+  "log_tail": "[2026-12-04 05:32:39] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.55s | Skor: 245 | Başlık: Olası dört yeni ittifak ve seçim kulislerinde konuşulan aday senaryoları\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Olası dört yeni ittifak ve seçim kulislerinde konuşulan aday senaryoları\n"
 }
