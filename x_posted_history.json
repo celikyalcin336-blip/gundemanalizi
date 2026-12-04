@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "mebibireysel-ogrenme-platformu-yenilenen-arayuzu-ve-yapay-zeka-ozellikleriyle",
-    "title": "Mebibireysel öğrenme Platformu yenilenen arayüzü ve yapay zeka özellikleriyle güncellendi",
-    "summary": "Milli Eğitim Bakanlığı tarafından kullanıcı geri bildirimleri doğrultusunda yenilenen MEBİ Bireysel Öğrenme Platformu, yeni arayüz ve özelliklerle donatıldı.",
-    "category": "Eğitim",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795177567.3226342
-  },
-  {
     "slug": "pendikspor-teknik-direktoru-murat-sahin-den-sergen-yalcin-a-destek-aciklamasi",
     "title": "Pendikspor teknik Direktörü Murat şahin den Sergen Yalçın a destek açıklaması",
     "status": "skipped",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796391478.8384364
+  },
+  {
+    "slug": "dunya-saglik-orgutu-gazzedeki-salgin-riskine-karsi-acil-uyari-yapti",
+    "title": "Dünya Sağlık Örgütü Gazze'deki salgın riskine karşı acil uyarı yaptı",
+    "summary": "Dünya Sağlık Örgütü, Gazze'de artan yağışlar ve kötüleşen hijyen koşullarının hastalıkların yayılmasına zemin hazırladığını bildirdi.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796395112.1765661
   }
 ]
