@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "yeni-nesil-yerli-uretim-fiat-doblo-turkiye-bayilerinde-satista",
-    "title": "Yeni nesil yerli üretim Fiat dobló Türkiye bayilerinde satışta",
-    "summary": "Türkiye otomotiv sanayisinin önemli modellerinden olan yenilenen FIAT Dobló, üç yıllık aranın ardından yeniden Bursa'daki fabrikada üretilerek bayilerdeki yerini aldı.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795188465.8108087
-  },
-  {
     "slug": "besiktas-konyaspor-deplasmani-oncesinde-antrenman-calismalarini-tamamlamaya",
     "title": "Beşiktaş Konyaspor deplasmanı öncesinde antrenman çalışmalarını tamamlamaya hazırlanıyor",
     "summary": "Trendyol Süper Lig ekibi Beşiktaş, ligdeki mücadelesi öncesinde BJK Nevzat Demir Tesisleri'nde saha çalışmalarını sürdürdü. İdmanda futbolcular teknik heyet yönetiminde kondisyon ve taktik ağırlıklı bir program uyguladı.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796404301.6170924
+  },
+  {
+    "slug": "deutsche-bank-yetkilisinden-kuresel-piyasalar-ve-faiz-politikasi-degerlendirmesi",
+    "title": "Deutsche Bank yetkilisinden küresel piyasalar ve faiz politikası değerlendirmesi",
+    "summary": "Deutsche Bank Küresel Makro Başkanı Ozan Korman Tarman, merkez bankalarının para politikaları ile küresel piyasalardaki olası riskleri değerlendirdi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796407637.3370934
   }
 ]

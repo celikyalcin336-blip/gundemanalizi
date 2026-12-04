@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 20:11:41",
+  "last_check": "2026-12-04 21:07:17",
   "result": "posted",
-  "last_post": "2026-12-04 20:11:41",
-  "next_planned": "2026-12-04 21:11:41",
+  "last_post": "2026-12-04 21:07:17",
+  "next_planned": "2026-12-04 22:07:17",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 17:11:22] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.12s | Skor: 280 | Başlık: Vincenzo Montella kariyer planını ve a milli Takım dönemini anlattı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Vincenzo Montella kariyer planını ve a milli Takım dönemini anlattı\n"
+  "log_tail": "[2026-12-04 18:06:58] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.14s | Skor: 330 | Başlık: Deutsche Bank yetkilisinden küresel piyasalar ve faiz politikası değerlendirmesi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Deutsche Bank yetkilisinden küresel piyasalar ve faiz politikası değerlendirmesi\n"
 }
