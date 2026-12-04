@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 11:21:57",
+  "last_check": "2026-12-04 12:26:15",
   "result": "posted",
-  "last_post": "2026-12-04 11:21:57",
-  "next_planned": "2026-12-04 12:21:57",
+  "last_post": "2026-12-04 12:26:15",
+  "next_planned": "2026-12-04 13:26:15",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 08:21:39] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.09s | Skor: 345 | Başlık: Meteoroloji genel Müdürlüğü raporuna göre ekim ayı yağışları Akdeniz ve Türkiye genelinde yükseldi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Meteoroloji genel Müdürlüğü raporuna göre ekim ayı yağışları Akdeniz ve Türkiye genelinde yükseldi\n"
+  "log_tail": "[2026-12-04 09:25:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.02s | Skor: 315 | Başlık: İzmir'de görev yaptığı ilkokulda 51 yaşında okuma yazma öğrendi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: İzmir'de görev yaptığı ilkokulda 51 yaşında okuma yazma öğrendi\n"
 }
