@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "dmd-hastasi-bes-yasindaki-kayra-icin-yardim-kampanyasi-baslatildi",
-    "title": "DMD hastası beş yaşındaki Kayra için yardım kampanyası başlatıldı",
-    "summary": "Samsun'da yaşayan beş yaşındaki Kayra Yaşar'a bir yıl önce kas yıkımına yol açan DMD hastalığı teşhisi konuldu.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795180292.8918662
-  },
-  {
     "slug": "eurochild-raporu-avrupa-birligi-cocuk-yoksullugu-verilerini-acikladi",
     "title": "Eurochild raporu Avrupa Birliği çocuk yoksulluğu verilerini açıkladı",
     "summary": "Eurochild tarafından yayımlanan 2026 raporuna göre, Avrupa Birliği ülkelerinde çocukların yüzde 24,3'ü yoksulluk veya sosyal dışlanma riski altında bulunuyor.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796395112.1765661
+  },
+  {
+    "slug": "market_close_2026-12-04",
+    "title": "Canlı Piyasa Özeti (close)",
+    "summary": "🔔 Piyasalar Günü Nasıl Kapattı? (04.12.2026 • 18:15)\n\n💵 Dolar: 50,99 TL (▲ %0,38)\n💶 Euro: 55,19 TL (▼ %0,79)\n🪙 Gram Altın: 6.242,71 TL (▲ %3,04)\n₿ Bitcoin: $51.294 (▼ %2,76)\n\nYarın piyasalar sizce nasıl açılır?\n\n#Dolar #Altın",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796396930.9588113
   }
 ]
