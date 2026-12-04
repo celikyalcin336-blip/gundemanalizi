@@ -224,15 +224,6 @@
     "ts": 1794975952.4340725
   },
   {
-    "slug": "kuresel-piyasalarda-yapay-zeka-endiseleriyle-derinlesen-satis-dalgasi",
-    "title": "Küresel piyasalarda yapay zeka endişeleriyle derinleşen satış dalgası",
-    "summary": "Küresel borsalarda yapay zeka rallisinin sürdürülememesiyle satışlar genele yayılırken, ABD ve Asya piyasalarında sert düşüşler yaşandı.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795158507.3605766
-  },
-  {
     "slug": "trabzonsporun-transfer-gundemindeki-yegor-yarmolyuk-hamlesi",
     "title": "Trabzonspor'un transfer gündemindeki Yegor Yarmolyuk hamlesi",
     "summary": "Trabzonspor, teknik direktör Thomas Reis'in raporu doğrultusunda Brentford forması giyen Yegor Yarmolyuk'u transfer listesine aldı.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796365397.2117834
+  },
+  {
+    "slug": "nvidia-ust-yoneticisi-jensen-huang-washington-oturumunda-sorulari-yanitladi",
+    "title": "Nvidia Üst yöneticisi Jensen Huang Washington oturumunda soruları yanıtladı",
+    "summary": "Nvidia Üst Yöneticisi Jensen Huang, Washington'da gerçekleştirilen Senato oturumunda yapay zeka çiplerinin Çin'e aktarıldığı iddiaları ve geçmiş ilişkileri nedeniyle sorgulandı.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796369128.2628634
   }
 ]

@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 09:23:17",
+  "last_check": "2026-12-04 10:25:28",
   "result": "posted",
-  "last_post": "2026-12-04 09:23:17",
-  "next_planned": "2026-12-04 10:23:17",
+  "last_post": "2026-12-04 10:25:28",
+  "next_planned": "2026-12-04 11:25:28",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 06:23:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Piyasa özeti (open) paylaşıldı: @gndmanalizi\n"
+  "log_tail": "[2026-12-04 07:25:09] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.84s | Skor: 315 | Başlık: Nvidia Üst yöneticisi Jensen Huang Washington oturumunda soruları yanıtladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Nvidia Üst yöneticisi Jensen Huang Washington oturumunda soruları yanıtladı\n"
 }
