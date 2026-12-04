@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "tuik-2026-yili-cocuklarda-bilisim-teknolojileri-kullanim-arastirmasi",
-    "title": "TÜİK 2026 yılı çocuklarda Bilişim Teknolojileri kullanım araştırması sonuçlarını açıkladı",
-    "summary": "TÜİK, 2026 yılına ilişkin \"Çocuklarda Bilişim Teknolojileri Kullanım Araştırması\" sonuçlarını kamuoyuyla paylaştı.",
-    "category": "Sağlık",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795193928.797004
-  },
-  {
     "slug": "samsung-mobil-bolumunde-yedi-yillik-donem-sona-erdi",
     "title": "Samsung mobil bölümünde yedi yıllık dönem sona erdi",
     "summary": "Samsung mobil bölümünü yedi yıldır yöneten TM Roh, görevini mühendislik geçmişi bulunan Won-Joon Choi'ye devretti.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796411207.033566
+  },
+  {
+    "slug": "gecerli-schengen-vizesine-ragmen-danimarkaya-alinmayan-turk-aile-havalimaninda",
+    "title": "Geçerli Schengen vizesine rağmen Danimarka'ya alınmayan Türk aile havalimanında mahsur kaldı",
+    "summary": "Schengen vizesi bulunan yazılım şirketi sahibi Cem Gürsoy, annesi ve babasıyla birlikte gittiği Danimarka'da havaalanından ülkeye alınmayarak bekletildi.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796414532.6887522
   }
 ]
