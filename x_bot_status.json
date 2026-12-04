@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 23:02:12",
+  "last_check": "2026-12-05 00:09:24",
   "result": "posted",
-  "last_post": "2026-12-04 23:02:12",
-  "next_planned": "2026-12-05 00:02:12",
+  "last_post": "2026-12-05 00:09:24",
+  "next_planned": "2026-12-05 01:09:24",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 20:01:51] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.19s | Skor: 290 | Başlık: Geçerli Schengen vizesine rağmen Danimarka'ya alınmayan Türk aile havalimanında mahsur kaldı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Geçerli Schengen vizesine rağmen Danimarka'ya alınmayan Türk aile havalimanında mahsur kaldı\n"
+  "log_tail": "[2026-12-04 21:08:55] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 1.66s | Skor: 260 | Başlık: Alman hükümeti İsrail'e askeri teçhizat satış onaylarını duyurdu\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Alman hükümeti İsrail'e askeri teçhizat satış onaylarını duyurdu\n"
 }

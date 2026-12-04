@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "samsung-mobil-bolumunde-yedi-yillik-donem-sona-erdi",
-    "title": "Samsung mobil bölümünde yedi yıllık dönem sona erdi",
-    "summary": "Samsung mobil bölümünü yedi yıldır yöneten TM Roh, görevini mühendislik geçmişi bulunan Won-Joon Choi'ye devretti.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795196653.314816
-  },
-  {
     "slug": "bmw-elektrikli-m3-modelinde-dort-bagimsiz-motor-kullanacak",
     "title": "BMW elektrikli M3 modelinde dört bağımsız motor kullanacak",
     "summary": "Alman otomobil üreticisi BMW, Neue Klasse altyapısıyla geliştirilen ZA0 kodlu yeni elektrikli M3 modelinde her tekerlek için ayrı bir motor kullanılacağını duyurdu.",
@@ -3906,5 +3897,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796414532.6887522
+  },
+  {
+    "slug": "alman-hukumeti-israile-askeri-techizat-satis-onaylarini-duyurdu",
+    "title": "Alman hükümeti İsrail'e askeri teçhizat satış onaylarını duyurdu",
+    "summary": "Alman hükümeti, kısıtlamaların kaldırılmasının ardından İsrail'e yönelik yaklaşık 903 milyon euroluk askeri teçhizat ihracatına onay verdi.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796418564.6272514
   }
 ]
