@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-04 01:57:19",
+  "last_check": "2026-12-04 07:30:32",
   "result": "posted",
-  "last_post": "2026-12-04 01:57:19",
-  "next_planned": "2026-12-04 02:57:19",
+  "last_post": "2026-12-04 07:30:32",
+  "next_planned": "2026-12-04 08:30:32",
   "runner": "github-actions",
-  "log_tail": "[2026-12-03 22:56:59] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.3s | Skor: 300 | Başlık: Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar'dan 2040 yılı yatırım hedefi açıklaması\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar'dan 2040 yılı yatırım hedefi açıklaması\n"
+  "log_tail": "[2026-12-04 04:30:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Dünya | Yaş: 0.46s | Skor: 255 | Başlık: Küresel sıcaklıklar kasım ayında sanayi öncesi dönemin üzerine çıktı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Küresel sıcaklıklar kasım ayında sanayi öncesi dönemin üzerine çıktı\n"
 }
