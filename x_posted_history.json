@@ -238,15 +238,6 @@
     "ts": 1795229358.5955153
   },
   {
-    "slug": "turk-arastirmaci-yapay-zeka-destegiyle-riemann-hipotezini-cozdugunu-one-surdu",
-    "title": "Türk araştırmacı yapay zeka desteğiyle Riemann hipotezini çözdüğünü öne sürdü",
-    "summary": "Anthropic bünyesinde görev yapan Türk kökenli araştırmacı Levent Alpöge, sohbet robotu Claude'u kullanarak Riemann Hipotezi'ni kanıtladığını iddia etti.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795248445.5900009
-  },
-  {
     "slug": "gaziantep-universitesi-atik-antep-fistigi-kabugundan-biyobozunur-ambalaj-uretti",
     "title": "Gaziantep Üniversitesi atık Antep fıstığı kabuğundan biyobozunur ambalaj üretti",
     "summary": "Gaziantep Üniversitesi akademisyenleri, kırmızı Antep fıstığı dış kabuklarından elde edilen özleri nanolif teknolojisiyle biyobozunur gıda ambalajına dönüştürdü.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796502478.917525
+  },
+  {
+    "slug": "fenerbahcede-emre-belozoglundan-basaksehir-beraberligi-sonrasi-vazgecmeme",
+    "title": "Fenerbahçe'de Emre Belözoğlu'ndan Başakşehir beraberliği sonrası vazgeçmeme çağrısı",
+    "summary": "Fenerbahçe teknik direktörü Emre Belözoğlu, İstanbul Başakşehir ile berabere kaldıkları maçın ardından oyuncularının öz güven kazanarak yola devam etmesi gerektiğini vurguladı.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796505833.1154754
   }
 ]

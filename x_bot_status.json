@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 23:27:58",
+  "last_check": "2026-12-06 00:23:53",
   "result": "posted",
-  "last_post": "2026-12-05 23:27:58",
-  "next_planned": "2026-12-06 00:27:58",
+  "last_post": "2026-12-06 00:23:53",
+  "next_planned": "2026-12-06 01:23:53",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 20:27:40] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.78s | Skor: 285 | Başlık: Anthropic ve OpenAI şirketlerinden internet şifrelemesi açıklaması\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Anthropic ve OpenAI şirketlerinden internet şifrelemesi açıklaması\n"
+  "log_tail": "[2026-12-05 21:23:35] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.01s | Skor: 325 | Başlık: Fenerbahçe'de Emre Belözoğlu'ndan Başakşehir beraberliği sonrası vazgeçmeme çağrısı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Fenerbahçe'de Emre Belözoğlu'ndan Başakşehir beraberliği sonrası vazgeçmeme çağrısı\n"
 }
