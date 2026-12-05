@@ -238,15 +238,6 @@
     "ts": 1795229358.5955153
   },
   {
-    "slug": "lufthansa-frankfurt-ve-munih-havalimanlarinda-bin-calisani-isten-cikaracak",
-    "title": "Lufthansa Frankfurt ve Münih havalimanlarında bin çalışanı işten çıkaracak",
-    "summary": "Alman hava yolu şirketi Lufthansa, yeniden yapılanma sürecinin yavaş ilerlemesi ve enerji şoku nedeniyle Frankfurt ve Münih havalimanlarında bin tam zamanlı çalışanı işten çıkaracağını açıkladı.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795229380.9209967
-  },
-  {
     "slug": "honda-ve-acura-modelleri-icin-yeni-muhendislik-analizi-baslatildi",
     "title": "Honda ve Acura modelleri için yeni mühendislik analizi başlatıldı",
     "summary": "Ulusal Karayolu Trafik Güvenliği İdaresi, Auto Start/Stop sistemi arızaları nedeniyle bir milyondan fazla aracı kapsayan yeni bir mühendislik analizi başlattı.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796476728.317941
+  },
+  {
+    "slug": "schengen-sinir-gecislerinde-dijital-pasaport-donemi-basliyor",
+    "title": "Schengen sınır geçişlerinde dijital pasaport dönemi başlıyor",
+    "summary": "Avrupa Birliği, Schengen sınırlarında pasaport kontrol işlemlerini dijital ortama taşıyacak yeni bir uygulama üzerinde anlaştı.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796480282.281274
   }
 ]
