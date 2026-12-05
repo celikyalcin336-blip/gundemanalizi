@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 22:23:12",
+  "last_check": "2026-12-05 23:27:58",
   "result": "posted",
-  "last_post": "2026-12-05 22:23:12",
-  "next_planned": "2026-12-05 23:23:12",
+  "last_post": "2026-12-05 23:27:58",
+  "next_planned": "2026-12-06 00:27:58",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 19:22:54] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Fort Hood üssündeki saldırının fail... (Birebir slug eşleşmesi: fort-hood-ussundeki-saldirinin-faili-binbasi-nidal-hasan-idam-ediliyor)\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.58s | Skor: 245 | Başlık: Erzurum'daki Palandöken kayak Merkezi'nde 2026-2027 sezonu başladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Erzurum'daki Palandöken kayak Merkezi'nde 2026-2027 sezonu başladı\n"
+  "log_tail": "[2026-12-05 20:27:40] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.78s | Skor: 285 | Başlık: Anthropic ve OpenAI şirketlerinden internet şifrelemesi açıklaması\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Anthropic ve OpenAI şirketlerinden internet şifrelemesi açıklaması\n"
 }
