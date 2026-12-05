@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 15:22:59",
+  "last_check": "2026-12-05 16:18:48",
   "result": "posted",
-  "last_post": "2026-12-05 15:22:59",
-  "next_planned": "2026-12-05 16:22:59",
+  "last_post": "2026-12-05 16:18:48",
+  "next_planned": "2026-12-05 17:18:48",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 12:22:40] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.07s | Skor: 385 | Başlık: 10 ilde yeni nesil suç örgütlerine baskın düzenlendi: 22 şüpheli yakalandı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: 10 ilde yeni nesil suç örgütlerine baskın düzenlendi: 22 şüpheli yakalandı\n"
+  "log_tail": "[2026-12-05 13:18:22] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: 10 ilde yeni nesil suç örgütlerine ... (Birebir slug eşleşmesi: 10-ilde-yeni-nesil-suc-orgutlerine-baskin-duzenlendi-22-supheli-yakalandi)\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.3s | Skor: 280 | Başlık: Konyaspor sahasında oynadığı maçta Gaziantep FK engelini 2 golle geçti\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Konyaspor sahasında oynadığı maçta Gaziantep FK engelini 2 golle geçti\n"
 }

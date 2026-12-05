@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "fed-uyesi-cook-enflasyonla-mucadele-icin-acil-faiz-artisi-istedi",
-    "title": "FED Üyesi Cook enflasyonla mücadele için acil faiz artışı istedi",
-    "summary": "ABD Merkez Bankası Yönetim Kurulu Üyesi Lisa Cook, enflasyonu düşürmek amacıyla faizlerin acilen artırılması gerektiğini belirtti.",
-    "category": "Ekonomi",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795226656.9826758
-  },
-  {
     "slug": "ford-tourneo-courier-serisine-blackline-donanimi-eklendi",
     "title": "Ford Tourneo Courier serisine Blackline donanımı eklendi",
     "status": "skipped",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796473379.6555743
+  },
+  {
+    "slug": "konyaspor-sahasinda-oynadigi-macta-gaziantep-fk-engelini-2-golle-gecti",
+    "title": "Konyaspor sahasında oynadığı maçta Gaziantep FK engelini 2 golle geçti",
+    "summary": "TÜMOSAN Konyaspor, Trendyol Süper Lig'in ondördüncü haftasında konuk ettiği Gaziantep FK'yi 2 golle mağlup etti. Yeşil-beyazlı ekip mücadelenin farklı dakikalarında bulduğu gollerle sahadan galibiyetle ayrıldı.",
+    "category": "Spor",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796476728.317941
   }
 ]
