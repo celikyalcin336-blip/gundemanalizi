@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 09:34:33",
+  "last_check": "2026-12-05 10:34:15",
   "result": "posted",
-  "last_post": "2026-12-05 09:34:33",
-  "next_planned": "2026-12-05 10:34:33",
+  "last_post": "2026-12-05 10:34:15",
+  "next_planned": "2026-12-05 11:34:15",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 06:34:15] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.22s | Skor: 430 | Başlık: Meteoroloji'den yeni uyarı: Sibirya kökenli soğuk hava İstanbul'a geliyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Meteoroloji'den yeni uyarı: Sibirya kökenli soğuk hava İstanbul'a geliyor\n"
+  "log_tail": "[2026-12-05 07:33:56] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 0.46s | Skor: 350 | Başlık: Halka arz hazırlığı yapan OpenAI mali hedeflerin gerisinde kaldı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Halka arz hazırlığı yapan OpenAI mali hedeflerin gerisinde kaldı\n"
 }
