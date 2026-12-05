@@ -238,15 +238,6 @@
     "ts": 1795229358.5955153
   },
   {
-    "slug": "abd-baskani-trump-uclu-liderler-zirvesini-degerlendirdi",
-    "title": "ABD başkanı Trump üçlü liderler zirvesini değerlendirdi",
-    "summary": "Amerika Birleşik Devletleri Başkanı Donald Trump, Çin'de Rusya Devlet Başkanı Vladimir Putin ve Çin Devlet Başkanı Şi Cinping ile yaptığı görüşmeleri değerlendirdi.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795234829.1542687
-  },
-  {
     "slug": "bankacilik-duzenleme-ve-denetleme-kurumu-ikinci-konut-kredisinde-sartlari",
     "title": "Bankacılık düzenleme ve Denetleme Kurumu ikinci konut kredisinde şartları değiştirdi",
     "summary": "Bankacılık Düzenleme ve Denetleme Kurumu, konut kredisi kullanımında uygulanan sınırlamalara ilişkin yeni bir karar aldı.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796483917.518442
+  },
+  {
+    "slug": "ingiliz-istihbarat-baskani-doha-forumunda-hadis-ve-siir-alintisi-yapti",
+    "title": "İngiliz istihbarat başkanı Doha Forumu'nda hadis ve şiir alıntısı yaptı",
+    "summary": "MI6 başkanı Metreweli, Katar'da düzenlenen yirmi dördüncü Doha Forumu'nda yaptığı konuşmada istihbarat servislerinin doğruyu söylemesi gerektiğini belirtti.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796487643.586662
   }
 ]
