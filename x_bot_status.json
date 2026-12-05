@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 01:11:47",
+  "last_check": "2026-12-05 07:30:26",
   "result": "posted",
-  "last_post": "2026-12-05 01:11:47",
-  "next_planned": "2026-12-05 02:11:47",
+  "last_post": "2026-12-05 07:30:26",
+  "next_planned": "2026-12-05 08:30:26",
   "runner": "github-actions",
-  "log_tail": "[2026-12-04 22:11:27] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.85s | Skor: 300 | Başlık: Resmî Gazete kararlarıyla yeni projeler ve düzenlemeler yürürlüğe girdi\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Resmî Gazete kararlarıyla yeni projeler ve düzenlemeler yürürlüğe girdi\n"
+  "log_tail": "[2026-12-05 04:30:00] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.19s | Skor: 280 | Başlık: Galatasaray teknik direktörü Okan Buruk'tan Rizespor maçı sonrası ciddiyet vurgusu\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Galatasaray teknik direktörü Okan Buruk'tan Rizespor maçı sonrası ciddiyet vurgusu\n"
 }
