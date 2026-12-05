@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "trump-yurt-disinda-veri-merkezi-kuran-abd-sirketlerine-vergi-getirecegini",
-    "title": "Trump yurt dışında veri merkezi kuran ABD şirketlerine vergi getireceğini duyurdu",
-    "summary": "ABD Başkanı Trump, Beyaz Saray'daki basın toplantısında yapay zeka alanında Çin'in gerisinde kalmamak için veri merkezlerinin ülke içinde kurulması gerektiğini ifade etti.",
-    "category": "Dünya",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795204851.7037594
-  },
-  {
     "slug": "java4shell-acigi-ve-islemci-mimarisi-uzerindeki-teknik-etkileri",
     "title": "Java4Shell açığı ve işlemci mimarisi üzerindeki teknik etkileri",
     "summary": "Calif adlı araştırmacının yapay zekâ destekli analizleriyle Java ekosisteminde kritik bir açık tespit edildi.",
@@ -3906,5 +3897,21 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796445026.0257695
+  },
+  {
+    "slug": "erzurumdaki-bebek-cinayeti-davasinda-mahkeme-kararini-acikladi",
+    "title": "Erzurum'daki bebek cinayeti davasında mahkeme kararını açıkladı",
+    "status": "skipped",
+    "reason": "Çöp/Magazin filtresine takıldı: 'evlilik'",
+    "ts": 1796448627.5242085
+  },
+  {
+    "slug": "nvidia-ceosunun-kapali-oturumdaki-ifadesinin-tutanaklari-kamuoyuyla-paylasildi",
+    "title": "Nvidia CEO'sunun kapalı oturumdaki ifadesinin tutanakları kamuoyuyla paylaşıldı",
+    "summary": "Nvidia'nın CEO'su Jensen Huang'ın, ABD Temsilciler Meclisi'ndeki kapalı oturumda verdiği ifadenin tutanakları yayımlandı.",
+    "category": "Teknoloji",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796448645.6559443
   }
 ]
