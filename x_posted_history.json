@@ -238,15 +238,6 @@
     "ts": 1795229358.5955153
   },
   {
-    "slug": "meteorolojiden-yirmi-dort-kent-icin-sari-kodlu-saganak-uyarisi",
-    "title": "Meteoroloji'den yirmi dört kent için sarı kodlu sağanak uyarısı",
-    "summary": "Meteoroloji Genel Müdürlüğü, ülke genelinde parçalı ve çok bulutlu hava beklendiğini duyurarak yirmi dört kent için sarı alarm verdi.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795240277.5091882
-  },
-  {
     "slug": "dusuk-maas-alan-emekliler-icin-yeni-zam-formulu-masada",
     "title": "Düşük maaş alan emekliler için yeni zam formülü masada",
     "summary": "Maaşı belirli bir seviyenin altında kalan milyonlarca emekli için enflasyon farkına ek olarak ilave iyileştirme formülleri değerlendiriliyor.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796491419.6435196
+  },
+  {
+    "slug": "fort-hood-ussundeki-saldirinin-faili-binbasi-nidal-hasan-idam-ediliyor",
+    "title": "Fort Hood üssündeki saldırının faili binbaşı Nidal Hasan idam ediliyor",
+    "summary": "Amerikan ordusunda görev yapan eski binbaşı ve psikiyatrist Nidal Hasan, 2009 yılında Teksas'taki üste gerçekleştirdiği silahlı saldırı nedeniyle infaz ediliyor.",
+    "category": "Dünya",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796494739.2904093
   }
 ]
