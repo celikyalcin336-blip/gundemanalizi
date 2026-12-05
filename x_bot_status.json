@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-06 00:23:53",
+  "last_check": "2026-12-06 01:20:53",
   "result": "posted",
-  "last_post": "2026-12-06 00:23:53",
-  "next_planned": "2026-12-06 01:23:53",
+  "last_post": "2026-12-06 01:20:53",
+  "next_planned": "2026-12-06 02:20:53",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 21:23:35] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Spor | Yaş: 0.01s | Skor: 325 | Başlık: Fenerbahçe'de Emre Belözoğlu'ndan Başakşehir beraberliği sonrası vazgeçmeme çağrısı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Fenerbahçe'de Emre Belözoğlu'ndan Başakşehir beraberliği sonrası vazgeçmeme çağrısı\n"
+  "log_tail": "[2026-12-05 22:20:35] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Fenerbahçe'de Emre Belözoğlu'ndan B... (Birebir slug eşleşmesi: fenerbahcede-emre-belozoglundan-basaksehir-beraberligi-sonrasi-vazgecmeme)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: İstanbul Başakşehir evinde Fenerbah... (Ortak varlıklar (fenerbahce, basaksehir, i stanbul): Fenerbahçe'de Emre Belözoğlu'ndan B)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Fort Hood üssündeki saldırının fail... (Birebir slug eşleşmesi: fort-hood-ussundeki-saldirinin-faili-binbasi-nidal-hasan-idam-ediliyor)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Anthropic ve OpenAI şirketlerinden ... (Birebir slug eşleşmesi: anthropic-ve-openai-sirketlerinden-internet-sifrelemesi-aciklamasi)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 2.1s | Skor: 145 | Başlık: Bakan Şimşek reform hazırlıklarını ve küresel riskleri açıkladı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Bakan Şimşek reform hazırlıklarını ve küresel riskleri açıkladı\n"
 }

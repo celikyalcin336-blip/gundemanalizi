@@ -238,15 +238,6 @@
     "ts": 1795229358.5955153
   },
   {
-    "slug": "gaziantep-universitesi-atik-antep-fistigi-kabugundan-biyobozunur-ambalaj-uretti",
-    "title": "Gaziantep Üniversitesi atık Antep fıstığı kabuğundan biyobozunur ambalaj üretti",
-    "summary": "Gaziantep Üniversitesi akademisyenleri, kırmızı Antep fıstığı dış kabuklarından elde edilen özleri nanolif teknolojisiyle biyobozunur gıda ambalajına dönüştürdü.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795251168.4161525
-  },
-  {
     "slug": "cenevredeki-bm-katil-robotlar-konferansi-uzlasma-saglanamadan-uzadi",
     "title": "Cenevre'deki BM katil robotlar konferansı uzlaşma sağlanamadan uzadı",
     "summary": "Birleşmiş Milletler çatısı altında otonom silah sistemlerinin düzenlenmesini ele alan Cenevre'deki müzakereler uzadı.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796505833.1154754
+  },
+  {
+    "slug": "bakan-simsek-reform-hazirliklarini-ve-kuresel-riskleri-acikladi",
+    "title": "Bakan Şimşek reform hazırlıklarını ve küresel riskleri açıkladı",
+    "summary": "Hazine ve Maliye Bakanı Mehmet Şimşek, Erzurum'daki 2. Palandöken Ekonomi Forumu'nda küresel ticaret ve enerji krizlerine dikkat çekti.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796509253.4467275
   }
 ]
