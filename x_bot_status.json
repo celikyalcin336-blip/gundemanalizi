@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 17:18:02",
+  "last_check": "2026-12-05 18:18:37",
   "result": "posted",
-  "last_post": "2026-12-05 17:18:02",
-  "next_planned": "2026-12-05 18:18:02",
+  "last_post": "2026-12-05 18:18:37",
+  "next_planned": "2026-12-05 19:18:37",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 14:17:43] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.68s | Skor: 360 | Başlık: Schengen sınır geçişlerinde dijital pasaport dönemi başlıyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Schengen sınır geçişlerinde dijital pasaport dönemi başlıyor\n"
+  "log_tail": "[2026-12-05 15:18:19] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: 10 ilde yeni nesil suç örgütlerine ... (Birebir slug eşleşmesi: 10-ilde-yeni-nesil-suc-orgutlerine-baskin-duzenlendi-22-supheli-yakalandi)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Schengen sınır geçişlerinde dijital... (Birebir slug eşleşmesi: schengen-sinir-gecislerinde-dijital-pasaport-donemi-basliyor)\n🎯 [X Paylaşım Adayı] Kategori: Otomobil | Yaş: 0.12s | Skor: 260 | Başlık: BMW X7 tavan rayı gümrük soruşturması için ceza ödeyecek\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: BMW X7 tavan rayı gümrük soruşturması için ceza ödeyecek\n"
 }
