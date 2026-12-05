@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "istanbulda-duvarlari-siirle-dolduran-tahliye-edilen-kiraci-konustu",
-    "title": "İstanbul'da duvarları şiirle dolduran tahliye edilen kiracı konuştu",
-    "summary": "İstanbul Büyükçekmece'de kira ödemediği gerekçesiyle tahliye edilen ve evin duvarlarını şiirlerle dolduran Abdullah Gönen ilk kez konuştu.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795213022.54161
-  },
-  {
     "slug": "hyundai-yenilenen-tasarimi-ve-hibrit-ozellikleriyle-yeni-elantra-modelini",
     "title": "Hyundai, yenilenen tasarımı ve hibrit özellikleriyle yeni Elantra modelini tanıttı",
     "summary": "Hyundai, Los Angeles Otomobil Fuarı'nda tanıttığı yeni kompakt sedan modeli Elantra'yı büyüyen boyutları ve gelişmiş teknolojik özellikleriyle yeniledi.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796456055.1914446
+  },
+  {
+    "slug": "amasyada-bedelli-askerlik-uygulamasi-yerel-ekonomi-ve-turizm-sektorunu",
+    "title": "Amasya'da bedelli askerlik uygulaması yerel ekonomi ve turizm sektörünü canlandırdı",
+    "summary": "Amasya'da yürütülen bedelli askerlik uygulaması kapsamında kente gelen askerler ve yakınları yerel esnafa doğrudan gelir sağlıyor.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796459548.6801727
   }
 ]
