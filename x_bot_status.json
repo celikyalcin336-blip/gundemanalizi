@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 11:32:28",
+  "last_check": "2026-12-05 12:33:18",
   "result": "posted",
-  "last_post": "2026-12-05 11:32:28",
-  "next_planned": "2026-12-05 12:32:28",
+  "last_post": "2026-12-05 12:33:18",
+  "next_planned": "2026-12-05 13:33:18",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 08:32:01] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Meteoroloji'den yeni uyarı: Sibirya... (Birebir slug eşleşmesi: meteorolojiden-yeni-uyari-sibirya-kokenli-soguk-hava-istanbula-geliyor)\n⏩ [Mükerrer Haber Kalkanı] Atlandı: Halka arz hazırlığı yapan OpenAI ma... (Birebir slug eşleşmesi: halka-arz-hazirligi-yapan-openai-mali-hedeflerin-gerisinde-kaldi)\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.28s | Skor: 245 | Başlık: Amasya'da bedelli askerlik uygulaması yerel ekonomi ve turizm sektörünü canlandırdı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Amasya'da bedelli askerlik uygulaması yerel ekonomi ve turizm sektörünü canlandırdı\n"
+  "log_tail": "[2026-12-05 09:32:59] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Ekonomi | Yaş: 0.92s | Skor: 390 | Başlık: Memur ve emeklilerin ocak zammı için enflasyon senaryoları netleşti\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Memur ve emeklilerin ocak zammı için enflasyon senaryoları netleşti\n"
 }

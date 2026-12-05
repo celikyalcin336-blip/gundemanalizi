@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "hyundai-yenilenen-tasarimi-ve-hibrit-ozellikleriyle-yeni-elantra-modelini",
-    "title": "Hyundai, yenilenen tasarımı ve hibrit özellikleriyle yeni Elantra modelini tanıttı",
-    "summary": "Hyundai, Los Angeles Otomobil Fuarı'nda tanıttığı yeni kompakt sedan modeli Elantra'yı büyüyen boyutları ve gelişmiş teknolojik özellikleriyle yeniledi.",
-    "category": "Otomobil",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795215746.4313972
-  },
-  {
     "slug": "andromeda-galaksisinde-iki-yildizin-birlesmesi-ilk-kez-dogrudan-gozlemlendi",
     "title": "Andromeda Galaksisi'nde iki yıldızın birleşmesi ilk kez doğrudan gözlemlendi",
     "summary": "Astronomlar, Dünya'dan 2,5 milyon ışık yılı uzaklıktaki Andromeda Galaksisi'nde dev bir yıldızın yörüngesindeki küçük eşini yutmasını ilk kez doğrudan takip etti.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796459548.6801727
+  },
+  {
+    "slug": "memur-ve-emeklilerin-ocak-zammi-icin-enflasyon-senaryolari-netlesti",
+    "title": "Memur ve emeklilerin ocak zammı için enflasyon senaryoları netleşti",
+    "summary": "TÜİK tarafından açıklanan kasım ayı enflasyon verilerinin ardından memur ve emeklilerin beş aylık zam oranı belirlendi.",
+    "category": "Ekonomi",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796463198.179927
   }
 ]
