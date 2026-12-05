@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "ticaret-bakani-bolattan-umit-ozlale-hakkinda-suc-duyurusu",
-    "title": "Ticaret Bakanı Bolat'tan Ümit Özlale hakkında suç duyurusu",
-    "summary": "Ticaret Bakanı Ömer Bolat, hakkında asılsız iddialarda bulunduğu gerekçesiyle Yeni Parti Milletvekili Ümit Özlale hakkında suç duyurusunda bulunduğunu açıkladı.",
-    "category": "Gündem",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795223933.5398374
-  },
-  {
     "slug": "fed-uyesi-cook-enflasyonla-mucadele-icin-acil-faiz-artisi-istedi",
     "title": "FED Üyesi Cook enflasyonla mücadele için acil faiz artışı istedi",
     "summary": "ABD Merkez Bankası Yönetim Kurulu Üyesi Lisa Cook, enflasyonu düşürmek amacıyla faizlerin acilen artırılması gerektiğini belirtti.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796470357.1831346
+  },
+  {
+    "slug": "10-ilde-yeni-nesil-suc-orgutlerine-baskin-duzenlendi-22-supheli-yakalandi",
+    "title": "10 ilde yeni nesil suç örgütlerine baskın düzenlendi: 22 şüpheli yakalandı",
+    "summary": "İstanbul odağında 10 şehirde düzenlenen polis operasyonlarında iş yeri ve araç kurşunlama vakalarına karıştığı belirlenen 22 kişi gözaltına alındı.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796473379.6555743
   }
 ]
