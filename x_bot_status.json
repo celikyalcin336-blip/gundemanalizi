@@ -1,8 +1,8 @@
 {
-  "last_check": "2026-12-05 08:30:45",
+  "last_check": "2026-12-05 09:34:33",
   "result": "posted",
-  "last_post": "2026-12-05 08:30:45",
-  "next_planned": "2026-12-05 09:30:45",
+  "last_post": "2026-12-05 09:34:33",
+  "next_planned": "2026-12-05 10:34:33",
   "runner": "github-actions",
-  "log_tail": "[2026-12-05 05:30:26] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n⏩ [Kalite Filtresi] Atlandı (Erzurum'daki bebek cinayeti davasın...): Çöp/Magazin filtresine takıldı: 'evlilik'\n🎯 [X Paylaşım Adayı] Kategori: Teknoloji | Yaş: 2.9s | Skor: 215 | Başlık: Nvidia CEO'sunun kapalı oturumdaki ifadesinin tutanakları kamuoyuyla paylaşıldı\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Nvidia CEO'sunun kapalı oturumdaki ifadesinin tutanakları kamuoyuyla paylaşıldı\n"
+  "log_tail": "[2026-12-05 06:34:15] 🚀 [X Auto-Poster] Kontrol başlatılıyor...\n🎯 [X Paylaşım Adayı] Kategori: Gündem | Yaş: 0.22s | Skor: 430 | Başlık: Meteoroloji'den yeni uyarı: Sibirya kökenli soğuk hava İstanbul'a geliyor\n⏳ Medya X'e yükleniyor (Görsel)...\n✅ Medya başarıyla yüklendi ve doğrulandı (1. saniye).\n✅ [X/Twitter] Tweet başarıyla paylaşıldı: @gndmanalizi\n🎉 [X Auto-Poster] Başarıyla tweetlendi: Meteoroloji'den yeni uyarı: Sibirya kökenli soğuk hava İstanbul'a geliyor\n"
 }

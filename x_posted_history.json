@@ -231,15 +231,6 @@
     "ts": 1795180268.9521747
   },
   {
-    "slug": "java4shell-acigi-ve-islemci-mimarisi-uzerindeki-teknik-etkileri",
-    "title": "Java4Shell açığı ve işlemci mimarisi üzerindeki teknik etkileri",
-    "summary": "Calif adlı araştırmacının yapay zekâ destekli analizleriyle Java ekosisteminde kritik bir açık tespit edildi.",
-    "category": "Teknoloji",
-    "status": "posted",
-    "url": "https://x.com/gndmanalizi",
-    "ts": 1795207575.4339802
-  },
-  {
     "slug": "kedilerdeki-gizli-rahatsizliklar-icin-uzmanlardan-duzenli-veteriner-hekim",
     "title": "Kedilerdeki gizli rahatsızlıklar için uzmanlardan düzenli veteriner hekim çağrısı",
     "summary": "Kedilerin hastalık ve ağrı belirtilerini gizleme eğilimi nedeniyle sağlık sorunları ilerleyene kadar fark edilemeyebildiği bildirildi.",
@@ -3913,5 +3904,14 @@
     "status": "posted",
     "url": "https://x.com/gndmanalizi",
     "ts": 1796448645.6559443
+  },
+  {
+    "slug": "meteorolojiden-yeni-uyari-sibirya-kokenli-soguk-hava-istanbula-geliyor",
+    "title": "Meteoroloji'den yeni uyarı: Sibirya kökenli soğuk hava İstanbul'a geliyor",
+    "summary": "Meteoroloji Genel Müdürlüğü ve AKOM'un yaptığı son değerlendirmelere göre Türkiye genelinde hava sıcaklıkları mevsim normallerinin altında seyrediyor.",
+    "category": "Gündem",
+    "status": "posted",
+    "url": "https://x.com/gndmanalizi",
+    "ts": 1796452473.6077821
   }
 ]
